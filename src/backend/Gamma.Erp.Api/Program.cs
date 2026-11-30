@@ -1,4 +1,4 @@
-using Gamma.Erp.Api;
+﻿using Gamma.Erp.Api;
 using Gamma.Erp.Api.Auth;
 using Gamma.Erp.Api.Mcp;
 using Gamma.Erp.Persistence;
@@ -24,7 +24,8 @@ builder.Services.AddDbContext<AuthDbContext>(options => options
     .UseNpgsql(connection, npgsql => npgsql.MigrationsHistoryTable("__ef_migrations_history", AuthDbContext.Schema))
     .UseOpenIddict());
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped(sp => sp.GetRequiredService<IHttpContextAccessor>().HttpContext?.Items[typeof(RequestContext)] as RequestContext
+builder.Services.AddScoped<ActingContext>();
+builder.Services.AddScoped(sp => sp.GetRequiredService<ActingContext>().Current ?? sp.GetRequiredService<IHttpContextAccessor>().HttpContext?.Items[typeof(RequestContext)] as RequestContext
     ?? throw new InvalidOperationException("No request context: the route is not under /api or the user is not signed in."));
 builder.Services.AddScoped<Visibility>();
 builder.Services.AddScoped<DocumentService>();
@@ -104,9 +105,37 @@ builder.Services.AddSingleton<Gamma.Erp.Services.Banking.ISecretBox, Gamma.Erp.A
 builder.Services.AddScoped<Gamma.Erp.Services.Banking.BankProviders>();
 builder.Services.AddHttpClient<Gamma.Erp.Services.Banking.EnableBankingConnector>(c => c.Timeout = TimeSpan.FromSeconds(60));
 builder.Services.AddScoped<Gamma.Erp.Services.Banking.IBankConnector>(sp => sp.GetRequiredService<Gamma.Erp.Services.Banking.EnableBankingConnector>());
+builder.Services.AddHttpClient<Gamma.Erp.Services.Banking.BankOfCyprusConnector>(c => c.Timeout = TimeSpan.FromSeconds(60));
+builder.Services.AddScoped<Gamma.Erp.Services.Banking.IBankConnector>(sp => sp.GetRequiredService<Gamma.Erp.Services.Banking.BankOfCyprusConnector>());
 builder.Services.AddScoped<Gamma.Erp.Services.Banking.BankConnections>();
 builder.Services.AddScoped<Gamma.Erp.Services.Banking.BankFeeds>();
 builder.Services.AddScoped<Gamma.Erp.Services.Banking.PosBankPayments>();
+builder.Services.AddScoped<Gamma.Erp.Services.Banking.BankNotices>();
+builder.Services.AddScoped<Gamma.Erp.Services.Banking.PaymentLinks>();
+builder.Services.AddSingleton<Gamma.Erp.Api.Banking.PaymentLinkSettlement>();
+builder.Services.AddHttpClient<Gamma.Erp.Services.Banking.JccConnector>(c => c.Timeout = TimeSpan.FromSeconds(60));
+builder.Services.AddScoped<Gamma.Erp.Services.Banking.CardProviders>();
+// The tax authorities (plan 4.3c): one adapter per country; the company's fiscal provider row says which one it uses.
+builder.Services.AddHttpClient<Gamma.Erp.Services.Banking.GreeceMyDataAdapter>(c => c.Timeout = TimeSpan.FromSeconds(30));
+builder.Services.AddHttpClient<Gamma.Erp.Services.Banking.CyprusMyDataAdapter>(c => c.Timeout = TimeSpan.FromSeconds(30));
+builder.Services.AddScoped<Gamma.Erp.Services.Banking.IFiscalAdapter>(sp => sp.GetRequiredService<Gamma.Erp.Services.Banking.GreeceMyDataAdapter>());
+builder.Services.AddScoped<Gamma.Erp.Services.Banking.IFiscalAdapter>(sp => sp.GetRequiredService<Gamma.Erp.Services.Banking.CyprusMyDataAdapter>());
+builder.Services.AddHttpClient<Gamma.Erp.Services.Banking.AlbaniaFiscalisationAdapter>(c => c.Timeout = TimeSpan.FromSeconds(30));
+builder.Services.AddHttpClient<Gamma.Erp.Services.Banking.SpainVeriFactuAdapter>(c => c.Timeout = TimeSpan.FromSeconds(30));
+builder.Services.AddHttpClient<Gamma.Erp.Services.Banking.PortugalAtcudAdapter>(c => c.Timeout = TimeSpan.FromSeconds(30));
+builder.Services.AddScoped<Gamma.Erp.Services.Banking.IFiscalAdapter>(sp => sp.GetRequiredService<Gamma.Erp.Services.Banking.AlbaniaFiscalisationAdapter>());
+builder.Services.AddScoped<Gamma.Erp.Services.Banking.IFiscalAdapter>(sp => sp.GetRequiredService<Gamma.Erp.Services.Banking.SpainVeriFactuAdapter>());
+builder.Services.AddScoped<Gamma.Erp.Services.Banking.IFiscalAdapter>(sp => sp.GetRequiredService<Gamma.Erp.Services.Banking.PortugalAtcudAdapter>());
+builder.Services.AddScoped<Gamma.Erp.Services.Banking.FiscalReceipts>();
+builder.Services.AddScoped<Gamma.Erp.Services.Banking.FiscalProviders>();
+// E-invoicing through Jinius (the founder 2026-11-28): the company's connection row says where and with which codes.
+builder.Services.AddHttpClient<Gamma.Erp.Services.Banking.JiniusClient>(c => c.Timeout = TimeSpan.FromSeconds(60));
+builder.Services.AddScoped<Gamma.Erp.Services.Banking.EInvoiceProviders>();
+builder.Services.AddScoped<Gamma.Erp.Services.Banking.EInvoices>();
+// Gamma Wallet (plan 4.5): the retailer's access is the company's row; the ERP pushes paid bills.
+builder.Services.AddHttpClient<Gamma.Erp.Services.Banking.GammaIntegrationClient>(c => c.Timeout = TimeSpan.FromSeconds(30));
+builder.Services.AddScoped<Gamma.Erp.Services.Banking.WalletProviders>();
+builder.Services.AddScoped<Gamma.Erp.Services.Banking.GammaWalletBills>();
 
 // A request with a personal token (Bearer GE_…) is signed in by TokenSignIn; every other one by the sign-in page's tokens (OpenIddict).
 builder.Services.AddAuthentication(options =>
@@ -242,6 +271,7 @@ if (app.Environment.IsDevelopment())
 app.MapHealthChecks("/health");
 app.MapAuth();
 app.MapApi();
+Gamma.Erp.Api.Banking.PaymentLinkPages.Map(app);
 app.MapGammaMcp();
 
 // The sign-in tables are this host's own; the business schema is migrated by its own migrations (the dev seed or the deployment).
