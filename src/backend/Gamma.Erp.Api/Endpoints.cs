@@ -42,6 +42,23 @@ public static class Endpoints
         api.MapGet("/setup/activities", () => Seed.ActivityCatalogue.All).WithTags("setup");
         api.MapGet("/setup/countries", () => SetupService.Countries()).WithTags("setup");
         api.MapGet("/setup/groups", () => Seed.StarterPacks.Groups.Select(g => new { name = g.Key, requires = g.Value.Requires })).WithTags("setup");
+        api.MapGet("/setup/bank-providers", () => new
+        {
+            kinds = Gamma.Erp.Services.Banking.BankProviders.Kinds, environments = Gamma.Erp.Services.Banking.BankProviders.Environments,
+            maxAccessDays = Gamma.Erp.Services.Banking.BankProviders.MaxAccessDays,
+        }).WithTags("setup");
+
+        // The company's open banking provider (the founder, 2026-11-14): administrators only; the key is written, never read back.
+        var openBanking = api.MapGroup("/open-banking").WithTags("open banking").RequireAdministrator();
+        openBanking.MapGet("/provider", async (Gamma.Erp.Services.Banking.BankProviders s, CancellationToken ct) =>
+            await s.GetAsync(ct) is { } provider ? Results.Ok(provider) : Results.NoContent());
+        openBanking.MapPut("/provider", (Gamma.Erp.Services.Banking.BankProviders s, Gamma.Erp.Services.Banking.BankProviderInput input, CancellationToken ct) =>
+            s.SaveAsync(input, ct));
+        openBanking.MapDelete("/provider", async (Gamma.Erp.Services.Banking.BankProviders s, CancellationToken ct) =>
+        {
+            await s.SwitchOffAsync(ct);
+            return Results.NoContent();
+        });
 
         MapEntity<Partners.PartnerCategory, Partners.PartnerType, Partners.InterPartnerTypeCategory, Partners.PartnerTypeInfo, Partners.PartnerTypeInfoChoice,
             Partners.Partner, Partners.PartnerInfo, Partners.InterPartnerCategory, Partners.PartnerAccess>(api, "partners");
@@ -314,6 +331,27 @@ public static class Endpoints
             return Results.NoContent();
         });
 
+        // Bank accounts and their connections to the bank (the founder, 2026-11-14): connected by a person, who signs in at the bank and comes back to the
+        // return address; nothing reads the bank by itself.
+        var connections = api.MapGroup("/bank-connections").WithTags("open banking").RequireScreen("bank-statements");
+        connections.MapGet("/", (Gamma.Erp.Services.Banking.BankConnections s, string? language, CancellationToken ct) => s.ListAsync(language ?? "en", ct));
+        connections.MapGet("/aspsps", (Gamma.Erp.Services.Banking.BankConnections s, string country, CancellationToken ct) => s.AspspsAsync(country, ct));
+        connections.MapPut("/{bankId:guid}/account", (Gamma.Erp.Services.Banking.BankConnections s, Guid bankId, Gamma.Erp.Services.Banking.BankAccountInput input, string? language,
+            CancellationToken ct) => s.SetAccountAsync(bankId, input, language ?? "en", ct));
+        connections.MapPost("/{bankId:guid}/connect", (Gamma.Erp.Services.Banking.BankConnections s, Guid bankId, Gamma.Erp.Services.Banking.BankConnectStart start, string? language,
+            CancellationToken ct) => s.StartAsync(bankId, start, language ?? "en", ct));
+        connections.MapPost("/finish", (Gamma.Erp.Services.Banking.BankConnections s, Gamma.Erp.Services.Banking.BankConnectFinish finish, string? language, CancellationToken ct) =>
+            s.FinishAsync(finish, language ?? "en", ct));
+        connections.MapPost("/{bankId:guid}/pick/{accountUid}", (Gamma.Erp.Services.Banking.BankConnections s, Guid bankId, string accountUid, string? language, CancellationToken ct) =>
+            s.PickAsync(bankId, accountUid, language ?? "en", ct));
+        // Fetched by a person: the read carries their address and browser, so the bank counts it as theirs.
+        connections.MapPost("/{bankId:guid}/fetch", (Gamma.Erp.Services.Banking.BankFeeds s, HttpContext http, Guid bankId, DateOnly? from, DateOnly? to, CancellationToken ct) =>
+            s.FetchAsync(bankId, from, to, Psu(http), ct));
+        connections.MapGet("/{bankId:guid}/ledger-balance", async (Gamma.Erp.Services.Banking.BankFeeds s, Guid bankId, DateOnly until, CancellationToken ct) =>
+            Results.Ok(new { until, balance = await s.LedgerBalanceAsync(bankId, until, ct) }));
+        connections.MapPost("/{bankId:guid}/disconnect", (Gamma.Erp.Services.Banking.BankConnections s, Guid bankId, string? language, CancellationToken ct) =>
+            s.DisconnectAsync(bankId, language ?? "en", ct));
+
         // Bank statements: uploaded and decided line by line, always by hand.
         var statements = api.MapGroup("/bank-statements").WithTags("documents").RequireScreen("bank-statements");
         statements.MapGet("/", (BankStatements s, string? language, CancellationToken ct) => s.ListAsync(language ?? "en", ct));
@@ -563,6 +601,15 @@ public static class Endpoints
         posSetup.MapGet("/places", (Gamma.Erp.Services.Pos.PosService s, Guid pointOfSale, string? language, CancellationToken ct) =>
             s.PlacesAsync(pointOfSale, language ?? "en", ct));
         pos.MapGet("/payment-methods", (Gamma.Erp.Services.Pos.PosService s, Guid costCenter, CancellationToken ct) => s.MethodsAtAsync(costCenter, ct));
+
+        // Pay by bank (the founder, 2026-11-14): the QR code for the bank the method's link names, Check bank (one read, by the cashier), and Paid on the
+        // chosen bank line, which posts the receipt and matches that line in the same press.
+        pos.MapGet("/bank-qr", async (Gamma.Erp.Services.Banking.PosBankPayments s, Guid pointOfSale, Guid paymentMethod, decimal amount, string reference, CancellationToken ct) =>
+            await s.QrAsync(pointOfSale, paymentMethod, amount, reference, ct) is { } qr ? Results.Ok(qr) : Results.NoContent());
+        pos.MapPost("/bank-check", (Gamma.Erp.Services.Banking.PosBankPayments s, HttpContext http, Gamma.Erp.Services.Banking.BankCheckRequest check, CancellationToken ct) =>
+            s.CheckAsync(check.PointOfSaleId, check.PaymentMethodId, check.Amount, check.Reference, Psu(http), ct));
+        pos.MapPost("/bills/pay-by-bank", (Gamma.Erp.Services.Pos.PosService s, Gamma.Erp.Services.Banking.PosBankPayments bank, Gamma.Erp.Services.Banking.PayByBankRequest request,
+            CancellationToken ct) => PayByBankAsync(s, bank, request, ct));
         pos.MapGet("/bills/unpaid", (Gamma.Erp.Services.Pos.PosService s, Guid type, Guid? user, Guid? table, Guid? pointOfSale, CancellationToken ct) =>
             s.UnpaidAsync(type, user, table, ct, pointOfSale));
         var stock = api.MapGroup("/stock").WithTags("stock").RequireScreen("stock-convert");
@@ -752,5 +799,37 @@ public static class Endpoints
         group.MapPost("/", (HttpContext http, ElementDto dto, CancellationToken ct) => Service(http).SaveElementAsync(dto, ct));
         group.MapDelete("/{id:guid}", async (HttpContext http, Guid id, CancellationToken ct) => { await Service(http).DeleteElementAsync(id, ct); return Results.NoContent(); });
         group.MapGet("/{id:guid}/history", (HttpContext http, Guid id, CancellationToken ct) => Service(http).HistoryAsync(id, ct));
+    }
+
+    /// <summary>The person in front of the screen, sent with a read of the bank.</summary>
+    private static Gamma.Erp.Services.Banking.PsuPresence Psu(HttpContext http) =>
+        new(http.Connection.RemoteIpAddress?.ToString(), http.Request.Headers.UserAgent.ToString() is { Length: > 0 } agent ? agent : null);
+
+    /// <summary>
+    /// Pays bills with the bank line the cashier chose: checked before anything is posted (one client, so one receipt; the line's amount is the amount
+    /// due; the line not held yet), then the till's usual payment into the bank, then the line kept on the bank's statement, matched to the receipt.
+    /// </summary>
+    private static async Task<IReadOnlyList<Gamma.Erp.Models.Documents.Dto.DocumentDto>> PayByBankAsync(Gamma.Erp.Services.Pos.PosService pos, Gamma.Erp.Services.Banking.PosBankPayments bank,
+        Gamma.Erp.Services.Banking.PayByBankRequest request, CancellationToken ct)
+    {
+        var pay = request.Pay;
+        if (pay.PointOfSaleId is not { } place || pay.PaymentMethodId is not { } method)
+        {
+            throw Gamma.Erp.Services.ValidationException.For("paymentMethodId", "Paying by a bank line needs the point of sale and the payment method.");
+        }
+
+        var open = await pos.UnpaidAsync(pay.BillTypeId, null, pay.TableId, ct);
+        var chosen = pay.All || pay.TableId is not null ? open : [.. open.Where(b => pay.BillIds?.Contains(b.Id) == true)];
+        if (chosen.Count == 0 || chosen.Select(b => b.ClientId).Distinct().Count() != 1)
+        {
+            throw Gamma.Erp.Services.ValidationException.For("billIds", "One bank payment pays the open bills of one client.");
+        }
+
+        var (bankId, _, _) = await bank.BankAsync(place, method, ct);
+        var due = chosen.Sum(b => b.Open);
+        await bank.CheckLineAsync(bankId, request.BankLine, due, ct);
+        var paid = await pos.PayAsync(pay, ct);
+        await bank.KeepAsync(bankId, request.BankLine, paid[0].Id!.Value, ct);
+        return paid;
     }
 }
