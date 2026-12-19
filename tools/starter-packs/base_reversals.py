@@ -10,7 +10,7 @@ import glob, json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 ORIGINALS = ['CUSTOMS_DECLARATION', 'CUSTOMS_DECLARATION_ASSETS', 'GOODS_TRANSFER', 'GOODS_TRANSFER_TO_STAFF', 'GOODS_TRANSFER_FROM_STAFF',
-             'GOODS_TRANSFER_TO_CLIENT', 'GOODS_TRANSFER_FROM_CLIENT', 'GOODS_TRANSFER_STAFF_TO_CLIENT']
+             'GOODS_TRANSFER_TO_CLIENT', 'GOODS_TRANSFER_FROM_CLIENT', 'GOODS_TRANSFER_STAFF_TO_CLIENT', 'WRITE_OFF']
 TAKE, RECEIVE, PUT_BACK, TAKE_OFF = 1, 3, 4, 5
 LAYERS = {TAKE: TAKE_OFF, RECEIVE: PUT_BACK}
 SWAP_PLACE = {1: 2, 2: 1, 3: 4, 4: 3}
@@ -50,8 +50,14 @@ for code in ORIGINALS:
                                  'Description': {'en': f'Reversal of {english[0].lower()}{english[1:]}'}, 'IsReversal': True,
                                  'ReversedDocumentTypeId': original['Key'], 'AllowsPartialReversal': False, 'NeverPosted': False,
                                  'SortOrder': (original.get('SortOrder') or 0) + 0.5})
+    has_to = any(r.get('DocumentTypeId') == original['Key'] for r in rows['DocumentTypeConfTo'])
     for model, layers_of in (('DocumentTypeConfFrom', lambda m: LAYERS.get(m, 0)), ('DocumentTypeConfTo', lambda m: LAYERS.get(m, 0))):
         for side in [r for r in rows[model] if r.get('DocumentTypeId') == original['Key']]:
+            if model == 'DocumentTypeConfFrom' and not has_to:
+                # Only a from side (a write-off): the reversal swaps from and to, so its place is on the to side and gets back what was taken.
+                rows['DocumentTypeConfTo'].append({**side, 'Key': f"{side['Key']}:reversal".replace('_conf_from:', '_conf_to:', 1), 'DocumentTypeId': f'document_type:{rev}',
+                                                   'CostLayers': PUT_BACK if side.get('CostLayers') == TAKE else 0})
+                continue
             rows[model].append({**side, 'Key': f"{side['Key']}:reversal", 'DocumentTypeId': f'document_type:{rev}', 'CostLayers': layers_of(side.get('CostLayers') or 0)})
     rows['InterDocumentTypeCategory'].append({'Key': f'inter_document_type_category:reversals:{rev}', 'IdSup': None, 'Active': True, 'TypeId': f'document_type:{rev}',
                                               'CategoryId': 'document_category:REVERSALS'})

@@ -423,5 +423,22 @@
    "en": "Disassembly waste"
   },
   "SortOrder": 45.0
+ },
+ {
+  "Key": "transaction_type:WRITTEN_OFF",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "WRITTEN_OFF",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Written-off goods"
+  },
+  "Description": {
+   "en": "Written-off goods"
+  },
+  "SortOrder": 43.0
  }
 ]

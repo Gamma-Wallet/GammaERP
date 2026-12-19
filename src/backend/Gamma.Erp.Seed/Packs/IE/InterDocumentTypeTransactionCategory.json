@@ -705,5 +705,19 @@
   "Active": true,
   "DocumentTypeId": "document_type:REVERSAL_GOODS_TRANSFER_STAFF_TO_CLIENT",
   "TransactionCategoryId": "transaction_category:LINES"
+ },
+ {
+  "Key": "interdocumenttypetransactioncategory:write_off:WRITE_OFF:0",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:WRITE_OFF",
+  "TransactionCategoryId": "transaction_category:LINES"
+ },
+ {
+  "Key": "interdocumenttypetransactioncategory:write_off:WRITE_OFF:0:reversal",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:REVERSAL_WRITE_OFF",
+  "TransactionCategoryId": "transaction_category:LINES"
  }
 ]

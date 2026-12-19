@@ -53,7 +53,9 @@
   "SCON",
   "SIN",
   "SOR",
-  "SOUT"
+  "SOUT",
+  "WOF",
+  "ΑWOF"
  ],
  "CostCenterType": [
   "BASE",

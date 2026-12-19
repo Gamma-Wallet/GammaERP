@@ -50,10 +50,12 @@
   "RJVRJ",
   "RJVRJR",
   "RJVSJ",
+  "RWOF",
   "SCON",
   "SIN",
   "SOR",
-  "SOUT"
+  "SOUT",
+  "WOF"
  ],
  "CostCenterType": [
   "BASE",

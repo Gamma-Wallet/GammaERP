@@ -1053,3 +1053,9 @@ menu:SETUP_USERS	Name	Users and roles	Përdoruesit dhe rolet	Utenti e ruoli	Χρ
 menu:TEMPLATES	Name	Print templates	Modelet e printimit	Modelli di stampa	Πρότυπα εκτύπωσης
 menu:SKINS	Name	Skins	Pamjet	Temi grafici	Θέματα εμφάνισης
 menu:MENU	Name	Menu	Menuja	Menu	Μενού
+document_type:WRITE_OFF	Name	Stock write-off	Asgjësim malli	Scarico per perdita merce	Διαγραφή αποθέματος
+document_type:WRITE_OFF	Description	Stock write-off	Asgjësim malli	Scarico per perdita merce	Διαγραφή αποθέματος
+transaction_type:WRITTEN_OFF	Name	Written-off goods	Mall i asgjësuar	Merce scaricata	Διαγραμμένα είδη
+transaction_type:WRITTEN_OFF	Description	Written-off goods	Mall i asgjësuar	Merce scaricata	Διαγραμμένα είδη
+document_type:REVERSAL_WRITE_OFF	Name	Reversal of stock write-off	Stornim: Asgjësim malli	Storno: Scarico per perdita merce	Αντιλογισμός: Διαγραφή αποθέματος
+document_type:REVERSAL_WRITE_OFF	Description	Reversal of stock write-off	Stornim: Asgjësim malli	Storno: Scarico per perdita merce	Αντιλογισμός: Διαγραφή αποθέματος

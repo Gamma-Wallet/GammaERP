@@ -35,12 +35,14 @@
   "PLPV",
   "PLS",
   "RSPV",
+  "SDG",
   "SFAMJ",
   "SFAMPJ",
   "SNCGJ",
   "SNCGPJ",
   "SNCJ",
-  "SNCPJ"
+  "SNCPJ",
+  "SSDG"
  ],
  "CostCenterType": [
   "BASE",

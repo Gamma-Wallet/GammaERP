@@ -306,7 +306,9 @@
     "REVERSAL_GOODS_TRANSFER_FROM_STAFF": "ΑΔΑΠΚ",
     "REVERSAL_GOODS_TRANSFER_TO_CLIENT": "ΑΔΑΚΠ",
     "REVERSAL_GOODS_TRANSFER_FROM_CLIENT": "ΑΔΑΠΛ",
-    "REVERSAL_GOODS_TRANSFER_STAFF_TO_CLIENT": "ΑΔΑΠΠ"
+    "REVERSAL_GOODS_TRANSFER_STAFF_TO_CLIENT": "ΑΔΑΠΠ",
+    "WRITE_OFF": "ΔΙΑ",
+    "REVERSAL_WRITE_OFF": "ΑΔΙΑ"
   },
   "document_descriptions": {
     "SALES_INVOICE_GOODS": "myDATA 1.1",

@@ -2788,5 +2788,23 @@
   "TransactionTypeId": "transaction_type:BANK_ACCOUNT",
   "ElementDebitValueElementsId": null,
   "ElementCreditValueElementsId": null
+ },
+ {
+  "Key": "inter_document_type_transaction_type:write_off:WRITE_OFF:WRITTEN_OFF",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:WRITE_OFF",
+  "TransactionTypeId": "transaction_type:WRITTEN_OFF",
+  "ElementDebitValueElementsId": null,
+  "ElementCreditValueElementsId": null
+ },
+ {
+  "Key": "inter_document_type_transaction_type:reversals:REVERSAL_WRITE_OFF:WRITTEN_OFF",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:REVERSAL_WRITE_OFF",
+  "TransactionTypeId": "transaction_type:WRITTEN_OFF",
+  "ElementDebitValueElementsId": null,
+  "ElementCreditValueElementsId": null
  }
 ]

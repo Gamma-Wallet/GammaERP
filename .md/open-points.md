@@ -16,6 +16,7 @@ Everything the documentation writers could not confirm or found incomplete, coll
 
 ## [documents/categories/transfers.md](documents/categories/transfers.md)
 
+- A product that tracks lots can't be written off: the lot check refuses lots on every line that only takes stock out, because it was written for production.
 - Several point-of-sale types here are named for the point of sale. Whether a person starts them here or they come from the point-of-sale screens depends on who is given them.
 
 ## [documents/drafts.md](documents/drafts.md)

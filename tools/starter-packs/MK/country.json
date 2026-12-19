@@ -319,7 +319,9 @@
     "REVERSAL_GOODS_TRANSFER_FROM_STAFF": "СИСВМ",
     "REVERSAL_GOODS_TRANSFER_TO_CLIENT": "СИСК",
     "REVERSAL_GOODS_TRANSFER_FROM_CLIENT": "СИСКМ",
-    "REVERSAL_GOODS_TRANSFER_STAFF_TO_CLIENT": "СИСВК"
+    "REVERSAL_GOODS_TRANSFER_STAFF_TO_CLIENT": "СИСВК",
+    "WRITE_OFF": "ОТП",
+    "REVERSAL_WRITE_OFF": "СОТП"
   },
   "document_descriptions": {}
 }

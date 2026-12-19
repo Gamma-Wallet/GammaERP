@@ -198,5 +198,13 @@
   "TransactionTypeId": "transaction_type:REVALUATION",
   "ElementsId": "elements:2",
   "StockDirection": 0
+ },
+ {
+  "Key": "transaction_type_conf:write_off:WRITTEN_OFF",
+  "IdSup": null,
+  "Active": true,
+  "TransactionTypeId": "transaction_type:WRITTEN_OFF",
+  "ElementsId": "elements:3",
+  "StockDirection": 4
  }
 ]

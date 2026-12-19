@@ -1,5 +1,6 @@
 {
  "DocumentType": [
+  "ASG",
   "DD",
   "FA",
   "FAA",
@@ -21,6 +22,7 @@
   "FTM",
   "GJ",
   "GJR",
+  "KASG",
   "KFAJ",
   "KFARJ",
   "KFKJ",

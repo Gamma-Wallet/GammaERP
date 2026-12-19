@@ -47,13 +47,15 @@
   "PLS",
   "POR",
   "PRQ",
+  "SDG",
   "SFAMJ",
   "SFAMPJ",
   "SNCGJ",
   "SNCGPJ",
   "SNCJ",
   "SNCPJ",
-  "SOR"
+  "SOR",
+  "SSDG"
  ],
  "CostCenterType": [
   "BASE",

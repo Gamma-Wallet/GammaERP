@@ -28,11 +28,13 @@ LAYERS = {
     'PRODUCTION': (TAKE, MAKE_FROM_USED), 'UNIT_SPLIT': (TAKE, RECEIVE_CONVERTED),
     'REVERSAL_UNIT_SPLIT': (TAKE_OFF, PUT_BACK),
     'POS_GOODS_IN': (TAKE, RECEIVE), 'GOODS_IN_FROM_STAFF': (TAKE, RECEIVE), 'POS_GOODS_OUT': (TAKE, RECEIVE), 'GOODS_OUT_TO_STAFF': (TAKE, RECEIVE),
+    # A write-off takes the place's oldest layers and gives them to no one (base_write_off.py).
+    'WRITE_OFF': (TAKE, NONE), 'REVERSAL_WRITE_OFF': (NONE, PUT_BACK),
 }
 # The product's value moves by what the goods cost (not what they were sold for): a sale credits it, its reversal debits it back, a reversal
 # of a purchase credits what it takes off. Transfers stay within the company and leave it alone.
 COST_VALUED = {(0, 'SALES_INVOICE_GOODS'), (0, 'SALES_INVOICE_SERVICES'), (0, 'POS_RECEIPT'), (1, 'CREDIT_NOTE_GOODS_SOLD'), (1, 'CREDIT_NOTE_SERVICES_SOLD'),
-               (1, 'POS_REVERSAL'), (0, 'CREDIT_NOTE_GOODS_BOUGHT'), (0, 'CREDIT_NOTE_SERVICES_BOUGHT')} |     {(side, code) for side in (0, 1) for code in ('PRODUCTION', 'UNIT_SPLIT', 'REVERSAL_PRODUCTION', 'REVERSAL_UNIT_SPLIT')}
+               (1, 'POS_REVERSAL'), (0, 'CREDIT_NOTE_GOODS_BOUGHT'), (0, 'CREDIT_NOTE_SERVICES_BOUGHT'), (0, 'WRITE_OFF'), (1, 'REVERSAL_WRITE_OFF')} |     {(side, code) for side in (0, 1) for code in ('PRODUCTION', 'UNIT_SPLIT', 'REVERSAL_PRODUCTION', 'REVERSAL_UNIT_SPLIT')}
 
 
 def load(model):

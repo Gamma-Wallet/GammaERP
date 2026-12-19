@@ -5038,5 +5038,41 @@
   "Vat": 2,
   "DefaultQuantity": 1,
   "DefaultDiscount": 0
+ },
+ {
+  "Key": "transaction_fill:write_off:WRITE_OFF:WRITTEN_OFF",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:write_off:WRITE_OFF:WRITTEN_OFF",
+  "TransactionType": 1,
+  "VatGroup": 2,
+  "Element": 1,
+  "Unit": 1,
+  "Location": 2,
+  "UnitPriceWithoutVat": 2,
+  "Discount": 2,
+  "Quantity": 0,
+  "PriceWithoutVat": 2,
+  "Vat": 2,
+  "DefaultQuantity": 1,
+  "DefaultDiscount": 0
+ },
+ {
+  "Key": "transaction_fill:reversals:REVERSAL_WRITE_OFF:WRITTEN_OFF",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:reversals:REVERSAL_WRITE_OFF:WRITTEN_OFF",
+  "TransactionType": 1,
+  "VatGroup": 2,
+  "Element": 1,
+  "Unit": 1,
+  "Location": 2,
+  "UnitPriceWithoutVat": 2,
+  "Discount": 2,
+  "Quantity": 0,
+  "PriceWithoutVat": 2,
+  "Vat": 2,
+  "DefaultQuantity": 1,
+  "DefaultDiscount": 0
  }
 ]

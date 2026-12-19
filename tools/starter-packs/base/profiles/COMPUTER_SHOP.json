@@ -59,7 +59,9 @@
   "PRODUCTION",
   "DISASSEMBLY",
   "SALES_ORDER",
-  "PURCHASE_ORDER"
+  "PURCHASE_ORDER",
+  "REVERSAL_WRITE_OFF",
+  "WRITE_OFF"
  ],
  "CostCenterType": [
   "BASE",

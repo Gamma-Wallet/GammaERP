@@ -210,6 +210,20 @@
   "VatGroupId": "vat_group:XK_0"
  },
  {
+  "Key": "interdocumenttypevatgroup:write_off:WRITE_OFF:0:0",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:WRITE_OFF",
+  "VatGroupId": "vat_group:XK_0"
+ },
+ {
+  "Key": "interdocumenttypevatgroup:write_off:WRITE_OFF:0:reversal:0",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:REVERSAL_WRITE_OFF",
+  "VatGroupId": "vat_group:XK_0"
+ },
+ {
   "IdSup": null,
   "Active": true,
   "Key": "inter_document_type_vat_group:OPENING_STOCK",

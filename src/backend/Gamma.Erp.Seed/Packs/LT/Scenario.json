@@ -5114,5 +5114,27 @@
   },
   "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:16",
   "ElementsId": "elements:194"
+ },
+ {
+  "Key": "scenario:write_off:WRITE_OFF:WRITTEN_OFF",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Written-off goods",
+   "lt": "Nurašytos prekės"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:write_off:WRITE_OFF:WRITTEN_OFF",
+  "ElementsId": "elements:3"
+ },
+ {
+  "Key": "scenario:posting:REVERSAL_WRITE_OFF:WRITTEN_OFF:3",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Written-off goods",
+   "lt": "Nurašytos prekės"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:reversals:REVERSAL_WRITE_OFF:WRITTEN_OFF",
+  "ElementsId": "elements:3"
  }
 ]

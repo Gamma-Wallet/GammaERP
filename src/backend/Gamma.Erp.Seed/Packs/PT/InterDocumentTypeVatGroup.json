@@ -215,5 +215,19 @@
   "Active": true,
   "DocumentTypeId": "document_type:REVERSAL_GOODS_TRANSFER_STAFF_TO_CLIENT",
   "VatGroupId": "vat_group:PT_0"
+ },
+ {
+  "Key": "interdocumenttypevatgroup:write_off:WRITE_OFF:0:0",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:WRITE_OFF",
+  "VatGroupId": "vat_group:PT_0"
+ },
+ {
+  "Key": "interdocumenttypevatgroup:write_off:WRITE_OFF:0:reversal:0",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:REVERSAL_WRITE_OFF",
+  "VatGroupId": "vat_group:PT_0"
  }
 ]

@@ -56,7 +56,9 @@
   "POS_GOODS_OUT",
   "REPAIR_INTAKE",
   "REPAIR_OFFER",
-  "SALES_OFFER_GOODS"
+  "SALES_OFFER_GOODS",
+  "REVERSAL_WRITE_OFF",
+  "WRITE_OFF"
  ],
  "CostCenterType": [
   "BASE",

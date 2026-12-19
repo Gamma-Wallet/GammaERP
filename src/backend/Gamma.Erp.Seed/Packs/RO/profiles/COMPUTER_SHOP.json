@@ -48,13 +48,15 @@
   "RIN",
   "ROF",
   "RSPV",
+  "SDG",
   "SFAMJ",
   "SFAMPJ",
   "SNCGJ",
   "SNCGPJ",
   "SNCJ",
   "SNCPJ",
-  "SOR"
+  "SOR",
+  "SSDG"
  ],
  "CostCenterType": [
   "BASE",

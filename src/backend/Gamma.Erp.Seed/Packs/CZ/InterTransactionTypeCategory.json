@@ -229,5 +229,12 @@
   "Active": true,
   "TypeId": "transaction_type:DISASSEMBLY_WASTE",
   "CategoryId": "transaction_category:LINES"
+ },
+ {
+  "Key": "inter_transaction_type_category:write_off:WRITTEN_OFF",
+  "IdSup": null,
+  "Active": true,
+  "TypeId": "transaction_type:WRITTEN_OFF",
+  "CategoryId": "transaction_category:LINES"
  }
 ]

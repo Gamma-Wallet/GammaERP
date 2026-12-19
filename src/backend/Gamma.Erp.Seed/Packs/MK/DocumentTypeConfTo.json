@@ -788,6 +788,15 @@
   "CostLayers": 4
  },
  {
+  "Key": "document_type_conf_to:write_off:WRITE_OFF:reversal",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:REVERSAL_WRITE_OFF",
+  "ElementsId": "elements:10",
+  "CostLayers": 4,
+  "ProductValueElementsId": "elements:195"
+ },
+ {
   "IdSup": null,
   "Active": true,
   "Key": "document_type_conf_to:OPENING_STOCK",

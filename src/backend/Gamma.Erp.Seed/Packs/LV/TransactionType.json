@@ -473,5 +473,24 @@
    "lv": "Demontāžas zudumi"
   },
   "SortOrder": 45.0
+ },
+ {
+  "Key": "transaction_type:WRITTEN_OFF",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "WRITTEN_OFF",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Written-off goods",
+   "lv": "Norakstītās preces"
+  },
+  "Description": {
+   "en": "Written-off goods",
+   "lv": "Norakstītās preces"
+  },
+  "SortOrder": 43.0
  }
 ]

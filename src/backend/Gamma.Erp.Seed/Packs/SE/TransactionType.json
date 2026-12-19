@@ -473,5 +473,24 @@
    "sv": "Spill vid demontering"
   },
   "SortOrder": 45.0
+ },
+ {
+  "Key": "transaction_type:WRITTEN_OFF",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "WRITTEN_OFF",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Written-off goods",
+   "sv": "Utrangerade varor"
+  },
+  "Description": {
+   "en": "Written-off goods",
+   "sv": "Utrangerade varor"
+  },
+  "SortOrder": 43.0
  }
 ]

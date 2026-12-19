@@ -2880,5 +2880,62 @@
   "NeedsApproval": false,
   "SellsAssets": false,
   "AllowsPartialReversal": false
+ },
+ {
+  "Key": "document_type:WRITE_OFF",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "WOF",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Stock write-off",
+   "el": "Διαγραφή αποθέματος"
+  },
+  "Description": {
+   "en": "Stock write-off",
+   "el": "Διαγραφή αποθέματος"
+  },
+  "SortOrder": 66.0,
+  "MenuId": null,
+  "IsReversal": false,
+  "ReversedDocumentTypeId": null,
+  "NeverPosted": false,
+  "HoldsOpenItem": false,
+  "PaysOpenItems": false,
+  "BillsByPlan": false,
+  "NeedsApproval": false,
+  "SellsAssets": false
+ },
+ {
+  "Key": "document_type:REVERSAL_WRITE_OFF",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "ΑWOF",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Reversal of stock write-off",
+   "el": "Αντιλογισμός: Διαγραφή αποθέματος"
+  },
+  "Description": {
+   "en": "Reversal of stock write-off",
+   "el": "Αντιλογισμός: Διαγραφή αποθέματος"
+  },
+  "SortOrder": 66.5,
+  "MenuId": null,
+  "IsReversal": true,
+  "ReversedDocumentTypeId": "document_type:WRITE_OFF",
+  "NeverPosted": false,
+  "HoldsOpenItem": false,
+  "PaysOpenItems": false,
+  "BillsByPlan": false,
+  "NeedsApproval": false,
+  "SellsAssets": false,
+  "AllowsPartialReversal": false
  }
 ]

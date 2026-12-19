@@ -37,7 +37,7 @@ Refused when, at posting:
 - The expiry differs from the lot's: "lot … of … expires on …".
 - The to side is a partner, the type refuses expired lots, the document is not a reversal, and the lot expired before the posting date: "lot … of … expired on …".
 - The from side is not a partner and holds less of that lot: "there are … of lot … of … here, … are needed." This holds whatever the negative stock setting says. A partner is never refused, as a supplier holds none.
-- The line goes through production or a stock conversion: "… tracks lots and can't go through production or a stock conversion."
+- The line goes through production or a stock conversion, or is a stock write-off line: "… tracks lots and can't go through production or a stock conversion."
 
 API: `lot` and `lotExpiryDate` on the line of `POST /documents`, then `POST /documents/{id}/post`. Held lots: `GET /lots/held?product={id}&holder={id}&unit={id}`.
 
