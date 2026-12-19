@@ -12,7 +12,8 @@ namespace Gamma.Erp.Services.Stock;
 public sealed record LotRowDto(Guid Id, Guid LotId, Guid ProductId, string? ProductCode, string? Product, string Lot, DateOnly? ExpiryDate, Guid HolderId, string? Holder, Guid UnitId, string? Unit, decimal Quantity);
 
 /// <summary>A lot a holder has, to pick on a line.</summary>
-public sealed record HeldLotDto(Guid Id, string Lot, DateOnly? ExpiryDate, decimal Quantity);
+/// <summary>A lot held at a place. Expired: it expired before today and its product's type refuses expired lots, so a bill to a client is refused.</summary>
+public sealed record HeldLotDto(Guid Id, string Lot, DateOnly? ExpiryDate, decimal Quantity, bool Expired = false);
 
 /// <summary>A product that tracks lots at a place: how much stock it holds and how much of that has a lot.</summary>
 public sealed record LotStockDto(Guid CostCenterId, string? CostCenter, Guid ProductId, string? ProductCode, string? Product, Guid UnitId, string? Unit, decimal Quantity, decimal InLots);
@@ -23,7 +24,7 @@ public sealed record AssignLotRequest(Guid CostCenterId, Guid ProductId, Guid Un
 /// <summary>
 /// The lots: which batch is where and when it expires, always read by hand (nothing alerts), and lots given to stock already held. Stock and cost stay under the product.
 /// </summary>
-public sealed class LotService(ErpDbContext db, RequestContext request, Visibility visibility)
+public sealed class LotService(ErpDbContext db, RequestContext request, Visibility visibility, TimeProvider clock)
 {
     private const int MaxRows = 500;
 
@@ -58,7 +59,12 @@ public sealed class LotService(ErpDbContext db, RequestContext request, Visibili
                           join l in db.Set<ProductLot>().AsNoTracking() on s.ProductLotId equals l.Id
                           where s.Active && l.Active && s.CompanyId == company && l.ProductId == productId && s.HolderId == holderId && s.Quantity > 0 && (unitId == null || s.UnitId == unitId)
                           select new { l.Id, l.Lot, l.ExpiryDate, s.Quantity }).ToListAsync(ct).ConfigureAwait(false);
-        return [.. rows.GroupBy(r => (r.Id, r.Lot, r.ExpiryDate)).Select(g => new HeldLotDto(g.Key.Id, g.Key.Lot, g.Key.ExpiryDate, g.Sum(r => r.Quantity))).OrderBy(r => r.ExpiryDate ?? DateOnly.MaxValue).ThenBy(r => r.Lot)];
+        var refuses = await (from p in db.Set<Product>().AsNoTracking() join k in db.Set<ProductType>().AsNoTracking() on p.TypeId equals k.Id
+                             where p.Id == productId select k.RefusesExpired).FirstOrDefaultAsync(ct).ConfigureAwait(false);
+        var today = DateOnly.FromDateTime(clock.GetLocalNow().DateTime);
+        return [.. rows.GroupBy(r => (r.Id, r.Lot, r.ExpiryDate))
+            .Select(g => new HeldLotDto(g.Key.Id, g.Key.Lot, g.Key.ExpiryDate, g.Sum(r => r.Quantity), refuses && g.Key.ExpiryDate < today))
+            .OrderBy(r => r.ExpiryDate ?? DateOnly.MaxValue).ThenBy(r => r.Lot)];
     }
 
     /// <summary>The products of the request's company that track lots: a point of sale asks for the lot of these.</summary>

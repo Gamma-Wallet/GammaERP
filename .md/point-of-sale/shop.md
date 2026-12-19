@@ -48,9 +48,9 @@ A barcode is a text property with the Code `BARCODE` on a product's type. The na
 - "{product} fits none of the lines of {type}: check its category in the products register."
 - "{product} has no unit to sell in: give it one in the products register."
 - "Open a shift first: this point of sale has none open."
-- Stock or period refusals from posting.
+- Stock, lot ("lot … of … expired on …") or period refusals from posting. The bill saved for it is switched off again, so a refused payment leaves no draft behind; the basket keeps its lines to fix and pay again.
 
-**API:** `POST /documents`, `POST /documents/{id}/post`
+**API:** `POST /documents`, `POST /documents/{id}/post`, and `DELETE /documents/{id}` when the posting is refused
 
 ### Work at a till
 

@@ -2,7 +2,7 @@
   <div class="lot-choice" role="dialog" aria-modal="true" [attr.aria-label]="'Lot' | t">
     <strong>{{ c.product.name }}</strong>
     @for (l of c.lots; track l.id) {
-      <button uiButton size="touch" (click)="pickLot(l)">{{ l.lot }} · {{ l.quantity }}{{ l.expiryDate ? ' · ' + date(l.expiryDate) : '' }}</button>
+      <button uiButton size="touch" [disabled]="l.expired" (click)="pickLot(l)">{{ l.lot }} · {{ l.quantity }}{{ l.expiryDate ? ' · ' + date(l.expiryDate) : '' }}@if (l.expired) { · {{ 'expired' | t }} }</button>
     }
     <button uiButton size="touch" (click)="lotChoice.set(null)">{{ 'Cancel' | t }}</button>
   </div>
@@ -215,7 +215,7 @@
                 <li>
                   <label>
                     <input type="checkbox" [checked]="chosen().has(b.id)" [disabled]="b.id === '__to-issue__'" (change)="toggle(b.id)" />
-                    <span>{{ b.code }} · {{ b.table }}</span><strong>{{ n(b.open) }}</strong>
+                    <span>{{ b.code }}@if (b.table) { · {{ b.table }} }</span><strong>{{ n(b.open) }}</strong>
                   </label>
                 </li>
               }

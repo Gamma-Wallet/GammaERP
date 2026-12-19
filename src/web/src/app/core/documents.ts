@@ -192,6 +192,8 @@ export interface HeldLot {
   lot: string;
   expiryDate: string | null;
   quantity: number;
+  /** It expired and its type refuses expired lots: a bill to a client is refused. */
+  expired?: boolean;
 }
 
 export interface PostingRow {

@@ -10,14 +10,16 @@ export interface OrderLine {
   quantity: number;
   /** The lot, for a product that tracks lots: two lots of a product are two lines. */
   lot?: string | null;
+  /** The lot's expiry date, as the lot holds it. */
+  lotExpiry?: string | null;
 }
 
 /** One more of a product: its line grows, or a new line is added at the end. */
-export function addToOrder(lines: readonly OrderLine[], product: { productId: string; name: string | null; price: number | null; lot?: string | null }): OrderLine[] {
+export function addToOrder(lines: readonly OrderLine[], product: { productId: string; name: string | null; price: number | null; lot?: string | null; lotExpiry?: string | null }): OrderLine[] {
   const same = (l: OrderLine) => l.productId === product.productId && (l.lot ?? null) === (product.lot ?? null);
   return lines.some(same)
     ? lines.map(l => (same(l) ? { ...l, quantity: l.quantity + 1 } : l))
-    : [...lines, { productId: product.productId, name: product.name ?? '', price: product.price ?? 0, quantity: 1, lot: product.lot ?? null }];
+    : [...lines, { productId: product.productId, name: product.name ?? '', price: product.price ?? 0, quantity: 1, lot: product.lot ?? null, lotExpiry: product.lotExpiry ?? null }];
 }
 
 /** The product of what the scanner typed: the barcode as it is, without the spaces a scanner may add. */
@@ -175,12 +177,12 @@ export function billOf(order: readonly OrderLine[], bill: { typeId: string; cate
     return { problem: `${missing.name} has no unit to sell in: give it one in the products register.` };
   }
   return {
-    ...blankDocument(bill.typeId, bill.categoryId), toId: settings.walkInClientId, toName: settings.walkInClient, tableId,
+    ...blankDocument(bill.typeId, bill.categoryId), fromId: pointOfSale.id, fromName: pointOfSale.name, toId: settings.walkInClientId, toName: settings.walkInClient, tableId,
     paymentMethodId: methodId ?? settings.paymentMethodId,
     transactions: order.map((l): Line => {
       const t = terms.get(l.productId)!;
       return { typeId: t.lineTypeId, typeConfId: t.typeConfId, elementId: l.productId, elementName: l.name, unitId: t.unitId, vatGroupId: t.vatGroupId,
-        quantity: l.quantity, price: l.price, fromId: pointOfSale.id, fromName: pointOfSale.name, lot: l.lot ?? null };
+        quantity: l.quantity, price: l.price, fromId: pointOfSale.id, fromName: pointOfSale.name, lot: l.lot ?? null, lotExpiryDate: l.lot ? l.lotExpiry ?? null : null };
     }),
   };
 }

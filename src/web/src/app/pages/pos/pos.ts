@@ -663,7 +663,7 @@ export class Pos {
   protected pickLot(lot: HeldLot): void {
     const choice = this.lotChoice();
     if (choice) {
-      this.order.update(lines => addToOrder(lines, { ...choice.product, lot: lot.lot }));
+      this.order.update(lines => addToOrder(lines, { ...choice.product, lot: lot.lot, lotExpiry: lot.expiryDate }));
     }
     this.lotChoice.set(null);
   }
@@ -712,7 +712,14 @@ export class Pos {
         this.toasts.good(t('Order {0} sent for {1}.', saved.code ?? '', table?.name ?? 'the table'));
         return saved.id!;
       }
-      const posted = await this.documents.post(saved.id!);
+      let posted: Awaited<ReturnType<DocumentApi['post']>>;
+      try {
+        posted = await this.documents.post(saved.id!);
+      } catch (refused) {
+        // A refused bill (an expired lot, too little stock) leaves no draft behind: the basket keeps the lines to fix and pay again.
+        await this.documents.switchOff(saved.id!).catch(() => undefined);
+        throw refused;
+      }
       if (table) {
         this.toasts.good(t('Bill {0} sent for {1}.', posted.code ?? '', table.name ?? 'the table'));
       }
