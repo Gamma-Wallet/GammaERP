@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Gamma.Erp.Services.Pos;
 
 /// <summary>Bills open orders: those named, or a table's.</summary>
-public sealed record BillOrdersRequest(Guid BillTypeId, Guid OrderTypeId, Guid? TableId = null, IReadOnlyList<Guid>? OrderIds = null);
+public sealed record BillOrdersRequest(Guid BillTypeId, Guid OrderTypeId, Guid? TableId = null, IReadOnlyList<Guid>? OrderIds = null, Guid? PaymentMethodId = null);
 
 /// <summary>
 /// Orders at the point of sale (the founder, 2026-11-02): a waiter sends an order, which moves no stock; the bill comes later, at payment, one bill from all the open orders of the table,
@@ -59,7 +59,7 @@ public sealed class PosOrders(ErpDbContext db, Visibility visibility, DocumentSe
         var saved = await documents.SaveAsync(new DocumentDto
         {
             TypeId = bill.BillTypeId, CategoryIds = categories, DocumentDate = day, PostingDate = day, FromId = first.FromId, FromName = first.FromName, ToId = first.ToId, ToName = first.ToName,
-            PaymentMethodId = first.PaymentMethodId, TableId = first.TableId, CreatedFromIds = ids,
+            PaymentMethodId = bill.PaymentMethodId ?? first.PaymentMethodId, TableId = first.TableId, CreatedFromIds = ids,
             Transactions = [.. orders.SelectMany(o => o.Transactions).Select(l => l with { IdSup = l.Id, Id = null, Code = null, DocumentId = null, Posted = false })],
         }, ct).ConfigureAwait(false);
         var posted = await documents.PostAsync(saved.Id!.Value, ct).ConfigureAwait(false);

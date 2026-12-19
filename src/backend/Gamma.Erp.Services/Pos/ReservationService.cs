@@ -20,7 +20,11 @@ public sealed record PosShowDto(Guid Id, string? Name, DateOnly Day, TimeOnly? S
 public sealed record TakenSeatDto(Guid SeatId, Guid? BillId, string? Guest);
 
 /// <summary>Seats to book at a show.</summary>
-public sealed record BookSeatsRequest(Guid ShowId, IReadOnlyList<Guid> SeatIds, string? Guest = null);
+/// <summary>Seats to book; the bill is issued (and fiscalised) at booking, paid by the method chosen there (the point of sale's default when none).</summary>
+public sealed record BookSeatsRequest(Guid ShowId, IReadOnlyList<Guid> SeatIds, string? Guest = null, Guid? PaymentMethodId = null);
+
+/// <summary>What a check-out will bill, before the bill exists: the nights and the amount with VAT (the till's pay screen shows it; the bill is issued at payment).</summary>
+public sealed record CheckOutPreviewDto(Guid StayId, int Nights, decimal Total);
 
 /// <summary>A room held from a day to the day it is left.</summary>
 public sealed record PosStayDto(Guid Id, Guid RoomId, string? Guest, DateOnly FromDate, DateOnly ToDate, decimal? Price, Guid? BillId, DateOnly? CheckedInOn = null);
@@ -79,7 +83,7 @@ public sealed class ReservationService(ErpDbContext db, Visibility visibility, D
         var rows = seats.Select(s => new PosReservation { PointOfSaleId = pointOfSale, PlaceId = s, ShowId = show.Id, GuestName = Clean(book.Guest), OwnerId = pointOfSale }).ToList();
         db.AddRange(rows);
         await HoldAsync("seatIds", "A seat has just been taken: choose another.", ct).ConfigureAwait(false);
-        var bill = await BillAsync(pointOfSale, show.ProductId, seats.Count, show.Price, book.Guest, null, language, ct).ConfigureAwait(false);
+        var bill = await BillAsync(pointOfSale, show.ProductId, seats.Count, show.Price, book.Guest, null, language, ct, book.PaymentMethodId).ConfigureAwait(false);
         foreach (var row in rows)
         {
             row.BillId = bill;
@@ -208,9 +212,38 @@ public sealed class ReservationService(ErpDbContext db, Visibility visibility, D
 
     /// <summary>
     /// Checks a stay out: it ends today unless it ended sooner, at least one night, and its nights go on one posted bill at the room, returned to be paid. A stay that has not
-    /// started is cancelled instead. A stay whose bill was reversed is checked out again.
+    /// started is cancelled instead. A stay whose bill was reversed is checked out again. The till checks out at payment, so the bill carries the method chosen there
+    /// (the point of sale's default when none) and is fiscalised with it.
     /// </summary>
-    public async Task<Guid> CheckOutAsync(Guid stay, string language, CancellationToken ct)
+    public async Task<Guid> CheckOutAsync(Guid stay, string language, CancellationToken ct, Guid? paymentMethodId = null)
+    {
+        var (row, product, end, nights) = await CheckOutPlanAsync(stay, language, ct).ConfigureAwait(false);
+        await using var transaction = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct).ConfigureAwait(false) : null;
+        row.ToDate = end;
+        var bill = await BillAsync(row.PointOfSaleId, product, nights, row.Price, row.GuestName, row.PlaceId, language, ct, paymentMethodId).ConfigureAwait(false);
+        row.BillId = bill;
+        await db.SaveChangesAsync(ct).ConfigureAwait(false);
+        if (transaction is not null)
+        {
+            await transaction.CommitAsync(ct).ConfigureAwait(false);
+        }
+
+        return bill;
+    }
+
+    /// <summary>What checking the stay out now would bill: the nights and the amount with VAT, as the bill will compute it. Nothing is saved.</summary>
+    public async Task<CheckOutPreviewDto> CheckOutPreviewAsync(Guid stay, string language, CancellationToken ct)
+    {
+        var (row, product, _, nights) = await CheckOutPlanAsync(stay, language, ct).ConfigureAwait(false);
+        var line = await LineAsync(row.PointOfSaleId, product, language, ct).ConfigureAwait(false);
+        var rate = line.VatGroupId is { } group
+            ? await db.Set<Models.Payments.VatGroup>().AsNoTracking().Where(g => g.Id == group).Select(g => g.Rate).FirstOrDefaultAsync(ct).ConfigureAwait(false) ?? 0 : 0;
+        var (value, vat) = LineAmounts.Of(row.Price ?? line.Proposal.Price ?? 0, 0, nights, rate);
+        return new CheckOutPreviewDto(row.Id, nights, Math.Round(value + vat, 2, MidpointRounding.AwayFromZero));
+    }
+
+    /// <summary>The stay to check out, what a night is sold as, the day it ends and its nights; refused when it is checked out already or has not started.</summary>
+    private async Task<(PosReservation Row, Guid Product, DateOnly End, int Nights)> CheckOutPlanAsync(Guid stay, string language, CancellationToken ct)
     {
         var row = await db.Set<PosReservation>().FirstOrDefaultAsync(r => r.Id == stay && r.ShowId == null, ct).ConfigureAwait(false)
             ?? throw ValidationException.For("id", "The stay does not exist.");
@@ -228,17 +261,7 @@ public sealed class ReservationService(ErpDbContext db, Visibility visibility, D
         var product = settings.ProductId ?? throw ValidationException.For("productId", $"{ErrorCodes.NotConfiguredError}: set what a night is sold as in the point of sale's settings.");
         var (start, planned) = (row.FromDate!.Value, row.ToDate!.Value);
         var end = Today <= start ? start.AddDays(1) : Today < planned ? Today : planned;
-        await using var transaction = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct).ConfigureAwait(false) : null;
-        row.ToDate = end;
-        var bill = await BillAsync(row.PointOfSaleId, product, end.DayNumber - start.DayNumber, row.Price, row.GuestName, row.PlaceId, language, ct).ConfigureAwait(false);
-        row.BillId = bill;
-        await db.SaveChangesAsync(ct).ConfigureAwait(false);
-        if (transaction is not null)
-        {
-            await transaction.CommitAsync(ct).ConfigureAwait(false);
-        }
-
-        return bill;
+        return (row, product, end, end.DayNumber - start.DayNumber);
     }
 
     /// <summary>Cancels a stay not yet checked out: the room is free again.</summary>
@@ -299,8 +322,9 @@ public sealed class ReservationService(ErpDbContext db, Visibility visibility, D
         return below;
     }
 
-    /// <summary>One posted bill of one product at a point of sale, as the settings say, to the walk-in client under the guest's name.</summary>
-    private async Task<Guid> BillAsync(Guid pointOfSale, Guid product, decimal quantity, decimal? price, string? guest, Guid? place, string language, CancellationToken ct)
+    /// <summary>The bill's line for one product at a point of sale, as the settings say: the bill type, the walk-in client, the proposal, its scope and VAT group.</summary>
+    private async Task<(PosSettingsDto Settings, Guid BillType, Guid Client, LineProposalDto Proposal, Guid Scope, Guid? LineType, Guid? VatGroupId)> LineAsync(Guid pointOfSale,
+        Guid product, string language, CancellationToken ct)
     {
         var settings = await pos.SettingsAsync(pointOfSale, language, ct).ConfigureAwait(false);
         if (settings.BillTypeId is not { } billType || settings.WalkInClientId is not { } client)
@@ -314,13 +338,21 @@ public sealed class ReservationService(ErpDbContext db, Visibility visibility, D
         var lineType = await db.Set<TransactionTypeConf>().AsNoTracking().Where(c => c.Id == scope).Select(c => c.TransactionTypeId).FirstAsync(ct).ConfigureAwait(false);
         // As a new line in the document editor: the proposal's VAT group, else the bill type's first.
         var vat = proposal.VatGroupId ?? (await documents.FormAsync(billType, language, ct).ConfigureAwait(false)).VatGroups.Select(v => (Guid?)v.Id).FirstOrDefault();
+        return (settings, billType, client, proposal, scope, lineType, vat);
+    }
+
+    /// <summary>One posted bill of one product at a point of sale, as the settings say, to the walk-in client under the guest's name, paid by the method given or the default.</summary>
+    private async Task<Guid> BillAsync(Guid pointOfSale, Guid product, decimal quantity, decimal? price, string? guest, Guid? place, string language, CancellationToken ct,
+        Guid? paymentMethodId = null)
+    {
+        var (settings, billType, client, proposal, scope, lineType, vat) = await LineAsync(pointOfSale, product, language, ct).ConfigureAwait(false);
         var item = await db.Set<Product>().AsNoTracking().FirstAsync(p => p.Id == product, ct).ConfigureAwait(false);
         var from = await db.Set<CostCenter>().AsNoTracking().FirstAsync(c => c.Id == pointOfSale, ct).ConfigureAwait(false);
         var categories = await db.Set<InterDocumentTypeCategory>().AsNoTracking().Where(l => l.TypeId == billType).Select(l => l.CategoryId).ToListAsync(ct).ConfigureAwait(false);
         var saved = await documents.SaveAsync(new DocumentDto
         {
             TypeId = billType, CategoryIds = categories, DocumentDate = Today, PostingDate = Today, ToId = client, ToName = Clean(guest) ?? settings.WalkInClient,
-            PaymentMethodId = settings.PaymentMethodId, TableId = place,
+            PaymentMethodId = paymentMethodId ?? settings.PaymentMethodId, TableId = place,
             Transactions = [new TransactionDto { TypeId = lineType!.Value, TypeConfId = scope, ElementId = product, ElementName = item.Name.In(language), ElementTypeId = item.TypeId,
                 UnitId = proposal.UnitId, VatGroupId = vat, Quantity = quantity, Price = price ?? proposal.Price, FromId = pointOfSale, FromName = from.Name.In(language) }],
         }, ct).ConfigureAwait(false);

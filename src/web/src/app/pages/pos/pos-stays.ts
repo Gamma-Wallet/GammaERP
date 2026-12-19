@@ -99,7 +99,8 @@ export class PosStays {
   readonly pointOfSale = input.required<string>();
   readonly places = input<PosPlace[]>([]);
   /** A check-out's bill, to be paid at once. */
-  readonly billed = output<string>();
+/** Check out: the till opens Pay for the stay; its bill is issued there, with the method the cashier chooses. */
+  readonly checkingOut = output<PosStay>();
 
   protected readonly date = formatDate;
   protected readonly message = signal<string | null>(null);
@@ -197,6 +198,10 @@ export class PosStays {
   }
 
   protected checkOut(stay: PosStay): Promise<void> {
-    return this.run(async () => this.billed.emit(await this.api.checkOut(stay.id)));
+    return this.run(async () => {
+      // Asks once that it can be checked out now (not started, already out), so the cashier sees why here.
+      await this.api.checkOutPreview(stay.id);
+      this.checkingOut.emit(stay);
+    });
   }
 }

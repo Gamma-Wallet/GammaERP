@@ -60,6 +60,7 @@ public sealed partial class PrintService(ErpDbContext db, DocumentService docume
             section.AddParagraph(template.Body).Format.SpaceBefore = MigraDoc.DocumentObjectModel.Unit.FromPoint(12);
         }
 
+        await FiscalBlockAsync(section, id, language, ct).ConfigureAwait(false);
         return new PdfFile(Render(pdf), $"{FileNamePart(type?.Code ?? "document")}-{FileNamePart(document.Code ?? id.ToString("N"))}.pdf");
     }
 

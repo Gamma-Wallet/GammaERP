@@ -10,3 +10,4 @@ Everything under the **Currencies and payments** menu.
 | [payment-methods-by-cost-centre.md](payment-methods-by-cost-centre.md) | Payment methods per cost centre |
 | [open-banking.md](open-banking.md) | The company's own open banking provider, application and key; bank accounts and their connections |
 | [open-banking-sandbox.md](open-banking-sandbox.md) | Trying open banking with the provider's test banks, step by step |
+| [fiskalizimi.md](fiskalizimi.md) | Albania only: reporting bills and invoices to the tax authority through easyPos, the fiscal register, supplier invoices as drafts |

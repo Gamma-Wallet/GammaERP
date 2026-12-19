@@ -30,8 +30,10 @@
           @if (r.status === 'Confirmed') {
             @if (fiscalQr(r); as qr) { <img class="qr" [src]="qr" [alt]="'Fiscal QR code' | t" width="160" height="160" /> }
             <p><strong>{{ 'Declared to the tax authority' | t }}</strong> · {{ r.bill }} · {{ r.authorityCode }}</p>
+            @if (r.invoiceNumber) { <p class="muted">{{ r.invoiceNumber }}</p> }
+            <button uiButton size="touch" (click)="printFiscal(r)">{{ 'Print receipt' | t }}</button>
           } @else {
-            <p><strong>{{ (r.status === 'Refused' ? 'The tax authority refused the bill' : 'The tax authority did not answer') | t }}</strong> · {{ r.bill }}</p>
+            <p><strong>{{ (r.status === 'Refused' ? 'The tax authority refused the bill' : 'Not fiscalised') | t }}</strong> · {{ r.bill }}</p>
             @if (r.errors) { <p class="muted">{{ r.errors }}</p> }
             <button uiButton size="touch" [disabled]="busy()" (click)="sendFiscalAgain(r)">{{ 'Send again' | t }}</button>
           }
@@ -148,11 +150,12 @@
       }
 
       @case ('events') {
-        <app-pos-events [pointOfSale]="pointOfSale()!.id" [places]="places()" (billed)="payBill($event)" />
+        <app-pos-events [pointOfSale]="pointOfSale()!.id" [places]="places()" [methods]="methods()" [defaultMethod]="settings()?.paymentMethodId ?? null"
+          (billed)="payBill($event.id, $event.methodId)" />
       }
 
       @case ('stays') {
-        <app-pos-stays [pointOfSale]="pointOfSale()!.id" [places]="places()" (billed)="payBill($event)" />
+        <app-pos-stays [pointOfSale]="pointOfSale()!.id" [places]="places()" (checkingOut)="payStay($event)" />
       }
 
       @case ('shop') {
@@ -211,7 +214,7 @@
               @for (b of payBills(); track b.id) {
                 <li>
                   <label>
-                    <input type="checkbox" [checked]="chosen().has(b.id)" (change)="toggle(b.id)" />
+                    <input type="checkbox" [checked]="chosen().has(b.id)" [disabled]="b.id === '__to-issue__'" (change)="toggle(b.id)" />
                     <span>{{ b.code }} · {{ b.table }}</span><strong>{{ n(b.open) }}</strong>
                   </label>
                 </li>
@@ -220,9 +223,14 @@
             <div class="total"><span>{{ 'To pay' | t }}</span><strong>{{ n(due()) }}</strong></div>
             <div class="methods" role="radiogroup" [attr.aria-label]="'Payment method' | t">
               @for (m of methods(); track m.id) {
-                <button type="button" role="radio" [attr.aria-checked]="methodId() === m.id" [class.current]="methodId() === m.id" (click)="methodId.set(m.id)">{{ m.name }}</button>
+                <button type="button" role="radio" [attr.aria-checked]="methodId() === m.id" [class.current]="methodId() === m.id" [disabled]="methodLocked() && methodId() !== m.id"
+                  (click)="methodId.set(m.id)">{{ m.name }}</button>
               }
             </div>
+            @if (pending()) {
+              <p class="muted">{{ 'The bill is issued, and fiscalised, with the method chosen here: press Pay, or Issue the bill first for a bank or Gamma QR.' | t }}</p>
+              <button uiButton size="touch" [disabled]="busy() || !methodId()" (click)="issue()">{{ 'Issue the bill' | t }}</button>
+            }
           </div>
           @if (bankQr(); as qr) {
           <div class="cash bank-qr">

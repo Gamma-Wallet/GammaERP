@@ -23454,6 +23454,376 @@ namespace Gamma.Erp.Migrations.Migrations
                 nullable: true);
         
 
+            // Fiskalizimi (Albania, easyPos; the founder 2026-12-19): the receipt's operations, the connection's token and switches, the fiscal kind by
+            // country, and the suppliers' items paired for the supplier invoice import.
+
+            migrationBuilder.AlterColumn<Guid>(
+                name: "fiscal_series_id",
+                schema: "payments",
+                table: "tbl_fiscal_receipt",
+                type: "uuid",
+                nullable: true,
+                oldClrType: typeof(Guid),
+                oldType: "uuid");
+
+            migrationBuilder.AlterColumn<Guid>(
+                name: "document_id",
+                schema: "payments",
+                table: "tbl_fiscal_receipt",
+                type: "uuid",
+                nullable: true,
+                oldClrType: typeof(Guid),
+                oldType: "uuid");
+
+            migrationBuilder.AddColumn<decimal>(
+                name: "amount",
+                schema: "payments",
+                table: "tbl_fiscal_receipt",
+                type: "numeric(19,6)",
+                precision: 19,
+                scale: 6,
+                nullable: true);
+
+            migrationBuilder.AddColumn<Guid>(
+                name: "cancelled_by_receipt_id",
+                schema: "payments",
+                table: "tbl_fiscal_receipt",
+                type: "uuid",
+                nullable: true);
+
+            migrationBuilder.AddColumn<string>(
+                name: "doc_id",
+                schema: "payments",
+                table: "tbl_fiscal_receipt",
+                type: "text",
+                nullable: true);
+
+            migrationBuilder.AddColumn<string>(
+                name: "eic",
+                schema: "payments",
+                table: "tbl_fiscal_receipt",
+                type: "text",
+                nullable: true);
+
+            migrationBuilder.AddColumn<string>(
+                name: "invoice_number",
+                schema: "payments",
+                table: "tbl_fiscal_receipt",
+                type: "text",
+                nullable: true);
+
+            migrationBuilder.AddColumn<string>(
+                name: "operation",
+                schema: "payments",
+                table: "tbl_fiscal_receipt",
+                type: "text",
+                nullable: false,
+                defaultValue: "");
+
+            migrationBuilder.AddColumn<Guid>(
+                name: "pos_shift_id",
+                schema: "payments",
+                table: "tbl_fiscal_receipt",
+                type: "uuid",
+                nullable: true);
+
+            migrationBuilder.AddColumn<string>(
+                name: "request_body",
+                schema: "payments",
+                table: "tbl_fiscal_receipt",
+                type: "jsonb",
+                nullable: true);
+
+            migrationBuilder.AddColumn<string>(
+                name: "access_token",
+                schema: "payments",
+                table: "tbl_fiscal_provider",
+                type: "text",
+                nullable: true);
+
+            migrationBuilder.AddColumn<bool>(
+                name: "auto_opening_cash",
+                schema: "payments",
+                table: "tbl_fiscal_provider",
+                type: "boolean",
+                nullable: false,
+                defaultValue: false);
+
+            migrationBuilder.AddColumn<DateTimeOffset>(
+                name: "checked_on",
+                schema: "payments",
+                table: "tbl_fiscal_provider",
+                type: "timestamp with time zone",
+                nullable: true);
+
+            migrationBuilder.AddColumn<bool>(
+                name: "e_invoicing",
+                schema: "payments",
+                table: "tbl_fiscal_provider",
+                type: "boolean",
+                nullable: false,
+                defaultValue: false);
+
+            migrationBuilder.AddColumn<string>(
+                name: "integration_app",
+                schema: "payments",
+                table: "tbl_fiscal_provider",
+                type: "text",
+                nullable: true);
+
+            migrationBuilder.AddColumn<string>(
+                name: "token_fingerprint",
+                schema: "payments",
+                table: "tbl_fiscal_provider",
+                type: "text",
+                nullable: true);
+
+            migrationBuilder.CreateTable(
+                name: "tbl_fiscal_kind_country",
+                schema: "payments",
+                columns: table => new
+                {
+                    id = table.Column<Guid>(type: "uuid", nullable: false),
+                    kind = table.Column<string>(type: "text", nullable: false),
+                    country_code = table.Column<string>(type: "text", nullable: false),
+                    tenant_id = table.Column<Guid>(type: "uuid", nullable: false),
+                    owner_id = table.Column<Guid>(type: "uuid", nullable: true),
+                    id_sup = table.Column<Guid>(type: "uuid", nullable: true),
+                    id_change = table.Column<Guid>(type: "uuid", nullable: true),
+                    active = table.Column<bool>(type: "boolean", nullable: false, defaultValue: true),
+                    created_on = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
+                    created_by = table.Column<Guid>(type: "uuid", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("pk_tbl_fiscal_kind_country", x => x.id);
+                    table.ForeignKey(
+                        name: "fk_tbl_fiscal_kind_country_created_by",
+                        column: x => x.created_by,
+                        principalSchema: "users",
+                        principalTable: "tbl_user",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_tbl_fiscal_kind_country_id_change",
+                        column: x => x.id_change,
+                        principalSchema: "payments",
+                        principalTable: "tbl_fiscal_kind_country",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_tbl_fiscal_kind_country_id_sup",
+                        column: x => x.id_sup,
+                        principalSchema: "payments",
+                        principalTable: "tbl_fiscal_kind_country",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_tbl_fiscal_kind_country_owner_id",
+                        column: x => x.owner_id,
+                        principalSchema: "cost_centers",
+                        principalTable: "tbl_cost_center",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "tbl_supplier_item",
+                schema: "products",
+                columns: table => new
+                {
+                    id = table.Column<Guid>(type: "uuid", nullable: false),
+                    company_id = table.Column<Guid>(type: "uuid", nullable: false),
+                    partner_id = table.Column<Guid>(type: "uuid", nullable: false),
+                    supplier_code = table.Column<string>(type: "text", nullable: true),
+                    supplier_name = table.Column<string>(type: "text", nullable: false),
+                    transaction_type_id = table.Column<Guid>(type: "uuid", nullable: false),
+                    type_conf_id = table.Column<Guid>(type: "uuid", nullable: true),
+                    element_id = table.Column<Guid>(type: "uuid", nullable: false),
+                    element_type_id = table.Column<Guid>(type: "uuid", nullable: true),
+                    unit_id = table.Column<Guid>(type: "uuid", nullable: true),
+                    tenant_id = table.Column<Guid>(type: "uuid", nullable: false),
+                    owner_id = table.Column<Guid>(type: "uuid", nullable: true),
+                    id_sup = table.Column<Guid>(type: "uuid", nullable: true),
+                    id_change = table.Column<Guid>(type: "uuid", nullable: true),
+                    active = table.Column<bool>(type: "boolean", nullable: false, defaultValue: true),
+                    created_on = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
+                    created_by = table.Column<Guid>(type: "uuid", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("pk_tbl_supplier_item", x => x.id);
+                    table.ForeignKey(
+                        name: "fk_tbl_supplier_item_company_id",
+                        column: x => x.company_id,
+                        principalSchema: "cost_centers",
+                        principalTable: "tbl_cost_center",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_tbl_supplier_item_created_by",
+                        column: x => x.created_by,
+                        principalSchema: "users",
+                        principalTable: "tbl_user",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_tbl_supplier_item_id_change",
+                        column: x => x.id_change,
+                        principalSchema: "products",
+                        principalTable: "tbl_supplier_item",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_tbl_supplier_item_id_sup",
+                        column: x => x.id_sup,
+                        principalSchema: "products",
+                        principalTable: "tbl_supplier_item",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_tbl_supplier_item_owner_id",
+                        column: x => x.owner_id,
+                        principalSchema: "cost_centers",
+                        principalTable: "tbl_cost_center",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_tbl_supplier_item_partner_id",
+                        column: x => x.partner_id,
+                        principalSchema: "partners",
+                        principalTable: "tbl_partner",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_tbl_supplier_item_transaction_type_id",
+                        column: x => x.transaction_type_id,
+                        principalSchema: "transactions",
+                        principalTable: "tbl_transaction_type",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_tbl_supplier_item_type_conf_id",
+                        column: x => x.type_conf_id,
+                        principalSchema: "transactions",
+                        principalTable: "tbl_transaction_type_conf",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_tbl_supplier_item_unit_id",
+                        column: x => x.unit_id,
+                        principalSchema: "units",
+                        principalTable: "tbl_unit",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateIndex(
+                name: "ix_tbl_fiscal_receipt_pos_shift_id",
+                schema: "payments",
+                table: "tbl_fiscal_receipt",
+                column: "pos_shift_id");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_tbl_fiscal_kind_country_created_by",
+                schema: "payments",
+                table: "tbl_fiscal_kind_country",
+                column: "created_by");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_tbl_fiscal_kind_country_id_change",
+                schema: "payments",
+                table: "tbl_fiscal_kind_country",
+                column: "id_change");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_tbl_fiscal_kind_country_id_sup",
+                schema: "payments",
+                table: "tbl_fiscal_kind_country",
+                column: "id_sup");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_tbl_fiscal_kind_country_owner_id",
+                schema: "payments",
+                table: "tbl_fiscal_kind_country",
+                column: "owner_id");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_tbl_fiscal_kind_country_tenant_id",
+                schema: "payments",
+                table: "tbl_fiscal_kind_country",
+                column: "tenant_id");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_tbl_supplier_item_company_id",
+                schema: "products",
+                table: "tbl_supplier_item",
+                column: "company_id");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_tbl_supplier_item_created_by",
+                schema: "products",
+                table: "tbl_supplier_item",
+                column: "created_by");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_tbl_supplier_item_id_change",
+                schema: "products",
+                table: "tbl_supplier_item",
+                column: "id_change");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_tbl_supplier_item_id_sup",
+                schema: "products",
+                table: "tbl_supplier_item",
+                column: "id_sup");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_tbl_supplier_item_owner_id",
+                schema: "products",
+                table: "tbl_supplier_item",
+                column: "owner_id");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_tbl_supplier_item_partner_id",
+                schema: "products",
+                table: "tbl_supplier_item",
+                column: "partner_id");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_tbl_supplier_item_tenant_id",
+                schema: "products",
+                table: "tbl_supplier_item",
+                column: "tenant_id");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_tbl_supplier_item_transaction_type_id",
+                schema: "products",
+                table: "tbl_supplier_item",
+                column: "transaction_type_id");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_tbl_supplier_item_type_conf_id",
+                schema: "products",
+                table: "tbl_supplier_item",
+                column: "type_conf_id");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_tbl_supplier_item_unit_id",
+                schema: "products",
+                table: "tbl_supplier_item",
+                column: "unit_id");
+
+            migrationBuilder.AddForeignKey(
+                name: "fk_tbl_fiscal_receipt_pos_shift_id",
+                schema: "payments",
+                table: "tbl_fiscal_receipt",
+                column: "pos_shift_id",
+                principalSchema: "products",
+                principalTable: "tbl_pos_shift",
+                principalColumn: "id",
+                onDelete: ReferentialAction.Restrict);
+
             RowLevelSecurity.CreateTenantRole(migrationBuilder);
             RowLevelSecurity.GrantSchema(migrationBuilder, "charts");
             RowLevelSecurity.GrantSchema(migrationBuilder, "cost_centers");
@@ -23571,6 +23941,8 @@ namespace Gamma.Erp.Migrations.Migrations
             RowLevelSecurity.EnableForTenantTable(migrationBuilder, "payments", "tbl_fiscal_receipt");
             RowLevelSecurity.EnableForTenantTable(migrationBuilder, "payments", "tbl_fiscal_series");
             RowLevelSecurity.EnableForTenantTable(migrationBuilder, "payments", "tbl_fiscal_provider");
+            RowLevelSecurity.EnableForTenantTable(migrationBuilder, "payments", "tbl_fiscal_kind_country");
+            RowLevelSecurity.EnableForTenantTable(migrationBuilder, "products", "tbl_supplier_item");
             RowLevelSecurity.EnableForTenantTable(migrationBuilder, "payments", "tbl_card_provider");
             RowLevelSecurity.EnableForTenantTable(migrationBuilder, "payments", "tbl_payment_link");
             RowLevelSecurity.EnableForTenantTable(migrationBuilder, "payments", "tbl_bank_provider");
@@ -23892,6 +24264,14 @@ namespace Gamma.Erp.Migrations.Migrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropTable(
+                name: "tbl_fiscal_kind_country",
+                schema: "payments");
+
+            migrationBuilder.DropTable(
+                name: "tbl_supplier_item",
+                schema: "products");
+
             migrationBuilder.DropTable(
                 name: "tbl_einvoice_link",
                 schema: "payments");

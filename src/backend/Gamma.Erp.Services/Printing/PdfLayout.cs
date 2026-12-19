@@ -54,6 +54,8 @@ internal static class PdfLayout
             ["payable"] = "VAT payable", ["refundable"] = "VAT to be refunded", ["vatGroup"] = "VAT group", ["noVat"] = "No VAT", ["reverses"] = "Reverses",
             // Reports printed since C3 phase 6.
             ["stock"] = "Stock", ["itemTracking"] = "Item tracking", ["lines"] = "Sales and purchase lines", ["partnerLedger"] = "Partner ledger", ["costCenterLedger"] = "Cost centre ledger", ["partnerStatistics"] = "Partners", ["costCenter"] = "Cost centre", ["item"] = "Item", ["unitCost"] = "Unit cost", ["documents"] = "Documents", ["product"] = "Product", ["documentType"] = "Document type", ["category"] = "Category",
+            // The fiscal block of an easyPos bill (Fiskalizimi).
+            ["fiscalCode"] = "FIC", ["issuerCode"] = "IIC", ["fiscalNumber"] = "Fiscal number", ["eic"] = "EIC", ["notFiscalised"] = "Not fiscalised",
         },
         ["sq"] = new()
         {
@@ -66,6 +68,7 @@ internal static class PdfLayout
             ["noVat"] = "Pa TVSH", ["reverses"] = "Stornim i",
             // Reports printed since C3 phase 6.
             ["stock"] = "Gjendja e magazinës", ["itemTracking"] = "Gjurmimi i artikullit", ["lines"] = "Rreshtat e shitjeve dhe blerjeve", ["partnerLedger"] = "Kartela e partnerit", ["costCenterLedger"] = "Kartela e qendrës së kostos", ["partnerStatistics"] = "Partnerët", ["costCenter"] = "Qendra e kostos", ["item"] = "Artikulli", ["unitCost"] = "Kosto për njësi", ["documents"] = "Dokumente", ["product"] = "Produkti", ["documentType"] = "Lloji i dokumentit", ["category"] = "Kategoria",
+            ["fiscalCode"] = "NIVF", ["issuerCode"] = "NSLF", ["fiscalNumber"] = "Nr. i faturës", ["eic"] = "NIVFSH", ["notFiscalised"] = "E pafiskalizuar",
         },
         ["it"] = new()
         {

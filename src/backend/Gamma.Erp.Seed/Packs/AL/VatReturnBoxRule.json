@@ -30,6 +30,26 @@
   "VatGroupId": "vat_group:AL_20"
  },
  {
+  "Key": "vat_return_box_rule:15:0",
+  "IdSup": null,
+  "Active": true,
+  "BoxId": "vat_return_box:15",
+  "DocumentCategoryId": "document_category:SALES",
+  "DocumentTypeId": null,
+  "TransactionTypeId": null,
+  "VatGroupId": "vat_group:AL_10"
+ },
+ {
+  "Key": "vat_return_box_rule:16:0",
+  "IdSup": null,
+  "Active": true,
+  "BoxId": "vat_return_box:16",
+  "DocumentCategoryId": "document_category:SALES",
+  "DocumentTypeId": null,
+  "TransactionTypeId": null,
+  "VatGroupId": "vat_group:AL_10"
+ },
+ {
   "Key": "vat_return_box_rule:17:0",
   "IdSup": null,
   "Active": true,
@@ -110,6 +130,26 @@
   "VatGroupId": "vat_group:AL_20"
  },
  {
+  "Key": "vat_return_box_rule:32:0",
+  "IdSup": null,
+  "Active": true,
+  "BoxId": "vat_return_box:32",
+  "DocumentCategoryId": null,
+  "DocumentTypeId": "document_type:CUSTOMS_DECLARATION",
+  "TransactionTypeId": null,
+  "VatGroupId": "vat_group:AL_10"
+ },
+ {
+  "Key": "vat_return_box_rule:33:0",
+  "IdSup": null,
+  "Active": true,
+  "BoxId": "vat_return_box:33",
+  "DocumentCategoryId": null,
+  "DocumentTypeId": "document_type:CUSTOMS_DECLARATION",
+  "TransactionTypeId": null,
+  "VatGroupId": "vat_group:AL_10"
+ },
+ {
   "Key": "vat_return_box_rule:34:0",
   "IdSup": null,
   "Active": true,
@@ -168,6 +208,26 @@
   "DocumentTypeId": null,
   "TransactionTypeId": null,
   "VatGroupId": "vat_group:AL_20"
+ },
+ {
+  "Key": "vat_return_box_rule:40:0",
+  "IdSup": null,
+  "Active": true,
+  "BoxId": "vat_return_box:40",
+  "DocumentCategoryId": "document_category:PURCHASES",
+  "DocumentTypeId": null,
+  "TransactionTypeId": null,
+  "VatGroupId": "vat_group:AL_10"
+ },
+ {
+  "Key": "vat_return_box_rule:41:0",
+  "IdSup": null,
+  "Active": true,
+  "BoxId": "vat_return_box:41",
+  "DocumentCategoryId": "document_category:PURCHASES",
+  "DocumentTypeId": null,
+  "TransactionTypeId": null,
+  "VatGroupId": "vat_group:AL_10"
  },
  {
   "Key": "vat_return_box_rule:42:0",

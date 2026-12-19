@@ -207,15 +207,30 @@ export interface TillLink {
 /** A bill declared to the tax authority after its payment was confirmed: Confirmed (code + fiscal QR), Refused or Declared (Send again). */
 export interface FiscalReceipt {
   id: string;
-  documentId: string;
+  documentId: string | null;
   bill: string | null;
-  status: 'Declared' | 'Confirmed' | 'Refused';
+  /** Declared (sent, no answer: not fiscalised), Confirmed, Refused; Cancelled or Corrected once a reversal of it was confirmed. */
+  status: 'Declared' | 'Confirmed' | 'Refused' | 'Cancelled' | 'Corrected';
   number: number | null;
+  /** The tax authority's code: the FIC (NIVF) for easyPos. */
   authorityCode: string | null;
+  /** The verification link the fiscal QR encodes. */
   qrText: string | null;
   qrSvg: string | null;
   errors: string | null;
   attempts: number;
+  /** Invoice, Cancellation, Correction, OpeningCash, Deposit, Withdraw or SupplierInvoice. */
+  operation?: string;
+  /** The fiscal invoice number (e.g. 12/2026/ab123cd456). */
+  invoiceNumber?: string | null;
+  /** The issuer's code: the IIC (NSLF) for easyPos. */
+  hash?: string | null;
+  /** The e-invoice code (EIC) when the bill went as an e-invoice. */
+  eic?: string | null;
+  amount?: number | null;
+  declaredOn?: string | null;
+  confirmedOn?: string | null;
+  cancelledByReceiptId?: string | null;
 }
 
 /** A till payment's bill at Gamma Wallet: Waiting (the customer can claim), Claimed, Held (waiting for the tax authority) or Failed. */
@@ -256,8 +271,9 @@ export class PosApi {
     return firstValueFrom(this.http.get<UnpaidBill[]>(`${this.base}/orders/open`, { params: { type, table } }));
   }
 
-  billOrders(billTypeId: string, orderTypeId: string, tableId: string): Promise<DocumentData> {
-    return firstValueFrom(this.http.post<DocumentData>(`${this.base}/orders/bill`, { billTypeId, orderTypeId, tableId }));
+  /** The table's open orders as one posted bill, paid by the method the cashier chose (the bill is issued, and fiscalised, at payment). */
+  billOrders(billTypeId: string, orderTypeId: string, tableId: string, paymentMethodId: string | null = null): Promise<DocumentData> {
+    return firstValueFrom(this.http.post<DocumentData>(`${this.base}/orders/bill`, { billTypeId, orderTypeId, tableId, paymentMethodId }));
   }
 
   cancelOrder(id: string): Promise<void> {
@@ -301,7 +317,8 @@ export class PosApi {
   }
 
   /** Books seats; the id of the bill to pay. */
-  bookSeats(pointOfSale: string, book: { showId: string; seatIds: string[]; guest: string | null }): Promise<string> {
+  /** Books seats on one posted bill, issued (and fiscalised) at booking, paid by the method chosen there. */
+  bookSeats(pointOfSale: string, book: { showId: string; seatIds: string[]; guest: string | null; paymentMethodId?: string | null }): Promise<string> {
     return firstValueFrom(this.http.post<string>(`${this.base}/shows/book`, book, { params: { pointOfSale } }));
   }
 
@@ -326,8 +343,15 @@ export class PosApi {
     return firstValueFrom(this.http.post<PosStay>(`${this.base}/stays/${stay}/extend`, null, { params: { toDate } }));
   }
 
-  checkOut(stay: string): Promise<string> {
-    return firstValueFrom(this.http.post<string>(`${this.base}/stays/${stay}/check-out`, null));
+  /** Checks the stay out: its bill is posted now, paid by the method the cashier chose (the till checks out at payment). */
+  checkOut(stay: string, paymentMethodId: string | null = null): Promise<string> {
+    const params: Record<string, string> = paymentMethodId ? { paymentMethodId } : {};
+    return firstValueFrom(this.http.post<string>(`${this.base}/stays/${stay}/check-out`, null, { params }));
+  }
+
+  /** What checking the stay out now would bill (nights, total with VAT), before the bill exists. */
+  checkOutPreview(stay: string): Promise<{ stayId: string; nights: number; total: number }> {
+    return firstValueFrom(this.http.get<{ stayId: string; nights: number; total: number }>(`${this.base}/stays/${stay}/check-out`));
   }
 
   cancelStay(stay: string): Promise<unknown> {

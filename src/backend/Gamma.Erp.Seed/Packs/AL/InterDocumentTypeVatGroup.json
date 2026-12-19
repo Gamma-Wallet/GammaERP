@@ -7,6 +7,13 @@
   "VatGroupId": "vat_group:AL_20"
  },
  {
+  "Key": "inter_document_type_vat_group:1:10",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:SALES_INVOICE_GOODS",
+  "VatGroupId": "vat_group:AL_10"
+ },
+ {
   "Key": "inter_document_type_vat_group:1:6",
   "IdSup": null,
   "Active": true,

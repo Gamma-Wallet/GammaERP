@@ -26,7 +26,8 @@
   "PaysOpenItems": false,
   "BillsByPlan": false,
   "NeedsApproval": false,
-  "SellsAssets": true
+  "SellsAssets": true,
+  "Fiscalise": true
  },
  {
   "Key": "document_type:CREDIT_NOTE_GOODS_SOLD",
@@ -54,7 +55,8 @@
   "PaysOpenItems": false,
   "BillsByPlan": false,
   "NeedsApproval": false,
-  "SellsAssets": false
+  "SellsAssets": false,
+  "Fiscalise": true
  },
  {
   "Key": "document_type:SALES_INVOICE_SERVICES",
@@ -83,7 +85,8 @@
   "PaysOpenItems": false,
   "BillsByPlan": false,
   "NeedsApproval": false,
-  "SellsAssets": true
+  "SellsAssets": true,
+  "Fiscalise": true
  },
  {
   "Key": "document_type:CREDIT_NOTE_SERVICES_SOLD",
@@ -111,7 +114,8 @@
   "PaysOpenItems": false,
   "BillsByPlan": false,
   "NeedsApproval": false,
-  "SellsAssets": false
+  "SellsAssets": false,
+  "Fiscalise": true
  },
  {
   "Key": "document_type:PURCHASE_INVOICE_GOODS",
@@ -1127,7 +1131,8 @@
   "BillsByPlan": false,
   "NeedsApproval": false,
   "SellsAssets": true,
-  "SellsProducedProduct": true
+  "SellsProducedProduct": true,
+  "Fiscalise": true
  },
  {
   "Key": "document_type:GOODS_TRANSFER_FROM_STAFF",
@@ -1492,7 +1497,8 @@
   "PaysOpenItems": false,
   "BillsByPlan": false,
   "NeedsApproval": false,
-  "SellsAssets": false
+  "SellsAssets": false,
+  "Fiscalise": true
  },
  {
   "Key": "document_type:POS_REFUND",

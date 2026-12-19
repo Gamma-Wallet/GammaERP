@@ -1,0 +1,9 @@
+[
+ {
+  "Key": "fiscal_kind_country:EASYPOS_AL",
+  "IdSup": null,
+  "Active": true,
+  "Kind": "EasyPos",
+  "CountryCode": "AL"
+ }
+]

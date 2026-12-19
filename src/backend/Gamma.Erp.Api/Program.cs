@@ -120,14 +120,18 @@ builder.Services.AddHttpClient<Gamma.Erp.Services.Banking.GreeceMyDataAdapter>(c
 builder.Services.AddHttpClient<Gamma.Erp.Services.Banking.CyprusMyDataAdapter>(c => c.Timeout = TimeSpan.FromSeconds(30));
 builder.Services.AddScoped<Gamma.Erp.Services.Banking.IFiscalAdapter>(sp => sp.GetRequiredService<Gamma.Erp.Services.Banking.GreeceMyDataAdapter>());
 builder.Services.AddScoped<Gamma.Erp.Services.Banking.IFiscalAdapter>(sp => sp.GetRequiredService<Gamma.Erp.Services.Banking.CyprusMyDataAdapter>());
-builder.Services.AddHttpClient<Gamma.Erp.Services.Banking.AlbaniaFiscalisationAdapter>(c => c.Timeout = TimeSpan.FromSeconds(30));
 builder.Services.AddHttpClient<Gamma.Erp.Services.Banking.SpainVeriFactuAdapter>(c => c.Timeout = TimeSpan.FromSeconds(30));
 builder.Services.AddHttpClient<Gamma.Erp.Services.Banking.PortugalAtcudAdapter>(c => c.Timeout = TimeSpan.FromSeconds(30));
-builder.Services.AddScoped<Gamma.Erp.Services.Banking.IFiscalAdapter>(sp => sp.GetRequiredService<Gamma.Erp.Services.Banking.AlbaniaFiscalisationAdapter>());
 builder.Services.AddScoped<Gamma.Erp.Services.Banking.IFiscalAdapter>(sp => sp.GetRequiredService<Gamma.Erp.Services.Banking.SpainVeriFactuAdapter>());
 builder.Services.AddScoped<Gamma.Erp.Services.Banking.IFiscalAdapter>(sp => sp.GetRequiredService<Gamma.Erp.Services.Banking.PortugalAtcudAdapter>());
 builder.Services.AddScoped<Gamma.Erp.Services.Banking.FiscalReceipts>();
 builder.Services.AddScoped<Gamma.Erp.Services.Banking.FiscalProviders>();
+// Fiskalizimi (Albania, the founder 2026-12-19): every posted bill reported through the company's easyPos device, cash reports, supplier invoices.
+builder.Services.AddHttpClient<Gamma.Erp.Services.Fiscalisation.EasyPosClient>(c => c.Timeout = TimeSpan.FromSeconds(30));
+builder.Services.AddScoped<Gamma.Erp.Services.Fiscalisation.PostedDocuments>();
+builder.Services.AddScoped<Gamma.Erp.Services.Fiscalisation.EasyPosFiscalisation>();
+builder.Services.AddScoped<Gamma.Erp.Services.Fiscalisation.Fiskalizimi>();
+builder.Services.AddScoped<Gamma.Erp.Services.Fiscalisation.SupplierInvoices>();
 // E-invoicing through Jinius (the founder 2026-11-28): the company's connection row says where and with which codes.
 builder.Services.AddHttpClient<Gamma.Erp.Services.Banking.JiniusClient>(c => c.Timeout = TimeSpan.FromSeconds(60));
 builder.Services.AddScoped<Gamma.Erp.Services.Banking.EInvoiceProviders>();
@@ -263,6 +267,8 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
 app.UseMiddleware<RequestContextMiddleware>();
+// Fiskalizimi: documents posted by routes outside the API group (a paid payment link, the MCP tools) are reported after the request.
+app.Use(FiscalFlush.MiddlewareAsync);
 app.MapOpenApi();
 if (app.Environment.IsDevelopment())
 {

@@ -56,7 +56,8 @@
   "Kind": 1,
   "SortOrder": 3.0,
   "ElementsId": null,
-  "IsFile": false
+  "IsFile": false,
+  "Code": "ADDRESS"
  },
  {
   "Key": "partner_type_info:UNKNOWN_PHONE",
@@ -154,7 +155,8 @@
   "Kind": 1,
   "SortOrder": 3.0,
   "ElementsId": null,
-  "IsFile": false
+  "IsFile": false,
+  "Code": "ADDRESS"
  },
  {
   "Key": "partner_type_info:PERSON_PHONE",
@@ -252,7 +254,8 @@
   "Kind": 1,
   "SortOrder": 3.0,
   "ElementsId": null,
-  "IsFile": false
+  "IsFile": false,
+  "Code": "ADDRESS"
  },
  {
   "Key": "partner_type_info:SME_PHONE",
@@ -350,7 +353,8 @@
   "Kind": 1,
   "SortOrder": 3.0,
   "ElementsId": null,
-  "IsFile": false
+  "IsFile": false,
+  "Code": "ADDRESS"
  },
  {
   "Key": "partner_type_info:LTD_PHONE",
@@ -448,7 +452,8 @@
   "Kind": 1,
   "SortOrder": 3.0,
   "ElementsId": null,
-  "IsFile": false
+  "IsFile": false,
+  "Code": "ADDRESS"
  },
  {
   "Key": "partner_type_info:GROUP_COMPANY_PHONE",

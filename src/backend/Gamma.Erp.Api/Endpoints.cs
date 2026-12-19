@@ -37,6 +37,8 @@ public static class Endpoints
     {
         ArgumentNullException.ThrowIfNull(app);
         var api = app.MapGroup("/api/v1").RequireAuthorization();
+        // Fiskalizimi: what a request posted is reported before its answer is written.
+        api.AddEndpointFilter(FiscalFlush.FilterAsync);
 
         // The bank's signed "payment received" message (confirmation 1, the founder 2026-11-16): no sign-in; the signature is the company's secret. It
         // only writes a bank notice. Answers 2xx when kept (or already held) so the bank stops retrying, 4xx when refused.
@@ -155,6 +157,36 @@ public static class Endpoints
             await s.GetAsync(ct) is { } provider ? Results.Ok(provider) : Results.NoContent());
         fiscal.MapPut("/provider", (Gamma.Erp.Services.Banking.FiscalProviders s, Gamma.Erp.Services.Banking.FiscalProviderInput input, CancellationToken ct) =>
             s.SaveAsync(input, ct));
+
+        // Fiskalizimi (Albania, the founder 2026-12-19): the easyPos connection and codes, the fiscal register, supplier invoices. Administrators only; the
+        // screen exists only in the Albanian pack's menu and the service refuses a company of another country.
+        var fiskalizimi = api.MapGroup("/fiskalizimi").WithTags("fiskalizimi").RequireAdministrator();
+        fiskalizimi.MapGet("/", (Gamma.Erp.Services.Fiscalisation.Fiskalizimi s, string? language, CancellationToken ct) => s.GetAsync(language ?? "en", ct));
+        fiskalizimi.MapPut("/", (Gamma.Erp.Services.Fiscalisation.Fiskalizimi s, Gamma.Erp.Services.Fiscalisation.FiskalizimiInput input, CancellationToken ct) => s.SaveAsync(input, ct));
+        fiskalizimi.MapDelete("/", async (Gamma.Erp.Services.Fiscalisation.Fiskalizimi s, CancellationToken ct) =>
+        {
+            await s.SwitchOffAsync(ct);
+            return Results.NoContent();
+        });
+        fiskalizimi.MapGet("/operators", (Gamma.Erp.Services.Fiscalisation.Fiskalizimi s, CancellationToken ct) => s.OperatorsAsync(ct));
+        fiskalizimi.MapGet("/taxpayers", (Gamma.Erp.Services.Fiscalisation.Fiskalizimi s, string term, CancellationToken ct) => s.TaxpayersAsync(term, ct));
+        fiskalizimi.MapGet("/register", (Gamma.Erp.Services.Fiscalisation.Fiskalizimi s, DateOnly? from, DateOnly? to, string? status, string? operation, int? page,
+            CancellationToken ct) => s.RegisterAsync(new Gamma.Erp.Services.Fiscalisation.FiskalizimiRegisterQuery(from, to, status, operation, page ?? 1), ct));
+        fiskalizimi.MapPost("/receipts/{id:guid}/send-again", (Gamma.Erp.Services.Fiscalisation.EasyPosFiscalisation s, Guid id, CancellationToken ct) => s.SendAgainAsync(id, ct));
+        fiskalizimi.MapGet("/receipts/{id:guid}/pdf", async (Gamma.Erp.Services.Fiscalisation.SupplierInvoices s, Guid id, string? type, int? width, string? language,
+            CancellationToken ct) =>
+        {
+            var (bytes, contentType, name) = await s.FiscalDocumentAsync(id, type ?? "A4", width, language, ct);
+            return Results.File(bytes, contentType, name);
+        });
+        fiskalizimi.MapGet("/supplier-invoices", (Gamma.Erp.Services.Fiscalisation.SupplierInvoices s, DateOnly? from, DateOnly? to, int? page, CancellationToken ct) =>
+            s.ListAsync(from, to, page ?? 1, ct));
+        fiskalizimi.MapGet("/products", (Gamma.Erp.Services.Fiscalisation.SupplierInvoices s, string? term, string? language, CancellationToken ct) =>
+            s.ProductsAsync(term, language ?? "en", ct));
+        fiskalizimi.MapGet("/supplier-invoices/{fic}", (Gamma.Erp.Services.Fiscalisation.SupplierInvoices s, string fic, string? language, CancellationToken ct) =>
+            s.InvoiceAsync(fic, language ?? "en", ct));
+        fiskalizimi.MapPost("/supplier-invoices/{fic}/draft", (Gamma.Erp.Services.Fiscalisation.SupplierInvoices s, string fic,
+            Gamma.Erp.Services.Fiscalisation.SupplierDraftRequest body, CancellationToken ct) => s.CreateDraftAsync(fic, body, ct));
         openBanking.MapDelete("/provider", async (Gamma.Erp.Services.Banking.BankProviders s, CancellationToken ct) =>
         {
             await s.SwitchOffAsync(ct);
@@ -652,7 +684,10 @@ public static class Endpoints
             s.BookStayAsync(pointOfSale, book, ct));
         pos.MapPost("/stays/{id:guid}/check-in", (Gamma.Erp.Services.Pos.ReservationService s, Guid id, CancellationToken ct) => s.CheckInAsync(id, ct));
         pos.MapPost("/stays/{id:guid}/extend", (Gamma.Erp.Services.Pos.ReservationService s, Guid id, DateOnly toDate, CancellationToken ct) => s.ExtendStayAsync(id, toDate, ct));
-        pos.MapPost("/stays/{id:guid}/check-out", (Gamma.Erp.Services.Pos.ReservationService s, Guid id, string? language, CancellationToken ct) => s.CheckOutAsync(id, language ?? "en", ct));
+        pos.MapPost("/stays/{id:guid}/check-out", (Gamma.Erp.Services.Pos.ReservationService s, Guid id, Guid? paymentMethodId, string? language, CancellationToken ct) =>
+            s.CheckOutAsync(id, language ?? "en", ct, paymentMethodId));
+        pos.MapGet("/stays/{id:guid}/check-out", (Gamma.Erp.Services.Pos.ReservationService s, Guid id, string? language, CancellationToken ct) =>
+            s.CheckOutPreviewAsync(id, language ?? "en", ct));
         pos.MapDelete("/stays/{id:guid}", async (Gamma.Erp.Services.Pos.ReservationService s, Guid id, CancellationToken ct) =>
         {
             await s.CancelStayAsync(id, ct);
@@ -690,7 +725,14 @@ public static class Endpoints
 
         // Shifts and cash-up, by hand.
         pos.MapGet("/shift/current", (Gamma.Erp.Services.Pos.PosShifts s, Guid pointOfSale, string? language, CancellationToken ct) => s.CurrentAsync(pointOfSale, language ?? "en", ct));
-        pos.MapPost("/shift/open", (Gamma.Erp.Services.Pos.PosShifts s, Gamma.Erp.Services.Pos.OpenShiftRequest body, string? language, CancellationToken ct) => s.OpenAsync(body, language ?? "en", ct));
+        pos.MapPost("/shift/open", async (Gamma.Erp.Services.Pos.PosShifts s, Gamma.Erp.Services.Fiscalisation.EasyPosFiscalisation fiscal,
+            Gamma.Erp.Services.Pos.OpenShiftRequest body, string? language, CancellationToken ct) =>
+        {
+            var shift = await s.OpenAsync(body, language ?? "en", ct);
+            // Fiskalizimi: the day's opening cash, when this is the day's first shift (an easyPos refusal shows in the register, it never stops the shift).
+            await fiscal.ReportOpeningCashAsync(shift.Id, ct);
+            return shift;
+        });
         pos.MapGet("/shift/{id:guid}", (Gamma.Erp.Services.Pos.PosShifts s, Guid id, string? language, CancellationToken ct) => s.SummaryAsync(id, language ?? "en", ct));
         pos.MapPost("/shift/{id:guid}/close", (Gamma.Erp.Services.Pos.PosShifts s, Guid id, Gamma.Erp.Services.Pos.CloseShiftRequest body, string? language, CancellationToken ct) => s.CloseAsync(id, body, language ?? "en", ct));
         api.MapGet("/pos-shifts", (Gamma.Erp.Services.Pos.PosShifts s, string? language, CancellationToken ct) => s.ListAsync(language ?? "en", ct)).WithTags("pos").RequireScreen("pos-shifts");
@@ -741,10 +783,11 @@ public static class Endpoints
         // The bills' fiscal receipts (declared, confirmed or refused) and Send again (a person's press).
         pos.MapGet("/fiscal-receipts", (Gamma.Erp.Services.Banking.FiscalReceipts s, [Microsoft.AspNetCore.Mvc.FromQuery] Guid[] bill, CancellationToken ct) =>
             s.OfBillsAsync(bill, ct));
-        pos.MapPost("/fiscal-receipts/{id:guid}/send-again", async (Gamma.Erp.Services.Banking.FiscalReceipts s, Gamma.Erp.Services.Banking.GammaWalletBills wallet, Visibility visibility,
-            Guid id, CancellationToken ct) =>
+        pos.MapPost("/fiscal-receipts/{id:guid}/send-again", async (Gamma.Erp.Services.Banking.FiscalReceipts s, Gamma.Erp.Services.Fiscalisation.EasyPosFiscalisation easyPos,
+            Gamma.Erp.Services.Banking.GammaWalletBills wallet, Visibility visibility, Guid id, CancellationToken ct) =>
         {
-            var receipt = await s.SendAgainAsync(id, ct);
+            // Fiskalizimi's receipts (easyPos) are sent again by their own engine, with the same docId and body.
+            var receipt = await easyPos.IsEasyPosAsync(id, ct) ? await easyPos.SendAgainAsync(id, ct) : await s.SendAgainAsync(id, ct);
             // The gate opens: a Gamma bill held for this confirmation is sent now.
             if (receipt.Status == "Confirmed" && await visibility.CompanyAsync(ct) is { } company)
             {

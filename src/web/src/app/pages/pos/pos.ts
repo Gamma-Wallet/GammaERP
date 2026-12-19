@@ -6,7 +6,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { DocumentApi, DocumentForm, HeldLot } from '../../core/documents';
 import { EntityApi, LookupOption, REGISTERS, errorsOf } from '../../core/entities';
-import { BankPaymentLine, BankQr, FiscalReceipt, WalletBill, PosApi, PosBarcode, PosPlace, PosSettings, SaleMenu, UnpaidBill, PosShift, PosShiftSummary } from '../../core/pos';
+import { BankPaymentLine, BankQr, FiscalReceipt, WalletBill, PosApi, PosBarcode, PosPlace, PosSettings, PosStay, SaleMenu, UnpaidBill, PosShift, PosShiftSummary } from '../../core/pos';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { SessionService } from '../../core/session';
 import { PosEvents } from './pos-events';
@@ -133,6 +133,15 @@ export class Pos {
   protected readonly chosen = signal<ReadonlySet<string>>(new Set());
   protected readonly due = computed(() => this.payBills().filter(b => this.chosen().has(b.id)).reduce((sum, b) => sum + Math.round(b.open * 100), 0) / 100);
   protected readonly methodId = signal<string | null>(null);
+  /**
+   * A bill still to issue (Fiskalizimi, 2026-12-19): the basket, or the table's open orders, become a posted bill only when the cashier pays, so the
+   * bill carries the chosen payment method and is fiscalised with it. Shown in the pay list as one line; once issued, the method stays.
+   */
+  protected readonly pending = signal<'basket' | 'table' | 'stay' | null>(null);
+  /** The stay being checked out while its bill is still to issue. */
+  private pendingStay: PosStay | null = null;
+  protected readonly methodLocked = signal(false);
+  private static readonly pendingId = '__to-issue__';
   protected readonly received = signal('');
   protected readonly change = computed(() => (this.received() === '' ? null : changeDue(Number(this.received()), this.due())));
   /** The methods the point of sale offers: only those linked to it (all when it has no link). */
@@ -152,11 +161,12 @@ export class Pos {
   /** The chosen bills' codes: the payment's reference. */
   protected readonly payReference = computed(() => this.payBills().filter(b => this.chosen().has(b.id)).map(b => b.code ?? '').filter(c => c).join(' ').slice(0, 140));
   private readonly loadBankQr = effect(() => {
-    const [view, method, due, reference, place] = [this.view(), this.methodId(), this.due(), this.payReference(), this.pointOfSale()?.id];
+    const [view, method, due, reference, place, pending] = [this.view(), this.methodId(), this.due(), this.payReference(), this.pointOfSale()?.id, this.pending()];
     untracked(() => {
       this.bankQr.set(null);
       this.bankLines.set(null);
-      if (view === 'pay' && method && place && due > 0 && reference) {
+      // No QR for a bill not issued yet: the cashier issues it first (Issue the bill), then the QR asks for its code.
+      if (view === 'pay' && !pending && method && place && due > 0 && reference) {
         void this.api.bankQr(place, method, due, reference).then(qr => this.bankQr.set(qr)).catch(error => this.message.set(errorsOf(error).message));
       }
     });
@@ -321,7 +331,11 @@ export class Pos {
       void this.refresh();
     }
     if (view === 'shop') {
-      this.order.set([]);
+      // A basket not issued yet stays: the cashier went back from Pay to change it.
+      if (this.pending() !== 'basket') {
+        this.order.set([]);
+      }
+      this.pending.set(null);
       this.focusScan();
     }
   }
@@ -406,20 +420,110 @@ export class Pos {
     this.focusScan();
   }
 
-  /** The basket is paid at once: its bill is posted (stock leaves the shop), then paid. */
-  protected async charge(): Promise<void> {
-    const posted = await this.postBill(null);
-    if (posted) {
-      await this.payBill(posted);
+  /** The basket goes to Pay; its bill is posted (stock leaves the shop) when the cashier pays or issues it, with the chosen method. */
+  protected charge(): void {
+    if (!this.order().length) {
+      return;
     }
+    this.startPay([this.toIssue(this.orderTotal(), null)]);
+    this.pending.set('basket');
   }
 
-  /** On to paying a bill just made: a basket, a booking, a check-out. */
-  protected async payBill(id: string): Promise<void> {
+  /** The pay list's line for a bill not issued yet. */
+  private toIssue(open: number, table: PosPlace | null): UnpaidBill {
+    return { id: Pos.pendingId, code: t('New bill'), tableId: table?.id ?? null, table: table?.name ?? null, clientId: null, client: null, createdBy: null,
+      createdOn: new Date().toISOString(), total: open, paid: 0, reversed: 0, open };
+  }
+
+  /**
+   * Issues the bill still to issue with the chosen method: the basket's bill is posted, or the table's orders are billed. The pay list then holds the
+   * real bills, the method stays, and what the tax authority answered shows. False when it could not be issued (the message says why).
+   */
+  protected async issue(): Promise<boolean> {
+    const [what, settings, method] = [this.pending(), this.settings(), this.methodId()];
+    if (!what) {
+      return true;
+    }
+    let ids: string[];
+    if (what === 'stay') {
+      const [stay, type] = [this.pendingStay, settings?.billTypeId];
+      if (!stay || !type) {
+        return false;
+      }
+      this.busy.set(true);
+      this.message.set(null);
+      try {
+        const bill = await this.api.checkOut(stay.id, method);
+        await this.refresh();
+        this.payBills.set((await this.api.unpaid(type, null, null, this.pointOfSale()?.id ?? null).catch(() => [])).filter(b => b.id === bill));
+        ids = [bill];
+      } catch (error) {
+        this.message.set(errorsOf(error).message);
+        return false;
+      } finally {
+        this.busy.set(false);
+      }
+      this.pendingStay = null;
+    } else if (what === 'basket') {
+      const posted = await this.postBill(null, false, method);
+      const type = settings?.billTypeId;
+      if (!posted || !type) {
+        return false;
+      }
+      await this.refresh();
+      const bills = (await this.api.unpaid(type, null, null, this.pointOfSale()?.id ?? null).catch(() => [])).filter(b => b.id === posted);
+      this.payBills.set(bills);
+      ids = [posted];
+    } else {
+      const table = this.table();
+      if (!settings?.billTypeId || !settings.orderTypeId || !table) {
+        return false;
+      }
+      this.busy.set(true);
+      this.message.set(null);
+      try {
+        await this.api.billOrders(settings.billTypeId, settings.orderTypeId, table.id, method);
+        await this.loadTableBills();
+      } catch (error) {
+        this.message.set(errorsOf(error).message);
+        return false;
+      } finally {
+        this.busy.set(false);
+      }
+      this.payBills.set(this.tableBills());
+      ids = this.tableBills().map(b => b.id);
+    }
+    this.chosen.set(new Set(this.payBills().map(b => b.id)));
+    this.pending.set(null);
+    this.methodLocked.set(true);
+    this.fiscal.set(await this.api.fiscalReceipts(ids).catch(() => []));
+    return this.payBills().length > 0;
+  }
+
+  /** On to paying a bill just made (a booking): issued with the method chosen at booking, which then stays; what the tax authority answered shows. */
+  protected async payBill(id: string, methodId: string | null = null): Promise<void> {
     const type = this.settings()?.billTypeId;
     if (type) {
       await this.refresh();
       this.startPay((await this.api.unpaid(type, null, null, this.pointOfSale()?.id ?? null).catch(() => [])).filter(b => b.id === id));
+      if (methodId) {
+        this.methodId.set(methodId);
+        this.methodLocked.set(true);
+      }
+      this.fiscal.set(await this.api.fiscalReceipts([id]).catch(() => []));
+    }
+  }
+
+  /** Check out: Pay opens with the stay's nights; its bill is posted when the cashier pays or issues it, with the chosen method. */
+  protected async payStay(stay: PosStay): Promise<void> {
+    try {
+      const preview = await this.api.checkOutPreview(stay.id);
+      const room = this.places().find(p => p.id === stay.roomId) ?? null;
+      this.startPay([this.toIssue(preview.total, room)]);
+      this.pending.set('stay');
+      this.pendingStay = stay;
+    } catch (error) {
+      this.message.set(errorsOf(error).message);
     }
   }
 
@@ -577,7 +681,7 @@ export class Pos {
   }
 
   /** The order as one posted bill, at a table or none; or sent as an order, which moves nothing until it is billed at payment. Its id. */
-  private async postBill(table: PosPlace | null, asOrder = false): Promise<string | null> {
+  private async postBill(table: PosPlace | null, asOrder = false, methodId: string | null = null): Promise<string | null> {
     const [settings, place, bill] = [this.settings(), this.pointOfSale(), asOrder ? this.writes().order : this.writes().bill];
     const scopes = bill ? scopesOf(bill.form, 'tbl_product') : [];
     if (!settings || !place || !bill || scopes.length === 0 || this.order().length === 0) {
@@ -598,7 +702,7 @@ export class Pos {
           vatGroupId: proposal.vatGroupId ?? bill.form.vatGroups.at(0)?.id ?? null });
       }));
       const document = billOf(this.order(), { typeId: bill.typeId, categoryId: bill.categoryId }, settings, { id: place.id, name: place.name }, table?.id ?? this.till()?.id ?? null,
-        this.terms);
+        this.terms, methodId);
       if ('problem' in document) {
         this.message.set(document.problem);
         return null;
@@ -623,21 +727,13 @@ export class Pos {
 
   // ---------- Pay ----------
 
-  /** The table's open orders become one bill first; then it is paid like any other. */
-  protected async payTable(): Promise<void> {
-    const [settings, table] = [this.settings(), this.table()];
-    if (settings?.billTypeId && settings.orderTypeId && table && this.tableOrders().length) {
-      this.busy.set(true);
-      this.message.set(null);
-      try {
-        await this.api.billOrders(settings.billTypeId, settings.orderTypeId, table.id);
-        await this.loadTableBills();
-      } catch (error) {
-        this.message.set(errorsOf(error).message);
-        return;
-      } finally {
-        this.busy.set(false);
-      }
+  /** The table's open orders become one bill when the cashier pays or issues it (with the chosen method); its bills already issued are paid with it. */
+  protected payTable(): void {
+    const [settings, table, orders] = [this.settings(), this.table(), this.tableOrders()];
+    if (settings?.billTypeId && settings.orderTypeId && table && orders.length) {
+      this.startPay([...this.tableBills(), this.toIssue(orders.reduce((sum, b) => sum + b.open, 0), table)]);
+      this.pending.set('table');
+      return;
     }
     this.startPay(this.tableBills());
   }
@@ -645,12 +741,17 @@ export class Pos {
   protected startPay(bills: UnpaidBill[]): void {
     this.payBills.set(bills);
     this.chosen.set(new Set(bills.map(b => b.id)));
+    this.pending.set(null);
+    this.methodLocked.set(false);
     this.methodId.set(this.settings()?.paymentMethodId ?? null);
     this.received.set('');
     this.view.set('pay');
   }
 
   protected toggle(id: string): void {
+    if (id === Pos.pendingId) {
+      return;
+    }
     this.chosen.update(set => {
       const next = new Set(set);
       if (next.has(id)) {
@@ -673,6 +774,9 @@ export class Pos {
 
   /** Pays the chosen bills: one money document per client into the cash desk, linked to the bills (POST /pos/bills/pay). */
   protected async pay(): Promise<void> {
+    if (!await this.issue()) {
+      return;
+    }
     const settings = this.settings();
     const ids = this.payBills().filter(b => this.chosen().has(b.id)).map(b => b.id);
     if (!settings?.billTypeId || !settings.moneyInTypeId || !settings.cashDeskId || ids.length === 0) {
@@ -685,6 +789,8 @@ export class Pos {
         paymentMethodId: this.methodId(), pointOfSaleId: this.pointOfSale()?.id ?? null });
       const change = this.change();
       this.toasts.good(`Paid ${this.n(this.due())}${change ? `; change ${this.n(change)}` : ''}.`);
+      // What the tax authority answered for the bills just paid: the fiscal QR, or Not fiscalised with Send again.
+      this.fiscal.set(await this.api.fiscalReceipts(ids).catch(() => this.fiscal()));
       this.show(this.home());
     } catch (error) {
       this.message.set(errorsOf(error).message);
@@ -732,6 +838,42 @@ export class Pos {
   protected readonly fiscal = signal<FiscalReceipt[]>([]);
   protected fiscalQr(r: FiscalReceipt): SafeUrl | null {
     return r.qrSvg ? this.sanitizer.bypassSecurityTrustUrl(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(r.qrSvg)}`) : null;
+  }
+
+  /**
+   * Prints our own till receipt (80 mm, the browser's print): the bill's lines and total, then the fiscal number, the FIC (NIVF), the IIC (NSLF) and the
+   * QR code of the verification link easyPos returned.
+   */
+  protected async printFiscal(r: FiscalReceipt): Promise<void> {
+    if (!r.documentId) {
+      return;
+    }
+    const bill = await this.documents.get(r.documentId).catch(() => null);
+    const esc = (s: string | null | undefined) => (s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    const lines = (bill?.transactions ?? []).map(l => `<tr><td>${esc(l.elementName)}<br><small>${this.n(l.quantity ?? 0)} × ${this.n((l.valueVat ?? 0) / (l.quantity || 1))}</small></td>`
+      + `<td class="n">${this.n(l.valueVat ?? 0)}</td></tr>`).join('');
+    const total = (bill?.transactions ?? []).reduce((sum, l) => sum + (l.valueVat ?? 0), 0);
+    const codes = [[t('Fiscal number'), r.invoiceNumber], ['NIVF', r.authorityCode], ['NSLF', r.hash], ['NIVFSH', r.eic]]
+      .filter(([, v]) => v).map(([k, v]) => `<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('');
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(r.bill)}</title><style>
+      @page { size: 80mm auto; margin: 3mm; } body { font: 11px/1.35 system-ui, sans-serif; width: 74mm; margin: 0; }
+      h1 { font-size: 13px; text-align: center; margin: 0 0 4px; } table { width: 100%; border-collapse: collapse; } td { padding: 2px 0; vertical-align: top; }
+      .n { text-align: right; white-space: nowrap; } .total td { border-top: 1px dashed #000; font-weight: 700; } p { margin: 2px 0; word-break: break-all; }
+      .qr { display: block; margin: 6px auto; width: 40mm; height: 40mm; } small { color: #444; }</style></head><body>
+      <h1>${esc(this.pointOfSale()?.name)}</h1><p>${esc(r.bill)} · ${esc(new Date(bill?.documentDate ?? r.confirmedOn ?? Date.now()).toLocaleString())}</p>
+      <table>${lines}<tr class="total"><td>${esc(t('Total'))}</td><td class="n">${this.n(total)}</td></tr></table>
+      ${r.qrSvg ? `<img class="qr" alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(r.qrSvg)}">` : ''}${codes}</body></html>`;
+    const frame = document.createElement('iframe');
+    frame.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0';
+    document.body.appendChild(frame);
+    const page = frame.contentDocument!;
+    page.open();
+    page.write(html);
+    page.close();
+    setTimeout(() => {
+      frame.contentWindow?.print();
+      setTimeout(() => frame.remove(), 1000);
+    }, 300);
   }
 
   protected async sendFiscalAgain(r: FiscalReceipt): Promise<void> {

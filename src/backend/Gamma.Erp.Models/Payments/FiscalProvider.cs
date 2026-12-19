@@ -11,7 +11,7 @@ namespace Gamma.Erp.Models.Payments;
 [Table("tbl_fiscal_provider")]
 public sealed class FiscalProvider : Row
 {
-    /// <summary>The adapter: GreeceMyData, CyprusMyData, AlbaniaFiscalisation, SpainVeriFactu or PortugalAtcud.</summary>
+    /// <summary>The adapter: GreeceMyData, CyprusMyData, EasyPos (Albania, Fiskalizimi), SpainVeriFactu or PortugalAtcud.</summary>
     public string Kind { get; set; } = string.Empty;
 
     public string? Name { get; set; }
@@ -38,4 +38,22 @@ public sealed class FiscalProvider : Row
     /// The authority's codes, by the company's rows: <c>{ "vat": { "&lt;vat group id&gt;": "1" }, "payment": { "&lt;payment method id&gt;": "7" } }</c>.
     /// </summary>
     public JsonNode? Codes { get; set; }
+
+    /// <summary>EasyPos: the integration token of the company's fiscal device (one per company), sealed; never shown again.</summary>
+    public string? AccessToken { get; set; }
+
+    /// <summary>EasyPos: the token's last characters, to recognise it.</summary>
+    public string? TokenFingerprint { get; set; }
+
+    /// <summary>EasyPos: the stable name the requests carry in the integration-app header.</summary>
+    public string? IntegrationApp { get; set; }
+
+    /// <summary>When the connection was last tested and answered.</summary>
+    public DateTimeOffset? CheckedOn { get; set; }
+
+    /// <summary>EasyPos: the device reports a 0 opening cash by itself; off, the first shift of the day reports its opening cash.</summary>
+    public bool AutoOpeningCash { get; set; }
+
+    /// <summary>EasyPos: the device has the e-invoice subscription, so invoices to a business paying non-cash go as e-invoices.</summary>
+    public bool EInvoicing { get; set; }
 }

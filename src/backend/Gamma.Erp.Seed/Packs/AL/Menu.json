@@ -1360,6 +1360,23 @@
   "AdminOnly": true
  },
  {
+  "Key": "menu:FISKALIZIMI",
+  "IdSup": "menu:CURRENCIES_AREA",
+  "Active": true,
+  "IsElement": true,
+  "Code": "FISKALIZIMI",
+  "Name": {
+   "en": "Fiskalizimi",
+   "sq": "Fiskalizimi"
+  },
+  "SortOrder": 70,
+  "Screen": "fiskalizimi",
+  "Parameter": null,
+  "DocumentCategoryId": null,
+  "Icon": "receipt",
+  "AdminOnly": true
+ },
+ {
   "Key": "menu:REPORTS",
   "IdSup": null,
   "Active": true,

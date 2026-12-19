@@ -165,16 +165,18 @@ export interface ProductTerms {
 /**
  * The bill of an order (a document of the point of sale's bill type): to the walk-in client, at the table, paid by the default method, a
  * line per product leaving the point of sale at the menu's price. A problem, naming the product, when one has no unit to sell in.
+ * Paid by the method the cashier chose when one is given (the bill is issued at payment).
  */
 export function billOf(order: readonly OrderLine[], bill: { typeId: string; categoryId: string }, settings: PosSettings,
-  pointOfSale: { id: string; name: string | null }, tableId: string | null, terms: ReadonlyMap<string, ProductTerms>): DocumentData | { problem: string } {
+  pointOfSale: { id: string; name: string | null }, tableId: string | null, terms: ReadonlyMap<string, ProductTerms>,
+  methodId: string | null = null): DocumentData | { problem: string } {
   const missing = order.find(l => !terms.get(l.productId)?.unitId);
   if (missing) {
     return { problem: `${missing.name} has no unit to sell in: give it one in the products register.` };
   }
   return {
     ...blankDocument(bill.typeId, bill.categoryId), toId: settings.walkInClientId, toName: settings.walkInClient, tableId,
-    paymentMethodId: settings.paymentMethodId,
+    paymentMethodId: methodId ?? settings.paymentMethodId,
     transactions: order.map((l): Line => {
       const t = terms.get(l.productId)!;
       return { typeId: t.lineTypeId, typeConfId: t.typeConfId, elementId: l.productId, elementName: l.name, unitId: t.unitId, vatGroupId: t.vatGroupId,

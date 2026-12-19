@@ -1,6 +1,7 @@
 import { TranslatePipe } from '../../core/t.pipe';
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { errorsOf } from '../../core/entities';
+import { Option } from '../../core/documents';
 import { PosApi, PosPlace, PosShow, TakenSeat } from '../../core/pos';
 import { Button } from '../../ui/controls';
 import { formatDate, formatNumber } from '../../ui/format';
@@ -46,6 +47,10 @@ import { seatRows } from './pos-reserve-logic';
       } @else {
         <div class="foot">
           <input class="guest" type="text" [attr.aria-label]="'Guest' | t" [placeholder]="'Guest (optional)' | t" [value]="guest()" (input)="guest.set($any($event.target).value)" />
+          <!-- The bill is issued (and fiscalised) at booking: with the method the guest pays by. -->
+          <select class="guest" [attr.aria-label]="'Payment method' | t" [value]="method() ?? ''" (change)="methodId.set($any($event.target).value || null)">
+            @for (m of methods(); track m.id) { <option [value]="m.id" [selected]="m.id === method()">{{ m.name }}</option> }
+          </select>
           <span>{{ '{0} seat(s)' | t: (chosen().size) }}</span><span class="spacer"></span>
           <button uiButton size="touch" variant="primary" [disabled]="!chosen().size || busy()" (click)="book()">{{ busy() ? ('Booking…' | t) : ('Book and pay' | t) }}</button>
         </div>
@@ -91,8 +96,14 @@ export class PosEvents {
 
   readonly pointOfSale = input.required<string>();
   readonly places = input<PosPlace[]>([]);
+  /** The payment methods of the till, and its default: the booking's bill is issued with the one chosen. */
+  readonly methods = input<Option[]>([]);
+  readonly defaultMethod = input<string | null>(null);
+  protected readonly methodId = signal<string | null>(null);
+  protected readonly method = computed(() => this.methodId() ?? this.defaultMethod() ?? this.methods().at(0)?.id ?? null);
   /** A booking's bill, to be paid at once. */
-  readonly billed = output<string>();
+  /** The booking's bill and the method it was issued with: paid at once with that method. */
+  readonly billed = output<{ id: string; methodId: string | null }>();
 
   protected readonly n = formatNumber;
   protected readonly date = formatDate;
@@ -162,7 +173,9 @@ export class PosEvents {
     this.busy.set(true);
     this.message.set(null);
     try {
-      this.billed.emit(await this.api.bookSeats(this.pointOfSale(), { showId: show.id, seatIds: [...this.chosen()], guest: this.guest() || null }));
+      const methodId = this.method();
+      const id = await this.api.bookSeats(this.pointOfSale(), { showId: show.id, seatIds: [...this.chosen()], guest: this.guest() || null, paymentMethodId: methodId });
+      this.billed.emit({ id, methodId });
     } catch (error) {
       this.message.set(errorsOf(error).message);
       this.chosen.set(new Set());

@@ -13,6 +13,19 @@
   "Depreciation": false
  },
  {
+  "Key": "vat_group:AL_10",
+  "IdSup": null,
+  "Active": true,
+  "Code": null,
+  "Name": {
+   "en": "VAT 10%",
+   "sq": "TVSH 10%"
+  },
+  "Description": null,
+  "Rate": 10.0,
+  "Depreciation": false
+ },
+ {
   "Key": "vat_group:AL_6",
   "IdSup": null,
   "Active": true,

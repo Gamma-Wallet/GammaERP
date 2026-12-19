@@ -8938,11 +8938,82 @@ namespace Gamma.Erp.Migrations.Migrations
                     b.ToTable("tbl_einvoice_provider", "payments");
                 });
 
+            modelBuilder.Entity("Gamma.Erp.Models.Payments.FiscalKindCountry", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<bool>("Active")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("active");
+
+                    b.Property<string>("CountryCode")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("country_code");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<DateTimeOffset>("CreatedOn")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_on");
+
+                    b.Property<Guid?>("IdChange")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_change");
+
+                    b.Property<Guid?>("IdSup")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_sup");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("kind");
+
+                    b.Property<Guid?>("OwnerId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("owner_id");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_tbl_fiscal_kind_country");
+
+                    b.HasIndex("CreatedBy")
+                        .HasDatabaseName("ix_tbl_fiscal_kind_country_created_by");
+
+                    b.HasIndex("IdChange")
+                        .HasDatabaseName("ix_tbl_fiscal_kind_country_id_change");
+
+                    b.HasIndex("IdSup")
+                        .HasDatabaseName("ix_tbl_fiscal_kind_country_id_sup");
+
+                    b.HasIndex("OwnerId")
+                        .HasDatabaseName("ix_tbl_fiscal_kind_country_owner_id");
+
+                    b.HasIndex("TenantId")
+                        .HasDatabaseName("ix_tbl_fiscal_kind_country_tenant_id");
+
+                    b.ToTable("tbl_fiscal_kind_country", "payments");
+                });
+
             modelBuilder.Entity("Gamma.Erp.Models.Payments.FiscalProvider", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
                         .HasColumnName("id");
+
+                    b.Property<string>("AccessToken")
+                        .HasColumnType("text")
+                        .HasColumnName("access_token");
 
                     b.Property<bool>("Active")
                         .ValueGeneratedOnAdd()
@@ -8955,6 +9026,10 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("text")
                         .HasColumnName("api_base");
 
+                    b.Property<bool>("AutoOpeningCash")
+                        .HasColumnType("boolean")
+                        .HasColumnName("auto_opening_cash");
+
                     b.Property<string>("Certificate")
                         .HasColumnType("text")
                         .HasColumnName("certificate");
@@ -8962,6 +9037,10 @@ namespace Gamma.Erp.Migrations.Migrations
                     b.Property<string>("CertificateNumber")
                         .HasColumnType("text")
                         .HasColumnName("certificate_number");
+
+                    b.Property<DateTimeOffset?>("CheckedOn")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("checked_on");
 
                     b.Property<string>("Codes")
                         .HasColumnType("jsonb")
@@ -8975,6 +9054,10 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_on");
 
+                    b.Property<bool>("EInvoicing")
+                        .HasColumnType("boolean")
+                        .HasColumnName("e_invoicing");
+
                     b.Property<string>("Environment")
                         .IsRequired()
                         .HasColumnType("text")
@@ -8987,6 +9070,10 @@ namespace Gamma.Erp.Migrations.Migrations
                     b.Property<Guid?>("IdSup")
                         .HasColumnType("uuid")
                         .HasColumnName("id_sup");
+
+                    b.Property<string>("IntegrationApp")
+                        .HasColumnType("text")
+                        .HasColumnName("integration_app");
 
                     b.Property<string>("IssuerTaxNumber")
                         .IsRequired()
@@ -9013,6 +9100,10 @@ namespace Gamma.Erp.Migrations.Migrations
                     b.Property<Guid>("TenantId")
                         .HasColumnType("uuid")
                         .HasColumnName("tenant_id");
+
+                    b.Property<string>("TokenFingerprint")
+                        .HasColumnType("text")
+                        .HasColumnName("token_fingerprint");
 
                     b.HasKey("Id")
                         .HasName("pk_tbl_fiscal_provider");
@@ -9047,6 +9138,11 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasDefaultValue(true)
                         .HasColumnName("active");
 
+                    b.Property<decimal?>("Amount")
+                        .HasPrecision(19, 6)
+                        .HasColumnType("numeric(19,6)")
+                        .HasColumnName("amount");
+
                     b.Property<string>("Answer")
                         .HasColumnType("jsonb")
                         .HasColumnName("answer");
@@ -9062,6 +9158,10 @@ namespace Gamma.Erp.Migrations.Migrations
                     b.Property<Guid?>("BankStatementLineId")
                         .HasColumnType("uuid")
                         .HasColumnName("bank_statement_line_id");
+
+                    b.Property<Guid?>("CancelledByReceiptId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cancelled_by_receipt_id");
 
                     b.Property<DateTimeOffset?>("ConfirmedOn")
                         .HasColumnType("timestamp with time zone")
@@ -9079,9 +9179,17 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("declared_on");
 
-                    b.Property<Guid>("DocumentId")
+                    b.Property<string>("DocId")
+                        .HasColumnType("text")
+                        .HasColumnName("doc_id");
+
+                    b.Property<Guid?>("DocumentId")
                         .HasColumnType("uuid")
                         .HasColumnName("document_id");
+
+                    b.Property<string>("Eic")
+                        .HasColumnType("text")
+                        .HasColumnName("eic");
 
                     b.Property<string>("Errors")
                         .HasColumnType("text")
@@ -9091,7 +9199,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("fiscal_provider_id");
 
-                    b.Property<Guid>("FiscalSeriesId")
+                    b.Property<Guid?>("FiscalSeriesId")
                         .HasColumnType("uuid")
                         .HasColumnName("fiscal_series_id");
 
@@ -9107,9 +9215,18 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id_sup");
 
+                    b.Property<string>("InvoiceNumber")
+                        .HasColumnType("text")
+                        .HasColumnName("invoice_number");
+
                     b.Property<int?>("Number")
                         .HasColumnType("integer")
                         .HasColumnName("number");
+
+                    b.Property<string>("Operation")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("operation");
 
                     b.Property<Guid?>("OwnerId")
                         .HasColumnType("uuid")
@@ -9123,9 +9240,17 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("text")
                         .HasColumnName("payment_reference");
 
+                    b.Property<Guid?>("PosShiftId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("pos_shift_id");
+
                     b.Property<string>("QrText")
                         .HasColumnType("text")
                         .HasColumnName("qr_text");
+
+                    b.Property<string>("RequestBody")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("request_body");
 
                     b.Property<string>("Status")
                         .IsRequired()
@@ -9165,6 +9290,9 @@ namespace Gamma.Erp.Migrations.Migrations
 
                     b.HasIndex("PaymentMethodId")
                         .HasDatabaseName("ix_tbl_fiscal_receipt_payment_method_id");
+
+                    b.HasIndex("PosShiftId")
+                        .HasDatabaseName("ix_tbl_fiscal_receipt_pos_shift_id");
 
                     b.HasIndex("TenantId")
                         .HasDatabaseName("ix_tbl_fiscal_receipt_tenant_id");
@@ -14702,6 +14830,115 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasDatabaseName("ix_tbl_sale_menu_category_tenant_id");
 
                     b.ToTable("tbl_sale_menu_category", "products");
+                });
+
+            modelBuilder.Entity("Gamma.Erp.Models.Products.SupplierItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<bool>("Active")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("active");
+
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("company_id");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<DateTimeOffset>("CreatedOn")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_on");
+
+                    b.Property<Guid>("ElementId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("element_id");
+
+                    b.Property<Guid?>("ElementTypeId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("element_type_id");
+
+                    b.Property<Guid?>("IdChange")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_change");
+
+                    b.Property<Guid?>("IdSup")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_sup");
+
+                    b.Property<Guid?>("OwnerId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("owner_id");
+
+                    b.Property<Guid>("PartnerId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("partner_id");
+
+                    b.Property<string>("SupplierCode")
+                        .HasColumnType("text")
+                        .HasColumnName("supplier_code");
+
+                    b.Property<string>("SupplierName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("supplier_name");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.Property<Guid>("TransactionTypeId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("transaction_type_id");
+
+                    b.Property<Guid?>("TypeConfId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("type_conf_id");
+
+                    b.Property<Guid?>("UnitId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("unit_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_tbl_supplier_item");
+
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_tbl_supplier_item_company_id");
+
+                    b.HasIndex("CreatedBy")
+                        .HasDatabaseName("ix_tbl_supplier_item_created_by");
+
+                    b.HasIndex("IdChange")
+                        .HasDatabaseName("ix_tbl_supplier_item_id_change");
+
+                    b.HasIndex("IdSup")
+                        .HasDatabaseName("ix_tbl_supplier_item_id_sup");
+
+                    b.HasIndex("OwnerId")
+                        .HasDatabaseName("ix_tbl_supplier_item_owner_id");
+
+                    b.HasIndex("PartnerId")
+                        .HasDatabaseName("ix_tbl_supplier_item_partner_id");
+
+                    b.HasIndex("TenantId")
+                        .HasDatabaseName("ix_tbl_supplier_item_tenant_id");
+
+                    b.HasIndex("TransactionTypeId")
+                        .HasDatabaseName("ix_tbl_supplier_item_transaction_type_id");
+
+                    b.HasIndex("TypeConfId")
+                        .HasDatabaseName("ix_tbl_supplier_item_type_conf_id");
+
+                    b.HasIndex("UnitId")
+                        .HasDatabaseName("ix_tbl_supplier_item_unit_id");
+
+                    b.ToTable("tbl_supplier_item", "products");
                 });
 
             modelBuilder.Entity("Gamma.Erp.Models.Transactions.InterDocumentTypeTransactionCategory", b =>
@@ -22146,6 +22383,33 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasConstraintName("fk_tbl_einvoice_provider_owner_id");
                 });
 
+            modelBuilder.Entity("Gamma.Erp.Models.Payments.FiscalKindCountry", b =>
+                {
+                    b.HasOne("Gamma.Erp.Models.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_fiscal_kind_country_created_by");
+
+                    b.HasOne("Gamma.Erp.Models.Payments.FiscalKindCountry", null)
+                        .WithMany()
+                        .HasForeignKey("IdChange")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_fiscal_kind_country_id_change");
+
+                    b.HasOne("Gamma.Erp.Models.Payments.FiscalKindCountry", null)
+                        .WithMany()
+                        .HasForeignKey("IdSup")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_fiscal_kind_country_id_sup");
+
+                    b.HasOne("Gamma.Erp.Models.CostCenters.CostCenter", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_fiscal_kind_country_owner_id");
+                });
+
             modelBuilder.Entity("Gamma.Erp.Models.Payments.FiscalProvider", b =>
                 {
                     b.HasOne("Gamma.Erp.Models.Users.User", null)
@@ -22191,7 +22455,6 @@ namespace Gamma.Erp.Migrations.Migrations
                         .WithMany()
                         .HasForeignKey("DocumentId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
                         .HasConstraintName("fk_tbl_fiscal_receipt_document_id");
 
                     b.HasOne("Gamma.Erp.Models.Payments.FiscalProvider", null)
@@ -22205,7 +22468,6 @@ namespace Gamma.Erp.Migrations.Migrations
                         .WithMany()
                         .HasForeignKey("FiscalSeriesId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
                         .HasConstraintName("fk_tbl_fiscal_receipt_fiscal_series_id");
 
                     b.HasOne("Gamma.Erp.Models.Payments.FiscalReceipt", null)
@@ -22231,6 +22493,12 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasForeignKey("PaymentMethodId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_tbl_fiscal_receipt_payment_method_id");
+
+                    b.HasOne("Gamma.Erp.Models.Products.PosShift", null)
+                        .WithMany()
+                        .HasForeignKey("PosShiftId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_fiscal_receipt_pos_shift_id");
                 });
 
             modelBuilder.Entity("Gamma.Erp.Models.Payments.FiscalSeries", b =>
@@ -24753,6 +25021,66 @@ namespace Gamma.Erp.Migrations.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_tbl_sale_menu_category_sale_menu_id");
+                });
+
+            modelBuilder.Entity("Gamma.Erp.Models.Products.SupplierItem", b =>
+                {
+                    b.HasOne("Gamma.Erp.Models.CostCenters.CostCenter", null)
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_tbl_supplier_item_company_id");
+
+                    b.HasOne("Gamma.Erp.Models.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_supplier_item_created_by");
+
+                    b.HasOne("Gamma.Erp.Models.Products.SupplierItem", null)
+                        .WithMany()
+                        .HasForeignKey("IdChange")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_supplier_item_id_change");
+
+                    b.HasOne("Gamma.Erp.Models.Products.SupplierItem", null)
+                        .WithMany()
+                        .HasForeignKey("IdSup")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_supplier_item_id_sup");
+
+                    b.HasOne("Gamma.Erp.Models.CostCenters.CostCenter", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_supplier_item_owner_id");
+
+                    b.HasOne("Gamma.Erp.Models.Partners.Partner", null)
+                        .WithMany()
+                        .HasForeignKey("PartnerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_tbl_supplier_item_partner_id");
+
+                    b.HasOne("Gamma.Erp.Models.Transactions.TransactionType", null)
+                        .WithMany()
+                        .HasForeignKey("TransactionTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_tbl_supplier_item_transaction_type_id");
+
+                    b.HasOne("Gamma.Erp.Models.Transactions.TransactionTypeConf", null)
+                        .WithMany()
+                        .HasForeignKey("TypeConfId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_supplier_item_type_conf_id");
+
+                    b.HasOne("Gamma.Erp.Models.Units.Unit", null)
+                        .WithMany()
+                        .HasForeignKey("UnitId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_supplier_item_unit_id");
                 });
 
             modelBuilder.Entity("Gamma.Erp.Models.Transactions.InterDocumentTypeTransactionCategory", b =>

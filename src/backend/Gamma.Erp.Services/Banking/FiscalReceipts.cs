@@ -10,8 +10,9 @@ using Microsoft.EntityFrameworkCore;
 namespace Gamma.Erp.Services.Banking;
 
 /// <summary>A declared bill as the till shows it: its state, the authority's code, the fiscal QR (text and SVG), and why it was refused.</summary>
-public sealed record FiscalReceiptDto(Guid Id, Guid DocumentId, string? Bill, string Status, int? Number, string? AuthorityCode, string? QrText, string? QrSvg, string? Errors,
-    int Attempts);
+public sealed record FiscalReceiptDto(Guid Id, Guid? DocumentId, string? Bill, string Status, int? Number, string? AuthorityCode, string? QrText, string? QrSvg, string? Errors,
+    int Attempts, string Operation = "Invoice", string? InvoiceNumber = null, string? Hash = null, string? Eic = null, decimal? Amount = null, DateTimeOffset? DeclaredOn = null,
+    DateTimeOffset? ConfirmedOn = null, Guid? CancelledByReceiptId = null);
 
 /// <summary>
 /// Declaring bills to the tax authority (plan 4.3c, confirmation 2): only after the payment is confirmed (the cashier's Paid on a bank or card notice or a
@@ -38,12 +39,13 @@ public sealed class FiscalReceipts(ErpDbContext db, Visibility visibility, ISecr
             }
 
             var provider = await db.Set<FiscalProvider>().AsNoTracking().FirstOrDefaultAsync(p => p.Active && p.OwnerId == bill.CompanyId, ct).ConfigureAwait(false);
-            if (provider is null)
+            // EasyPos (Fiskalizimi, Albania) reports every posted bill itself, when it is posted (EasyPosFiscalisation): nothing to declare here.
+            if (provider is null || provider.Kind == Fiscalisation.EasyPosFiscalisation.Kind)
             {
                 continue;
             }
 
-            var receipt = await db.Set<FiscalReceipt>().FirstOrDefaultAsync(r => r.Active && r.DocumentId == billId, ct).ConfigureAwait(false);
+            var receipt = await db.Set<FiscalReceipt>().FirstOrDefaultAsync(r => r.Active && r.Operation == "Invoice" && r.DocumentId == billId, ct).ConfigureAwait(false);
             if (receipt is { Status: "Confirmed" })
             {
                 done.Add(await DtoAsync(receipt, ct).ConfigureAwait(false));
@@ -56,7 +58,7 @@ public sealed class FiscalReceipts(ErpDbContext db, Visibility visibility, ISecr
             {
                 receipt = new FiscalReceipt
                 {
-                    TenantId = bill.TenantId, OwnerId = bill.CompanyId, DocumentId = billId, FiscalProviderId = provider.Id, FiscalSeriesId = series?.Id ?? Guid.Empty,
+                    TenantId = bill.TenantId, OwnerId = bill.CompanyId, DocumentId = billId, FiscalProviderId = provider.Id, FiscalSeriesId = series?.Id,
                     BankStatementLineId = statementLineId, PaymentMethodId = paymentMethodId, PaymentReference = paymentReference,
                 };
                 if (series is null)
@@ -104,7 +106,7 @@ public sealed class FiscalReceipts(ErpDbContext db, Visibility visibility, ISecr
     public async Task<IReadOnlyList<FiscalReceiptDto>> OfBillsAsync(IReadOnlyList<Guid> billIds, CancellationToken ct)
     {
         var nodes = await visibility.NodesAsync(ct).ConfigureAwait(false);
-        var rows = await db.Set<FiscalReceipt>().AsNoTracking().Where(r => r.Active && billIds.Contains(r.DocumentId) && r.OwnerId != null && nodes.Contains(r.OwnerId.Value))
+        var rows = await db.Set<FiscalReceipt>().AsNoTracking().Where(r => r.Active && r.DocumentId != null && billIds.Contains(r.DocumentId.Value) && r.OwnerId != null && nodes.Contains(r.OwnerId.Value))
             .ToListAsync(ct).ConfigureAwait(false);
         var list = new List<FiscalReceiptDto>();
         foreach (var r in rows)
@@ -194,6 +196,6 @@ public sealed class FiscalReceipts(ErpDbContext db, Visibility visibility, ISecr
     {
         var bill = await db.Set<Document>().AsNoTracking().Where(d => d.Id == r.DocumentId).Select(d => d.Code).FirstOrDefaultAsync(ct).ConfigureAwait(false);
         return new FiscalReceiptDto(r.Id, r.DocumentId, bill, r.Status, r.Number, r.AuthorityCode, r.QrText, r.QrText is { Length: > 0 } qr ? PosBankPayments.Svg(qr) : null,
-            r.Errors, r.Attempts);
+            r.Errors, r.Attempts, r.Operation, r.InvoiceNumber, r.Hash, r.Eic, r.Amount, r.DeclaredOn, r.ConfirmedOn, r.CancelledByReceiptId);
     }
 }

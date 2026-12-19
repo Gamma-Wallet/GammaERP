@@ -43,7 +43,8 @@ public sealed record ReversibleLineDto(Guid Id, decimal Left, IReadOnlyList<stri
 /// <summary>A document linked to an opportunity, as its panel lists it.</summary>
 public sealed record OpportunityDocumentDto(Guid Id, string? Code, string? Type, DateOnly? Date, bool Posted, Guid? CategoryId);
 
-public sealed partial class DocumentService(ErpDbContext db, RequestContext request, Visibility visibility, TimeProvider clock)
+public sealed partial class DocumentService(ErpDbContext db, RequestContext request, Visibility visibility, TimeProvider clock,
+    Fiscalisation.PostedDocuments? posted = null)
 {
     /// <summary>
     /// The company property (on the Company cost-centre type, next to NIPT, address…) that says how many minutes a hold lasts without
@@ -458,6 +459,9 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
         {
             await transaction.CommitAsync(ct).ConfigureAwait(false);
         }
+
+        // Fiskalizimi: reported once the request's database work is committed (a bill of a transaction that rolls back is not posted then, and is skipped).
+        posted?.Add(id);
         return (await DocumentAsync(id, ct).ConfigureAwait(false))!;
     }
 

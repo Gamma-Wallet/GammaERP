@@ -326,7 +326,7 @@ public sealed class GammaWalletBills(ErpDbContext db, Visibility visibility, ISe
         {
             var fiscalised = await db.Set<Document>().AsNoTracking().Where(d => billIds.Contains(d.Id))
                 .Join(db.Set<DocumentType>().AsNoTracking().Where(t => t.Fiscalise), d => d.TypeId, t => t.Id, (d, _) => d.Id).ToListAsync(ct).ConfigureAwait(false);
-            var confirmed = await db.Set<FiscalReceipt>().AsNoTracking().Where(r => r.Active && fiscalised.Contains(r.DocumentId) && r.Status == "Confirmed").Select(r => r.DocumentId)
+            var confirmed = await db.Set<FiscalReceipt>().AsNoTracking().Where(r => r.Active && r.Operation == "Invoice" && r.DocumentId != null && fiscalised.Contains(r.DocumentId.Value) && r.Status == "Confirmed").Select(r => r.DocumentId)
                 .Distinct().CountAsync(ct).ConfigureAwait(false);
             if (confirmed < fiscalised.Count)
             {
