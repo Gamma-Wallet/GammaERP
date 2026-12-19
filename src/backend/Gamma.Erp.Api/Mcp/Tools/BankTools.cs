@@ -73,4 +73,39 @@ public sealed class BankTools(RequestContext request, Visibility visibility, Ban
             await Registers.Screen(visibility, "bank-statements", ct).ConfigureAwait(false);
             return await feeds.FetchAsync(bankId, from, to, new PsuPresence(null, null), ct).ConfigureAwait(false);
         });
+
+    [McpServerTool(Name = "pick_bank_account", Title = "Pick the account of a bank connection", ReadOnly = false, Destructive = false, Idempotent = true)]
+    [Description("When the bank gave several accounts for one connection, sets which one this bank account cost centre reads (its uid, as bank_accounts shows the connection's accounts). Needs the Bank statements screen. Show the user the account and get an explicit yes; then confirm=true.")]
+    public Task<object> PickBankAccountAsync([Description("True only after the user said yes.")] bool confirm,
+        [Description("The bank account cost centre's id.")] Guid bankId, [Description("The account's uid at the bank.")] string accountUid, CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsYes(confirm, "the bank account to read");
+            Erp.NeedsPlace(request);
+            await Registers.Screen(visibility, "bank-statements", ct).ConfigureAwait(false);
+            return await connections.PickAsync(bankId, accountUid, Registers.English, ct).ConfigureAwait(false);
+        });
+
+    [McpServerTool(Name = "disconnect_bank_account", Title = "Disconnect a bank account", ReadOnly = false, Destructive = true, Idempotent = true)]
+    [Description("Ends a bank account's connection to its bank: the ERP no longer reads it until it is connected again. Statements already fetched stay. Needs the Bank statements screen. Tell the user and get an explicit yes; then confirm=true.")]
+    public Task<object> DisconnectBankAccountAsync([Description("True only after the user said yes.")] bool confirm,
+        [Description("The bank account cost centre's id.")] Guid bankId, CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsYes(confirm, "disconnecting the bank account");
+            Erp.NeedsPlace(request);
+            await Registers.Screen(visibility, "bank-statements", ct).ConfigureAwait(false);
+            return await connections.DisconnectAsync(bankId, Registers.English, ct).ConfigureAwait(false);
+        });
+
+    [McpServerTool(Name = "bank_ledger_balance", Title = "A bank account's balance in the books", ReadOnly = true)]
+    [Description("The bank account's balance in the ERP's books up to a day, to compare with the balance the bank shows. Needs the Bank statements screen.")]
+    public Task<object> LedgerBalanceAsync([Description("The bank account cost centre's id.")] Guid bankId, [Description("Up to this day (yyyy-mm-dd).")] DateOnly until,
+        CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsPlace(request);
+            await Registers.Screen(visibility, "bank-statements", ct).ConfigureAwait(false);
+            return new { until, balance = await feeds.LedgerBalanceAsync(bankId, until, ct).ConfigureAwait(false) };
+        });
 }

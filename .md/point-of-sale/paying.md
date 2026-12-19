@@ -2,22 +2,24 @@
 
 Paying one or more posted bills into the cash desk, with the change worked out, and the list of bills still waiting.
 
-**Where:** the pay screen opens from a table, a basket, a booking, a check-out or the Unpaid view of the point of sale. **Who:** the screen `pos`, and the money-in document type given to you or your role.
+**Where:** the pay screen opens from a table, a basket, a booking, a check-out or the Unpaid view of the point of sale. A basket, a table's open orders and a check-out arrive as a line *New bill*: that bill is issued (posted, and fiscalised where [Fiskalizimi](../currencies-and-payments/fiskalizimi.md) is set) with the method chosen here, when Pay or **Issue the bill** is pressed. A booking's bill was issued at booking with the method chosen there, which stays. **Who:** the screen `pos`, and the money-in document type given to you or your role.
 
 ## Actions
 
 ### Pay bills
 
 **Steps**
-1. On the pay screen, keep the bills you are paying ticked. All are ticked at first.
-2. Choose the payment method. The method in the settings is proposed. The choices are the methods of the money-in document type.
+1. On the pay screen, keep the bills you are paying ticked. All are ticked at first; a *New bill* line can't be unticked.
+2. Choose the payment method. The method in the settings is proposed. The choices are the methods of the money-in document type. Once the bill is issued, the method can't be changed.
 3. Type what was received on the keypad, or press Exact. This step is optional.
 4. Press Pay with the amount.
 
 **Result**
+- A *New bill* line is issued first with the chosen method; if that is refused, nothing is paid and the message says why.
 - One money document per client is saved and posted into the cash desk, with one line per bill for its **whole open amount**, at no VAT. The line's reference is the bill's code.
 - The document is linked to the bills it pays, so they leave the unpaid list.
 - A message shows what was paid and the change.
+- Where [Fiskalizimi](../currencies-and-payments/fiskalizimi.md) is set: the panel above shows, for each bill, the fiscal QR code and the NIVF with **Print receipt** (the till's own 80 mm receipt), or **Not fiscalised** with **Send again**. Nothing is blocked when the tax authority does not answer.
 - The screen goes back to the kind's home view.
 
 A bill cannot be paid in part here. Any method can be chosen, and the amount received is not stored.
@@ -30,6 +32,10 @@ A bill cannot be paid in part here. Any method can be chosen, and the amount rec
 - "the payment type has no line for this cash desk's type.": the money type has no line for that kind of cost centre.
 
 **API:** `POST /pos/bills/pay` with `billTypeId`, `paymentTypeId`, `cashDeskId`, `billIds`, `paymentMethodId`. The API also takes `tableId`, `all` and `date`; the screen does not use them.
+
+### Issue the bill
+
+For a bank or Gamma QR method the QR code needs the bill's code, so a *New bill* is issued first. Steps: choose the method, press **Issue the bill**. Result: the bill is posted with that method (and fiscalised), the pay list shows it, the method is fixed, and the QR code appears.
 
 ### Pay by bank (QR code)
 

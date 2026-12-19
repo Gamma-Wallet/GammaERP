@@ -39,10 +39,10 @@ A barcode is a text property with the Code `BARCODE` on a product's type. The na
 ### Pay
 
 **Steps**
-1. Press Pay.
-2. Finish on the [pay screen](paying.md).
+1. Press Pay. The [pay screen](paying.md) opens with the basket as one line, *New bill*: nothing is saved yet.
+2. Choose the payment method and press Pay (or **Issue the bill** first for a bank or Gamma QR method).
 
-**Result:** one bill to the walk-in client is saved and posted, with no table. Stock leaves the shop and the client owes the amount. The pay screen opens on this bill. If you leave without paying, the bill stays in [Unpaid](paying.md).
+**Result:** the bill is issued only now (the founder, 2026-12-19): one bill to the walk-in client is saved and posted, with no table, **paid by the method chosen**. Stock leaves the shop and the client owes the amount; a company with [Fiskalizimi](../currencies-and-payments/fiskalizimi.md) reports the bill to the tax authority with that payment type. Going back from Pay keeps the basket. A bill issued but not paid stays in [Unpaid](paying.md).
 
 **Refused when**
 - "{product} fits none of the lines of {type}: check its category in the products register."

@@ -725,14 +725,9 @@ public static class Endpoints
 
         // Shifts and cash-up, by hand.
         pos.MapGet("/shift/current", (Gamma.Erp.Services.Pos.PosShifts s, Guid pointOfSale, string? language, CancellationToken ct) => s.CurrentAsync(pointOfSale, language ?? "en", ct));
-        pos.MapPost("/shift/open", async (Gamma.Erp.Services.Pos.PosShifts s, Gamma.Erp.Services.Fiscalisation.EasyPosFiscalisation fiscal,
-            Gamma.Erp.Services.Pos.OpenShiftRequest body, string? language, CancellationToken ct) =>
-        {
-            var shift = await s.OpenAsync(body, language ?? "en", ct);
-            // Fiskalizimi: the day's opening cash, when this is the day's first shift (an easyPos refusal shows in the register, it never stops the shift).
-            await fiscal.ReportOpeningCashAsync(shift.Id, ct);
-            return shift;
-        });
+        // Fiskalizimi: the shift service notes the shift; the day's opening cash is reported once the request is done (FiscalFlush), whatever opened it.
+        pos.MapPost("/shift/open", (Gamma.Erp.Services.Pos.PosShifts s, Gamma.Erp.Services.Pos.OpenShiftRequest body, string? language, CancellationToken ct) =>
+            s.OpenAsync(body, language ?? "en", ct));
         pos.MapGet("/shift/{id:guid}", (Gamma.Erp.Services.Pos.PosShifts s, Guid id, string? language, CancellationToken ct) => s.SummaryAsync(id, language ?? "en", ct));
         pos.MapPost("/shift/{id:guid}/close", (Gamma.Erp.Services.Pos.PosShifts s, Guid id, Gamma.Erp.Services.Pos.CloseShiftRequest body, string? language, CancellationToken ct) => s.CloseAsync(id, body, language ?? "en", ct));
         api.MapGet("/pos-shifts", (Gamma.Erp.Services.Pos.PosShifts s, string? language, CancellationToken ct) => s.ListAsync(language ?? "en", ct)).WithTags("pos").RequireScreen("pos-shifts");

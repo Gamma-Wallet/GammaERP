@@ -53,7 +53,7 @@ API: `GET /api/v1/open-banking/provider`: `kind`, `name`, `environment`, `apiBas
 
 If the server lost its keys (`DataProtection:KeysFolder`), `keyReadable` is false and the page says "The server can no longer open the key: choose the .pem file again."
 
-Claude: `open_banking_status` shows the same (administrators). Claude never sets the key: it must not pass through a chat.
+Claude: `open_banking_status` shows the same (administrators); `save_open_banking` sets it, only after an explicit yes. The key is sealed by the server and never given back.
 
 ### Switch it off
 

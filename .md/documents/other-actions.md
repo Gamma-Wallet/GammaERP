@@ -29,7 +29,7 @@ API: `GET documents/{id}/neighbours`.
 Steps:
 1. Press **Print**.
 
-Result: a PDF opens in a new tab. It is in the company's language, whatever language the screens are in, and uses the type's print template. An unposted document carries a "not posted" mark, and a reversal says what it reverses.
+Result: a PDF opens in a new tab. It is in the company's language, whatever language the screens are in, and uses the type's print template. An unposted document carries a "not posted" mark, and a reversal says what it reverses. A bill reported through [Fiskalizimi](../currencies-and-payments/fiskalizimi.md) ends with its fiscal block: the QR code of the verification link, the fiscal number, NIVF, NSLF and, for an e-invoice, the NIVFSH; one sent but not confirmed prints "Not fiscalised".
 
 API: `GET documents/{id}/pdf`. Not found when you can't see the document.
 

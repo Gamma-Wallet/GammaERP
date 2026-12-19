@@ -42,22 +42,32 @@ public static partial class FiscalFlush
     private static async Task FlushAsync(HttpContext http)
     {
         var posted = http.RequestServices.GetService<PostedDocuments>();
-        var ids = posted?.Take() ?? [];
-        if (ids.Count == 0)
+        var (shifts, ids) = (posted?.TakeShifts() ?? [], posted?.Take() ?? []);
+        if (ids.Count == 0 && shifts.Count == 0)
         {
             return;
         }
 
+        var fiscal = http.RequestServices.GetRequiredService<EasyPosFiscalisation>();
         try
         {
-            await http.RequestServices.GetRequiredService<EasyPosFiscalisation>().ReportPostedAsync(ids, CancellationToken.None);
+            // The day's opening cash first: easyPos wants it before the day's first bill.
+            foreach (var shift in shifts)
+            {
+                await fiscal.ReportOpeningCashAsync(shift, CancellationToken.None);
+            }
+
+            if (ids.Count > 0)
+            {
+                await fiscal.ReportPostedAsync(ids, CancellationToken.None);
+            }
         }
         catch (Exception e) when (e is not OperationCanceledException)
         {
-            Failed(http.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(FiscalFlush)), ids.Count, e);
+            Failed(http.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(FiscalFlush)), ids.Count + shifts.Count, e);
         }
     }
 
-    [LoggerMessage(Level = LogLevel.Error, Message = "Fiskalizimi: {Count} posted documents could not be reported.")]
+    [LoggerMessage(Level = LogLevel.Error, Message = "Fiskalizimi: {Count} posted documents or opened shifts could not be reported.")]
     private static partial void Failed(ILogger logger, int count, Exception error);
 }

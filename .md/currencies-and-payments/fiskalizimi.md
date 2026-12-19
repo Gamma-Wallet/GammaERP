@@ -59,6 +59,10 @@ The invoices other businesses issued to the company, as the tax system holds the
 - **At the till**, after every bill: the fiscal QR code and the NIVF. **Print receipt** prints the till's own 80 mm receipt: lines, total, fiscal number, NIVF (FIC), NSLF (IIC), NIVFSH (EIC) when there is one, and the QR code of the verification link.
 - **The A4 document print** (Print in the document editor) ends with the same fiscal block. A document sent but not confirmed prints *Not fiscalised*.
 
+## Through Claude
+
+Every action of this screen is also an MCP tool for administrators: `fiskalizimi`, `save_fiskalizimi`, `switch_off_fiskalizimi`, `fiskalizimi_operators`, `fiskalizimi_taxpayers`, `fiscal_register`, `fiscal_send_again`, `supplier_invoices`, `make_supplier_invoice_draft`. See [MCP tools](../mcp/tools.md). The token is accepted only with an explicit yes and never given back.
+
 ## Trying it
 
 easyPos publishes no test credentials. A development token is asked for at ESDP (support@easypos.al). With it, choose **Development**, paste the token, and press **Test and save**.

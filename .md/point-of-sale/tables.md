@@ -82,9 +82,10 @@ The right side of the order screen shows each open order with its code, amount a
 
 **Steps**
 1. Open the table and press Pay, which shows the amount.
-2. The open orders become one bill. Then the [pay screen](paying.md) opens with the table's bills.
+2. The [pay screen](paying.md) opens with the table's bills and the open orders as one line, *New bill*.
+3. Choose the payment method and press Pay (or **Issue the bill** first for a bank or Gamma QR method).
 
-**Result:** one posted bill from all the table's open orders, each line pointing at its order line, dated today. Stock leaves the point of sale now:
+**Result:** the open orders become a bill only at payment (the founder, 2026-12-19): one posted bill from all the table's open orders, **paid by the method chosen**, each line pointing at its order line, dated today; a company with [Fiskalizimi](../currencies-and-payments/fiskalizimi.md) reports it with that payment type. Stock leaves the point of sale now:
 - A line that was produced takes the product itself, because the type sets `sells_produced_product`.
 - A line not produced takes the product, or a composite product's ingredients by its recipe.
 
@@ -96,7 +97,7 @@ The orders are linked to the bill and stop being open.
 - "There is no open order to bill."
 - "Open a shift first: this point of sale has none open."
 
-**API:** `POST /pos/orders/bill` with `billTypeId`, `orderTypeId`, `tableId` and optional `orderIds`.
+**API:** `POST /pos/orders/bill` with `billTypeId`, `orderTypeId`, `tableId`, optional `orderIds` and optional `paymentMethodId` (the bill's method; the first order's when left out).
 
 The product tiles of a category show their prices at each product's own VAT rate: the screen learns the rates of the tiles on screen as soon as the category opens.
 

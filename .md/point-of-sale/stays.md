@@ -73,10 +73,10 @@ A grid of rooms by 14 days, from today. A free night is empty. A held night show
 ### Check out
 
 **Steps**
-1. Tap a held night, then Check out.
-2. Finish on the [pay screen](paying.md).
+1. Tap a held night, then Check out. The [pay screen](paying.md) opens with the nights and their total as one line, *New bill*: nothing is saved yet.
+2. Choose the payment method and press Pay (or **Issue the bill** first for a bank or Gamma QR method).
 
-**Result:** the stay ends today if today falls after its first day and before its planned end. Checked out on its first day, it ends the next day: one night. Checked out on or after its planned end, it keeps its planned end. One bill is posted at the room for those nights, at the stay's price, to the walk-in client under the guest's name. The bill stays in [Unpaid](paying.md) if you leave.
+**Result:** the stay is checked out only when the bill is issued (the founder, 2026-12-19), **paid by the method chosen**; a company with [Fiskalizimi](../currencies-and-payments/fiskalizimi.md) reports it with that payment type. Going back from Pay leaves the stay as it was. Then: the stay ends today if today falls after its first day and before its planned end. Checked out on its first day, it ends the next day: one night. Checked out on or after its planned end, it keeps its planned end. One bill is posted at the room for those nights, at the stay's price, to the walk-in client under the guest's name. The bill stays in [Unpaid](paying.md) if you leave.
 
 **Refused when**
 - "The stay has not started: cancel it instead.": today is before the stay's first day.
@@ -87,7 +87,7 @@ A grid of rooms by 14 days, from today. A free night is empty. A held night show
 - "the product fits none of the bill's lines."
 - "Open a shift first: this point of sale has none open."
 
-**API:** `POST /pos/stays/{id}/check-out`. Answers with the bill id.
+**API:** `GET /pos/stays/{id}/check-out` gives what it would bill (`nights`, `total` with VAT) and saves nothing; `POST /pos/stays/{id}/check-out?paymentMethodId=` checks out and answers with the bill id.
 
 ### Cancel a stay
 

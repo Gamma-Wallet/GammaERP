@@ -76,6 +76,18 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
             return await configuration.SaveAsync(model.Trim(), input, ct).ConfigureAwait(false);
         });
 
+    [McpServerTool(Name = "switch_off_configuration_row", Title = "Switch a configuration row off", ReadOnly = false, Destructive = true, Idempotent = true)]
+    [Description("Switches a configuration row off (nothing is deleted; it stays as history), e.g. a payment method no longer offered at a cost centre. Administrators only. Read the row with read_configuration first, show it to the user and get an explicit yes; then confirm=true.")]
+    public Task<object> SwitchOffConfigurationRowAsync([Description("True only after the user said yes to this row.")] bool confirm,
+        [Description("The model's key, as read_configuration lists it.")] string model, [Description("The row's id.")] Guid id, CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsYes(confirm, "the configuration row to switch off");
+            Erp.NeedsPlace(request);
+            return await configuration.DeleteAsync(model.Trim(), id, ct).ConfigureAwait(false)
+                ? new { switchedOff = id } : throw new McpException("The company has no such row in that model.");
+        });
+
     // ---------- Skins ----------
 
     [McpServerTool(Name = "list_skins", Title = "Skins", ReadOnly = true)]

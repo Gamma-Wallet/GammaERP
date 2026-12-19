@@ -29,7 +29,7 @@ public sealed record CloseShiftRequest(decimal CountedCash, string? Note);
 /// the opening cash plus what the cash desk took in cash, from the posted money documents of the shift, and is shown only after the count. Which methods are cash and whether a point of
 /// sale needs a shift are configuration. A closed shift is final and posts nothing.
 /// </summary>
-public sealed class PosShifts(ErpDbContext db, RequestContext request, Visibility visibility, TimeProvider clock)
+public sealed class PosShifts(ErpDbContext db, RequestContext request, Visibility visibility, TimeProvider clock, Fiscalisation.PostedDocuments? posted = null)
 {
     private sealed record Setting(Guid? Bill, Guid? MoneyIn, Guid? MoneyOut, Guid? CashDesk, bool RequiresShift, Guid? Order = null);
 
@@ -69,6 +69,8 @@ public sealed class PosShifts(ErpDbContext db, RequestContext request, Visibilit
         };
         db.Add(shift);
         await db.SaveChangesAsync(ct).ConfigureAwait(false);
+        // Fiskalizimi: the day's opening cash is reported for it once the request is done (whatever opened the shift).
+        posted?.AddShift(shift.Id);
         return (await ToDtosAsync([shift], language, ct).ConfigureAwait(false))[0];
     }
 

@@ -35,10 +35,11 @@ The screen lists shows from today on, soonest first, with the day, time, auditor
 1. Tap a show. The seat plan shows rows from the Screen / stage down.
 2. Tap free seats to choose them; tap again to unchoose.
 3. Optionally type the guest's name.
-4. Press Book and pay.
-5. Finish on the [pay screen](paying.md).
+4. Choose the payment method next to it (the point of sale's default is proposed).
+5. Press Book and pay.
+6. Finish on the [pay screen](paying.md). The method chosen at booking is fixed there.
 
-**Result:** all the seats or none: a reservation per seat and one posted bill with the seats as the quantity of the show's product, to the walk-in client. A typed guest name shows as the bill's client name and on the reservation. The bill is a normal bill: stock moves as the product's line type says, and it stays in [Unpaid](paying.md) if you leave.
+**Result:** all the seats or none: a reservation per seat and one posted bill with the seats as the quantity of the show's product, to the walk-in client, **paid by the method chosen**. The bill is issued at booking because it is what holds the seats (the founder, 2026-12-19); a company with [Fiskalizimi](../currencies-and-payments/fiskalizimi.md) reports it then, with that payment type. A typed guest name shows as the bill's client name and on the reservation. The bill is a normal bill: stock moves as the product's line type says, and it stays in [Unpaid](paying.md) if you leave.
 
 **Refused when**
 - "Choose a seat first."
@@ -49,7 +50,7 @@ The screen lists shows from today on, soonest first, with the day, time, auditor
 - "the product fits none of the bill's lines."
 - "Open a shift first: this point of sale has none open."
 
-**API:** `POST /pos/shows/book?pointOfSale=` with `showId`, `seatIds`, `guest`. Answers with the bill id.
+**API:** `POST /pos/shows/book?pointOfSale=` with `showId`, `seatIds`, `guest`, optional `paymentMethodId` (the default method when left out). Answers with the bill id.
 
 ### See who holds a seat
 

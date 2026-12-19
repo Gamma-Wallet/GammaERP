@@ -57,14 +57,19 @@ Not covered: serial numbers on a reversal (whole or by quantity only); on a shee
 | `pipeline` | The board: stages and cards | no |
 | `move_opportunity` | Moves an opportunity to a stage (by name or id); a lost stage needs the reason | yes |
 | `list_currencies`, `exchange_rates` | The company's currencies; a currency's rates in a period | no |
+| `exchange_rate_on` | The rate a document of a day takes (the latest on or before it) | no |
 | `set_exchange_rates` | Saves one or many rates (currency, day, rate: one unit in the company's own currency) in one transaction: all or none | yes |
 | `read_configuration` | The configuration models, or a model's rows with filters and its columns; needs that configuration screen | no |
-| `open_banking_status` | The company's open banking provider: provider, environment, application id, return address, days, whether a key is set (fingerprint) and readable. Never the key; Claude never sets it | no |
+| `open_banking_status` | The company's open banking provider: provider, environment, application id, return address, days, whether a key is set (fingerprint) and readable. Never the key (set it with `save_open_banking`, see Outside connections) | no |
 | `bank_accounts` | The company's bank accounts with IBAN, holder and connection; with a country, the banks the provider reaches there | no |
 | `set_bank_account_iban` | A bank account's IBAN, BIC and holder by hand | yes |
 | `connect_bank_account` | Starts connecting an account: returns the link the user opens to sign in at the bank (Claude never signs in) | yes |
 | `fetch_bank_statement` | A connected account's booked lines into a new statement, with the bank's and the ledger's balance | yes |
+| `pick_bank_account` | Which of the accounts a bank gave this connection reads | yes |
+| `disconnect_bank_account` | Ends the connection; fetched statements stay | yes |
+| `bank_ledger_balance` | The account's balance in the books up to a day | no |
 | `save_configuration_row` | Saves a configuration row, e.g. payment methods by cost centre, point-of-sale settings, closed periods; administrators | yes |
+| `switch_off_configuration_row` | Switches a configuration row off (kept as history); administrators | yes |
 | `list_skins`, `use_skin` | The company's skins; puts one in use; administrators | `use_skin` yes |
 
 ## Setting up a company (administrators)
@@ -101,6 +106,9 @@ The registers are `partners`, `products`, `accounts`, `units`, `cost-centres`, `
 | `produce` | A Production document by the recipe (or the ingredients given), or from what is left of a customer order; with `disassemble=true` a Disassembly. Posted at once: final, and not reversed. Needs **Production** | yes, final |
 | `convert_stock` | A Unit split: stock of a product from one unit into another, at the same value. Posted at once. Needs **Stock convert** | yes, final |
 | `pos_shift` | A point of sale's shift: `current`, `open` (cash in the drawer), `close` (cash counted; expected cash and difference shown then; final), `list` (needs **POS shifts**). Needs **POS** | open and close |
+| `pos_shift_detail` | One shift's summary by id. Needs **POS** | no |
+| `point_of_sale_of` | The point of sale a place works as (a till: its shop) | no |
+| `lots_held` | The lots a place holds of a product (or the products tracked by lots) | no |
 | `unpaid_pos_bills` | A point of sale's open bills and its settings (bill and payment types, cash desk, walk-in client, method, what is missing); needs **POS** | no |
 | `pay_pos_bills` | Pays named bills, a table's or all, one money document per client, posted at once; needs **POS** | yes, final |
 
@@ -180,6 +188,66 @@ Shows are configuration rows (`save_configuration_row`, model `pos-shows`). Each
 | `migration` | Steps, opening balance, a step's template or export (Excel, base64), import (checks only, or saves with `confirm`) | import with confirm |
 
 Not covered: Lookup properties of a type (the register's Set up screen); exports of reports to Excel or PDF other than a document's PDF and the migration's Excel (Claude reads the reports' data instead).
+
+## Fiskalizimi (Albania, administrators)
+
+The same services as [Fiskalizimi](../currencies-and-payments/fiskalizimi.md). Only a company of a country the configuration names (`EasyPos → AL`); administrators only.
+
+| Tool | Does | Changes |
+|---|---|---|
+| `fiskalizimi` | Whether the company may use it, the connection (never the token), the codes and every choice: VAT groups, payment methods, units, document types, cost centres, partner types and categories, with the easyPos code lists | no |
+| `save_fiskalizimi` | Sets the connection; what is left out is kept. The token is tested with easyPos before saving, sealed and never given back. `codes` is merged key by key; `fiscaliseTypeIds` is the full list | yes |
+| `switch_off_fiskalizimi` | Stops reporting; nothing is deleted | yes |
+| `fiskalizimi_operators` | The operators easyPos knows, for the operator code | no |
+| `fiskalizimi_taxpayers` | A business in the tax system by NIPT or name | no |
+| `fiscal_register` | Every operation sent to easyPos, by period, status and kind, 50 a page | no |
+| `fiscal_send_again` | Sends a receipt not confirmed again, with the same docId | yes |
+| `supplier_invoices` | `list` the invoices issued to the company, `open` one with its lines and pairings, `products` to pair a line | no |
+| `make_supplier_invoice_draft` | A supplier invoice as a **draft** purchase document (never posted); an unknown supplier is created; pairings are remembered | yes |
+
+The opening cash of the day is reported whichever way a shift is opened (`pos_shift` too).
+
+## Till payments: bank, card, Gamma, fiscal receipts
+
+The till's pay screen for methods other than cash. Needs the POS screen.
+
+| Tool | Does | Changes |
+|---|---|---|
+| `pos_payment_request` | For a QR or link method, makes the payment request for open bills of one client: the amount due, the bills' codes as the reference, the EPC QR text and, for a link, its payToken | yes (a link request goes out) |
+| `check_pos_payment` | One check: the card gateway, a bank payment link (a paid link is settled and pays the bills), the bank's money-in lines and its notices; with payToken the link's own state | yes (settles a paid link) |
+| `pay_pos_bills_by_bank` | Pays the bills by the line found (its externalId): the receipt is posted into the method's bank, the line kept matched on the statement, fiscal receipt and Gamma Wallet bill follow | yes (final) |
+| `refund_card_payment` | Gives all or part of a card link payment back through the card gateway | yes |
+| `pos_fiscal_receipts` | What the tax authority answered for bills | no |
+| `pos_fiscal_send_again` | Sends a receipt not confirmed again (easyPos with the same docId); a Gamma Wallet bill held for it then goes out | yes |
+| `gamma_wallet_bills` | `list` the payments' Gamma bills, `check-claim` one, `send-again` a held or failed one | `send-again` only |
+
+## E-invoicing (B2B network)
+
+The documents screen's e-invoice panel and the received invoices. Needs the documents screen.
+
+| Tool | Does | Changes |
+|---|---|---|
+| `einvoice_of_document` | Whether a posted sales document may go to the network, and what was sent and heard of it | no |
+| `send_einvoice` | Sends a posted sales invoice with its PDF (never twice) | yes |
+| `check_einvoice` | Asks the network; a paid invoice gets its payment booked against it in full | yes |
+| `received_einvoices` | The invoices suppliers sent | no |
+| `act_on_received_einvoice` | `approve`, `reject` (with the reason the supplier reads) or `enter` (a **draft** purchase invoice) | yes |
+| `einvoice_partner` | Whether the network knows a client or supplier by its tax numbers | no |
+
+## Outside connections (administrators)
+
+Open banking, the card gateway, Gamma Wallet, e-invoicing and the tax authority of other countries (Albania: Fiskalizimi above). What is left out keeps its saved value. Keys, passwords, secrets, tokens and certificates are taken only after an explicit yes, sealed by the server and never given back: answers say only whether one is set.
+
+| Tool | Does | Changes |
+|---|---|---|
+| `connections` | Every connection as set, and the kinds the ERP has adapters for | no |
+| `save_open_banking` | The open banking provider, its key and bank payment links | yes |
+| `save_card_payments` | The card gateway (JCC): API user, password, callback key, return page | yes |
+| `switch_off_connection` | Switches open banking or the card gateway off | yes |
+| `save_gamma_wallet_connection` | The Gamma Wallet integration token (checked with Gamma) | yes |
+| `save_einvoicing` | The e-invoicing network: address, client id and secret; `codes` merged key by key | yes |
+| `test_einvoicing` | Whether the network gives a token and knows the company | no |
+| `save_fiscal_connection` | The tax authority connection; `codes` merged key by key | yes |
 
 ## Related
 

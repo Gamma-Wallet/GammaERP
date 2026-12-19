@@ -207,6 +207,7 @@ public sealed partial class Fiskalizimi(ErpDbContext db, RequestContext request,
             throw ValidationException.For("term", "Type 3 letters of the NIPT or the name at least.");
         }
 
+        Administrator();
         var company = await CompanyAsync(ct).ConfigureAwait(false);
         var answer = await easyPos.TaxpayersAsync(await ConnectionAsync(company, ct).ConfigureAwait(false), term.Trim(), ct).ConfigureAwait(false);
         return answer.Answered ? answer.Json : throw ValidationException.For("term", answer.Error ?? "easyPos did not answer.");
@@ -216,6 +217,7 @@ public sealed partial class Fiskalizimi(ErpDbContext db, RequestContext request,
     public async Task<FiskalizimiRegisterPage> RegisterAsync(FiskalizimiRegisterQuery query, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(query);
+        Administrator();
         var company = await CompanyAsync(ct).ConfigureAwait(false);
         var rows = db.Set<FiscalReceipt>().AsNoTracking().Where(r => r.Active && r.OwnerId == company);
         if (query.From is { } from)
