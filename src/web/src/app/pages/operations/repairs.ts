@@ -32,6 +32,7 @@ interface Card {
   invoiceId: string | null;
   invoiceCode: string | null;
   invoiceCategoryId: string | null;
+  offerPosted: boolean;
 }
 
 interface Option {
@@ -90,6 +91,9 @@ interface Made {
               }
               @if (c.invoiceId) {
                 <button class="link" (click)="open(c.invoiceCategoryId, c.invoiceId)">{{ c.invoiceCode }}</button>
+              } @else if (c.decision === 'accepted' && !c.offerPosted) {
+                <!-- The bill is made only from a posted offer; posting an offer books nothing. -->
+                <button uiButton variant="primary" [disabled]="busy()" (click)="postOffer(c)">{{ 'Post the offer' | t }}</button>
               } @else if (c.decision === 'accepted') {
                 <button uiButton variant="primary" [disabled]="busy()" (click)="act(c, 'bill')">{{ 'Make the bill' | t }}</button>
               }
@@ -173,6 +177,14 @@ export class Repairs {
     return this.run(async () => {
       const made = await firstValueFrom(this.http.post<Made>(`${this.base}/${card.id}/${action}`, null));
       await this.open(made.categoryId, made.id);
+    });
+  }
+
+  /** Posts the accepted offer (it books nothing): the bill is made only from a posted offer. */
+  protected postOffer(card: Card): Promise<void> {
+    return this.run(async () => {
+      await firstValueFrom(this.http.post(`/api/v1/documents/${card.offerId}/post`, null));
+      await this.load();
     });
   }
 

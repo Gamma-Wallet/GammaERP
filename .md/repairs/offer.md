@@ -29,7 +29,7 @@ The pack's flow from intake to offer has `Once` off, so a second offer can be ma
 
 **Steps:** press Accepted on the card after the client agrees.
 
-**Result:** the offer records who accepted and when, and any refusal is cleared. The card shows *Accepted* and offers Make the bill.
+**Result:** the offer records who accepted and when, and any refusal is cleared. The card shows *Accepted*. While the offer is a draft it offers **Post the offer** (posting books nothing; the bill is made only from a posted offer), then Make the bill.
 
 **Refused when**
 - "This job has no offer yet."

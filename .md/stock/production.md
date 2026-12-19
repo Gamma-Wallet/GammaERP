@@ -11,7 +11,7 @@ The base pack gives the document type Production, with the line types Raw materi
 ### Work out the ingredients
 
 Steps:
-1. On the Produce tab, choose Product, Unit and Quantity.
+1. On the Produce tab, choose Product (its default unit is filled in: its first unit, else its type's first; change it if needed), Unit and Quantity.
 2. Choose Made at, the cost centre. Without it, Held here stays empty.
 3. Click "Work out ingredients".
 

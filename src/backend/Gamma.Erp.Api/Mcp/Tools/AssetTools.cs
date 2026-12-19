@@ -264,7 +264,7 @@ public sealed class AssetTools(ErpDbContext db, RequestContext request, Visibili
         });
 
     [McpServerTool(Name = "repair", Title = "Work on a repair", ReadOnly = false, Destructive = false)]
-    [Description("Works a repair as the board does: action new (an intake for a client, by partner or by name and phone, optionally with a technician), move (to a stage), technician (assign one, or none), offer (makes the offer for the client), bill (makes the bill), decide (the client accepted the offer or not). Needs the Repairs screen. Show the user the change and get an explicit yes; then confirm=true.")]
+    [Description("Works a repair as the board does: action new (an intake for a client, by partner or by name and phone, optionally with a technician), move (to a stage), technician (assign one, or none), offer (makes the offer for the client), bill (makes the bill from the accepted offer, which must be posted first with post_document: posting an offer books nothing), decide (the client accepted the offer or not). Needs the Repairs screen. Show the user the change and get an explicit yes; then confirm=true.")]
     public Task<object> RepairAsync(
         [Description("True only after the user said yes.")] bool confirm,
         [Description("new, move, technician, offer, bill or decide.")] string action,

@@ -15,7 +15,7 @@ public sealed record RepairStageDto(Guid Id, string? Name, bool IsFinal);
 
 /// <summary>A job on the board. Its item is the first text property of the intake and its date the first date property, so each company's intake decides what they are.</summary>
 public sealed record RepairCardDto(Guid Id, Guid IntakeId, string? IntakeCode, Guid? IntakeCategoryId, string? Client, string? Item, string? ComeBackOn, Guid? TechnicianId, string? Technician, Guid RepairStageId,
-    Guid? OfferId, string? OfferCode, Guid? OfferCategoryId, string Decision, Guid? InvoiceId, string? InvoiceCode, Guid? InvoiceCategoryId);
+    Guid? OfferId, string? OfferCode, Guid? OfferCategoryId, string Decision, Guid? InvoiceId, string? InvoiceCode, Guid? InvoiceCategoryId, bool OfferPosted = false);
 
 public sealed record RepairOptionDto(Guid Id, string? Name);
 
@@ -83,7 +83,7 @@ public sealed class RepairService(ErpDbContext db, RequestContext request, Visib
             var invoice = offer is null ? null : invoices.GetValueOrDefault(offer.Id);
             var decision = offer?.AcceptedOn is not null ? Accepted : offer?.RefusedOn is not null ? Refused : Undecided;
             return new RepairCardDto(j.Id, j.IntakeId, intake.Code, Category(intake), intake.ToName, First(j.IntakeId, PropertyKind.Text), First(j.IntakeId, PropertyKind.Date), j.TechnicianId,
-                j.TechnicianId is { } t ? named.GetValueOrDefault(t) : null, j.RepairStageId, offer?.Id, offer?.Code, Category(offer), decision, invoice?.Id, invoice?.Code, Category(invoice));
+                j.TechnicianId is { } t ? named.GetValueOrDefault(t) : null, j.RepairStageId, offer?.Id, offer?.Code, Category(offer), decision, invoice?.Id, invoice?.Code, Category(invoice), offer?.Posted ?? false);
         }).ToList();
         return new RepairBoardDto([.. stages.Select(s => new RepairStageDto(s.Id, s.Name.In(language), s.IsFinal))], cards, staff);
     }

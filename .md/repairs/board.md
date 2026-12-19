@@ -15,7 +15,7 @@ Columns come in stage order, each with its number of cards. A card shows:
 - The technician and the stage, each a list you can change.
 - The offer's code and *Accepted* or *Refused*, once there is an offer.
 - The invoice's code, once there is one.
-- The next action: Make the offer, Accepted, Refused or Make the bill.
+- The next action: Make the offer, Accepted, Refused, Post the offer (an accepted offer still a draft) or Make the bill.
 
 Open jobs always show. Jobs in a final stage show for 30 days from the job row's `CreatedOn`, then leave the board.
 

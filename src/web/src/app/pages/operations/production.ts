@@ -34,7 +34,7 @@ export function short(line: ProductionLine): boolean {
     @switch (tab()) {
       @case ('produce') {
         <section class="form">
-          <ui-field [label]="'Product' | t" [required]="true"><ui-select [options]="products()" [searchable]="true" [value]="product()" (valueChange)="product.set($event)" /></ui-field>
+          <ui-field [label]="'Product' | t" [required]="true"><ui-select [options]="products()" [searchable]="true" [value]="product()" (valueChange)="chooseProduct($event)" /></ui-field>
           <ui-field [label]="'Unit' | t" [required]="true"><ui-select [options]="units()" [searchable]="true" [value]="unit()" (valueChange)="unit.set($event)" /></ui-field>
           <ui-field [label]="'Quantity' | t" [required]="true"><input uiInput [numeric]="true" inputmode="decimal" [value]="quantity()" (input)="quantity.set($any($event.target).value)" /></ui-field>
           <ui-field [label]="'Made at' | t" [required]="true"><ui-select [options]="places()" [searchable]="true" [value]="place()" (valueChange)="place.set($event)" /></ui-field>
@@ -72,7 +72,7 @@ export function short(line: ProductionLine): boolean {
       }
       @case ('disassemble') {
         <section class="form">
-          <ui-field [label]="'Product' | t" [required]="true"><ui-select [options]="products()" [searchable]="true" [value]="product()" (valueChange)="product.set($event)" /></ui-field>
+          <ui-field [label]="'Product' | t" [required]="true"><ui-select [options]="products()" [searchable]="true" [value]="product()" (valueChange)="chooseProduct($event)" /></ui-field>
           <ui-field [label]="'Unit' | t" [required]="true"><ui-select [options]="units()" [searchable]="true" [value]="unit()" (valueChange)="unit.set($event)" /></ui-field>
           <ui-field [label]="'Quantity' | t" [required]="true"><input uiInput [numeric]="true" inputmode="decimal" [value]="quantity()" (input)="quantity.set($any($event.target).value)" /></ui-field>
           <ui-field [label]="'Taken apart at' | t" [required]="true"><ui-select [options]="places()" [searchable]="true" [value]="place()" (valueChange)="place.set($event)" /></ui-field>
@@ -183,6 +183,19 @@ export class Production {
     this.units.set(units);
     this.places.set(places);
     this.orderTypes.set(types.filter(t => t.id && orders.has(t.id)).map(t => ({ value: t.id!, label: `${t.code ?? ''} ${textIn(t.name)}`.trim() })));
+  }
+
+  /** A product chosen takes its default unit (its first, else its type's first), as a document line does; the unit can still be changed. */
+  protected async chooseProduct(id: string | null): Promise<void> {
+    this.product.set(id);
+    if (!id) {
+      return;
+    }
+    const units = await this.entities.productUnits(id).catch(() => null);
+    const first = units?.units[0] ?? units?.typeUnits[0];
+    if (first && this.product() === id) {
+      this.unit.set(first.unitId);
+    }
   }
 
   protected async calculate(): Promise<void> {

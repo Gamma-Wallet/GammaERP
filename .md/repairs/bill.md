@@ -9,12 +9,14 @@ When the client comes back, the accepted offer becomes a draft sales invoice. Pa
 ### Make the bill
 
 **Steps**
-1. Press Make the bill. It shows when the offer is accepted and no invoice exists yet.
-2. The draft opens in the document editor.
+1. If the card shows **Post the offer**, press it first: the offer is accepted but still a draft, and the bill is made only from a posted offer. Posting it books nothing (`POST /documents/{id}/post`).
+2. Press Make the bill. It shows when the offer is accepted and posted, and no invoice exists yet.
+3. The draft opens in the document editor.
 
 **Result:** a draft sales invoice (the pack's Sales invoice, services) copied from the offer, with the same lines, client and sides, dated today and linked to the offer. It is **unposted**: no stock and no balances move yet. The card shows the invoice's code, which opens it.
 
 **Refused when**
+- "post it first: an invoice is made only from a posted document.": the offer is still a draft (Claude's `repair` bill too).
 - "the client has not accepted it.": the flow sets `needs_acceptance` and the offer is not accepted. This is checked by every flow, so the document screen refuses too.
 - "this offer makes no invoice.": no active flow from the offer type sets `needs_acceptance`.
 - "This job has no offer yet."
