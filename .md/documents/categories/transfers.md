@@ -53,9 +53,11 @@ Steps:
 
 Result: the place gives up its oldest cost layers. The base pack posts their cost from the goods account to the waste account (the roles `goods_purchases` and `waste`), so the loss shows at what the goods cost.
 
+There is no opposite "stock found" document: goods come in only with a purchase bill or from another place of the company (the founder, 2026-12-19).
+
 Refused when:
 - `StockError`: not enough at the place: see [stock checks](../lines.md#stock-and-cost-checks).
-- `StockError`: {product} tracks lots and can't go through production or a stock conversion. A lot product can't be written off for now: see [Open points](#open-points).
+- `StockError`: {product} tracks lots: give its lot on the line. Then the lot leaves the place too; an expired lot may be written off.
 
 The write-off is configuration only: a document type with a from side that takes cost layers (`DocumentTypeConfFrom.CostLayers` 1), a line kind whose stock direction is 4 (out of the from side), and one posting scenario. Its reversal, **Reversal of stock write-off**, has the place on its to side (`DocumentTypeConfTo.CostLayers` 4), because a reversal swaps from and to: it puts the goods back with the cost they had.
 
@@ -63,7 +65,6 @@ Each transfer type has a reversal type in the base pack (Reversal of …, in the
 
 ## Open points
 
-- A product that tracks lots can't be written off: the lot check refuses lots on every line that only takes stock out, because it was written for production.
 - Several point-of-sale types here are named for the point of sale. Whether a person starts them here or they come from the point-of-sale screens depends on who is given them.
 
 ## Related

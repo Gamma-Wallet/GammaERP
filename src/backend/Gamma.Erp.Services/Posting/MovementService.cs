@@ -396,6 +396,10 @@ public sealed class MovementService(ErpDbContext db)
             var (fromTable, toTable) = (sides.Where(s => s.IsFrom).Select(s => s.Entity.Table).FirstOrDefault(), sides.Where(s => !s.IsFrom).Select(s => s.Entity.Table).FirstOrDefault());
             var partnerTable = db.Model.FindEntityType(typeof(Models.Partners.Partner))!.GetTableName();
             var converts = sides.Any(s => s.Layers is CostLayerBook.MakeFromUsed or CostLayerBook.ReceiveConverted or CostLayerBook.ShareTaken);
+            // Production uses stock nobody picks a lot for: a document that makes something, or takes some lines out and brings others in.
+            // A line that only takes stock out of a document that makes nothing (a write-off), or only brings it back (its reversal), keeps its lot.
+            var produces = converts || sides.Any(s => s.Layers == CostLayerBook.Make)
+                || (transactions.Any(t => Direction(t) is not (0 or ValueOnly) && OutOnly(t)) && transactions.Any(t => Direction(t) is not (0 or ValueOnly) && InOnly(t)));
             var day = document.PostingDate ?? document.DocumentDate;
             var used = new Dictionary<(Guid Lot, Guid Unit, Guid Holder), decimal>();
             foreach (var (t, i) in transactions.Select((t, i) => (t, i)))
@@ -415,7 +419,7 @@ public sealed class MovementService(ErpDbContext db)
                     continue;
                 }
 
-                if (converts || Direction(t) is 2 or 4)
+                if (produces && (converts || Direction(t) is 2 or 4))
                 {
                     errors[$"transactions[{i}].lot"] = $"{ErrorCodes.StockError}: {t.ElementName} tracks lots and can't go through production or a stock conversion.";
                     continue;
