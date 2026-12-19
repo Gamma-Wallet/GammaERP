@@ -48,6 +48,8 @@ export interface ReportDef {
   defaults?: Values;
   /** The report a row opens; without it, a row with a document opens the document. */
   open?: (row: Row, v: Values) => ReportLink;
+  /** What an empty table says; without it, "Nothing in this period." */
+  emptyText?: string;
 }
 
 const money = (n: unknown) => formatNumber(Number(n ?? 0));
@@ -267,6 +269,7 @@ export const REPORT_DEFS: Record<string, ReportDef> = {
     data: () => ({ path: 'posting/unbalanced-scenarios', params: {} }),
     columns: [text('documentType', 'Document type', '260px'), text('scenario', 'Scenario', '220px'), text('reason', 'Why it cannot balance')],
     view: data => ({ rows: ids(data as Record<string, unknown>[]) }),
+    emptyText: 'Every scenario balances.',
   },
   stock: {
     key: 'stock', filters: ['holder', 'costCenter', 'productCategory'], required: [], defaults: { holder: 'place' },

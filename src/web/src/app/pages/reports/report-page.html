@@ -41,7 +41,7 @@
     }
     @if (v.chart; as c) { <ui-chart [title]="c.title" [spec]="c.spec" [height]="240" /> }
     <ui-table class="table" [columns]="d.columns" [rows]="v.rows" [pageSize]="100" [footer]="v.footer ?? null" [ariaLabel]="title()"
-      [emptyText]="'Nothing in this period.' | t" (rowClick)="openRow($event)" />
+      [emptyText]="(d.emptyText ?? 'Nothing in this period.') | t" (rowClick)="openRow($event)" />
     @if (report() === 'partner-statistics' && !partner()) { <p class="muted">{{ 'Choose a partner to see their months and products.' | t }}</p> }
   } @else if (!loading()) {
     <p class="muted">{{ canRun() ? ('Choose the filters and press Show.' | t) : ('Fill in the required filters, then press Show.' | t) }}</p>
