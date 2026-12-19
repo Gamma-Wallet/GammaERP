@@ -28,18 +28,24 @@ public sealed class LookupTools(ErpDbContext db, RequestContext request, Visibil
         });
 
     [McpServerTool(Name = "lots_held", Title = "Lots a place holds of a product", ReadOnly = true)]
-    [Description("The lots a place holds of a product (with quantity and expiry), to choose lots on a document line; left out the product, the ids of the products tracked by lots.")]
-    public Task<object> LotsHeldAsync([Description("Optional: the product's id.")] Guid? product = null, [Description("With product: the place's (holder's) id.")] Guid? holder = null,
-        [Description("Optional: the unit's id.")] Guid? unit = null, CancellationToken ct = default) =>
+    [Description("The lots a place holds of a product (with quantity, expiry, and expired: true when it expired and its type refuses expired lots, so a bill to a client is refused), to choose lots on a document line; left out the product, the ids of the products tracked by lots.")]
+    public Task<object> LotsHeldAsync([Description("Optional: the product (id, code or name).")] string? product = null, [Description("With product: the place, the holder (id, code or name).")] string? holder = null,
+        [Description("Optional: the unit (id, code or name).")] string? unit = null, CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            if (product is not { } p)
+            if (string.IsNullOrWhiteSpace(product))
             {
                 return new { trackedProducts = await lots.TrackedAsync(ct).ConfigureAwait(false) };
             }
 
-            return await lots.HeldAsync(p, holder ?? throw new McpException("Give the holder (the place)."), unit, ct).ConfigureAwait(false);
+            var p = await Registers.ElementAsync(s => Registers.Products(db, request, visibility).LookupAsync(null, null, s, Registers.English, 1, Registers.MaxPage, ct), product, "product")
+                .ConfigureAwait(false);
+            var h = await Registers.ElementAsync(s => Registers.CostCenters(db, request, visibility).LookupAsync(null, null, s, Registers.English, 1, Registers.MaxPage, ct),
+                holder ?? throw new McpException("Give the holder (the place)."), "cost centre").ConfigureAwait(false);
+            Guid? u = string.IsNullOrWhiteSpace(unit) ? null
+                : await Registers.ElementAsync(s => Registers.Units(db, request, visibility).LookupAsync(null, null, s, Registers.English, 1, Registers.MaxPage, ct), unit, "unit").ConfigureAwait(false);
+            return await lots.HeldAsync(p, h, u, ct).ConfigureAwait(false);
         });
 
     [McpServerTool(Name = "pos_shift_detail", Title = "One shift's summary", ReadOnly = true)]

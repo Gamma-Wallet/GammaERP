@@ -1,6 +1,6 @@
 # Payment methods
 
-The ways a document can be paid. The starter pack has Cash, Unpaid, Credit card and Bank transfer (QR). Bank transfer (QR) is linked to the point of sale's receipt of money and to the bank receipt.
+The ways a document can be paid. The starter pack has Cash, Unpaid, Credit card and Bank transfer (QR). Bank transfer (QR) and Credit card are linked to the point of sale's receipt of money and to the receipt, so a till offers Cash, Bank transfer (QR) and Credit card.
 
 **Where:** Currencies and payments › Payment methods (`/config/payment-methods`, table `tbl_payment_method`). **Who:** an administrator changes; see [configuration-lists.md](../accounting/configuration-lists.md).
 

@@ -373,7 +373,10 @@ public sealed class PostingService(ErpDbContext db)
         foreach (var scenario in depreciation)
         {
             var conf = confs[scenario.Id].ToList();
-            var reason = conf.Count == 0 ? (scenario.DepreciationBookId is { } kept && keepsOnly.Contains(kept) ? null : $"{ErrorCodes.NotConfiguredError}: the depreciation scenario has no lines.")
+            // A scenario that proposes no depreciation (land: no months, 0 %) posts nothing, so it needs no lines either.
+            var depreciatesNothing = (scenario.Months ?? 0) == 0 && (scenario.LinearPercentage ?? 0) == 0 && (scenario.DecliningPercentage ?? 0) == 0;
+            var reason = conf.Count == 0 ? (scenario.DepreciationBookId is { } kept && keepsOnly.Contains(kept) || depreciatesNothing ? null
+                    : $"{ErrorCodes.NotConfiguredError}: the depreciation scenario has no lines.")
                 : conf.Any(l => l.ChartId is null) ? $"{ErrorCodes.NotConfiguredError}: a line of the depreciation scenario names no account."
                 : conf.Count(l => !l.Side) != conf.Count(l => l.Side) ? $"{ErrorCodes.UnbalancedError}: each line posts the run's amount, so it needs as many debit lines as credit lines."
                 : null;

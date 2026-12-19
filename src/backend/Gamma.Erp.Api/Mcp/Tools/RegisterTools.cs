@@ -74,7 +74,7 @@ public sealed class RegisterTools(ErpDbContext db, RequestContext request, Visib
                     t.Id, t.Code, name = Registers.Name(t.Name), parentId = t.IdSup, isFolder = !t.IsElement,
                     categories = t.CategoryIds.Select(id => categoryNames.GetValueOrDefault(id)).Where(n => n is not null),
                     vatGroup = products && t.VatGroupId is { } v ? vatNames.GetValueOrDefault(v) : null,
-                    tracksLot = products ? t.TracksLot : (bool?)null, tracksSerial = products ? t.TracksSerial : (bool?)null, fixedAsset = products ? t.FixedAsset : (bool?)null,
+                    tracksLot = products ? t.TracksLot : (bool?)null, refusesExpired = products && t.TracksLot ? t.RefusesExpired : (bool?)null, tracksSerial = products ? t.TracksSerial : (bool?)null, fixedAsset = products ? t.FixedAsset : (bool?)null,
                     takesBankStatements = r.Key == "cost-centres" ? t.TakesBankStatements : (bool?)null, isProductionPoint = r.Key == "cost-centres" ? t.IsProductionPoint : (bool?)null,
                     properties = Registers.Properties(t),
                 }),
@@ -256,6 +256,7 @@ public sealed class RegisterTools(ErpDbContext db, RequestContext request, Visib
         [Description("Optional: the last code its rows are numbered with.")] int? codeEnd = null,
         [Description("Product types: the VAT group its products start with (id, code or name); \"none\" for none.")] string? vatGroup = null,
         [Description("Product types: its products move lot by lot.")] bool? tracksLot = null,
+        [Description("Product types that track lots: true (a new one's default) refuses a lot that expired on a document to a client; false lets it go.")] bool? refusesExpired = null,
         [Description("Product types: each unit has a serial number.")] bool? tracksSerial = null,
         [Description("Product types: its products are fixed assets.")] bool? fixedAsset = null,
         [Description("Product types: its units (ids, codes or names) in order, the first the default; the whole list.")] IReadOnlyList<string>? units = null,
@@ -268,7 +269,7 @@ public sealed class RegisterTools(ErpDbContext db, RequestContext request, Visib
             Erp.NeedsYes(confirm, "the type to save, with its properties");
             Erp.NeedsPlace(request);
             var r = Registers.Of(register, db, request, visibility, documents);
-            foreach (var (field, given) in new[] { ("vatGroup", vatGroup is not null), ("tracksLot", tracksLot is not null), ("tracksSerial", tracksSerial is not null),
+            foreach (var (field, given) in new[] { ("vatGroup", vatGroup is not null), ("tracksLot", tracksLot is not null), ("refusesExpired", refusesExpired is not null), ("tracksSerial", tracksSerial is not null),
                 ("fixedAsset", fixedAsset is not null), ("units", units is not null) })
             {
                 Only(r, "products", field, given);
@@ -299,6 +300,7 @@ public sealed class RegisterTools(ErpDbContext db, RequestContext request, Visib
                 CodeCurrent = codeStart is not null && existing?.CodeCurrent is null ? codeStart : existing?.CodeCurrent,
                 VatGroupId = vatGroup is null ? existing?.VatGroupId : IsNone(vatGroup) ? null : await VatGroupAsync(vatGroup, ct).ConfigureAwait(false),
                 TracksLot = tracksLot ?? existing?.TracksLot ?? false,
+                RefusesExpired = refusesExpired ?? existing?.RefusesExpired ?? true,
                 TracksSerial = tracksSerial ?? existing?.TracksSerial ?? false,
                 FixedAsset = fixedAsset ?? existing?.FixedAsset ?? false,
                 TakesBankStatements = takesBankStatements ?? existing?.TakesBankStatements ?? false,

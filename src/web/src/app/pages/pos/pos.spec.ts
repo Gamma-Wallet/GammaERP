@@ -10,10 +10,12 @@ const place = (id: string, change: Partial<PosPlace> = {}): PosPlace => ({
 const settings: PosSettings = {
   pointOfSaleId: 'bar', billTypeId: 'psh', billType: 'Point-of-sale receipt', moneyInTypeId: 'map', moneyInType: null, moneyOutTypeId: 'mpp', moneyOutType: null,
   cashDeskId: 'cash', cashDesk: 'Arka', walkInClientId: 'walk-in', walkInClient: 'Klient', paymentMethodId: 'cash-method', paymentMethod: 'Cash', missing: [],
+  orderTypeId: null, requiresShift: false,
 };
 
 const form = (change: Partial<DocumentForm>): DocumentForm => ({
-  typeId: 't', code: null, name: 'Point-of-sale payment', neverPosted: false, allowsPartialReversal: false, isReversal: false, from: null, to: null,
+  typeId: 't', code: null, name: 'Point-of-sale payment', neverPosted: false, allowsPartialReversal: false, isReversal: false, holdsOpenItem: false, paysOpenItems: false,
+  billsByPlan: false, from: null, to: null,
   paymentMethods: [], vatGroups: [{ id: 'vat0', code: null, name: '0%', rate: 0 }, { id: 'vat20', code: null, name: '20%', rate: 20 }], currencies: [],
   lineKinds: [{ transactionTypeId: 'desk-line', code: null, name: 'Cash desk', scopes: [{ confId: 'c', scopeId: 's', table: 'tbl_cost_center', name: 'Cash desks', stockDirection: 0 }],
     fill: null, from: null, to: null }], ...change,

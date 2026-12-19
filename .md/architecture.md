@@ -34,7 +34,7 @@ How Gamma ERP is built: its projects, its data pattern, and how a request and a 
 | `src/backend/Gamma.Erp.Persistence` | `ErpDbContext`, `ModelMapping` (maps every model the same way), `HistoryInterceptor`, tenancy. | Models |
 | `src/backend/Gamma.Erp.Migrations` | The EF migration `Initial` and the design-time factory. | Persistence |
 | `src/backend/Gamma.Erp.Seed` | Starter packs (`Packs/<country>/`, embedded), `Organisation`, `CompanyCopy`, `ActivityCatalogue`. | Persistence |
-| `src/backend/Gamma.Erp.Services` | All business rules. Refusals are `ValidationException` with a code from `ErrorCodes`. | Persistence |
+| `src/backend/Gamma.Erp.Services` | All business rules. Refusals are `ValidationException` with a code from `ErrorCodes`. The message starts with the code (`StockError: …`) for programs and Claude; the web shows only the sentence after it (`withoutCode` in `core/entities.ts`). | Persistence |
 | `src/backend/Gamma.Erp.Api` | REST under `/api/v1`, sign-in, set-up, the `create-company` command, translated messages. | Services, Seed, Migrations |
 | `src/web` | The screens (Angular 21 with its own kit in `src/app/ui`). | the API |
 | `tools/starter-packs` | Pack sources (`base/*.json`) and Python scripts. | |

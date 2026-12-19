@@ -21,7 +21,8 @@ public sealed record RepairOptionDto(Guid Id, string? Name);
 
 public sealed record RepairBoardDto(IReadOnlyList<RepairStageDto> Stages, IReadOnlyList<RepairCardDto> Cards, IReadOnlyList<RepairOptionDto> Technicians);
 
-public sealed record RepairDocumentDto(Guid Id, Guid? CategoryId);
+/// <summary>A document a repair made; CardId is the job's card on the board, given for a new job (the other actions take it).</summary>
+public sealed record RepairDocumentDto(Guid Id, Guid? CategoryId, Guid? CardId = null);
 
 /// <summary>A new job: a client found, or a name or a phone to make one from.</summary>
 public sealed record NewRepairRequest(Guid? PartnerId, string? Name, string? Phone, Guid? TechnicianId);
@@ -125,9 +126,10 @@ public sealed class RepairService(ErpDbContext db, RequestContext request, Visib
         {
             TypeId = type.Id, CategoryIds = categories, DocumentDate = day, PostingDate = day, ToId = client.Id, ToName = client.Name.In(TranslatedText.DefaultLanguage),
         }, ct).ConfigureAwait(false);
-        db.Add(new RepairJob { CompanyId = company, IntakeId = intake.Id!.Value, RepairStageId = stage.Id, TechnicianId = job.TechnicianId, TenantId = request.TenantId, OwnerId = company });
+        var card = new RepairJob { CompanyId = company, IntakeId = intake.Id!.Value, RepairStageId = stage.Id, TechnicianId = job.TechnicianId, TenantId = request.TenantId, OwnerId = company };
+        db.Add(card);
         await db.SaveChangesAsync(ct).ConfigureAwait(false);
-        return new RepairDocumentDto(intake.Id!.Value, categories.FirstOrDefault());
+        return new RepairDocumentDto(intake.Id!.Value, categories.FirstOrDefault(), card.Id);
     }
 
     /// <summary>Moves a job on the board, by hand.</summary>

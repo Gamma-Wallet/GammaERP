@@ -152,7 +152,7 @@ public sealed class BankStatements(ErpDbContext db, RequestContext request, Visi
         var amount = Math.Abs(line.Amount);
         var matches = candidates.Where(c => Covers(c.Totals, amount)).OrderBy(c => Math.Abs((c.Document.DocumentDate ?? c.Document.PostingDate ?? line.LineDate).DayNumber - line.LineDate.DayNumber)).Take(MaxMatches)
             .Select(c => new BankMatchDto(c.Document.Id, c.Document.Code, line.Amount > 0 ? c.Document.FromName : c.Document.ToName, c.Document.DocumentDate ?? c.Document.PostingDate, amount)).ToList();
-        return new BankLineChoicesDto(statement.BankId, bank.Name.In(language) ?? bank.Code, matches, await TypesAsync(statement.OwnerId, line.Amount < 0, language, ct).ConfigureAwait(false));
+        return new BankLineChoicesDto(statement.BankId, bank.Name.In(language) ?? bank.Code, matches, await TypesAsync(statement.OwnerId, statement.BankId, line.Amount < 0, language, ct).ConfigureAwait(false));
     }
 
     /// <summary>Matches a line to a posted document of its bank; the amounts must be the same.</summary>
@@ -238,7 +238,7 @@ public sealed class BankStatements(ErpDbContext db, RequestContext request, Visi
     }
 
     /// <summary>The types that pay open items with a cost centre on the bank's side.</summary>
-    private async Task<IReadOnlyList<BankNewDocumentDto>> TypesAsync(Guid? company, bool bankIsFrom, string language, CancellationToken ct)
+    private async Task<IReadOnlyList<BankNewDocumentDto>> TypesAsync(Guid? company, Guid? bankId, bool bankIsFrom, string language, CancellationToken ct)
     {
         var types = await db.Set<DocumentType>().AsNoTracking().Where(t => t.Active && t.PaysOpenItems && t.OwnerId == company).ToListAsync(ct).ConfigureAwait(false);
         var ids = types.Select(t => (Guid?)t.Id).ToList();
@@ -247,10 +247,17 @@ public sealed class BankStatements(ErpDbContext db, RequestContext request, Visi
             ? await db.Set<DocumentTypeConfFrom>().AsNoTracking().Where(c => c.Active && ids.Contains(c.DocumentTypeId) && costCenters.Contains(c.ElementsId)).Select(c => c.DocumentTypeId).ToListAsync(ct).ConfigureAwait(false)
             : await db.Set<DocumentTypeConfTo>().AsNoTracking().Where(c => c.Active && ids.Contains(c.DocumentTypeId) && costCenters.Contains(c.ElementsId)).Select(c => c.DocumentTypeId).ToListAsync(ct).ConfigureAwait(false);
         var typeIds = types.Select(t => t.Id).ToList();
-        // A type in several categories (Cash desk and Bank) opens in the first by the categories' order.
+        // A type in several categories (Cash desk and Bank) opens in the category its documents of this bank were written in, the most used first;
+        // with none yet, in the first by the categories' order.
+        var used = bankId is not { } bank ? [] : await (from d in db.Set<Document>().AsNoTracking()
+                                                        join dc in db.Set<InterDocumentCategory>().AsNoTracking() on d.Id equals dc.ElementId
+                                                        where d.Active && dc.Active && typeIds.Contains(d.TypeId) && (bankIsFrom ? d.FromId == bank : d.ToId == bank)
+                                                        group d by new { d.TypeId, dc.CategoryId } into g
+                                                        select new { g.Key.TypeId, g.Key.CategoryId, Count = g.Count() }).ToListAsync(ct).ConfigureAwait(false);
+        var uses = used.ToDictionary(u => (u.TypeId, u.CategoryId), u => u.Count);
         var categories = (await (from l in db.Set<InterDocumentTypeCategory>().AsNoTracking() join c in db.Set<DocumentCategory>().AsNoTracking() on l.CategoryId equals c.Id
                                  where l.Active && typeIds.Contains(l.TypeId) select new { l.TypeId, l.CategoryId, c.SortOrder, c.Code, c.Name }).ToListAsync(ct).ConfigureAwait(false))
-            .GroupBy(l => l.TypeId).ToDictionary(g => g.Key, g => g.OrderBy(x => x.SortOrder).ThenBy(x => x.Code).First());
+            .GroupBy(l => l.TypeId).ToDictionary(g => g.Key, g => g.OrderByDescending(x => uses.GetValueOrDefault((x.TypeId, x.CategoryId))).ThenBy(x => x.SortOrder).ThenBy(x => x.Code).First());
         // The category it opens in names it too, so types of one name in several categories (a receipt of the bank, of the journal) tell apart.
         return [.. types.Where(t => bankSide.Contains(t.Id) && categories.ContainsKey(t.Id))
             .Select(t => new BankNewDocumentDto(t.Id, categories[t.Id].CategoryId, t.Name.In(language), bankIsFrom, categories[t.Id].Name.In(language) ?? categories[t.Id].Code))];

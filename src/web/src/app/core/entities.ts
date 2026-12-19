@@ -313,11 +313,16 @@ export class RightsService {
 }
 
 /** The API's refusal as field → message (a 422 / 403 ValidationProblem), or one general message. */
+/** The API's messages start with a code for programs ("StockError: …"); people read only the sentence. */
+export function withoutCode(message: string): string {
+  return message.replace(/\b[A-Z][A-Za-z]*Error: /g, '');
+}
+
 export function errorsOf(error: unknown): { fields: Record<string, string>; message: string } {
   if (error instanceof HttpErrorResponse) {
     const problem = error.error as { title?: string; errors?: Record<string, string[]> } | null;
     if (problem?.errors) {
-      const fields = Object.fromEntries(Object.entries(problem.errors).map(([k, v]) => [k.charAt(0).toLowerCase() + k.slice(1), v.join(' ')]));
+      const fields = Object.fromEntries(Object.entries(problem.errors).map(([k, v]) => [k.charAt(0).toLowerCase() + k.slice(1), withoutCode(v.join(' '))]));
       return { fields, message: Object.values(fields).join(' ') };
     }
     if (error.status === 0) {
@@ -326,7 +331,7 @@ export function errorsOf(error: unknown): { fields: Record<string, string>; mess
     if (error.status === 404) {
       return { fields: {}, message: t('This does not exist, or it is not open to you.') };
     }
-    return { fields: {}, message: problem?.title ?? `The API refused (${error.status}).` };
+    return { fields: {}, message: problem?.title ? withoutCode(problem.title) : `The API refused (${error.status}).` };
   }
   return { fields: {}, message: error instanceof Error ? error.message : String(error) };
 }

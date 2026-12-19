@@ -17,7 +17,8 @@ const kind = (id: string, f: LineFill | null): LineKind => ({
 });
 
 const form: DocumentForm = {
-  typeId: 't', code: 'FSHM', name: 'Sales invoice', neverPosted: false, allowsPartialReversal: true, isReversal: false, from: null, to: null,
+  typeId: 't', code: 'FSHM', name: 'Sales invoice', neverPosted: false, allowsPartialReversal: true, isReversal: false, holdsOpenItem: true, paysOpenItems: false, billsByPlan: false,
+  from: null, to: null,
   paymentMethods: [], vatGroups: [{ id: 'v20', code: 'A', name: '20 %', rate: 20 }, { id: 'v0', code: 'E', name: 'Exempt', rate: 0 }],
   currencies: [{ id: 'all', code: 'ALL', name: 'Lek', isBase: true }], lineKinds: [kind('ITEM', fill({ defaultQuantity: 2 })), kind('ACCOUNT', fill({ unit: 2, discount: 2 }))],
 };

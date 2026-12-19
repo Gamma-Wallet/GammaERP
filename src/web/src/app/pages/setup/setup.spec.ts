@@ -1,3 +1,4 @@
+import { emptyBankProvider } from '../../core/banking';
 import { describe, expect, it } from 'vitest';
 import { companyProblem, companyRequestOf } from './new-company';
 import { childrenOf, pathOf, toggleGroup } from './setup-parts';
@@ -23,7 +24,8 @@ describe('setup rules', () => {
 
   it('sends the new company as the API takes it', () => {
     // No cash desks or banks: they are cost centres, added in the cost-centre register afterwards.
-    const company = { country: 'IT', name: ' Bar Roma ', code: '', activity: 'BAR', fromCatalogue: false, copyFrom: 'c1', groups: ['chart'] };
+    const company = { country: 'IT', name: ' Bar Roma ', code: '', activity: 'BAR', fromCatalogue: false, copyFrom: 'c1', groups: ['chart'],
+      bankLater: true, bank: emptyBankProvider('https://erp.example') };
     expect(companyRequestOf(company)).toMatchObject({ name: 'Bar Roma', code: null, copyFrom: 'c1' });
     expect(companyRequestOf(company)).not.toHaveProperty('banks');
     expect(companyProblem(1, { ...company, name: ' ' })).toContain('Name');
