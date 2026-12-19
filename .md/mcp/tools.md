@@ -35,7 +35,7 @@ Lists come in pages of 25 by default, 100 at most.
 | `list_documents` | One category's documents, newest first: type, posting period, posted or draft, search; totals in LCU | no |
 | `get_document` | Header, lines, totals, the documents it came from and those made from it; on a posted one, what is left to reverse per line; on a sheet, its rows (account, place, debit, credit, description) with the sheet's debit and credit totals | no |
 | `next_documents` | What the document can make (its flows), with the refusal reasons, and what was already made | no |
-| `save_draft_document` | Makes a draft or changes one: type, dates, sides, lines. A line's unit, price, VAT group and kind are proposed as in the editor when left out | yes |
+| `save_draft_document` | Makes a draft or changes one: type, dates, sides, lines. A line's unit, price, VAT group and kind are proposed as in the editor when left out. On a payment or receipt, `invoiceNumber` names the invoice a line pays (the Invoice number column) | yes |
 | `make_next_document` | Makes the next document from a flow, as **Generate** | yes |
 | `post_document` | Posts a draft: final; books what its type books | yes, final |
 | `reverse_document` | Reverses a posted document, whole or by line quantities, on a date | yes, final |
