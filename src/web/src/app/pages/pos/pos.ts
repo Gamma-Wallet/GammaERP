@@ -118,9 +118,13 @@ export class Pos {
   protected readonly vatRate = computed(() => this.writes().bill?.form.vatGroups.at(0)?.rate ?? 0);
   /** Each product's own VAT rate, from its line proposal, learned when it is first added; the bill type's first rate until then. */
   private readonly rates = signal<ReadonlyMap<string, number>>(new Map());
-  /** The tiles on screen learn their products' own VAT rates at once, so a tile's price is right before it is first added. */
+  /** The tiles on screen learn their products' own VAT rates at once, so a tile's price is right before it is first added; again once the
+   * till's settings and bill type have loaded, as the menu may come first. */
   private readonly tileRates = effect(() => {
     const products = this.category()?.products ?? [];
+    if (!this.settings() || !this.writes().bill) {
+      return;
+    }
     untracked(() => products.forEach(p => void this.learnRate(p.productId)));
   });
   protected readonly orderTotal = computed(() => orderTotal(this.order(), l => this.rateOf(l.productId)));

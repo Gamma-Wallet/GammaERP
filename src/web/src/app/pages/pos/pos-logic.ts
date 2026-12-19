@@ -38,10 +38,11 @@ export function withVat(amount: number, rate: number): number {
   return Math.round(amount * (100 + rate)) / 100;
 }
 
-/** The order's total with VAT, line by line to the cent as the bill adds it up. */
+/** The order's total with VAT as the bill books it: each line's value and VAT unrounded, the total rounded to the cent once
+ * (lines of 2.3247 and 1.4637 make 3.79, not 2.32 + 1.46). */
 export function orderTotal(lines: readonly OrderLine[], rate: number | ((line: OrderLine) => number) = 0): number {
   const of = typeof rate === 'number' ? () => rate : rate;
-  return lines.reduce((sum, l) => sum + Math.round(withVat(l.price * l.quantity, of(l)) * 100), 0) / 100;
+  return Math.round(lines.reduce((sum, l) => sum + l.price * l.quantity * (100 + of(l)), 0)) / 100;
 }
 
 /** What the guest gets back: received less due, never below zero; null while less than due is received. */

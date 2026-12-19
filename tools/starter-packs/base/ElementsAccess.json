@@ -128,5 +128,31 @@
   "Forward": false,
   "ReadAll": true,
   "ReadOwn": true
+ },
+ {
+  "Key": "elements_access:CASHIER:EMPLOYEE:STAFF",
+  "IdSup": null,
+  "Active": true,
+  "UserId": null,
+  "RoleId": "user_category:CASHIER",
+  "ElementsId": "elements:7",
+  "CategoryId": "employee_category:STAFF",
+  "Write": false,
+  "Forward": false,
+  "ReadAll": true,
+  "ReadOwn": true
+ },
+ {
+  "Key": "elements_access:WAITER:EMPLOYEE:STAFF",
+  "IdSup": null,
+  "Active": true,
+  "UserId": null,
+  "RoleId": "user_category:WAITER",
+  "ElementsId": "elements:7",
+  "CategoryId": "employee_category:STAFF",
+  "Write": false,
+  "Forward": false,
+  "ReadAll": true,
+  "ReadOwn": true
  }
 ]

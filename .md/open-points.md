@@ -50,3 +50,7 @@ Everything the documentation writers could not confirm or found incomplete, coll
 - Open banking: Pay by bank keeps the bank line as the till sent it after Check bank; the server does not read the bank again to confirm it.
 - Found 2026-11-14 (Pizzeria test, not changed): a sale price is kept without VAT and a bill's total is not rounded to cents. €7.00 with 10 % VAT is saved as 6.36 and bills as 6.996 (6.37 bills as 7.007): no price in cents gives a round 7.00. To decide: round document totals to cents, or allow prices that include VAT. Pay by bank compares the bank's amount with the amount due rounded to cents, as the QR code shows it.
 - Found 2026-11-14 (Pizzeria test, not changed): a bill made with the MCP tool save_draft_document from a point of sale has no "from" on its lines (the document's from side is not carried to the line), so the till's Unpaid list does not show it. Bills made at the till carry it.
+
+## [point-of-sale/money-in-out.md](point-of-sale/money-in-out.md)
+
+- Staff made at the company are not listed to a cashier at a till, because of the node rule. Whether the money-out list should look above the till is open.

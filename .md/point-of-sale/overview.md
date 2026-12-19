@@ -35,7 +35,7 @@ All of this is the document types in the point of sale's [settings](settings.md)
 | Payment | Money-in type (pack: Point-of-sale receipt of money). Posted | One document per client into the cash desk, linked to the bills it pays |
 | Money outside a bill | Money-in or money-out type. Posted | Cash desk moves, see [money-in-out.md](money-in-out.md) |
 
-Prices shown are the product's latest sale price for everyone (`tbl_product_sale_price` with no client category or type), plus VAT. At a table the VAT is the product's own rate, from its line proposal, once the product has been added to an order; until then its tile uses the bill type's first VAT rate. See [tables.md](tables.md).
+Prices shown are the product's latest sale price for everyone (`tbl_product_sale_price` with no client category or type), plus VAT. The VAT is the product's own rate, from its line proposal: the tiles on screen look it up as soon as the till's settings and bill type have loaded, so a zero-rated product's tile shows its price without VAT added. The basket's total adds each line's value and VAT unrounded and rounds the total to the cent once, as the bill books it (lines of 2.3247 and 1.4637 make 3.79). See [tables.md](tables.md).
 
 ## Actions
 
