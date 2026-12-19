@@ -37,7 +37,7 @@ public static class CreateCompanyCommand
         password = generated ? FirstPassword() : password;
         if (username is null || country is null || company is null)
         {
-            await output.WriteLineAsync($"Usage: {Name} --username <name> --country <code> --company <name> [--code <code>] [--corporate <group name>] [--activity <code>] {BankUsage}, with the password in {PasswordSetting}.").ConfigureAwait(false);
+            await output.WriteLineAsync($"Usage: {Name} --username <name> --country <code> --company <name> [--code <code>] [--corporate <group name>] [--activity <code>] {BankUsage}, with the password in {PasswordSetting}.", ct).ConfigureAwait(false);
             return 2;
         }
 
@@ -47,7 +47,7 @@ public static class CreateCompanyCommand
             var keyFile = Option("bank-key-file");
             if (keyFile is null || !File.Exists(keyFile))
             {
-                await output.WriteLineAsync($"Refused: --bank-key-file must name the application's .pem file ({BankUsage}).").ConfigureAwait(false);
+                await output.WriteLineAsync($"Refused: --bank-key-file must name the application's .pem file ({BankUsage}).", ct).ConfigureAwait(false);
                 return 2;
             }
 
@@ -61,8 +61,8 @@ public static class CreateCompanyCommand
             var request = new SignUpRequest(username, password!, country.ToUpperInvariant(), company, Option("code"), Option("corporate"), Option("activity") ?? Seed.ActivityCatalogue.General,
                 BankProvider: bank);
             var made = await setup.SignUpAsync(request, ct).ConfigureAwait(false);
-            await output.WriteLineAsync($"Company {company} made, {made.Rows} configuration rows loaded. {username} is its administrator.").ConfigureAwait(false);
-            await output.WriteLineAsync(bank is null ? "Open banking: not set (Configuration › Open banking, later)." : $"Open banking: {bank.Kind}, application {bank.ApplicationId}, key sealed.").ConfigureAwait(false);
+            await output.WriteLineAsync($"Company {company} made, {made.Rows} configuration rows loaded. {username} is its administrator.", ct).ConfigureAwait(false);
+            await output.WriteLineAsync(bank is null ? "Open banking: not set (Configuration › Open banking, later)." : $"Open banking: {bank.Kind}, application {bank.ApplicationId}, key sealed.", ct).ConfigureAwait(false);
             // The administrator changes this password at the first sign-in; the first Claude token works until it is switched off. Both are shown only now.
             var entity = db.Model.FindEntityType(typeof(Gamma.Erp.Models.Users.User))!;
             var sql = $"UPDATE \"{entity.GetSchema()}\".\"{entity.GetTableName()}\" SET must_change_password = TRUE WHERE id = {{0}}";
@@ -70,15 +70,15 @@ public static class CreateCompanyCommand
             var token = await Auth.TokenService.MakeForAsync(db, made.TenantId, made.Owner, "Claude (first)", ct).ConfigureAwait(false);
             if (generated)
             {
-                await output.WriteLineAsync($"First password: {password}   (it must be changed at the first sign-in)").ConfigureAwait(false);
+                await output.WriteLineAsync($"First password: {password}   (it must be changed at the first sign-in)", ct).ConfigureAwait(false);
             }
 
-            await output.WriteLineAsync($"First Claude token: {token.Value}   (shown only now; make others or switch it off from the account menu, Claude tokens)").ConfigureAwait(false);
+            await output.WriteLineAsync($"First Claude token: {token.Value}   (shown only now; make others or switch it off from the account menu, Claude tokens)", ct).ConfigureAwait(false);
             return 0;
         }
         catch (ValidationException refused)
         {
-            await output.WriteLineAsync($"Refused: {string.Join(" ", refused.Errors.Values)}").ConfigureAwait(false);
+            await output.WriteLineAsync($"Refused: {string.Join(" ", refused.Errors.Values)}", ct).ConfigureAwait(false);
             return 1;
         }
     }

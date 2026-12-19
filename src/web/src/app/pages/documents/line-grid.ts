@@ -104,7 +104,7 @@ export function draftOf(line: Line): LineDraft {
               }
               @if (cols().has('element')) {
                 <td>
-                  @if (uses(kindOf(line)?.fill, 'element')) {
+                  @if (uses(kindOf(line)?.fill ?? null, 'element')) {
                     <ui-select [options]="elementOptions(line)" [searchable]="true" [value]="line.elementId ?? null" [disabled]="readOnly()"
                       [placeholder]="scopeOf(line)?.name ?? 'Choose…'" [ariaLabel]="'Item' | t" (search)="search(line, $event)"
                       (valueChange)="pickElement(i, $event)" />
@@ -135,31 +135,31 @@ export function draftOf(line: Line): LineDraft {
               }
               @if (cols().has('unit')) {
                 <td>
-                  @if (uses(kindOf(line)?.fill, 'unit')) {
+                  @if (uses(kindOf(line)?.fill ?? null, 'unit')) {
                     <ui-select [options]="line.units ?? []" [value]="line.unitId ?? null" [disabled]="readOnly()" [ariaLabel]="'Unit' | t" (valueChange)="pickUnit(i, $event)" />
                   }
                 </td>
               }
               @if (cols().has('quantity')) {
-                <td>@if (uses(kindOf(line)?.fill, 'quantity')) {
+                <td>@if (uses(kindOf(line)?.fill ?? null, 'quantity')) {
                   <input class="control number" inputmode="decimal" [attr.aria-label]="'Quantity' | t" [value]="line.quantity ?? ''" [disabled]="readOnly()"
                     [attr.aria-invalid]="cellError(i, 'quantity') ? 'true' : null" (input)="setNumber(i, 'quantity', $any($event.target).value)" (keydown.enter)="enter(last)" />
                 }</td>
               }
               @if (cols().has('unitPrice')) {
-                <td>@if (uses(kindOf(line)?.fill, 'unitPrice')) {
+                <td>@if (uses(kindOf(line)?.fill ?? null, 'unitPrice')) {
                   <input class="control number" inputmode="decimal" [attr.aria-label]="'Price' | t" [value]="line.price ?? ''" [disabled]="readOnly()"
                     [attr.aria-invalid]="cellError(i, 'price') ? 'true' : null" (input)="setNumber(i, 'price', $any($event.target).value)" (keydown.enter)="enter(last)" />
                 }</td>
               }
               @if (cols().has('discount')) {
-                <td>@if (uses(kindOf(line)?.fill, 'discount')) {
+                <td>@if (uses(kindOf(line)?.fill ?? null, 'discount')) {
                   <input class="control number" inputmode="decimal" [attr.aria-label]="'Discount per unit' | t" [value]="line.discount ?? ''" [disabled]="readOnly()"
                     (input)="setNumber(i, 'discount', $any($event.target).value)" (keydown.enter)="enter(last)" />
                 }</td>
               }
               @if (cols().has('vatGroup')) {
-                <td>@if (uses(kindOf(line)?.fill, 'vatGroup')) {
+                <td>@if (uses(kindOf(line)?.fill ?? null, 'vatGroup')) {
                   <ui-select [options]="vatOptions()" [value]="line.vatGroupId ?? null" [disabled]="readOnly()" [ariaLabel]="'VAT group' | t" (valueChange)="set(i, { vatGroupId: $event })" />
                 }</td>
               }

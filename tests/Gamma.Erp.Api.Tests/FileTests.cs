@@ -74,7 +74,7 @@ public sealed class FileTests : IAsyncLifetime
         token.EnsureSuccessStatusCode();
         var api = _api.CreateClient();
         api.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer",
-            JsonDocument.Parse(await token.Content.ReadAsStringAsync()).RootElement.GetProperty("access_token").GetString());
+            JsonElement.Parse(await token.Content.ReadAsStringAsync()).GetProperty("access_token").GetString());
         return api;
     }
 

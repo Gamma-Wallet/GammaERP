@@ -10,7 +10,7 @@ RUN npm ci --no-audit --no-fund
 COPY src/web/ ./
 RUN npx ng build --configuration production
 
-FROM caddy:2.10-alpine
+FROM caddy:2.11-alpine
 COPY deploy/Caddyfile /etc/caddy/Caddyfile
 COPY --from=build /web/dist/web/browser /srv
 # An unprivileged user of its own; Caddy keeps its state in /data and /config.

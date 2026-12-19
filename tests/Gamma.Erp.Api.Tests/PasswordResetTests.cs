@@ -77,7 +77,7 @@ public sealed partial class PasswordResetTests : IAsyncLifetime
     private async Task<JsonElement> MessagesAsync(CancellationToken ct)
     {
         using var mailbox = new HttpClient { BaseAddress = new Uri($"http://{_mail.Hostname}:{_mail.GetMappedPublicPort(8025)}") };
-        return JsonDocument.Parse(await mailbox.GetStringAsync(new Uri("/api/v1/messages", UriKind.Relative), ct)).RootElement.GetProperty("messages").Clone();
+        return JsonElement.Parse(await mailbox.GetStringAsync(new Uri("/api/v1/messages", UriKind.Relative), ct)).GetProperty("messages").Clone();
     }
 
     // The message is sent after the answer, so the test waits for it.
@@ -90,7 +90,7 @@ public sealed partial class PasswordResetTests : IAsyncLifetime
             {
                 using var mailbox = new HttpClient { BaseAddress = new Uri($"http://{_mail.Hostname}:{_mail.GetMappedPublicPort(8025)}") };
                 var id = messages[0].GetProperty("ID").GetString();
-                var text = JsonDocument.Parse(await mailbox.GetStringAsync(new Uri($"/api/v1/message/{id}", UriKind.Relative), ct)).RootElement.GetProperty("Text").GetString()!;
+                var text = JsonElement.Parse(await mailbox.GetStringAsync(new Uri($"/api/v1/message/{id}", UriKind.Relative), ct)).GetProperty("Text").GetString()!;
                 return CodePattern().Match(text).Groups[1].Value;
             }
 

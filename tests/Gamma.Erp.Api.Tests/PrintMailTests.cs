@@ -82,7 +82,7 @@ public sealed class PrintMailTests : IAsyncLifetime
         token.EnsureSuccessStatusCode();
         var api = _api.CreateClient();
         api.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer",
-            JsonDocument.Parse(await token.Content.ReadAsStringAsync()).RootElement.GetProperty("access_token").GetString());
+            JsonElement.Parse(await token.Content.ReadAsStringAsync()).GetProperty("access_token").GetString());
         return api;
     }
 
@@ -160,7 +160,7 @@ public sealed class PrintMailTests : IAsyncLifetime
         var sent = await api.PostAsJsonAsync($"/api/v1/documents/{saved.Id}/email", new SendDocumentRequest(["klienti@example.test"], "Fatura juaj", "Faleminderit!", "sq"), ct);
         sent.StatusCode.Should().Be(HttpStatusCode.OK, await sent.Content.ReadAsStringAsync(ct));
         using var mailbox = new HttpClient { BaseAddress = new Uri($"http://{_mail.Hostname}:{_mail.GetMappedPublicPort(8025)}") };
-        var messages = JsonDocument.Parse(await mailbox.GetStringAsync("/api/v1/messages", ct)).RootElement.GetProperty("messages");
+        var messages = JsonElement.Parse(await mailbox.GetStringAsync("/api/v1/messages", ct)).GetProperty("messages");
         messages.GetArrayLength().Should().Be(1);
         var message = messages[0];
         message.GetProperty("To")[0].GetProperty("Address").GetString().Should().Be("klienti@example.test");
@@ -174,6 +174,6 @@ public sealed class PrintMailTests : IAsyncLifetime
         var many = await api.PostAsJsonAsync($"/api/v1/documents/{saved.Id}/email",
             new SendDocumentRequest([.. Enumerable.Range(1, MailService.MaxRecipients + 1).Select(i => $"k{i}@example.test")]), ct);
         many.StatusCode.Should().Be(HttpStatusCode.UnprocessableEntity);
-        JsonDocument.Parse(await mailbox.GetStringAsync("/api/v1/messages", ct)).RootElement.GetProperty("messages").GetArrayLength().Should().Be(1, "nothing refused went out");
+        JsonElement.Parse(await mailbox.GetStringAsync("/api/v1/messages", ct)).GetProperty("messages").GetArrayLength().Should().Be(1, "nothing refused went out");
     }
 }

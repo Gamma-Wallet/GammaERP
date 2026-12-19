@@ -120,7 +120,7 @@ public sealed class HistoryTests : IAsyncLifetime
         var ct = TestContext.Current.CancellationToken;
         var (_, id) = await PartnerAsync("Kept");
         await using var context = Context();
-        var delete = () => context.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM partners.tbl_partner WHERE id = {id}", ct);
+        var delete = () => context.Database.ExecuteSqlAsync($"DELETE FROM partners.tbl_partner WHERE id = {id}", ct);
         (await delete.Should().ThrowAsync<Npgsql.PostgresException>()).Which.SqlState.Should().Be("42501", "permission denied: requests have no DELETE right");
 
         var stranger = new TenantContext();

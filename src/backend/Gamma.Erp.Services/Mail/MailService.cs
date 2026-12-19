@@ -1,4 +1,5 @@
 using Gamma.Erp.Services.Printing;
+using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using MimeKit;
@@ -33,7 +34,8 @@ public sealed class SmtpMailSender(MailOptions options) : IMailSender
             await client.AuthenticateAsync(options.User, options.Password ?? "", ct).ConfigureAwait(false);
         }
 
-        await client.SendAsync(message, ct).ConfigureAwait(false);
+        // MailKit 5: a message goes as a send request.
+        await client.SendAsync(new SendRequest(message), ct).ConfigureAwait(false);
         await client.DisconnectAsync(true, ct).ConfigureAwait(false);
     }
 }

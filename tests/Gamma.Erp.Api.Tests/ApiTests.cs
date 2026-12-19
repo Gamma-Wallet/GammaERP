@@ -107,7 +107,7 @@ public sealed class ApiTests : IAsyncLifetime
             ["grant_type"] = "authorization_code", ["client_id"] = "gamma-erp-web", ["code"] = code!, ["redirect_uri"] = "http://localhost/signed-in", ["code_verifier"] = verifier,
         }));
         token.EnsureSuccessStatusCode();
-        return (login.StatusCode, JsonDocument.Parse(await token.Content.ReadAsStringAsync()).RootElement.GetProperty("access_token").GetString());
+        return (login.StatusCode, JsonElement.Parse(await token.Content.ReadAsStringAsync()).GetProperty("access_token").GetString());
     }
 
     private HttpClient Api(string token)

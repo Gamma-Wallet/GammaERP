@@ -2,7 +2,7 @@
 #   docker build -f deploy/Dockerfile -t gamma-erp .
 # At start the container brings the database to the image's schema (the migrations bundle), then runs the API on port 8080.
 # The build runs on the builder's own processor; only the migrations bundle is native, so it is built for the target (amd64 or arm64).
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 ARG TARGETARCH
 WORKDIR /src
 COPY .editorconfig global.json Directory.Build.props Directory.Packages.props dotnet-tools.json ./
@@ -15,7 +15,7 @@ RUN case "$TARGETARCH" in arm64) RID=linux-arm64 ;; *) RID=linux-x64 ;; esac && 
     dotnet ef migrations bundle --project src/backend/Gamma.Erp.Migrations --startup-project src/backend/Gamma.Erp.Migrations \
       --context ErpDbContext --configuration Release --self-contained -r $RID -o /out/migrate
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
 WORKDIR /app
 COPY --from=build /out/api ./
 COPY --from=build /out/migrate ./migrate

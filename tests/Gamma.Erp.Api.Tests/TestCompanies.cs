@@ -42,7 +42,7 @@ internal static class TestCompanies
         token.EnsureSuccessStatusCode();
         var client = api.CreateClient();
         client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer",
-            JsonDocument.Parse(await token.Content.ReadAsStringAsync()).RootElement.GetProperty("access_token").GetString());
+            JsonElement.Parse(await token.Content.ReadAsStringAsync()).GetProperty("access_token").GetString());
         return client;
     }
 }

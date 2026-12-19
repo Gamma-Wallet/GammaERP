@@ -76,7 +76,7 @@ export function typesUnder(types: readonly ElementType[], parentType: string | n
       }
       @if (!till()) {
       <ui-field [label]="'Screen' | t">
-        <ui-select [options]="screenOptions" [value]="$any(own()['screen'] ?? null)" [placeholder]="screenName(settings()?.screen)" [ariaLabel]="'Screen' | t" [disabled]="!canWrite()" (valueChange)="set('screen', $any($event))" />
+        <ui-select [options]="screenOptions" [value]="$any(own()['screen'] ?? null)" [placeholder]="screenName(settings()?.screen ?? null)" [ariaLabel]="'Screen' | t" [disabled]="!canWrite()" (valueChange)="set('screen', $any($event))" />
       </ui-field>
       }
       <ui-field [label]="'Bills need an open shift' | t">

@@ -97,7 +97,7 @@ export function linkOf(item: Pick<DashboardItem, 'kind' | 'documentCategoryId'>,
     @if (answer(); as a) {
       <section class="kpis">
         @for (item of cards(); track item.id) {
-          <a class="card" [routerLink]="link(item)?.path" [queryParams]="link(item)?.params">
+          <a class="card" [routerLink]="link(item)?.path ?? null" [queryParams]="link(item)?.params ?? null">
             @if (item.kind === 'Drafts') {
               <ui-kpi [label]="item.name ?? ''" [value]="count(item)" [caption]="'Not posted yet' | t" />
             } @else if (item.kind === 'Balance' || item.kind === 'Overdue') {
