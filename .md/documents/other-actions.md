@@ -60,7 +60,7 @@ API: `GET cost-centers/{id}/balance` for a cost centre. The screen reads a side'
 
 ### Export the list to Excel
 
-There is no button for this on the list.
+**Excel** at the top of a category's list downloads the documents as the list shows them, with its filters and order (see [the list](list.md)).
 
 API: `GET documents/xlsx` with the list's filters, up to 50 000 rows.
 
