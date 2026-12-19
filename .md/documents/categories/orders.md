@@ -22,9 +22,9 @@ All take lines of kind Item, Fixed asset, Service item and Account. Purchase off
 Steps:
 1. Press **New** and pick the type.
 2. Pick the sides and add lines.
-3. Save. There is no Post button.
+3. Save, and post it when it is final.
 
-Result: a stored document. It moves no stock, balance or account.
+Result: a stored document. Posting books nothing: it moves no stock, balance or account, and only makes the document final. An invoice is made from it only once it is posted (see [posting](../posting.md)).
 
 Refused when: see [saving](../drafts.md#save).
 

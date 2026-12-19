@@ -11,7 +11,7 @@ The documents of a repair job: the intake and the offer. The job itself lives on
 | Repair intake | `REPAIR_INTAKE` | Cost centre | Client | Starts a repair | Repair offer, more than once |
 | Repair offer | `REPAIR_OFFER` | Cost centre | Client | Can be accepted | Sales invoice, services, once, after acceptance |
 
-Both are never posted and take lines of kind Item, Service item and Account.
+Both are of types whose posting books nothing (see [posting](../posting.md)) and take lines of kind Item, Service item and Account.
 
 The intake's properties in the base pack: Item, Brand and model, Serial number or plate, Accessories left, Defect described, Come back on. The board shows the first text property as the item, and the first date property as the come-back date.
 

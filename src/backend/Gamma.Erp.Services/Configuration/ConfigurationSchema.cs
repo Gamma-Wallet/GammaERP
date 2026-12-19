@@ -48,10 +48,13 @@ public sealed partial class ConfigurationService
     }
 
     /// <summary>
-    /// The rows a link column may point at, those the company sees (its own and shared ones), matching a code or name; at most 200. A row with
-    /// no code or name is named by the rows it links to, an entity scope by its name, category and type: never by its id.
+    /// The rows a link column may point at, those the company sees (its own and shared ones), matching a code or name; at most 200, or every
+    /// one with <paramref name="all"/> (a table naming its cells). With <paramref name="ids"/>, only those rows, whatever the search (a form
+    /// naming its current value). A row with no code or name is named by the rows it links to, an entity scope by its name, category and type:
+    /// never by its id.
     /// </summary>
-    public async Task<IReadOnlyList<ConfigChoiceDto>> ChoicesAsync(string model, string column, string? search, string language, CancellationToken ct)
+    public async Task<IReadOnlyList<ConfigChoiceDto>> ChoicesAsync(string model, string column, string? search, string language, CancellationToken ct,
+        bool all = false, IReadOnlyCollection<Guid>? ids = null)
     {
         var type = TypeOf(model);
         var key = db.Model.FindEntityType(type)!.GetForeignKeys().FirstOrDefault(k => k.Properties.Count == 1
@@ -65,12 +68,18 @@ public sealed partial class ConfigurationService
 
         var nodes = (await visibility.ConfigurationNodesAsync(ct).ConfigureAwait(false)).Concat(await visibility.NodesAsync(ct).ConfigureAwait(false)).ToHashSet();
         var rows = (await Query(principal).ToListAsync(ct).ConfigureAwait(false)).Where(r => r.Active && (r.OwnerId is null || nodes.Contains(r.OwnerId.Value))).ToList();
+        if (ids is { Count: > 0 })
+        {
+            rows = [.. rows.Where(r => ids.Contains(r.Id))];
+        }
+
         var code = principal.GetProperty("Code");
         var labels = await LabelsAsync(principal, rows, language, ct).ConfigureAwait(false);
-        var term = search?.Trim();
-        return [.. rows.Select(r => new ConfigChoiceDto(r.Id, code?.GetValue(r) as string, labels.GetValueOrDefault(r.Id) ?? "—"))
+        var term = ids is { Count: > 0 } ? null : search?.Trim();
+        var found = rows.Select(r => new ConfigChoiceDto(r.Id, code?.GetValue(r) as string, labels.GetValueOrDefault(r.Id) ?? "—"))
             .Where(c => string.IsNullOrEmpty(term) || c.Name.Contains(term, StringComparison.OrdinalIgnoreCase) || (c.Code?.Contains(term, StringComparison.OrdinalIgnoreCase) ?? false))
-            .OrderBy(c => c.Code ?? c.Name, StringComparer.CurrentCulture).Take(200)];
+            .OrderBy(c => c.Code ?? c.Name, StringComparer.CurrentCulture);
+        return [.. all || ids is { Count: > 0 } ? found : found.Take(200)];
     }
 
     /// <summary>What a row is called: its name or code; else its entity scope's parts; else the names of the rows it links to.</summary>

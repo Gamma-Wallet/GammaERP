@@ -366,12 +366,14 @@ public sealed class PostingService(ErpDbContext db)
         var confs = (await db.Set<Models.Depreciation.DepreciationScenarioConf>().AsNoTracking().Where(l => l.Active && scenarioIds.Contains(l.DepreciationScenarioId))
             .ToListAsync(ct).ConfigureAwait(false)).ToLookup(l => l.DepreciationScenarioId!.Value);
         var bookIds = depreciation.Select(s => s.DepreciationBookId).OfType<Guid>().Distinct().ToList();
-        var books = await db.Set<Models.Depreciation.DepreciationBook>().AsNoTracking().Where(b => bookIds.Contains(b.Id)).ToDictionaryAsync(b => b.Id, b => b.Name?.In(language), ct)
-            .ConfigureAwait(false);
+        var bookRows = await db.Set<Models.Depreciation.DepreciationBook>().AsNoTracking().Where(b => bookIds.Contains(b.Id)).ToListAsync(ct).ConfigureAwait(false);
+        var books = bookRows.ToDictionary(b => b.Id, b => b.Name?.In(language));
+        // A book that does not post (a tax book) only keeps values: its scenarios need no lines, but lines it has must still balance.
+        var keepsOnly = bookRows.Where(b => !b.Posts).Select(b => b.Id).ToHashSet();
         foreach (var scenario in depreciation)
         {
             var conf = confs[scenario.Id].ToList();
-            var reason = conf.Count == 0 ? $"{ErrorCodes.NotConfiguredError}: the depreciation scenario has no lines."
+            var reason = conf.Count == 0 ? (scenario.DepreciationBookId is { } kept && keepsOnly.Contains(kept) ? null : $"{ErrorCodes.NotConfiguredError}: the depreciation scenario has no lines.")
                 : conf.Any(l => l.ChartId is null) ? $"{ErrorCodes.NotConfiguredError}: a line of the depreciation scenario names no account."
                 : conf.Count(l => !l.Side) != conf.Count(l => l.Side) ? $"{ErrorCodes.UnbalancedError}: each line posts the run's amount, so it needs as many debit lines as credit lines."
                 : null;
@@ -409,13 +411,15 @@ public sealed class PostingService(ErpDbContext db)
         }
 
         // Two unrelated samples, so that no two amounts are equal by chance; a balanced journal line has debit = credit.
-        foreach (var (price, discount, quantity, rate, own) in new[] { (1000.37m, 13.11m, 3m, 20m, 977.3m), (51.9m, 0.7m, 7m, 6m, 18.25m) })
+        // A sold asset's figures too (book value = cost - depreciation), so lines reading them must balance as well.
+        foreach (var (price, discount, quantity, rate, own, cost, depreciated) in new[] { (1000.37m, 13.11m, 3m, 20m, 977.3m, 2400.55m, 731.2m), (51.9m, 0.7m, 7m, 6m, 18.25m, 96.4m, 12.85m) })
         {
             var (value, vat) = Documents.LineAmounts.Of(price, discount, quantity, rate);
             var sample = new Transaction
             {
                 Price = price, Discount = discount, Quantity = quantity, Value = value, Vat = vat, ValueVat = value + vat, ExchangeRate = 1,
                 DiscountLcu = discount, ValueLcu = value, VatLcu = vat, ValueVatLcu = value + vat, Debit = own, Credit = own,
+                AssetCostLcu = cost, AssetDepreciatedLcu = depreciated, AssetBookValueLcu = cost - depreciated,
             };
             var debit = lines.Where(l => !l.Side).Sum(l => amounts[l.ValueElementsId!.Value](sample));
             var credit = lines.Where(l => l.Side).Sum(l => amounts[l.ValueElementsId!.Value](sample));

@@ -59,6 +59,7 @@ interface NewDocument {
   categoryId: string;
   name: string | null;
   bankIsFrom: boolean;
+  category?: string | null;
 }
 
 interface Choices {
@@ -108,7 +109,7 @@ interface Choices {
                     <p class="muted">{{ 'No posted document of this bank has this amount.' | t }}</p>
                   }
                   @for (w of c.types; track w.typeId) {
-                    <button uiButton (click)="write(l, c, w)">{{ 'Write a new document' | t }}: {{ w.name }}</button>
+                    <button uiButton (click)="write(l, c, w)">{{ 'Write a new document' | t }}: {{ w.name }}@if (w.category) { · {{ w.category }} }</button>
                   }
                 </td>
               </tr>

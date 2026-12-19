@@ -4762,5 +4762,357 @@
   },
   "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:pos_bank:POS_REFUND:BANK_ACCOUNT",
   "ElementsId": "elements:142"
+ },
+ {
+  "Key": "scenario:asset_sale:SALES_INVOICE_GOODS:assets",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:5",
+  "ElementsId": "elements:187"
+ },
+ {
+  "Key": "scenario:asset_sale:SALES_INVOICE_GOODS:land",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:5",
+  "ElementsId": "elements:188"
+ },
+ {
+  "Key": "scenario:asset_sale:SALES_INVOICE_GOODS:buildings",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:5",
+  "ElementsId": "elements:189"
+ },
+ {
+  "Key": "scenario:asset_sale:SALES_INVOICE_GOODS:office",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:5",
+  "ElementsId": "elements:190"
+ },
+ {
+  "Key": "scenario:asset_sale:SALES_INVOICE_GOODS:vehicles",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:5",
+  "ElementsId": "elements:191"
+ },
+ {
+  "Key": "scenario:asset_sale:SALES_INVOICE_GOODS:computers",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:5",
+  "ElementsId": "elements:192"
+ },
+ {
+  "Key": "scenario:asset_sale:SALES_INVOICE_GOODS:furniture",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:5",
+  "ElementsId": "elements:193"
+ },
+ {
+  "Key": "scenario:asset_sale:SALES_INVOICE_GOODS:intangible",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:5",
+  "ElementsId": "elements:194"
+ },
+ {
+  "Key": "scenario:asset_sale:CREDIT_NOTE_GOODS_SOLD:assets",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:9",
+  "ElementsId": "elements:187"
+ },
+ {
+  "Key": "scenario:asset_sale:CREDIT_NOTE_GOODS_SOLD:land",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:9",
+  "ElementsId": "elements:188"
+ },
+ {
+  "Key": "scenario:asset_sale:CREDIT_NOTE_GOODS_SOLD:buildings",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:9",
+  "ElementsId": "elements:189"
+ },
+ {
+  "Key": "scenario:asset_sale:CREDIT_NOTE_GOODS_SOLD:office",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:9",
+  "ElementsId": "elements:190"
+ },
+ {
+  "Key": "scenario:asset_sale:CREDIT_NOTE_GOODS_SOLD:vehicles",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:9",
+  "ElementsId": "elements:191"
+ },
+ {
+  "Key": "scenario:asset_sale:CREDIT_NOTE_GOODS_SOLD:computers",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:9",
+  "ElementsId": "elements:192"
+ },
+ {
+  "Key": "scenario:asset_sale:CREDIT_NOTE_GOODS_SOLD:furniture",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:9",
+  "ElementsId": "elements:193"
+ },
+ {
+  "Key": "scenario:asset_sale:CREDIT_NOTE_GOODS_SOLD:intangible",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:9",
+  "ElementsId": "elements:194"
+ },
+ {
+  "Key": "scenario:asset_sale:SALES_INVOICE_SERVICES:assets",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:12",
+  "ElementsId": "elements:187"
+ },
+ {
+  "Key": "scenario:asset_sale:SALES_INVOICE_SERVICES:land",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:12",
+  "ElementsId": "elements:188"
+ },
+ {
+  "Key": "scenario:asset_sale:SALES_INVOICE_SERVICES:buildings",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:12",
+  "ElementsId": "elements:189"
+ },
+ {
+  "Key": "scenario:asset_sale:SALES_INVOICE_SERVICES:office",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:12",
+  "ElementsId": "elements:190"
+ },
+ {
+  "Key": "scenario:asset_sale:SALES_INVOICE_SERVICES:vehicles",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:12",
+  "ElementsId": "elements:191"
+ },
+ {
+  "Key": "scenario:asset_sale:SALES_INVOICE_SERVICES:computers",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:12",
+  "ElementsId": "elements:192"
+ },
+ {
+  "Key": "scenario:asset_sale:SALES_INVOICE_SERVICES:furniture",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:12",
+  "ElementsId": "elements:193"
+ },
+ {
+  "Key": "scenario:asset_sale:SALES_INVOICE_SERVICES:intangible",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:12",
+  "ElementsId": "elements:194"
+ },
+ {
+  "Key": "scenario:asset_sale:CREDIT_NOTE_SERVICES_SOLD:assets",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:16",
+  "ElementsId": "elements:187"
+ },
+ {
+  "Key": "scenario:asset_sale:CREDIT_NOTE_SERVICES_SOLD:land",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:16",
+  "ElementsId": "elements:188"
+ },
+ {
+  "Key": "scenario:asset_sale:CREDIT_NOTE_SERVICES_SOLD:buildings",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:16",
+  "ElementsId": "elements:189"
+ },
+ {
+  "Key": "scenario:asset_sale:CREDIT_NOTE_SERVICES_SOLD:office",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:16",
+  "ElementsId": "elements:190"
+ },
+ {
+  "Key": "scenario:asset_sale:CREDIT_NOTE_SERVICES_SOLD:vehicles",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:16",
+  "ElementsId": "elements:191"
+ },
+ {
+  "Key": "scenario:asset_sale:CREDIT_NOTE_SERVICES_SOLD:computers",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:16",
+  "ElementsId": "elements:192"
+ },
+ {
+  "Key": "scenario:asset_sale:CREDIT_NOTE_SERVICES_SOLD:furniture",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:16",
+  "ElementsId": "elements:193"
+ },
+ {
+  "Key": "scenario:asset_sale:CREDIT_NOTE_SERVICES_SOLD:intangible",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Fixed asset",
+   "sv": "Anläggningstillgång"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:16",
+  "ElementsId": "elements:194"
  }
 ]

@@ -160,7 +160,11 @@ export class ConfigRowDialog {
       const current = this.value(column);
       const options = distinctChoices(found.map(c => ({ value: c.id, label: c.name, hint: c.code ?? undefined })), current);
       // The row's own choice stays shown while searching.
-      const kept = typeof current === 'string' && !options.some(o => o.value === current) ? (this.choices()[column.name] ?? []).filter(o => o.value === current) : [];
+      let kept = typeof current === 'string' && !options.some(o => o.value === current) ? (this.choices()[column.name] ?? []).filter(o => o.value === current) : [];
+      // A current value past the first 200 rows is named by asking for it.
+      if (typeof current === 'string' && current && !kept.length && !options.some(o => o.value === current)) {
+        kept = (await this.api.choices(this.data.model, column.name, '', { ids: [current] })).map(c => ({ value: c.id, label: c.name, hint: c.code ?? undefined }));
+      }
       this.choices.update(all => ({ ...all, [column.name]: [...kept, ...options] }));
     } catch {
       this.choices.update(all => ({ ...all, [column.name]: [] }));

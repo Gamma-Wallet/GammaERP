@@ -14,15 +14,16 @@ Steps:
 Result: one row per scenario that cannot balance: document type, scenario, and why. A depreciation scenario shows "Depreciation: {book}" as its document type. An empty list means every active scenario has lines and balances.
 
 How it works:
-- A posting scenario's lines are posted for two unrelated sample lines made by the documents' own line formula. Debit must equal credit on both.
+- A posting scenario's lines are posted for two unrelated sample lines made by the documents' own line formula, each with a sold asset's figures too (cost, depreciation so far, book value = cost - depreciation). Debit must equal credit on both.
 - A posting scenario with no lines is listed too: a document that needs it is refused when posted.
 - A depreciation scenario posts the run's amount on each line, so it balances only with as many debit lines as credit lines, each on an account.
+- A depreciation scenario of a book that does not post (the Tax book in the starter pack: *Posts* not ticked) only keeps values, so having no lines is not listed. Lines it does have must still balance.
 
 Reasons you can see:
 - `NotConfiguredError`: the line's value names no amount of the transaction.
 - `UnbalancedError`: the lines do not balance, with the sample's debit and credit.
 - `NotConfiguredError`: the scenario has no lines; a document that needs it is refused when posted.
-- `NotConfiguredError`: the depreciation scenario has no lines.
+- `NotConfiguredError`: the depreciation scenario has no lines (only for a book that posts).
 - `NotConfiguredError`: a line of the depreciation scenario names no account.
 - `UnbalancedError`: each line posts the run's amount, so it needs as many debit lines as credit lines.
 

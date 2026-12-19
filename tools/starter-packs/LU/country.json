@@ -108,7 +108,9 @@
     "asset_furniture": "2234",
     "asset_intangible": "21213",
     "production": "311",
-    "waste": "6488"
+    "waste": "6488",
+    "asset_sale_income": "74422",
+    "asset_sale_cost": "74421"
   },
   "cash_account": "516",
   "bank_account": "5131",

@@ -25,7 +25,7 @@ A depreciation scenario does two things for the assets it fits in a book: it pro
 | Side | Ticked: credit. Not ticked: debit. |
 | Side value | The side as text. |
 
-Each line takes the run's whole amount. A balanced scenario has as many debit lines as credit lines, each on an account. Accounting setup › [Unbalanced scenarios](../accounting/unbalanced-scenarios.md) lists the active depreciation scenarios that have no lines, a line with no account, or unequal debit and credit lines. A journal with unbalanced lines is refused when posted.
+Each line takes the run's whole amount. A balanced scenario has as many debit lines as credit lines, each on an account. Accounting setup › [Unbalanced scenarios](../accounting/unbalanced-scenarios.md) lists the active depreciation scenarios that have no lines (in a book that posts; a book that does not post, such as the Tax book, needs none), a line with no account, or unequal debit and credit lines. A journal with unbalanced lines is refused when posted.
 
 ## Which scenario fits an asset
 

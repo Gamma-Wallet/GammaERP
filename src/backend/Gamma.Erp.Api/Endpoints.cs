@@ -356,8 +356,10 @@ public static class Endpoints
             s.ListAsync(model, http.Request.Query.Where(q => q.Key != "language").ToDictionary(q => q.Key, q => q.Value.ToString(), StringComparer.OrdinalIgnoreCase), ct));
         // What a screen needs to edit a model (B6): its columns, and the rows a link column may point at.
         config.MapGet("/{model}/schema", (Gamma.Erp.Services.Configuration.ConfigurationService s, string model) => s.Schema(model));
+        // all=true: every row, not the first 200 (a table naming its cells); ids=a,b: only those rows (a form naming its current value).
         config.MapGet("/{model}/choices/{column}", (Gamma.Erp.Services.Configuration.ConfigurationService s, string model, string column, string? search,
-            string? language, CancellationToken ct) => s.ChoicesAsync(model, column, search, language ?? "en", ct));
+            string? language, bool? all, string? ids, CancellationToken ct) => s.ChoicesAsync(model, column, search, language ?? "en", ct, all ?? false,
+            ids is null ? null : [.. ids.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(i => Guid.TryParse(i, out var g) ? g : Guid.Empty).Where(g => g != Guid.Empty)]));
         config.MapGet("/{model}/{id:guid}", async (Gamma.Erp.Services.Configuration.ConfigurationService s, string model, Guid id, CancellationToken ct) =>
             await s.RowAsync(model, id, ct) is { } row ? Results.Ok(row) : Results.NotFound());
         config.MapPost("/{model}", (Gamma.Erp.Services.Configuration.ConfigurationService s, string model, System.Text.Json.Nodes.JsonObject row, CancellationToken ct) =>

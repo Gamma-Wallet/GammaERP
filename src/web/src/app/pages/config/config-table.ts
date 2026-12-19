@@ -169,7 +169,7 @@ export class ConfigTable {
     const links = schema.columns.filter(c => c.isLink && shown.has(c.name) && rows.some(r => r[c.name]));
     const names: Record<string, Map<string, string>> = {};
     await Promise.all(links.map(async c => {
-      const choices = await this.api.choices(model, c.name).catch(() => []);
+      const choices = await this.api.choices(model, c.name, '', { all: true }).catch(() => []);
       names[c.name] = new Map(choices.map(x => [x.id, x.code ? `${x.code} · ${x.name}` : x.name]));
     }));
     this.names.set(names);

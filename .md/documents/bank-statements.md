@@ -103,7 +103,7 @@ API: `GET bank-statements/lines/{id}/choices`, `POST bank-statements/lines/{id}/
 ### Write a new document for a line
 
 Steps:
-1. Press **Match** on the line. Under the matches is **Write a new document: {type}**, one per type. The types are those that pay open items with a cost centre on the bank's side: Receipt for money in, Payment for money out. A type filed under several categories (Cash desk and Bank) opens in the first by the categories' sort order, then code.
+1. Press **Match** on the line. Under the matches is **Write a new document: {type} · {category}**, one per type; the category it opens in tells apart types of the same name (a Receipt of the Bank and one of the Journal). The types are those that pay open items with a cost centre on the bank's side: Receipt for money in, Payment for money out. A type filed under several categories (Cash desk and Bank) opens in the first by the categories' sort order, then code.
 2. Press it. The normal editor opens with the bank and the date filled in, and the statement line shown above the lines.
 3. Pick the client or supplier, type the invoice numbers and the amount. See [payments-and-open-invoices.md](payments-and-open-invoices.md).
 4. Save and post.

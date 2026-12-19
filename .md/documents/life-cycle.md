@@ -26,7 +26,7 @@ Reversal document: posted at once, linked to the original
 | Posted | "Posted" | Never |
 | Reversal | "Posted" plus "Reversal of {number}" | Never |
 
-A type marked **Never posted** (offers, contracts, orders, repair documents in the base pack) stays a draft for good. It writes no entries and has no Post button. See [categories](categories/README.md).
+A type marked **Posting books nothing** (`NeverPosted`: offers, contracts, orders, repair documents in the base pack) is posted like any document, but posting writes no entries, moves no stock and opens no invoice: it only makes the document final. An invoice is made from such a document only once it is posted. See [posting](posting.md) and [categories](categories/README.md).
 
 ## The steps
 

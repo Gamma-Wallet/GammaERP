@@ -191,6 +191,10 @@ def build(country):
     for c in pack['ScenarioConf']:
         if (c.get('ChartId') or '').startswith('role:'):
             role = c['ChartId'][len('role:'):]
+            if role.startswith('accumulated_') and role not in conf['roles']:
+                # A category's accumulated depreciation: its account in the depreciation table; one not depreciated (land) uses its own.
+                category = role[len('accumulated_'):]
+                conf['roles'][role] = (conf['depreciation'].get(category) or [None] * 4)[3] or conf['roles'][f'asset_{category}']
             if role not in conf['roles']:
                 sys.exit(f'{country}: no account for the role {role}')
             c['ChartId'] = account(conf['roles'][role], f'role {role}')

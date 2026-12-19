@@ -24,7 +24,7 @@ public sealed record BankImportDto(Guid? Id, int Added, int Skipped);
 public sealed record BankMatchDto(Guid Id, string? Code, string? Partner, DateOnly? Date, decimal Amount);
 
 /// <summary>A document type a person can write for a line, with the side the bank goes on.</summary>
-public sealed record BankNewDocumentDto(Guid TypeId, Guid CategoryId, string? Name, bool BankIsFrom);
+public sealed record BankNewDocumentDto(Guid TypeId, Guid CategoryId, string? Name, bool BankIsFrom, string? Category = null);
 
 public sealed record BankLineChoicesDto(Guid BankId, string? Bank, IReadOnlyList<BankMatchDto> Matches, IReadOnlyList<BankNewDocumentDto> Types);
 
@@ -249,9 +249,11 @@ public sealed class BankStatements(ErpDbContext db, RequestContext request, Visi
         var typeIds = types.Select(t => t.Id).ToList();
         // A type in several categories (Cash desk and Bank) opens in the first by the categories' order.
         var categories = (await (from l in db.Set<InterDocumentTypeCategory>().AsNoTracking() join c in db.Set<DocumentCategory>().AsNoTracking() on l.CategoryId equals c.Id
-                                 where l.Active && typeIds.Contains(l.TypeId) select new { l.TypeId, l.CategoryId, c.SortOrder, c.Code }).ToListAsync(ct).ConfigureAwait(false))
-            .GroupBy(l => l.TypeId).ToDictionary(g => g.Key, g => g.OrderBy(x => x.SortOrder).ThenBy(x => x.Code).First().CategoryId);
-        return [.. types.Where(t => bankSide.Contains(t.Id) && categories.ContainsKey(t.Id)).Select(t => new BankNewDocumentDto(t.Id, categories[t.Id], t.Name.In(language), bankIsFrom))];
+                                 where l.Active && typeIds.Contains(l.TypeId) select new { l.TypeId, l.CategoryId, c.SortOrder, c.Code, c.Name }).ToListAsync(ct).ConfigureAwait(false))
+            .GroupBy(l => l.TypeId).ToDictionary(g => g.Key, g => g.OrderBy(x => x.SortOrder).ThenBy(x => x.Code).First());
+        // The category it opens in names it too, so types of one name in several categories (a receipt of the bank, of the journal) tell apart.
+        return [.. types.Where(t => bankSide.Contains(t.Id) && categories.ContainsKey(t.Id))
+            .Select(t => new BankNewDocumentDto(t.Id, categories[t.Id].CategoryId, t.Name.In(language), bankIsFrom, categories[t.Id].Name.In(language) ?? categories[t.Id].Code))];
     }
 
     private async Task<BankStatement> StatementAsync(Guid id, CancellationToken ct)

@@ -38,7 +38,7 @@ Refused when:
 - `NotConfiguredError: the database refuses it (<constraint>).`
 - A rule of the list itself: see the list's own page.
 
-API: `POST /config/{model}`, and `GET /config/{model}/choices/{column}?search=` for a link's choices, at most 200.
+API: `POST /config/{model}`, and `GET /config/{model}/choices/{column}?search=` for a link's choices, at most 200. The table asks for every choice (`all=true`), so each cell shows a name, never an id; a form whose current value is past the first 200 asks for it by `ids=`.
 
 ### Change a row
 

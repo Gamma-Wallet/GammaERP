@@ -50,7 +50,7 @@ PURCHASE_INVOICES = {'PURCHASE_INVOICE_SERVICES': {'ITEM': 'role:goods_purchases
 
 # Phase D, fixed assets bought: a fixed-asset line of a purchase invoice debits the asset's own account, by the asset's category (each
 # category's scope; the engine takes the element's own category first), and the input VAT, against the supplier. Selling a fixed asset is
-# parked by the founder (its remaining value and the result of the sale).
+# base_asset_sales.py (run after the other base scripts).
 ASSET_SCOPES = {'elements:187': 'assets', 'elements:188': 'land', 'elements:189': 'buildings', 'elements:190': 'office', 'elements:191': 'vehicles',
                 'elements:192': 'computers', 'elements:193': 'furniture', 'elements:194': 'intangible'}
 ASSET_PURCHASES = ('PURCHASE_INVOICE_GOODS', 'PURCHASE_INVOICE_SERVICES')

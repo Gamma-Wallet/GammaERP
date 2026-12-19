@@ -13,7 +13,7 @@ Steps:
 
 Result: nothing changes. The list shows the code and name first, then the other columns, seven at most, as a tree when rows sit under other rows (**Under** on the form). A row's form shows all of the columns. The row count stands beside the search box.
 
-API: `GET /config/{model}`, with any column as a filter in the query string. `GET /config/{model}/{id}` reads one row. `GET /config/{model}/schema` gives the columns. `GET /config/{model}/choices/{column}?search=` gives what a link column may point at, 200 at most.
+API: `GET /config/{model}`, with any column as a filter in the query string. `GET /config/{model}/{id}` reads one row. `GET /config/{model}/schema` gives the columns. `GET /config/{model}/choices/{column}?search=` gives what a link column may point at, 200 at most; `&all=true` gives every one (a table naming its cells), `&ids=a,b` only those rows whatever the search (a form naming its current value).
 
 ### Add a row
 

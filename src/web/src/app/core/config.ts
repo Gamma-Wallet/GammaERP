@@ -75,8 +75,15 @@ export class ConfigApi {
     return firstValueFrom(this.http.delete(`/api/v1/config/${model}/${id}`));
   }
 
-  choices(model: string, column: string, search = ''): Promise<ConfigChoice[]> {
+  /** The rows a link column may point at: the first 200 matching the search; every one with `all`; only `ids` when given. */
+  choices(model: string, column: string, search = '', options: { all?: boolean; ids?: string[] } = {}): Promise<ConfigChoice[]> {
     const params: Record<string, string> = search.trim() ? { search: search.trim() } : {};
+    if (options.all) {
+      params['all'] = 'true';
+    }
+    if (options.ids?.length) {
+      params['ids'] = options.ids.join(',');
+    }
     return firstValueFrom(this.http.get<ConfigChoice[]>(`/api/v1/config/${model}/choices/${column}`, { params }));
   }
 
