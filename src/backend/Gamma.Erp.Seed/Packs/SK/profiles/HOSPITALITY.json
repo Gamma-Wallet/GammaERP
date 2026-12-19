@@ -22,6 +22,7 @@
   "PPM",
   "PRM",
   "PRV",
+  "PSO",
   "SIDJ",
   "SIDOJ",
   "SOPLJ",
@@ -37,6 +38,7 @@
   "VRM",
   "VRP",
   "VYM",
+  "VYR",
   "ZAL",
   "ZALO",
   "ZAZ",
@@ -49,6 +51,12 @@
   "CASH_DESK",
   "BANK",
   "POINT_OF_SALE",
-  "WAREHOUSE"
+  "WAREHOUSE",
+  "POS_RESTAURANT",
+  "HALL",
+  "TABLE",
+  "COUNTER",
+  "TILL",
+  "PRODUCTION_POINT"
  ]
 }

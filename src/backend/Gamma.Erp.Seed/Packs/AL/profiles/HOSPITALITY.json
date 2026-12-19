@@ -12,6 +12,7 @@
   "FK",
   "FKBP",
   "FKR",
+  "FPR",
   "FR",
   "FRR",
   "FRV",
@@ -42,6 +43,7 @@
   "PPP",
   "PPPR",
   "PPR",
+  "PPSH",
   "PSH"
  ],
  "CostCenterType": [
@@ -49,6 +51,12 @@
   "CASH_DESK",
   "BANK",
   "POINT_OF_SALE",
-  "WAREHOUSE"
+  "WAREHOUSE",
+  "POS_RESTAURANT",
+  "HALL",
+  "TABLE",
+  "COUNTER",
+  "TILL",
+  "PRODUCTION_POINT"
  ]
 }

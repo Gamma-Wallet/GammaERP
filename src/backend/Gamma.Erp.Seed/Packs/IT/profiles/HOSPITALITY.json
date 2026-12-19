@@ -28,6 +28,8 @@
   "PANTR",
   "PN",
   "PNR",
+  "PRD",
+  "PSO",
   "RAMM",
   "RAMMR",
   "RDC",
@@ -49,6 +51,12 @@
   "CASH_DESK",
   "BANK",
   "POINT_OF_SALE",
-  "WAREHOUSE"
+  "WAREHOUSE",
+  "POS_RESTAURANT",
+  "HALL",
+  "TABLE",
+  "COUNTER",
+  "TILL",
+  "PRODUCTION_POINT"
  ]
 }

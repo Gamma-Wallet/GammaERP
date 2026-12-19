@@ -41,6 +41,8 @@
   "PAGPV",
   "PAN",
   "PANP",
+  "PRD",
+  "PSO",
   "REMPV",
   "SALPV"
  ],
@@ -49,6 +51,12 @@
   "CASH_DESK",
   "BANK",
   "POINT_OF_SALE",
-  "WAREHOUSE"
+  "WAREHOUSE",
+  "POS_RESTAURANT",
+  "HALL",
+  "TABLE",
+  "COUNTER",
+  "TILL",
+  "PRODUCTION_POINT"
  ]
 }

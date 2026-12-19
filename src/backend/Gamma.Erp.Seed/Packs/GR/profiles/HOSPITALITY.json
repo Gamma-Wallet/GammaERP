@@ -1,5 +1,6 @@
 {
  "DocumentType": [
+  "PSO",
   "ΑΓΕΕΗ",
   "ΑΓΕΗ",
   "ΑΛΠ",
@@ -20,6 +21,7 @@
   "ΕΙΣΕ",
   "ΕΙΣΣΠ",
   "ΕΠΣΠ",
+  "ΠΑΡ",
   "ΠΛΕ",
   "ΠΛΗ",
   "ΠΛΗΕ",
@@ -49,6 +51,12 @@
   "CASH_DESK",
   "BANK",
   "POINT_OF_SALE",
-  "WAREHOUSE"
+  "WAREHOUSE",
+  "POS_RESTAURANT",
+  "HALL",
+  "TABLE",
+  "COUNTER",
+  "TILL",
+  "PRODUCTION_POINT"
  ]
 }

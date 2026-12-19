@@ -1,5 +1,6 @@
 {
  "DocumentType": [
+  "PSO",
   "АВ",
   "АВВ",
   "АВВП",
@@ -35,6 +36,7 @@
   "ПЛМ",
   "ПЛП",
   "ПРМ",
+  "ПРО",
   "СЛАМН",
   "СЛАМПН",
   "СНКН",
@@ -49,6 +51,12 @@
   "CASH_DESK",
   "BANK",
   "POINT_OF_SALE",
-  "WAREHOUSE"
+  "WAREHOUSE",
+  "POS_RESTAURANT",
+  "HALL",
+  "TABLE",
+  "COUNTER",
+  "TILL",
+  "PRODUCTION_POINT"
  ]
 }

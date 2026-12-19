@@ -48,6 +48,7 @@
   "BASE",
   "CASH_DESK",
   "BANK",
-  "POINT_OF_SALE"
+  "POINT_OF_SALE",
+  "TILL"
  ]
 }

@@ -36,6 +36,8 @@
   "PLP",
   "PLPV",
   "PLS",
+  "PRD",
+  "PSO",
   "RSPV",
   "SFAMJ",
   "SFAMPJ",
@@ -49,6 +51,12 @@
   "CASH_DESK",
   "BANK",
   "POINT_OF_SALE",
-  "WAREHOUSE"
+  "WAREHOUSE",
+  "POS_RESTAURANT",
+  "HALL",
+  "TABLE",
+  "COUNTER",
+  "TILL",
+  "PRODUCTION_POINT"
  ]
 }

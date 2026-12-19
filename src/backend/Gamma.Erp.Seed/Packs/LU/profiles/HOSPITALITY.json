@@ -34,6 +34,8 @@
   "LOY",
   "OD",
   "ODP",
+  "PRD",
+  "PSO",
   "REMPV",
   "SAL",
   "SORPV",
@@ -49,6 +51,12 @@
   "CASH_DESK",
   "BANK",
   "POINT_OF_SALE",
-  "WAREHOUSE"
+  "WAREHOUSE",
+  "POS_RESTAURANT",
+  "HALL",
+  "TABLE",
+  "COUNTER",
+  "TILL",
+  "PRODUCTION_POINT"
  ]
 }

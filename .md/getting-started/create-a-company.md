@@ -37,7 +37,7 @@ docker compose exec -e ERP_ADMIN_PASSWORD='<at least 12 characters, or leave thi
 
 Countries with a pack: AL, AT, BE, BG, CY, CZ, DE, DK, EE, ES, FI, FR, GR, HR, HU, IE, IT, LT, LU, LV, MK, MT, NL, PL, PT, RO, SE, SI, SK, XK.
 
-Activities: `GENERAL`; `RETAIL` (`SUPERMARKET`, `MINIMARKET`, `FLOWER_SHOP`); `WHOLESALE`; `SERVICE`; `HOSPITALITY` (`BAR`, `RESTAURANT`, `FAST_FOOD`); `BEAUTY` (`BARBER`); `ACCOMMODATION` (`HOTEL`). `HOSPITALITY`, `BEAUTY` and `ACCOMMODATION` sit under `SERVICE`.
+Activities: `GENERAL`; `RETAIL` (`SUPERMARKET`, `MINIMARKET`, `FLOWER_SHOP`, `COMPUTER_SHOP`); `WHOLESALE`; `SERVICE`; `ISP`; `CAR_SERVICE`; `ELECTRONICS_SERVICE`; `HOSPITALITY` (`BAR`, `RESTAURANT`, `FAST_FOOD`); `BEAUTY` (`BARBER`); `ACCOMMODATION` (`HOTEL`). `ISP`, `CAR_SERVICE`, `ELECTRONICS_SERVICE`, `HOSPITALITY`, `BEAUTY` and `ACCOMMODATION` sit under `SERVICE`. The computer shop and the two repair services get the repair point of sale; the computer shop also production and disassembly (assemblies); the ISP service contracts, a till and equipment lent to clients.
 
 Result, all in one database transaction, so it makes everything or nothing:
 
