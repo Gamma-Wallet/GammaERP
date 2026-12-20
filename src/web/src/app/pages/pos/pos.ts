@@ -6,7 +6,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { DocumentApi, DocumentForm, HeldLot } from '../../core/documents';
 import { EntityApi, LookupOption, REGISTERS, errorsOf } from '../../core/entities';
-import { BankPaymentLine, BankQr, FiscalReceipt, WalletBill, PosApi, PosBarcode, PosPlace, PosSettings, PosStay, SaleMenu, UnpaidBill, PosShift, PosShiftSummary } from '../../core/pos';
+import { BankPaymentLine, BankQr, FiscalReceipt, WalletBill, PosApi, PosBarcode, PosPlace, PosSettings, PosStay, SaleMenu, UnpaidBill, PosShift, PosShiftSummary, PosContract } from '../../core/pos';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { SessionService } from '../../core/session';
 import { PosEvents } from './pos-events';
@@ -20,7 +20,7 @@ import {
   layoutTables, menuCategories, orderTotal, scanned, scopesOf, withVat,
 } from './pos-logic';
 
-type View = 'floor' | 'order' | 'shop' | 'events' | 'stays' | 'pay' | 'unpaid' | 'cash' | 'shift';
+type View = 'floor' | 'order' | 'shop' | 'events' | 'stays' | 'pay' | 'unpaid' | 'contracts' | 'cash' | 'shift';
 
 const HOME: Readonly<Record<string, View | undefined>> = { shop: 'shop', events: 'events', stays: 'stays' };
 
@@ -235,6 +235,11 @@ export class Pos {
     });
   });
 
+  // Contracts: the shop's running contracts (a monthly plan, say), billed here and paid as usual. The tab shows when the shop has any.
+  protected readonly contracts = signal<PosContract[]>([]);
+  protected readonly contractSearch = signal('');
+  protected readonly hasContracts = signal(false);
+
   // Unpaid bills
   protected readonly unpaid = signal<UnpaidBill[]>([]);
   protected readonly unpaidMine = signal(true);
@@ -298,6 +303,7 @@ export class Pos {
       };
       const [bill, moneyIn, moneyOut, order] = await Promise.all([writes(settings.billTypeId), writes(settings.moneyInTypeId), writes(settings.moneyOutTypeId), writes(settings.orderTypeId)]);
       this.writes.set({ bill, in: moneyIn, out: moneyOut, order });
+      this.hasContracts.set((await this.api.contracts(place.id, null).catch(() => [])).length > 0);
       if (settings.screen === 'shop') {
         this.barcodes.set(await this.api.barcodes());
       }
@@ -323,6 +329,9 @@ export class Pos {
     this.view.set(view);
     if (view === 'unpaid') {
       void this.loadUnpaid();
+    }
+    if (view === 'contracts') {
+      void this.loadContracts();
     }
     if (view === 'cash') {
       void this.loadParties();
@@ -951,6 +960,35 @@ export class Pos {
   }
 
   // ---------- Unpaid bills ----------
+
+  protected async loadContracts(): Promise<void> {
+    const place = this.pointOfSale();
+    if (place) {
+      this.contracts.set(await this.api.contracts(place.id, this.contractSearch().trim() || null).catch(() => []));
+    }
+  }
+
+  /** Makes the contract's bill for this period (posted at once) and opens Pay with it, as for any bill. */
+  protected async billContract(contract: PosContract): Promise<void> {
+    const place = this.pointOfSale();
+    if (!place || this.busy()) {
+      return;
+    }
+    this.busy.set(true);
+    this.message.set(null);
+    try {
+      const bill = await this.api.billContract(contract.id, place.id);
+      this.startPay([bill]);
+    } catch (error) {
+      this.message.set(errorsOf(error).message);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected day(value: string | null): string {
+    return value ? formatDate(value) : '—';
+  }
 
   private async loadUnpaid(): Promise<void> {
     const type = this.settings()?.billTypeId;

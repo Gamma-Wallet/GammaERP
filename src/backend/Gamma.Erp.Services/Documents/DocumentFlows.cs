@@ -66,7 +66,39 @@ public sealed partial class DocumentService
             throw ValidationException.For("id", "The document does not exist.");
         }
 
-        var document = await db.Set<Document>().AsNoTracking().FirstAsync(d => d.Id == id, ct).ConfigureAwait(false);
+        return await MakeFromAsync(source, targetType, null, ct).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Makes a till's bill from a contract of its shop, as the cashier: the point-of-sale service checked the contract is one of that shop's, which the
+    /// cashier may not see. The bill leaves from the contract's place on every line, as a bill written at the till does.
+    /// </summary>
+    internal async Task<DocumentDto> MakeAtTillAsync(Guid contractId, Guid billType, CancellationToken ct)
+    {
+        var contract = await db.Set<Document>().AsNoTracking().FirstOrDefaultAsync(d => d.Id == contractId && d.Active, ct).ConfigureAwait(false)
+            ?? throw ValidationException.For("id", "The document does not exist.");
+        var lines = await db.Set<Transaction>().AsNoTracking().Where(t => t.DocumentId == contractId && t.Active).ToListAsync(ct).ConfigureAwait(false);
+        var source = new DocumentDto
+        {
+            Id = contract.Id, FromId = contract.FromId, FromName = contract.FromName, ToId = contract.ToId, ToName = contract.ToName, PaymentMethodId = contract.PaymentMethodId,
+            OpportunityId = contract.OpportunityId,
+            Transactions = [.. lines.OrderBy(Line).Select(t => ToDto(t) with { FromId = t.FromId ?? contract.FromId, FromName = t.FromId is null ? contract.FromName : t.FromName })],
+        };
+        _tillSource = contractId;
+        try
+        {
+            return await MakeFromAsync(source, billType, contract, ct).ConfigureAwait(false);
+        }
+        finally
+        {
+            _tillSource = null;
+        }
+    }
+
+    private async Task<DocumentDto> MakeFromAsync(DocumentDto source, Guid targetType, Document? loaded, CancellationToken ct)
+    {
+        var id = source.Id!.Value;
+        var document = loaded ?? await db.Set<Document>().AsNoTracking().FirstAsync(d => d.Id == id, ct).ConfigureAwait(false);
         var flow = await db.Set<DocumentTypeFlow>().AsNoTracking().FirstOrDefaultAsync(f => f.SourceTypeId == document.TypeId && f.TargetTypeId == targetType, ct).ConfigureAwait(false)
             ?? throw ValidationException.For("typeId", $"{ErrorCodes.NotConfiguredError}: this document does not make documents of that type.");
         if (await RefusedAsync(document, flow, ct).ConfigureAwait(false) is { } refused)

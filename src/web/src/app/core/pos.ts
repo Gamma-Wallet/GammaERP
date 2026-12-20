@@ -161,6 +161,17 @@ export interface UnpaidBill {
   open: number;
 }
 
+/** A running contract the till takes payments for (a point-of-sale contract): its client, what one bill comes to, its end date and when it was last paid. */
+export interface PosContract {
+  id: string;
+  code: string | null;
+  clientId: string | null;
+  client: string | null;
+  total: number;
+  endDate: string | null;
+  lastPayment: string | null;
+}
+
 export interface PayBills {
   billTypeId: string;
   paymentTypeId: string;
@@ -392,6 +403,20 @@ export class PosApi {
 
   async methodsAt(costCenter: string): Promise<string[] | null> {
     return (await firstValueFrom(this.http.get<{ ids: string[] | null }>(`${this.base}/payment-methods`, { params: { costCenter } }))).ids;
+  }
+
+  /** The running contracts of a point of sale's shop, narrowed by a client's name or the contract's number. */
+  contracts(pointOfSale: string, search: string | null): Promise<PosContract[]> {
+    const params: Record<string, string> = { pointOfSale };
+    if (search) {
+      params['search'] = search;
+    }
+    return firstValueFrom(this.http.get<PosContract[]>(`${this.base}/contracts`, { params }));
+  }
+
+  /** This period's bill of a contract, made at the till and posted: returned as an open bill to pay. */
+  billContract(id: string, pointOfSale: string): Promise<UnpaidBill> {
+    return firstValueFrom(this.http.post<UnpaidBill>(`${this.base}/contracts/${id}/bill`, null, { params: { pointOfSale } }));
   }
 
   pay(request: PayBills): Promise<DocumentData[]> {

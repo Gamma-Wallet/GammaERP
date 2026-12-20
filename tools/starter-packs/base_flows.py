@@ -28,13 +28,15 @@ lines = [l for l in open(path, encoding='utf-8', newline='').read().split('\n') 
 open(path, 'w', encoding='utf-8', newline='').write('\n'.join(lines))
 
 end_date = {r['TypeId']: r['Key'] for r in kept if r['Name'].get('en') == 'End date'}
+# The founder (2026-12-20): paying a receipt made from a point-of-sale contract sets the contract's last payment date.
+last_payment = {r['TypeId']: r['Key'] for r in kept if r['Name'].get('en') == 'Last payment date'}
 rows = []
 
 
 def flow(source, target, once):
     key = f'document_type:{source}'
     rows.append({'Key': f'document_type_flow:{source}:{target}', 'IdSup': None, 'Active': True, 'SourceTypeId': key, 'TargetTypeId': f'document_type:{target}', 'Once': once,
-                 'ValidUntilInfoId': end_date.get(key)})
+                 'ValidUntilInfoId': end_date.get(key), 'LastPaymentInfoId': last_payment.get(key) if target == 'POS_RECEIPT' else None})
 
 
 for side, invoice in (('SALES', 'SALES_INVOICE'), ('PURCHASE', 'PURCHASE_INVOICE')):

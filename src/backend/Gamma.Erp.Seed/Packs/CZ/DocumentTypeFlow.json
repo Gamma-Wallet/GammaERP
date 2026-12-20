@@ -6,7 +6,8 @@
   "SourceTypeId": "document_type:SALES_OFFER_GOODS",
   "TargetTypeId": "document_type:SALES_CONTRACT_GOODS",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:SALES_OFFER_GOODS:SALES_INVOICE_GOODS",
@@ -15,7 +16,8 @@
   "SourceTypeId": "document_type:SALES_OFFER_GOODS",
   "TargetTypeId": "document_type:SALES_INVOICE_GOODS",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:SALES_CONTRACT_GOODS:SALES_INVOICE_GOODS",
@@ -24,7 +26,8 @@
   "SourceTypeId": "document_type:SALES_CONTRACT_GOODS",
   "TargetTypeId": "document_type:SALES_INVOICE_GOODS",
   "Once": false,
-  "ValidUntilInfoId": "document_type_info:1"
+  "ValidUntilInfoId": "document_type_info:1",
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:SALES_OFFER_SERVICES:SALES_CONTRACT_SERVICES",
@@ -33,7 +36,8 @@
   "SourceTypeId": "document_type:SALES_OFFER_SERVICES",
   "TargetTypeId": "document_type:SALES_CONTRACT_SERVICES",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:SALES_OFFER_SERVICES:SALES_INVOICE_SERVICES",
@@ -42,7 +46,8 @@
   "SourceTypeId": "document_type:SALES_OFFER_SERVICES",
   "TargetTypeId": "document_type:SALES_INVOICE_SERVICES",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:SALES_CONTRACT_SERVICES:SALES_INVOICE_SERVICES",
@@ -51,7 +56,8 @@
   "SourceTypeId": "document_type:SALES_CONTRACT_SERVICES",
   "TargetTypeId": "document_type:SALES_INVOICE_SERVICES",
   "Once": false,
-  "ValidUntilInfoId": "document_type_info:3"
+  "ValidUntilInfoId": "document_type_info:3",
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:PURCHASE_OFFER_GOODS:PURCHASE_CONTRACT_GOODS",
@@ -60,7 +66,8 @@
   "SourceTypeId": "document_type:PURCHASE_OFFER_GOODS",
   "TargetTypeId": "document_type:PURCHASE_CONTRACT_GOODS",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:PURCHASE_OFFER_GOODS:PURCHASE_INVOICE_GOODS",
@@ -69,7 +76,8 @@
   "SourceTypeId": "document_type:PURCHASE_OFFER_GOODS",
   "TargetTypeId": "document_type:PURCHASE_INVOICE_GOODS",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:PURCHASE_CONTRACT_GOODS:PURCHASE_INVOICE_GOODS",
@@ -78,7 +86,8 @@
   "SourceTypeId": "document_type:PURCHASE_CONTRACT_GOODS",
   "TargetTypeId": "document_type:PURCHASE_INVOICE_GOODS",
   "Once": false,
-  "ValidUntilInfoId": "document_type_info:7"
+  "ValidUntilInfoId": "document_type_info:7",
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:PURCHASE_OFFER_SERVICES:PURCHASE_CONTRACT_SERVICES",
@@ -87,7 +96,8 @@
   "SourceTypeId": "document_type:PURCHASE_OFFER_SERVICES",
   "TargetTypeId": "document_type:PURCHASE_CONTRACT_SERVICES",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:PURCHASE_OFFER_SERVICES:PURCHASE_INVOICE_SERVICES",
@@ -96,7 +106,8 @@
   "SourceTypeId": "document_type:PURCHASE_OFFER_SERVICES",
   "TargetTypeId": "document_type:PURCHASE_INVOICE_SERVICES",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:PURCHASE_CONTRACT_SERVICES:PURCHASE_INVOICE_SERVICES",
@@ -105,7 +116,8 @@
   "SourceTypeId": "document_type:PURCHASE_CONTRACT_SERVICES",
   "TargetTypeId": "document_type:PURCHASE_INVOICE_SERVICES",
   "Once": false,
-  "ValidUntilInfoId": "document_type_info:9"
+  "ValidUntilInfoId": "document_type_info:9",
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:POS_CONTRACT:POS_RECEIPT",
@@ -114,7 +126,8 @@
   "SourceTypeId": "document_type:POS_CONTRACT",
   "TargetTypeId": "document_type:POS_RECEIPT",
   "Once": false,
-  "ValidUntilInfoId": "document_type_info:19"
+  "ValidUntilInfoId": "document_type_info:19",
+  "LastPaymentInfoId": "document_type_info:27"
  },
  {
   "Key": "document_type_flow:RENEW_SALES_CONTRACT_GOODS",
@@ -123,7 +136,8 @@
   "SourceTypeId": "document_type:SALES_CONTRACT_GOODS",
   "TargetTypeId": "document_type:SALES_CONTRACT_GOODS",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:RENEW_PURCHASE_CONTRACT_GOODS",
@@ -132,7 +146,8 @@
   "SourceTypeId": "document_type:PURCHASE_CONTRACT_GOODS",
   "TargetTypeId": "document_type:PURCHASE_CONTRACT_GOODS",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:RENEW_SALES_CONTRACT_SERVICES",
@@ -141,7 +156,8 @@
   "SourceTypeId": "document_type:SALES_CONTRACT_SERVICES",
   "TargetTypeId": "document_type:SALES_CONTRACT_SERVICES",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:RENEW_PURCHASE_CONTRACT_SERVICES",
@@ -150,7 +166,8 @@
   "SourceTypeId": "document_type:PURCHASE_CONTRACT_SERVICES",
   "TargetTypeId": "document_type:PURCHASE_CONTRACT_SERVICES",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:RENEW_POS_CONTRACT",
@@ -159,7 +176,8 @@
   "SourceTypeId": "document_type:POS_CONTRACT",
   "TargetTypeId": "document_type:POS_CONTRACT",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:PURCHASE_REQUEST:PURCHASE_ORDER",
@@ -168,7 +186,8 @@
   "SourceTypeId": "document_type:PURCHASE_REQUEST",
   "TargetTypeId": "document_type:PURCHASE_ORDER",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:PURCHASE_OFFER_GOODS:PURCHASE_ORDER",
@@ -177,7 +196,8 @@
   "SourceTypeId": "document_type:PURCHASE_OFFER_GOODS",
   "TargetTypeId": "document_type:PURCHASE_ORDER",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:PURCHASE_ORDER:PURCHASE_INVOICE_GOODS",
@@ -186,7 +206,8 @@
   "SourceTypeId": "document_type:PURCHASE_ORDER",
   "TargetTypeId": "document_type:PURCHASE_INVOICE_GOODS",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:SALES_OFFER_GOODS:SALES_ORDER",
@@ -195,7 +216,8 @@
   "SourceTypeId": "document_type:SALES_OFFER_GOODS",
   "TargetTypeId": "document_type:SALES_ORDER",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:SALES_ORDER:SALES_INVOICE_GOODS",
@@ -204,7 +226,8 @@
   "SourceTypeId": "document_type:SALES_ORDER",
   "TargetTypeId": "document_type:SALES_INVOICE_GOODS",
   "Once": true,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:POS_ORDER:POS_RECEIPT",
@@ -213,7 +236,8 @@
   "SourceTypeId": "document_type:POS_ORDER",
   "TargetTypeId": "document_type:POS_RECEIPT",
   "Once": false,
-  "ValidUntilInfoId": null
+  "ValidUntilInfoId": null,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:REPAIR_INTAKE:REPAIR_OFFER",
@@ -223,7 +247,8 @@
   "TargetTypeId": "document_type:REPAIR_OFFER",
   "Once": false,
   "ValidUntilInfoId": null,
-  "NeedsAcceptance": false
+  "NeedsAcceptance": false,
+  "LastPaymentInfoId": null
  },
  {
   "Key": "document_type_flow:REPAIR_OFFER:SALES_INVOICE_SERVICES",
@@ -233,6 +258,7 @@
   "TargetTypeId": "document_type:SALES_INVOICE_SERVICES",
   "Once": true,
   "ValidUntilInfoId": null,
-  "NeedsAcceptance": true
+  "NeedsAcceptance": true,
+  "LastPaymentInfoId": null
  }
 ]

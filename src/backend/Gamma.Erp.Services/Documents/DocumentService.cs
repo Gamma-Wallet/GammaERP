@@ -67,6 +67,9 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
     // The reversal sheet a journal's reversal is being made under, while ReverseSheetAsync makes them: it posts them together.
     private Guid? _reversalUnder;
 
+    // The contract a till bill is being made from, while MakeAtTillAsync saves it: the till checked it (a contract of its shop), the cashier may not see it.
+    private Guid? _tillSource;
+
     /// <summary>The categories, types and lists of documents, as for every entity.</summary>
     public DocumentEntities Entities => _entities ??= new(db, request, visibility) { CodeMakesUnique = true, Fill = FillDocument };
 
@@ -223,7 +226,7 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
         }
         foreach (var source in dto.CreatedFromIds)
         {
-            if (source == dto.Id || await Entities.ElementAsync(source, ct).ConfigureAwait(false) is null)
+            if (source == dto.Id || (source != _tillSource && await Entities.ElementAsync(source, ct).ConfigureAwait(false) is null))
             {
                 throw ValidationException.For("createdFromIds", "A document it was created from does not exist.");
             }

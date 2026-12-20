@@ -2316,6 +2316,7 @@ namespace Gamma.Erp.Migrations.Migrations
                     once = table.Column<bool>(type: "boolean", nullable: false),
                     needs_acceptance = table.Column<bool>(type: "boolean", nullable: false),
                     valid_until_info_id = table.Column<Guid>(type: "uuid", nullable: true),
+                    last_payment_info_id = table.Column<Guid>(type: "uuid", nullable: true),
                     tenant_id = table.Column<Guid>(type: "uuid", nullable: false),
                     owner_id = table.Column<Guid>(type: "uuid", nullable: true),
                     id_sup = table.Column<Guid>(type: "uuid", nullable: true),
@@ -12474,6 +12475,12 @@ namespace Gamma.Erp.Migrations.Migrations
                 column: "tenant_id");
 
             migrationBuilder.CreateIndex(
+                name: "ix_tbl_document_type_flow_last_payment_info_id",
+                schema: "documents",
+                table: "tbl_document_type_flow",
+                column: "last_payment_info_id");
+
+            migrationBuilder.CreateIndex(
                 name: "ix_tbl_document_type_flow_valid_until_info_id",
                 schema: "documents",
                 table: "tbl_document_type_flow",
@@ -19986,6 +19993,16 @@ namespace Gamma.Erp.Migrations.Migrations
                 column: "created_by",
                 principalSchema: "users",
                 principalTable: "tbl_user",
+                principalColumn: "id",
+                onDelete: ReferentialAction.Restrict);
+
+            migrationBuilder.AddForeignKey(
+                name: "fk_tbl_document_type_flow_last_payment_info_id",
+                schema: "documents",
+                table: "tbl_document_type_flow",
+                column: "last_payment_info_id",
+                principalSchema: "documents",
+                principalTable: "tbl_document_type_info",
                 principalColumn: "id",
                 onDelete: ReferentialAction.Restrict);
 

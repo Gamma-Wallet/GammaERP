@@ -62,6 +62,12 @@ public sealed record PosPlaceDto(Guid Id, Guid? ParentId, string? Code, string? 
 public sealed record PayBillsRequest(Guid BillTypeId, Guid PaymentTypeId, Guid CashDeskId, IReadOnlyList<Guid>? BillIds = null, Guid? TableId = null, bool All = false,
     Guid? PaymentMethodId = null, DateOnly? Date = null, Guid? PointOfSaleId = null);
 
+/// <summary>
+/// A contract the till takes payments for: a posted document of a type whose flow makes the point of sale's bill type, written from its shop, not ended;
+/// its client, what one bill comes to, its end date and the date it was last paid (the properties its flow names).
+/// </summary>
+public sealed record PosContractDto(Guid Id, string? Code, Guid? ClientId, string? Client, decimal Total, DateOnly? EndDate, DateOnly? LastPayment);
+
 /// <summary>The payment methods a cost centre offers: those linked to it; null when it has no link (then every method).</summary>
 public sealed record PaymentMethodsAtDto(IReadOnlyList<Guid>? Ids);
 
@@ -316,7 +322,97 @@ public sealed class PosService(ErpDbContext db, Visibility visibility, DocumentS
             payments.Add(await documents.PostAsync(saved.Id!.Value, ct).ConfigureAwait(false));
         }
 
+        await LastPaymentAsync([.. chosen.Select(b => b.Id)], date, ct).ConfigureAwait(false);
         return payments;
+    }
+
+    /// <summary>
+    /// The contracts a point of sale takes payments for: posted, active documents of the types whose flows make its bill type, written from its shop and
+    /// not past their end date; a client's name or the contract's code narrows them. A cashier sees the contracts of the shop she works at, whoever wrote
+    /// them (the founder, 2026-12-20); no one else's.
+    /// </summary>
+    public async Task<IReadOnlyList<PosContractDto>> ContractsAsync(Guid pointOfSale, string? search, CancellationToken ct)
+    {
+        var settings = await SettingsAsync(pointOfSale, TranslatedText.DefaultLanguage, ct).ConfigureAwait(false);
+        if (settings.BillTypeId is not { } bill || settings.PointOfSaleId is not { } shop || !(await visibility.NodesWithinAsync(shop, ct).ConfigureAwait(false)).Contains(shop))
+        {
+            return [];
+        }
+
+        var flows = await db.Set<DocumentTypeFlow>().AsNoTracking().Where(f => f.Active && f.TargetTypeId == bill && f.SourceTypeId != bill).ToListAsync(ct).ConfigureAwait(false);
+        var types = flows.Select(f => f.SourceTypeId).ToList();
+        var companies = await visibility.CompaniesAsync(ct).ConfigureAwait(false);
+        var text = search?.Trim();
+        var contracts = await db.Set<Document>().AsNoTracking().Where(d => d.Active && d.Posted && types.Contains(d.TypeId) && d.FromId == shop && companies.Contains(d.CompanyId))
+            .ToListAsync(ct).ConfigureAwait(false);
+        if (!string.IsNullOrEmpty(text))
+        {
+            contracts = [.. contracts.Where(d => (d.Code ?? string.Empty).Contains(text, StringComparison.OrdinalIgnoreCase) || (d.ToName ?? string.Empty).Contains(text, StringComparison.OrdinalIgnoreCase))];
+        }
+
+        var ids = contracts.Select(d => d.Id).ToList();
+        var infos = flows.SelectMany(f => new[] { f.ValidUntilInfoId, f.LastPaymentInfoId }).OfType<Guid>().Distinct().ToList();
+        var values = await db.Set<DocumentInfo>().AsNoTracking().Where(v => v.Active && ids.Contains(v.ElementId) && infos.Contains(v.TypeInfoId)).ToListAsync(ct).ConfigureAwait(false);
+        var totals = await db.Set<DocumentTotal>().AsNoTracking().Where(t => t.Active && t.DocumentId != null && ids.Contains(t.DocumentId.Value)).GroupBy(t => t.DocumentId!.Value)
+            .Select(g => new { Id = g.Key, Total = g.Sum(t => t.ValueVatLcu ?? 0) }).ToDictionaryAsync(x => x.Id, x => x.Total, ct).ConfigureAwait(false);
+        DateOnly? Day(Guid document, Guid? info) => info is { } i && values.FirstOrDefault(v => v.ElementId == document && v.TypeInfoId == i)?.Value?.ToString() is { Length: >= 10 } s
+            && DateOnly.TryParse(s[..10], System.Globalization.CultureInfo.InvariantCulture, out var day) ? day : null;
+        var today = DateOnly.FromDateTime(clock.GetLocalNow().DateTime);
+        return [.. contracts.Select(d =>
+        {
+            var flow = flows.First(f => f.SourceTypeId == d.TypeId);
+            return new PosContractDto(d.Id, d.Code, d.ToId, d.ToName, totals.GetValueOrDefault(d.Id), Day(d.Id, flow.ValidUntilInfoId), Day(d.Id, flow.LastPaymentInfoId));
+        }).Where(c => c.EndDate is not { } end || end >= today).OrderBy(c => c.Client).ThenBy(c => c.Code)];
+    }
+
+    /// <summary>
+    /// A contract's bill at the till: made from the contract as the cashier (owned by her till, as a bill written there), posted, and returned as an open
+    /// bill to pay with the till's usual payment. Refused for a contract that is not one of this point of sale's running contracts.
+    /// </summary>
+    public async Task<UnpaidBillDto> BillContractAsync(Guid contractId, Guid pointOfSale, CancellationToken ct)
+    {
+        if ((await ContractsAsync(pointOfSale, null, ct).ConfigureAwait(false)).All(c => c.Id != contractId))
+        {
+            throw ValidationException.For("contractId", "This is not a running contract of this point of sale.");
+        }
+
+        var settings = await SettingsAsync(pointOfSale, TranslatedText.DefaultLanguage, ct).ConfigureAwait(false);
+        var bill = settings.BillTypeId!.Value;
+        await using var transaction = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct).ConfigureAwait(false) : null;
+        var made = await documents.MakeAtTillAsync(contractId, bill, ct).ConfigureAwait(false);
+        await documents.PostAsync(made.Id!.Value, ct).ConfigureAwait(false);
+        if (transaction is not null)
+        {
+            await transaction.CommitAsync(ct).ConfigureAwait(false);
+        }
+
+        return (await UnpaidAsync(bill, null, null, ct).ConfigureAwait(false)).First(b => b.Id == made.Id);
+    }
+
+    // The documents the paid bills were made from whose flow names a last payment date property (a point-of-sale contract's): set to the payment's date.
+    private async Task LastPaymentAsync(IReadOnlyCollection<Guid> bills, DateOnly date, CancellationToken ct)
+    {
+        var marks = await (from l in db.Set<InterDocumentDocument>().AsNoTracking()
+                           join s in db.Set<Document>().AsNoTracking() on l.Document1Id equals s.Id
+                           join b in db.Set<Document>().AsNoTracking() on l.Document2Id equals b.Id
+                           join f in db.Set<DocumentTypeFlow>().AsNoTracking() on new { Source = s.TypeId, Target = b.TypeId } equals new { Source = f.SourceTypeId, Target = f.TargetTypeId }
+                           where l.Active && l.Document2Id != null && bills.Contains(l.Document2Id.Value) && f.Active && f.LastPaymentInfoId != null
+                           select new { Contract = s.Id, s.OwnerId, Info = f.LastPaymentInfoId!.Value }).Distinct().ToListAsync(ct).ConfigureAwait(false);
+        var value = JsonValue.Create(date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture));
+        foreach (var mark in marks)
+        {
+            var row = await db.Set<DocumentInfo>().FirstOrDefaultAsync(v => v.Active && v.ElementId == mark.Contract && v.TypeInfoId == mark.Info, ct).ConfigureAwait(false);
+            if (row is null)
+            {
+                db.Add(new DocumentInfo { ElementId = mark.Contract, TypeInfoId = mark.Info, Value = value, OwnerId = mark.OwnerId });
+            }
+            else if (row.Value?.ToString() is not { } old || string.CompareOrdinal(old, value.ToString()) < 0)
+            {
+                row.Value = value;
+            }
+        }
+
+        await db.SaveChangesAsync(ct).ConfigureAwait(false);
     }
 
     /// <summary>The payment methods a cost centre offers: only those linked to it, or every method when it has no link.</summary>

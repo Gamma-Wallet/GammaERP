@@ -13,6 +13,7 @@ The touch screen for selling at a restaurant, shop, cinema or hotel, plus the re
 | [repair-shop.md](repair-shop.md) | Repair shop: opens the repair board |
 | [paying.md](paying.md) | Paying bills, change, unpaid bills |
 | [money-in-out.md](money-in-out.md) | Money into and out of the cash desk outside a bill |
+| [contracts.md](contracts.md) | Taking a point-of-sale contract's monthly payment at the till |
 | [lot-picker.md](lot-picker.md) | Choosing the lot of a product that tracks lots |
 | [shifts.md](shifts.md) | Open, summary, close, expected cash, shifts list, requires shift |
 | [production-point/](production-point/README.md) | The kitchen or bar display, routes and its settings |

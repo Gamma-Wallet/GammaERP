@@ -198,6 +198,32 @@ public sealed class OperationTools(ErpDbContext db, RequestContext request, Visi
             return new { settings, bills };
         });
 
+    [McpServerTool(Name = "pos_contracts", Title = "A till's contracts", ReadOnly = true)]
+    [Description("The running contracts a point of sale takes payments for (a point-of-sale contract, say a monthly plan): posted, written from its shop, not past their end date; each with its client, what one bill comes to, its end date and the date it was last paid. A cashier sees her shop's contracts whoever wrote them. Needs the POS screen.")]
+    public Task<object> PosContractsAsync(
+        [Description("The point of sale or till: id or exact code.")] string pointOfSale,
+        [Description("Optional: part of the client's name or the contract's number.")] string? search = null, CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsPlace(request);
+            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
+            return await pos.ContractsAsync(await PlaceAsync(pointOfSale, ct).ConfigureAwait(false), search, ct).ConfigureAwait(false);
+        });
+
+    [McpServerTool(Name = "bill_pos_contract", Title = "Bill a contract at the till", ReadOnly = false, Destructive = true)]
+    [Description("Makes this period's bill of a running contract at a point of sale, as the till's Take payment does: the bill is made from the contract as the cashier and posted at once, then it is an open bill to pay with pay_pos_bills. Needs the POS screen and an open shift. Show the user the contract, the client and the amount, say the bill is posted at once, and get an explicit yes; then confirm=true.")]
+    public Task<object> BillPosContractAsync(
+        [Description("True only after the user said yes.")] bool confirm,
+        [Description("The point of sale or till: id or exact code.")] string pointOfSale,
+        [Description("The contract's id (pos_contracts lists them).")] Guid contract, CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsYes(confirm, "the contract, the client and the amount, and that the bill is posted at once");
+            Erp.NeedsPlace(request);
+            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
+            return await pos.BillContractAsync(contract, await PlaceAsync(pointOfSale, ct).ConfigureAwait(false), ct).ConfigureAwait(false);
+        });
+
     [McpServerTool(Name = "pay_pos_bills", Title = "Pay a till's open bills", ReadOnly = false, Destructive = true)]
     [Description("Pays open bills of a point of sale, as the till's Pay does: the named bills, a table's, or all of them, with one money document per client (the point of sale's payment type, into its cash desk, or where the payment method's link sends it), linked to the bills it pays and posted at once, so it is final. Needs the POS screen. Show the user the bills and the amount, say it is final, and get an explicit yes; then confirm=true.")]
     public Task<object> PayPosBillsAsync(

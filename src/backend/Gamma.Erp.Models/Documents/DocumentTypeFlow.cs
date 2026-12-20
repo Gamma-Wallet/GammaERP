@@ -22,4 +22,7 @@ public sealed class DocumentTypeFlow : Row
 
     /// <summary>The source's date property after which it makes nothing more, e.g. a contract's end date; empty: no limit.</summary>
     public Guid? ValidUntilInfoId { get; set; }
+
+    /// <summary>The source's date property that a paid document made from it sets to the payment's date, e.g. a point-of-sale contract's last payment date; empty: none.</summary>
+    public Guid? LastPaymentInfoId { get; set; }
 }

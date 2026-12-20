@@ -16,7 +16,7 @@ Contracts with clients and suppliers, kept as documents. Posting one books nothi
 
 Kinds of line: Item, Service item, Account, Fixed asset. The point-of-sale contract takes Item and Service item.
 
-Properties: Start date and End date on all; Last payment date on the point-of-sale contract. Each flow to an invoice stops at the type's End date.
+Properties: Start date and End date on all; Last payment date on the point-of-sale contract. Each flow to an invoice stops at the type's End date. The point-of-sale contract is paid at its shop's till: Contracts › Take payment makes its receipt there, and paying it sets the Last payment date (the property the flow row names). See [contracts at the till](../../point-of-sale/contracts.md).
 
 ## Actions
 

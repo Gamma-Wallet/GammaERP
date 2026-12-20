@@ -4703,6 +4703,10 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id_sup");
 
+                    b.Property<Guid?>("LastPaymentInfoId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("last_payment_info_id");
+
                     b.Property<bool>("NeedsAcceptance")
                         .HasColumnType("boolean")
                         .HasColumnName("needs_acceptance");
@@ -4742,6 +4746,9 @@ namespace Gamma.Erp.Migrations.Migrations
 
                     b.HasIndex("IdSup")
                         .HasDatabaseName("ix_tbl_document_type_flow_id_sup");
+
+                    b.HasIndex("LastPaymentInfoId")
+                        .HasDatabaseName("ix_tbl_document_type_flow_last_payment_info_id");
 
                     b.HasIndex("OwnerId")
                         .HasDatabaseName("ix_tbl_document_type_flow_owner_id");
@@ -20563,6 +20570,12 @@ namespace Gamma.Erp.Migrations.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_tbl_document_type_flow_target_type_id");
+
+                    b.HasOne("Gamma.Erp.Models.Documents.DocumentTypeInfo", null)
+                        .WithMany()
+                        .HasForeignKey("LastPaymentInfoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_document_type_flow_last_payment_info_id");
 
                     b.HasOne("Gamma.Erp.Models.Documents.DocumentTypeInfo", null)
                         .WithMany()

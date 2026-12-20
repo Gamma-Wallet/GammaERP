@@ -1194,5 +1194,10 @@
 "{0}: switched off.": "{0}: u çaktivizua.",
 "{0}–{1} of {2}": "{0}–{1} nga {2}",
 "· {0} seats": "· {0} vende",
-"— an earlier version was kept.": "— u ruajt një version i mëparshëm."
+"— an earlier version was kept.": "— u ruajt një version i mëparshëm.",
+"Client or contract": "Klienti ose kontrata",
+"Last paid": "Paguar së fundi",
+"Ends": "Mbaron",
+"Take payment": "Merr pagesën",
+"No running contract of this shop.": "Asnjë kontratë në fuqi në këtë dyqan."
 }

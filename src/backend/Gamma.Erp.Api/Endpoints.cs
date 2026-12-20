@@ -795,6 +795,9 @@ public static class Endpoints
         });
         pos.MapGet("/bills/unpaid", (Gamma.Erp.Services.Pos.PosService s, Guid type, Guid? user, Guid? table, Guid? pointOfSale, CancellationToken ct) =>
             s.UnpaidAsync(type, user, table, ct, pointOfSale));
+        // A point of sale's contracts (the founder, 2026-12-20): the till lists its shop's running contracts and bills one to pay it as usual.
+        pos.MapGet("/contracts", (Gamma.Erp.Services.Pos.PosService s, Guid pointOfSale, string? search, CancellationToken ct) => s.ContractsAsync(pointOfSale, search, ct));
+        pos.MapPost("/contracts/{id:guid}/bill", (Gamma.Erp.Services.Pos.PosService s, Guid id, Guid pointOfSale, CancellationToken ct) => s.BillContractAsync(id, pointOfSale, ct));
         var stock = api.MapGroup("/stock").WithTags("stock").RequireScreen("stock-convert");
         stock.MapPost("/convert", (Gamma.Erp.Services.Stock.UnitConversionService s, Gamma.Erp.Services.Stock.ConvertStockRequest convert, CancellationToken ct) => s.ConvertAsync(convert, ct));
         stock.MapGet("/convert/types", (Gamma.Erp.Services.Stock.ProductionService s, CancellationToken ct) => s.TypesOfAsync("unit-split", ct));
