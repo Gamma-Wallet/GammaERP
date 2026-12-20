@@ -75,10 +75,15 @@ import { BankProviderFields } from '../setup/bank-provider-fields';
     }
   `,
   styles: `
+    :host { display: block; padding: var(--space-5) var(--space-6) var(--space-6); }
+    h1 { font-size: var(--title-l); }
+    h2 { font-size: var(--title-s); margin: 0; }
+    .message { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius); background: var(--critical-bg); color: var(--critical); }
+    @media (max-width: 720px) { :host { padding: var(--space-4); } }
     .head { display: flex; align-items: center; gap: var(--space-3); }
     .intro { max-width: 70ch; }
     .review { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-cell) var(--space-4); }
-    .card { margin-top: var(--space-4); max-width: 640px; }
+    .card { margin-top: var(--space-4); max-width: 640px; display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--surface); }
     footer { display: flex; gap: var(--space-2); margin-top: var(--space-3); }
     .spacer { flex: 1; }
   `,
