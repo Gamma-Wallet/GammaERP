@@ -7,6 +7,13 @@
   "VatGroupId": "vat_group:STANDARD"
  },
  {
+  "Key": "inter_document_type_vat_group:1:zero",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:SALES_INVOICE_GOODS",
+  "VatGroupId": "vat_group:ZERO"
+ },
+ {
   "Key": "inter_document_type_vat_group:2",
   "IdSup": null,
   "Active": true,

@@ -15,6 +15,8 @@ Invoices to clients, and the receipts of the point of sale. Posting takes stock 
 
 Item and Fixed asset lines move stock. Service item and Account lines do not.
 
+VAT groups: Sales invoice, goods takes every VAT group of the country, the standard and reduced rates and 0% (zero-rated goods, exports, supplies to another EU country); it was standard and reduced only until 2026-12-20 (founder). The other types name no VAT groups, so they take all. Companies made before then keep their rows: add the 0% group in System settings › Document types › Sales invoice, goods › VAT groups.
+
 ## Actions
 
 ### Write a sales invoice

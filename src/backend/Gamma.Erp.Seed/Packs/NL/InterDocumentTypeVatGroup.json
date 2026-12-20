@@ -14,6 +14,13 @@
   "VatGroupId": "vat_group:NL_9"
  },
  {
+  "Key": "inter_document_type_vat_group:1:zero:0",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:SALES_INVOICE_GOODS",
+  "VatGroupId": "vat_group:NL_0"
+ },
+ {
   "Key": "inter_document_type_vat_group:2:0",
   "IdSup": null,
   "Active": true,
