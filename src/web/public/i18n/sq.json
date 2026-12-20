@@ -1157,6 +1157,7 @@
 "{0} documents": "{0} dokumente",
 "{0} has no sale price.": "{0} nuk ka çmim shitjeje.",
 "{0} invoices made.": "{0} fatura u bënë.",
+"1 invoice made.": "1 faturë u bë.",
 "{0} is in use.": "{0} është në përdorim.",
 "{0} is set up ({1} configuration rows).": "{0} u konfigurua ({1} rreshta konfigurimi).",
 "{0} is the company's own currency: its rate is always 1.": "{0} është monedha e kompanisë: kursi i saj është gjithmonë 1.",

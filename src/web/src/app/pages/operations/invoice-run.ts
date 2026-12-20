@@ -94,7 +94,7 @@ export class InvoiceRun {
     try {
       const result = await firstValueFrom(this.http.post<RunResult>('/api/v1/contract-billing/run', null, { params: { until: this.day() } }));
       this.result.set(result);
-      this.toasts.good(t('{0} invoices made.', result.made.length));
+      this.toasts.good(result.made.length === 1 ? t('1 invoice made.') : t('{0} invoices made.', result.made.length));
       await this.load();
     } catch (error) {
       this.message.set(errorsOf(error).message);
