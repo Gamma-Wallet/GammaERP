@@ -28,18 +28,23 @@
   "KGJRJ",
   "KOSHSH",
   "MA",
+  "MAJ",
   "MAP",
   "MAR",
   "MP",
   "MPG",
+  "MPJ",
   "MPKP",
   "MPP",
   "MPQ",
   "MPR",
   "PK",
+  "PKJ",
   "PKR",
   "PP",
+  "PPJ",
   "PPP",
+  "PPPJ",
   "PPPR",
   "PPR",
   "PSH"
@@ -50,6 +55,8 @@
   "BANK",
   "POINT_OF_SALE",
   "WAREHOUSE",
+  "POS_STAYS",
+  "FLOOR",
   "ROOM"
  ]
 }

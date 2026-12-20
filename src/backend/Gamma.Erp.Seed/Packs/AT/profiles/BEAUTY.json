@@ -7,6 +7,7 @@
   "AFP",
   "AFPW",
   "AZ",
+  "AZJ",
   "AZW",
   "BB",
   "BBW",
@@ -32,13 +33,17 @@
   "SBBWJ",
   "SWAB",
   "VSM",
+  "VSMJ",
   "VSMW",
   "VZ",
+  "VZJ",
   "VZW",
   "WAB",
   "ZA",
+  "ZAJ",
   "ZAW",
   "ZE",
+  "ZEJ",
   "ZEW"
  ],
  "CostCenterType": [
@@ -46,6 +51,7 @@
   "CASH_DESK",
   "BANK",
   "POINT_OF_SALE",
+  "POS_SHOP",
   "TILL"
  ]
 }

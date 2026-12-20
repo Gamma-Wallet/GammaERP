@@ -8,7 +8,8 @@
    "es": "Recibido"
   },
   "SortOrder": 10.0,
-  "IsFinal": false
+  "IsFinal": false,
+  "ReachedOn": null
  },
  {
   "Key": "repair_stage:OFFER_GIVEN",
@@ -19,7 +20,8 @@
    "es": "Oferta entregada"
   },
   "SortOrder": 20.0,
-  "IsFinal": false
+  "IsFinal": false,
+  "ReachedOn": "Offer"
  },
  {
   "Key": "repair_stage:ACCEPTED",
@@ -30,7 +32,8 @@
    "es": "Aceptada"
   },
   "SortOrder": 30.0,
-  "IsFinal": false
+  "IsFinal": false,
+  "ReachedOn": "Accepted"
  },
  {
   "Key": "repair_stage:READY",
@@ -41,7 +44,8 @@
    "es": "Listo"
   },
   "SortOrder": 40.0,
-  "IsFinal": false
+  "IsFinal": false,
+  "ReachedOn": null
  },
  {
   "Key": "repair_stage:COLLECTED",
@@ -52,7 +56,8 @@
    "es": "Recogido"
   },
   "SortOrder": 50.0,
-  "IsFinal": true
+  "IsFinal": true,
+  "ReachedOn": "Bill"
  },
  {
   "Key": "repair_stage:REFUSED",
@@ -63,6 +68,7 @@
    "es": "Rechazada"
   },
   "SortOrder": 60.0,
-  "IsFinal": true
+  "IsFinal": true,
+  "ReachedOn": "Refused"
  }
 ]

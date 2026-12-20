@@ -365,7 +365,12 @@ export const REPORT_DEFS: Record<string, ReportDef> = {
       { key: 'dueDate', label: t('Due date'), format: 'date', width: '110px' }, num('total', 'Total'), num('open', 'Open amount'), num('daysOverdue', 'Days late', '100px')],
     view: data => {
       const rows = data as { id: string; receivable: boolean; open: number }[];
-      return { rows: ids(rows.map(r => ({ ...r, documentId: r.id, side: r.receivable ? t('Client') : t('Supplier') }))), footer: { code: t('Total'), open: money(rows.reduce((all, r) => all + r.open, 0)) } };
+      // Clients' and suppliers' open amounts go opposite ways: they are summed apart, never into one total.
+      const sum = (receivable: boolean) => rows.filter(r => r.receivable === receivable).reduce((all, r) => all + r.open, 0);
+      return {
+        rows: ids(rows.map(r => ({ ...r, documentId: r.id, side: r.receivable ? t('Client') : t('Supplier') }))),
+        figures: [{ label: t('Clients owe'), value: money(sum(true)) }, { label: t('Owed to suppliers'), value: money(sum(false)) }],
+      };
     },
   },
   'opportunity-forecast': {

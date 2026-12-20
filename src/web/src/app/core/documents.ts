@@ -223,6 +223,8 @@ export interface DocumentFlow {
   name: string | null;
   categoryId: string | null;
   refused: string | null;
+  /** A flow that runs once and already made its document. */
+  made?: boolean;
 }
 
 export interface MadeDocument {
@@ -431,6 +433,11 @@ export class DocumentApi {
   /** The documents made from one. */
   made(id: string): Promise<MadeDocument[]> {
     return firstValueFrom(this.http.get<MadeDocument[]>(`${this.base}/${id}/made`));
+  }
+
+  /** The documents one was made from. */
+  sources(id: string): Promise<MadeDocument[]> {
+    return firstValueFrom(this.http.get<MadeDocument[]>(`${this.base}/${id}/sources`));
   }
 
   /** Makes a document of a type from another: an unposted copy of its lines. */

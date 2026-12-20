@@ -74,5 +74,24 @@
    "el": "Μήκος"
   },
   "SortOrder": 5.0
+ },
+ {
+  "Key": "unit_type:VOLUME",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": true,
+  "Code": "VOLUME",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Volume",
+   "el": "Όγκος"
+  },
+  "Description": {
+   "en": "Volume",
+   "el": "Όγκος"
+  },
+  "SortOrder": 6.0
  }
 ]

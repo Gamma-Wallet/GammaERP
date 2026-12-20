@@ -75,5 +75,19 @@
   "Active": true,
   "ElementId": "unit:KM",
   "CategoryId": "unit_category:LENGTH"
+ },
+ {
+  "Key": "inter_unit_category:L",
+  "IdSup": null,
+  "Active": true,
+  "ElementId": "unit:L",
+  "CategoryId": "unit_category:VOLUME"
+ },
+ {
+  "Key": "inter_unit_category:ML",
+  "IdSup": null,
+  "Active": true,
+  "ElementId": "unit:ML",
+  "CategoryId": "unit_category:VOLUME"
  }
 ]

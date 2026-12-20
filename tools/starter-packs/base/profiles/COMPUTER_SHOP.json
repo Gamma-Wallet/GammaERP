@@ -68,6 +68,7 @@
   "CASH_DESK",
   "BANK",
   "WAREHOUSE",
+  "POS_SHOP",
   "TILL",
   "POS_REPAIRS",
   "PRODUCTION_POINT"

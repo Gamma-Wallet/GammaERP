@@ -53,5 +53,18 @@
    "sk": "Dĺžka"
   },
   "SortOrder": 4.0
+ },
+ {
+  "Key": "unit_category:VOLUME",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": true,
+  "Code": "VOLUME",
+  "Name": {
+   "en": "Volume",
+   "sk": "Objem"
+  },
+  "Description": null,
+  "SortOrder": 6.0
  }
 ]

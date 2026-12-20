@@ -1,6 +1,7 @@
 {
  "DocumentType": [
   "ADV",
+  "ADVJ",
   "ADVR",
   "CN",
   "CNS",
@@ -12,6 +13,7 @@
   "DNCC",
   "DNKC",
   "EADV",
+  "EADVJ",
   "EADVR",
   "INV",
   "INVS",
@@ -20,6 +22,7 @@
   "JVRR",
   "JVS",
   "PAY",
+  "PAYJ",
   "PAYR",
   "PAYRR",
   "PAYW",
@@ -35,12 +38,14 @@
   "POSR",
   "POSREF",
   "PPAY",
+  "PPAYJ",
   "PPAYR",
   "QUOS",
   "RCPT",
   "RDEPRJR",
   "RDEPSJ",
   "REC",
+  "RECJ",
   "RECR",
   "REV",
   "REVR",
@@ -61,6 +66,7 @@
   "BANK",
   "OFFICE",
   "WAREHOUSE",
+  "POS_SHOP",
   "TILL"
  ]
 }

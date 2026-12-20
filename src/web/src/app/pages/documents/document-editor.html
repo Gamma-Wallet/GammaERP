@@ -174,8 +174,12 @@
         @if (d.reversedDocumentId) {
           <li><button uiButton variant="quiet" (click)="go(d.reversedDocumentId)">{{ 'Reverses {0}' | t: (d.reversedDocumentCode) }}</button></li>
         }
-        @for (source of d.createdFromIds; track source) {
-          <li><button uiButton variant="quiet" (click)="go(source)">{{ 'Created from a document' | t }}</button></li>
+        @for (source of sources(); track source.id) {
+          <li><button uiButton variant="quiet" (click)="openMade(source)">{{ 'Created from {0}' | t: (source.type + ' ' + (source.code ?? '')) }}{{ source.posted ? '' : ' (draft)' }}</button></li>
+        } @empty {
+          @for (source of d.createdFromIds; track source) {
+            <li><button uiButton variant="quiet" (click)="go(source)">{{ 'Created from a document' | t }}</button></li>
+          }
         }
         @for (m of made(); track m.id) {
           <li><button uiButton variant="quiet" (click)="openMade(m)">{{ m.type }} {{ m.code }}{{ m.posted ? '' : ' (draft)' }}</button></li>

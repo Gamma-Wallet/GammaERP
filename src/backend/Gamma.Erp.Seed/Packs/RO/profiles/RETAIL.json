@@ -2,7 +2,9 @@
  "DocumentType": [
   "AV",
   "AVA",
+  "AVAJ",
   "AVAP",
+  "AVJ",
   "AVP",
   "AVZ",
   "BCPV",
@@ -18,6 +20,7 @@
   "FV",
   "FVS",
   "INC",
+  "INCJ",
   "INCP",
   "INCPV",
   "NAM",
@@ -30,9 +33,11 @@
   "NRE",
   "NREP",
   "PAV",
+  "PAVJ",
   "PAVP",
   "PL",
   "PLC",
+  "PLJ",
   "PLP",
   "PLPV",
   "PLS",
@@ -52,6 +57,7 @@
   "BANK",
   "POINT_OF_SALE",
   "WAREHOUSE",
+  "POS_SHOP",
   "TILL"
  ]
 }

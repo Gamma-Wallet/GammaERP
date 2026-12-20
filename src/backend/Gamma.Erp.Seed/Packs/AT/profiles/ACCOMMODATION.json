@@ -7,6 +7,7 @@
   "AFP",
   "AFPW",
   "AZ",
+  "AZJ",
   "AZW",
   "BB",
   "BBW",
@@ -35,13 +36,17 @@
   "SWAB",
   "UL",
   "VSM",
+  "VSMJ",
   "VSMW",
   "VZ",
+  "VZJ",
   "VZW",
   "WAB",
   "ZA",
+  "ZAJ",
   "ZAW",
   "ZE",
+  "ZEJ",
   "ZEW"
  ],
  "CostCenterType": [
@@ -50,6 +55,8 @@
   "BANK",
   "POINT_OF_SALE",
   "WAREHOUSE",
+  "POS_STAYS",
+  "FLOOR",
   "ROOM"
  ]
 }

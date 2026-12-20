@@ -26,5 +26,12 @@
   "Active": true,
   "TypeId": "unit_type:LENGTH",
   "CategoryId": "unit_category:LENGTH"
+ },
+ {
+  "Key": "inter_unit_type_category:VOLUME",
+  "IdSup": null,
+  "Active": true,
+  "TypeId": "unit_type:VOLUME",
+  "CategoryId": "unit_category:VOLUME"
  }
 ]

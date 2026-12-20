@@ -145,5 +145,35 @@
    "en": "km",
    "sq": "km"
   }
+ },
+ {
+  "Key": "unit:L",
+  "IdSup": null,
+  "Active": true,
+  "TypeId": "unit_type:VOLUME",
+  "Code": "L",
+  "Name": {
+   "en": "l",
+   "sq": "l"
+  },
+  "Description": {
+   "en": "l",
+   "sq": "l"
+  }
+ },
+ {
+  "Key": "unit:ML",
+  "IdSup": "unit:L",
+  "Active": true,
+  "TypeId": "unit_type:VOLUME",
+  "Code": "ML",
+  "Name": {
+   "en": "ml",
+   "sq": "ml"
+  },
+  "Description": {
+   "en": "ml",
+   "sq": "ml"
+  }
  }
 ]

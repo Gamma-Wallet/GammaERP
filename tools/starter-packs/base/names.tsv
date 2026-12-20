@@ -1059,3 +1059,10 @@ transaction_type:WRITTEN_OFF	Name	Written-off goods	Mall i asgjësuar	Merce scar
 transaction_type:WRITTEN_OFF	Description	Written-off goods	Mall i asgjësuar	Merce scaricata	Διαγραμμένα είδη
 document_type:REVERSAL_WRITE_OFF	Name	Reversal of stock write-off	Stornim: Asgjësim malli	Storno: Scarico per perdita merce	Αντιλογισμός: Διαγραφή αποθέματος
 document_type:REVERSAL_WRITE_OFF	Description	Reversal of stock write-off	Stornim: Asgjësim malli	Storno: Scarico per perdita merce	Αντιλογισμός: Διαγραφή αποθέματος
+unit:L	Name	l	l	l	l
+unit:L	Description	l	l	l	l
+unit:ML	Name	ml	ml	ml	ml
+unit:ML	Description	ml	ml	ml	ml
+unit_category:VOLUME	Name	Volume	Vëllim	Volume	Όγκος
+unit_type:VOLUME	Name	Volume	Vëllim	Volume	Όγκος
+unit_type:VOLUME	Description	Volume	Vëllim	Volume	Όγκος

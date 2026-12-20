@@ -5662,6 +5662,10 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_final");
 
+                    b.Property<string>("ReachedOn")
+                        .HasColumnType("text")
+                        .HasColumnName("reached_on");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("jsonb")

@@ -148,6 +148,8 @@ export class DocumentEditor {
   protected readonly flows = signal<DocumentFlow[]>([]);
   protected readonly opportunities = signal<SelectOption[]>([]);
   protected readonly made = signal<MadeDocument[]>([]);
+  /** The documents this one was made from, named. */
+  protected readonly sources = signal<MadeDocument[]>([]);
   /** The journal types under this document's type: it is a sheet, its rows journals, when it has lines of none of its own. */
   protected readonly journalTypes = signal<ElementType[]>([]);
   /** What posting does on a type that books nothing (offers, contracts, orders). */
@@ -225,6 +227,7 @@ export class DocumentEditor {
         await this.loadProperties(type);
         this.flows.set([]);
         this.made.set([]);
+        this.sources.set([]);
         this.neighbours.set({ previous: null, next: null });
       }
       void this.loadSides();
@@ -253,9 +256,11 @@ export class DocumentEditor {
   }
 
   private async loadFlows(id: string): Promise<void> {
-    const [flows, made] = await Promise.all([this.api.flows(id), this.api.made(id)]);
-    this.flows.set(flows);
+    const [flows, made, sources] = await Promise.all([this.api.flows(id), this.api.made(id), this.api.sources(id)]);
+    // A once-only flow whose document is made is left out of Generate: Linked documents shows it.
+    this.flows.set(flows.filter(f => !f.made));
     this.made.set(made);
+    this.sources.set(sources);
   }
 
   protected openMade(document: MadeDocument): void {

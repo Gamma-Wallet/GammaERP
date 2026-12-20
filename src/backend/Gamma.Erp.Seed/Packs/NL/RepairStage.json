@@ -8,7 +8,8 @@
    "nl": "Ontvangen"
   },
   "SortOrder": 10.0,
-  "IsFinal": false
+  "IsFinal": false,
+  "ReachedOn": null
  },
  {
   "Key": "repair_stage:OFFER_GIVEN",
@@ -19,7 +20,8 @@
    "nl": "Offerte gegeven"
   },
   "SortOrder": 20.0,
-  "IsFinal": false
+  "IsFinal": false,
+  "ReachedOn": "Offer"
  },
  {
   "Key": "repair_stage:ACCEPTED",
@@ -30,7 +32,8 @@
    "nl": "Geaccepteerd"
   },
   "SortOrder": 30.0,
-  "IsFinal": false
+  "IsFinal": false,
+  "ReachedOn": "Accepted"
  },
  {
   "Key": "repair_stage:READY",
@@ -41,7 +44,8 @@
    "nl": "Klaar"
   },
   "SortOrder": 40.0,
-  "IsFinal": false
+  "IsFinal": false,
+  "ReachedOn": null
  },
  {
   "Key": "repair_stage:COLLECTED",
@@ -52,7 +56,8 @@
    "nl": "Opgehaald"
   },
   "SortOrder": 50.0,
-  "IsFinal": true
+  "IsFinal": true,
+  "ReachedOn": "Bill"
  },
  {
   "Key": "repair_stage:REFUSED",
@@ -63,6 +68,7 @@
    "nl": "Geweigerd"
   },
   "SortOrder": 60.0,
-  "IsFinal": true
+  "IsFinal": true,
+  "ReachedOn": "Refused"
  }
 ]

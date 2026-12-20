@@ -145,5 +145,35 @@
    "en": "km",
    "es": "km"
   }
+ },
+ {
+  "Key": "unit:L",
+  "IdSup": null,
+  "Active": true,
+  "TypeId": "unit_type:VOLUME",
+  "Code": "L",
+  "Name": {
+   "en": "l",
+   "es": "l"
+  },
+  "Description": {
+   "en": "l",
+   "es": "l"
+  }
+ },
+ {
+  "Key": "unit:ML",
+  "IdSup": "unit:L",
+  "Active": true,
+  "TypeId": "unit_type:VOLUME",
+  "Code": "ML",
+  "Name": {
+   "en": "ml",
+   "es": "ml"
+  },
+  "Description": {
+   "en": "ml",
+   "es": "ml"
+  }
  }
 ]

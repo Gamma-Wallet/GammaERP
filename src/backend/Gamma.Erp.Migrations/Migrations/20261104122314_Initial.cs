@@ -8032,6 +8032,7 @@ namespace Gamma.Erp.Migrations.Migrations
                     name = table.Column<string>(type: "jsonb", nullable: false),
                     sort_order = table.Column<decimal>(type: "numeric(19,6)", precision: 19, scale: 6, nullable: false),
                     is_final = table.Column<bool>(type: "boolean", nullable: false),
+                    reached_on = table.Column<string>(type: "text", nullable: true),
                     tenant_id = table.Column<Guid>(type: "uuid", nullable: false),
                     owner_id = table.Column<Guid>(type: "uuid", nullable: true),
                     id_sup = table.Column<Guid>(type: "uuid", nullable: true),

@@ -66,5 +66,22 @@
    "en": "Length"
   },
   "SortOrder": 5.0
+ },
+ {
+  "Key": "unit_type:VOLUME",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": true,
+  "Code": "VOLUME",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Volume"
+  },
+  "Description": {
+   "en": "Volume"
+  },
+  "SortOrder": 6.0
  }
 ]

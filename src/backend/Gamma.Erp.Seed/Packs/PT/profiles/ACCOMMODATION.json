@@ -3,8 +3,10 @@
   "AABT",
   "ABT",
   "ADC",
+  "ADCJ",
   "ADCP",
   "ADT",
+  "ADTJ",
   "ADTP",
   "AFLJ",
   "AFLPJ",
@@ -33,13 +35,16 @@
   "MRVP",
   "NCPV",
   "PAG",
+  "PAGJ",
   "PAGP",
   "PAGPV",
   "PAN",
+  "PANJ",
   "PANP",
   "REMPV",
   "REN",
   "RG",
+  "RGJ",
   "RGP",
   "RGPV",
   "SAL"
@@ -50,6 +55,8 @@
   "BANK",
   "POINT_OF_SALE",
   "WAREHOUSE",
+  "POS_STAYS",
+  "FLOOR",
   "ROOM"
  ]
 }

@@ -14,13 +14,16 @@
   "ALB",
   "ALQ",
   "ANE",
+  "ANEJ",
   "ANEP",
   "ANT",
+  "ANTJ",
   "ANTP",
   "ARV",
   "ARVP",
   "BAJ",
   "COB",
+  "COBJ",
   "COBP",
   "COBPV",
   "DUA",
@@ -39,9 +42,11 @@
   "HRVP",
   "NOM",
   "PAG",
+  "PAGJ",
   "PAGP",
   "PAGPV",
   "PAN",
+  "PANJ",
   "PANP",
   "REMPV",
   "SALPV"
@@ -52,6 +57,7 @@
   "BANK",
   "POINT_OF_SALE",
   "WAREHOUSE",
+  "POS_SHOP",
   "TILL"
  ]
 }

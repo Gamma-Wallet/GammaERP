@@ -1,9 +1,11 @@
 import { TranslatePipe } from '../../core/t.pipe';
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { localToday } from '../../core/documents';
+import { t } from '../../core/i18n';
 import { errorsOf } from '../../core/entities';
 import { PosApi, PosPlace, PosStay } from '../../core/pos';
 import { Button } from '../../ui/controls';
+import { Dialogs } from '../../ui/dialog';
 import { formatDate } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { addDays, dayRange, roomsOf, stayOn } from './pos-reserve-logic';
@@ -95,6 +97,7 @@ const DAYS = 14;
 })
 export class PosStays {
   private readonly api = inject(PosApi);
+  private readonly dialogs = inject(Dialogs);
 
   readonly pointOfSale = input.required<string>();
   readonly places = input<PosPlace[]>([]);
@@ -174,7 +177,12 @@ export class PosStays {
     });
   }
 
-  protected cancel(stay: PosStay): Promise<void> {
+  protected async cancel(stay: PosStay): Promise<void> {
+    const yes = await this.dialogs.confirm({ title: t('Cancel this stay?'), message: t('The room is free again for these nights.'),
+      confirmLabel: t('Cancel the stay'), danger: true });
+    if (!yes) {
+      return;
+    }
     return this.run(async () => {
       await this.api.cancelStay(stay.id);
       this.stay.set(null);

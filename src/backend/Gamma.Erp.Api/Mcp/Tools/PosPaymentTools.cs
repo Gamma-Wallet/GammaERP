@@ -220,9 +220,7 @@ public sealed class PosPaymentTools(ErpDbContext db, RequestContext request, Vis
         return (decimal.Round(bills.Sum(b => b.Open), 2, MidpointRounding.AwayFromZero), reference.Length > 140 ? reference[..140] : reference);
     }
 
-    private async Task<Guid> PlaceAsync(string given, CancellationToken ct) =>
-        await Registers.ElementAsync(s => Registers.CostCenters(db, request, visibility).LookupAsync(null, null, s, Registers.English, 1, Registers.MaxPage, ct), given, "cost centre")
-            .ConfigureAwait(false);
+    private Task<Guid> PlaceAsync(string given, CancellationToken ct) => Registers.PlaceAsync(db, request, visibility, given, ct);
 
     private async Task<PaymentMethod> MethodAsync(string given, CancellationToken ct)
     {

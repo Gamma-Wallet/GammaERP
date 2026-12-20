@@ -74,5 +74,24 @@
    "lt": "Ilgis"
   },
   "SortOrder": 5.0
+ },
+ {
+  "Key": "unit_type:VOLUME",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": true,
+  "Code": "VOLUME",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Volume",
+   "lt": "Tūris"
+  },
+  "Description": {
+   "en": "Volume",
+   "lt": "Tūris"
+  },
+  "SortOrder": 6.0
  }
 ]

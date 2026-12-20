@@ -165,6 +165,32 @@ internal static class Registers
     }
 
     /// <summary>
+    /// A place a point-of-sale tool names (point of sale, till, hall, table, room), as the till screens see it: the cost-centre lookup first,
+    /// then by exact code among the places where the user works (their nodes), so a cashier with no right to the cost-centre register still
+    /// names their hotel, till or room by its code.
+    /// </summary>
+    public static async Task<Guid> PlaceAsync(ErpDbContext db, RequestContext request, Visibility visibility, string given, CancellationToken ct)
+    {
+        try
+        {
+            return await ElementAsync(s => CostCenters(db, request, visibility).LookupAsync(null, null, s, English, 1, MaxPage, ct), given, "cost centre").ConfigureAwait(false);
+        }
+        catch (McpException) when (!Guid.TryParse(given.Trim(), out _))
+        {
+            var key = given.Trim();
+            var nodes = await visibility.NodesAsync(ct).ConfigureAwait(false);
+            var found = (await db.Set<CostCenters.CostCenter>().AsNoTracking().Where(c => c.Active && nodes.Contains(c.Id) && c.Code != null)
+                .Select(c => new { c.Id, c.Code }).ToListAsync(ct).ConfigureAwait(false)).Where(c => string.Equals(c.Code, key, StringComparison.OrdinalIgnoreCase)).Select(c => c.Id).ToList();
+            return found.Count switch
+            {
+                1 => found[0],
+                0 => throw new McpException($"No place with the code \"{given.Trim()}\" where you work: find it first."),
+                _ => throw new McpException($"Several places have the code \"{given.Trim()}\": give the id."),
+            };
+        }
+    }
+
+    /// <summary>
     /// An element by its id or exact code, among those the request may see (the register's own lookup, with its rights): the id is taken as it is,
     /// a code must name exactly one.
     /// </summary>

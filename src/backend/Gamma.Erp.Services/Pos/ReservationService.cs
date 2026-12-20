@@ -351,7 +351,7 @@ public sealed class ReservationService(ErpDbContext db, Visibility visibility, D
         var categories = await db.Set<InterDocumentTypeCategory>().AsNoTracking().Where(l => l.TypeId == billType).Select(l => l.CategoryId).ToListAsync(ct).ConfigureAwait(false);
         var saved = await documents.SaveAsync(new DocumentDto
         {
-            TypeId = billType, CategoryIds = categories, DocumentDate = Today, PostingDate = Today, ToId = client, ToName = Clean(guest) ?? settings.WalkInClient,
+            TypeId = billType, CategoryIds = categories, DocumentDate = Today, PostingDate = Today, FromId = pointOfSale, FromName = from.Name.In(language), ToId = client, ToName = Clean(guest) ?? settings.WalkInClient,
             PaymentMethodId = paymentMethodId ?? settings.PaymentMethodId, TableId = place,
             Transactions = [new TransactionDto { TypeId = lineType!.Value, TypeConfId = scope, ElementId = product, ElementName = item.Name.In(language), ElementTypeId = item.TypeId,
                 UnitId = proposal.UnitId, VatGroupId = vat, Quantity = quantity, Price = price ?? proposal.Price, FromId = pointOfSale, FromName = from.Name.In(language) }],

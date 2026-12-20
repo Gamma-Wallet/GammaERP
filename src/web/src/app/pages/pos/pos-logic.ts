@@ -115,21 +115,36 @@ export interface PlacedTable {
 export const GRID = 150;
 
 /**
- * Where each table of a hall stands on the plan: its own position when it has one, otherwise the next free cell of a grid (row by row,
- * `columns` wide), so a hall nobody arranged yet still shows every table.
+ * Where each table of a hall stands on the plan: its own position (pixels, as Arrange saves it) when it has one, otherwise the next free cell
+ * of a grid (row by row, `columns` wide), so a hall nobody arranged yet still shows every table. A table whose own position would cover a
+ * table already placed (positions typed by hand, such as 0, 1, 2) also takes the next free cell, so no table hides another.
  */
 export function layoutTables(tables: readonly PosPlace[], columns = 6): PlacedTable[] {
-  let cell = 0;
-  return tables.map(place => {
-    const x = numberProperty(place, POSITION_X);
-    const y = numberProperty(place, POSITION_Y);
-    const seats = numberProperty(place, SEATS);
-    if (x !== null && y !== null) {
-      return { place, x, y, seats };
+  const taken: { x: number; y: number }[] = [];
+  const covers = (x: number, y: number) => taken.some(t => Math.abs(t.x - x) < GRID - 30 && Math.abs(t.y - y) < GRID - 30);
+  const own = tables.map(place => ({ place, x: numberProperty(place, POSITION_X), y: numberProperty(place, POSITION_Y), seats: numberProperty(place, SEATS) }));
+  const placed = new Map<PosPlace, PlacedTable>();
+  for (const t of own) {
+    if (t.x !== null && t.y !== null && !covers(t.x, t.y)) {
+      taken.push({ x: t.x, y: t.y });
+      placed.set(t.place, { place: t.place, x: t.x, y: t.y, seats: t.seats });
     }
-    const at = cell++;
-    return { place, x: (at % columns) * GRID + 16, y: Math.floor(at / columns) * GRID + 16, seats };
-  });
+  }
+  let cell = 0;
+  for (const t of own) {
+    if (placed.has(t.place)) {
+      continue;
+    }
+    let x: number, y: number;
+    do {
+      const at = cell++;
+      x = (at % columns) * GRID + 16;
+      y = Math.floor(at / columns) * GRID + 16;
+    } while (covers(x, y));
+    taken.push({ x, y });
+    placed.set(t.place, { place: t.place, x, y, seats: t.seats });
+  }
+  return tables.map(place => placed.get(place)!);
 }
 
 /** The halls of the plan (places that hold places) and the tables in each; tables right under the point of sale come under "All". */

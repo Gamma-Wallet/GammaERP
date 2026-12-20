@@ -13,10 +13,12 @@
   "OPL",
   "OPLO",
   "PLP",
+  "PLPJ",
   "PLPO",
   "PPC",
   "PPCO",
   "PPD",
+  "PPDJ",
   "PPDO",
   "PPM",
   "SIDJ",
@@ -30,13 +32,16 @@
   "UZ",
   "UZO",
   "VPD",
+  "VPDJ",
   "VPDO",
   "VPM",
   "VRM",
   "VRP",
   "ZAL",
+  "ZALJ",
   "ZALO",
   "ZAZ",
+  "ZAZJ",
   "ZAZO",
   "ZPC",
   "ZPCO"
@@ -46,6 +51,7 @@
   "CASH_DESK",
   "BANK",
   "POINT_OF_SALE",
+  "POS_SHOP",
   "TILL"
  ]
 }

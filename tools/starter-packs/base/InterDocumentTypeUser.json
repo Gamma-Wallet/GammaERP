@@ -24,6 +24,14 @@
   "RoleId": "user_category:WAITER"
  },
  {
+  "Key": "inter_document_type_user:WAITER:POS_MONEY_OUT",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:POS_MONEY_OUT",
+  "UserId": null,
+  "RoleId": "user_category:WAITER"
+ },
+ {
   "Key": "inter_document_type_user:CASHIER:POS_ORDER",
   "IdSup": null,
   "Active": true,

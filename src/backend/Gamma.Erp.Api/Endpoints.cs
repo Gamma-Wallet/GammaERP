@@ -254,6 +254,7 @@ public static class Endpoints
         documents.MapDelete("/{id:guid}", async (DocumentService s, Guid id, CancellationToken ct) => { await s.DeleteAsync(id, ct); return Results.NoContent(); });
         documents.MapGet("/{id:guid}/flows", (DocumentService s, Guid id, string? language, CancellationToken ct) => s.FlowsAsync(id, language ?? "en", ct));
         documents.MapGet("/{id:guid}/made", (DocumentService s, Guid id, string? language, CancellationToken ct) => s.MadeFromAsync(id, language ?? "en", ct));
+        documents.MapGet("/{id:guid}/sources", (DocumentService s, Guid id, string? language, CancellationToken ct) => s.SourcesAsync(id, language ?? "en", ct));
         documents.MapPost("/{id:guid}/make/{type:guid}", (DocumentService s, Guid id, Guid type, CancellationToken ct) => s.MakeAsync(id, type, ct));
         documents.MapGet("/{id:guid}/journals", (DocumentService s, Guid id, CancellationToken ct) => s.JournalsAsync(id, ct));
         documents.MapPost("/sheet", (DocumentService s, SheetDto sheet, CancellationToken ct) => s.SaveSheetAsync(sheet, ct));

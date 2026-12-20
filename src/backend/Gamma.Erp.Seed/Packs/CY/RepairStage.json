@@ -8,7 +8,8 @@
    "el": "Παραλήφθηκε"
   },
   "SortOrder": 10.0,
-  "IsFinal": false
+  "IsFinal": false,
+  "ReachedOn": null
  },
  {
   "Key": "repair_stage:OFFER_GIVEN",
@@ -19,7 +20,8 @@
    "el": "Δόθηκε προσφορά"
   },
   "SortOrder": 20.0,
-  "IsFinal": false
+  "IsFinal": false,
+  "ReachedOn": "Offer"
  },
  {
   "Key": "repair_stage:ACCEPTED",
@@ -30,7 +32,8 @@
    "el": "Αποδεκτό"
   },
   "SortOrder": 30.0,
-  "IsFinal": false
+  "IsFinal": false,
+  "ReachedOn": "Accepted"
  },
  {
   "Key": "repair_stage:READY",
@@ -41,7 +44,8 @@
    "el": "Έτοιμο"
   },
   "SortOrder": 40.0,
-  "IsFinal": false
+  "IsFinal": false,
+  "ReachedOn": null
  },
  {
   "Key": "repair_stage:COLLECTED",
@@ -52,7 +56,8 @@
    "el": "Παραλήφθηκε από πελάτη"
   },
   "SortOrder": 50.0,
-  "IsFinal": true
+  "IsFinal": true,
+  "ReachedOn": "Bill"
  },
  {
   "Key": "repair_stage:REFUSED",
@@ -63,6 +68,7 @@
    "el": "Απορρίφθηκε"
   },
   "SortOrder": 60.0,
-  "IsFinal": true
+  "IsFinal": true,
+  "ReachedOn": "Refused"
  }
 ]

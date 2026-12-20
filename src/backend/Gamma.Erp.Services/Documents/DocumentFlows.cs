@@ -8,7 +8,8 @@ using Microsoft.EntityFrameworkCore;
 namespace Gamma.Erp.Services.Documents;
 
 /// <summary>A document type a document may make, and why not now when it may not.</summary>
-public sealed record DocumentFlowDto(Guid TypeId, string? Code, string? Name, Guid? CategoryId, string? Refused);
+/// <remarks><c>Made</c>: a flow that runs once already made its document; the Generate menu leaves it out (the Linked documents tab shows it).</remarks>
+public sealed record DocumentFlowDto(Guid TypeId, string? Code, string? Name, Guid? CategoryId, string? Refused, bool Made = false);
 
 /// <summary>A document made from this one.</summary>
 public sealed record MadeDocumentDto(Guid Id, string? Code, string? Type, Guid? CategoryId, bool Posted);
@@ -36,18 +37,25 @@ public sealed partial class DocumentService
         foreach (var row in rows)
         {
             var category = await db.Set<InterDocumentTypeCategory>().AsNoTracking().Where(l => l.TypeId == row.Type.Id).Select(l => (Guid?)l.CategoryId).FirstOrDefaultAsync(ct).ConfigureAwait(false);
-            flows.Add(new DocumentFlowDto(row.Type.Id, row.Type.Code, row.Type.Name.In(language), category, await RefusedAsync(source, row.Flow, ct).ConfigureAwait(false)));
+            var refused = await RefusedAsync(source, row.Flow, ct).ConfigureAwait(false);
+            flows.Add(new DocumentFlowDto(row.Type.Id, row.Type.Code, row.Type.Name.In(language), category, refused, refused == AlreadyMade));
         }
 
         return flows;
     }
 
     /// <summary>The documents made from this one, the first first.</summary>
-    public async Task<IReadOnlyList<MadeDocumentDto>> MadeFromAsync(Guid id, string language, CancellationToken ct)
+    public Task<IReadOnlyList<MadeDocumentDto>> MadeFromAsync(Guid id, string language, CancellationToken ct) => LinkedAsync(id, sources: false, language, ct);
+
+    /// <summary>The documents this one was made from, with their type and code, as the Linked documents tab names them.</summary>
+    public Task<IReadOnlyList<MadeDocumentDto>> SourcesAsync(Guid id, string language, CancellationToken ct) => LinkedAsync(id, sources: true, language, ct);
+
+    private async Task<IReadOnlyList<MadeDocumentDto>> LinkedAsync(Guid id, bool sources, string language, CancellationToken ct)
     {
-        var made = await (from l in db.Set<InterDocumentDocument>().AsNoTracking() join d in db.Set<Document>().AsNoTracking() on l.Document2Id equals d.Id
-                          join t in db.Set<DocumentType>().AsNoTracking() on d.TypeId equals t.Id
-                          where l.Document1Id == id orderby d.Id select new { d.Id, d.Code, Type = t.Name, TypeId = t.Id, d.Posted }).ToListAsync(ct).ConfigureAwait(false);
+        var links = db.Set<InterDocumentDocument>().AsNoTracking();
+        var ids = sources ? links.Where(l => l.Document2Id == id).Select(l => l.Document1Id) : links.Where(l => l.Document1Id == id).Select(l => l.Document2Id);
+        var made = await (from d in db.Set<Document>().AsNoTracking() join t in db.Set<DocumentType>().AsNoTracking() on d.TypeId equals t.Id
+                          where ids.Contains(d.Id) orderby d.Id select new { d.Id, d.Code, Type = t.Name, TypeId = t.Id, d.Posted }).ToListAsync(ct).ConfigureAwait(false);
         var list = new List<MadeDocumentDto>();
         foreach (var d in made)
         {
@@ -146,6 +154,8 @@ public sealed partial class DocumentService
         return value?.ToString() is { Length: >= 10 } text && DateOnly.TryParse(text[..10], System.Globalization.CultureInfo.InvariantCulture, out var day) ? day : null;
     }
 
+    private const string AlreadyMade = "a document of this type was already made from it.";
+
     private async Task<string?> RefusedAsync(Document source, DocumentTypeFlow flow, CancellationToken ct)
     {
         if (await new Approvals(db, request, visibility, clock).RefusalAsync(source, ct).ConfigureAwait(false) is { } waits)
@@ -199,7 +209,7 @@ public sealed partial class DocumentService
 
             if (made.Count > 0)
             {
-                return "a document of this type was already made from it.";
+                return AlreadyMade;
             }
         }
 

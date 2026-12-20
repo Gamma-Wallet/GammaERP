@@ -1,8 +1,10 @@
 {
  "DocumentType": [
   "ADIP",
+  "ADIPJ",
   "ADIPR",
   "ANT",
+  "ANTJ",
   "ANTR",
   "CARPV",
   "CPV",
@@ -20,6 +22,7 @@
   "FVM",
   "FVS",
   "INC",
+  "INCJ",
   "INCPV",
   "INCR",
   "NCAM",
@@ -28,10 +31,12 @@
   "NCVS",
   "PAG",
   "PAGAF",
+  "PAGJ",
   "PAGPV",
   "PAGR",
   "PAGST",
   "PANT",
+  "PANTJ",
   "PANTR",
   "PN",
   "PNR",
@@ -61,6 +66,7 @@
   "BANK",
   "OFFICE",
   "WAREHOUSE",
+  "POS_SHOP",
   "TILL"
  ]
 }

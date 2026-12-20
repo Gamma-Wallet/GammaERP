@@ -203,7 +203,12 @@ public sealed class PosShifts(ErpDbContext db, RequestContext request, Visibilit
 
         var money = await (from t in db.Set<Transaction>().AsNoTracking() join d in documents on t.DocumentId equals d.Id
                            where t.Active && t.ElementId == shift.CashDeskId
-                           select new { d.Id, d.TypeId, d.PaymentMethodId, Amount = t.ValueVatLcu ?? 0 }).ToListAsync(ct).ConfigureAwait(false);
+                           select new { d.Id, d.TypeId, d.PaymentMethodId, d.ReversedDocumentId, Amount = t.ValueVatLcu ?? 0 }).ToListAsync(ct).ConfigureAwait(false);
+        // A reversal of a payment (a refund) carries no method of its own: it counts under the method of the payment it reverses.
+        var reversedIds = money.Where(m => m.PaymentMethodId is null && m.ReversedDocumentId is not null).Select(m => m.ReversedDocumentId!.Value).Distinct().ToList();
+        var reversedMethods = await db.Set<Document>().AsNoTracking().Where(d => reversedIds.Contains(d.Id) && d.PaymentMethodId != null)
+            .ToDictionaryAsync(d => d.Id, d => d.PaymentMethodId, ct).ConfigureAwait(false);
+        money = [.. money.Select(m => m.PaymentMethodId is null && m.ReversedDocumentId is { } r && reversedMethods.TryGetValue(r, out var method) ? m with { PaymentMethodId = method } : m)];
         var moneyIds = money.Select(m => (Guid?)m.Id).Distinct().ToList();
         var paying = (await db.Set<InterDocumentDocument>().AsNoTracking().Where(l => l.Active && moneyIds.Contains(l.Document2Id)).Select(l => l.Document2Id!.Value).ToListAsync(ct).ConfigureAwait(false)).ToHashSet();
         var methodIds = money.Select(m => m.PaymentMethodId).OfType<Guid>().Distinct().ToList();
@@ -221,6 +226,17 @@ public sealed class PosShifts(ErpDbContext db, RequestContext request, Visibilit
                              where t.Active && (t.FromId == shift.PointOfSaleId || t.ToId == shift.PointOfSaleId || d.TableId == shift.PointOfSaleId)
                              select new { d.Id, d.TypeId }).Distinct().ToListAsync(ct).ConfigureAwait(false);
         var bills = billIds.Where(b => types[b.TypeId].Base == setting.Bill).ToList();
+        // A bill reversed during the shift from the documents screen has its lines at the shop, not at this till: it still counts here when
+        // the bill it reverses was made at this till.
+        var reversalTypes = types.Values.Where(t => t.Reversal && t.Base == setting.Bill).Select(t => t.Id).ToList();
+        var counted = bills.Select(b => b.Id).ToHashSet();
+        var reversals = await (from d in documents
+                               where reversalTypes.Contains(d.TypeId) && d.ReversedDocumentId != null
+                                     && (db.Set<Document>().Any(o => o.Id == d.ReversedDocumentId && o.TableId == shift.PointOfSaleId)
+                                         || db.Set<Transaction>().Any(t => t.Active && t.DocumentId == d.ReversedDocumentId
+                                             && (t.FromId == shift.PointOfSaleId || t.ToId == shift.PointOfSaleId)))
+                               select new { d.Id, d.TypeId }).ToListAsync(ct).ConfigureAwait(false);
+        bills.AddRange(reversals.Where(r => counted.Add(r.Id)));
         var nullableBills = bills.Select(b => (Guid?)b.Id).ToList();
         var totals = await db.Set<DocumentTotal>().AsNoTracking().Where(t => t.Active && nullableBills.Contains(t.DocumentId)).GroupBy(t => t.DocumentId!.Value)
             .Select(g => new { g.Key, Total = g.Sum(t => t.ValueVatLcu ?? 0) }).ToDictionaryAsync(x => x.Key, x => x.Total, ct).ConfigureAwait(false);

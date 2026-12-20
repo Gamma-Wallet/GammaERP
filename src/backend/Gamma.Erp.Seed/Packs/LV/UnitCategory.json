@@ -53,5 +53,18 @@
    "lv": "Garums"
   },
   "SortOrder": 4.0
+ },
+ {
+  "Key": "unit_category:VOLUME",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": true,
+  "Code": "VOLUME",
+  "Name": {
+   "en": "Volume",
+   "lv": "Tilpums"
+  },
+  "Description": null,
+  "SortOrder": 6.0
  }
 ]

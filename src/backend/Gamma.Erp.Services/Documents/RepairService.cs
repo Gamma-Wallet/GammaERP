@@ -177,7 +177,9 @@ public sealed class RepairService(ErpDbContext db, RequestContext request, Visib
         var target = await (from f in db.Set<DocumentTypeFlow>().AsNoTracking() join t in db.Set<DocumentType>().AsNoTracking() on f.TargetTypeId equals t.Id
                             where f.Active && f.SourceTypeId == intake.TypeId && t.CanBeAccepted select (Guid?)t.Id).FirstOrDefaultAsync(ct).ConfigureAwait(false)
             ?? throw ValidationException.For("typeId", $"{ErrorCodes.NotConfiguredError}: the intake makes no offer that can be accepted.");
-        return await MadeAsync(await documents.MakeAsync(job.IntakeId, target, ct).ConfigureAwait(false), ct).ConfigureAwait(false);
+        var made = await documents.MakeAsync(job.IntakeId, target, ct).ConfigureAwait(false);
+        await ReachAsync(job.Id, OfferMade, ct).ConfigureAwait(false);
+        return await MadeAsync(made, ct).ConfigureAwait(false);
     }
 
     /// <summary>The draft invoice from the accepted offer, when the client comes back: the flow that needs acceptance, checked where every flow is.</summary>
@@ -187,7 +189,9 @@ public sealed class RepairService(ErpDbContext db, RequestContext request, Visib
         var offer = await OfferOfAsync(job, ct).ConfigureAwait(false);
         var target = await db.Set<DocumentTypeFlow>().AsNoTracking().Where(f => f.Active && f.SourceTypeId == offer.TypeId && f.NeedsAcceptance).Select(f => (Guid?)f.TargetTypeId).FirstOrDefaultAsync(ct).ConfigureAwait(false)
             ?? throw ValidationException.For("typeId", $"{ErrorCodes.NotConfiguredError}: this offer makes no invoice.");
-        return await MadeAsync(await documents.MakeAsync(offer.Id, target, ct).ConfigureAwait(false), ct).ConfigureAwait(false);
+        var made = await documents.MakeAsync(offer.Id, target, ct).ConfigureAwait(false);
+        await ReachAsync(job.Id, BillMade, ct).ConfigureAwait(false);
+        return await MadeAsync(made, ct).ConfigureAwait(false);
     }
 
     /// <summary>The client accepts the offer, or changes their mind: a person says so.</summary>
@@ -205,6 +209,23 @@ public sealed class RepairService(ErpDbContext db, RequestContext request, Visib
         (offer.AcceptedBy, offer.AcceptedOn) = accepted ? (request.UserId, now) : ((Guid?)null, (DateTimeOffset?)null);
         (offer.RefusedBy, offer.RefusedOn) = accepted ? ((Guid?)null, (DateTimeOffset?)null) : (request.UserId, now);
         await db.SaveChangesAsync(ct).ConfigureAwait(false);
+        await ReachAsync(job.Id, accepted ? OfferAccepted : OfferRefused, ct).ConfigureAwait(false);
+    }
+
+    /// <summary>The events a stage's <see cref="RepairStage.ReachedOn"/> names.</summary>
+    public const string OfferMade = "Offer", OfferAccepted = "Accepted", OfferRefused = "Refused", BillMade = "Bill";
+
+    // Moves the card to the company's stage configured for the event, when one is; otherwise the card stays where a person put it.
+    private async Task ReachAsync(Guid jobId, string happened, CancellationToken ct)
+    {
+        var job = await db.Set<RepairJob>().FirstAsync(j => j.Id == jobId, ct).ConfigureAwait(false);
+        var stage = await db.Set<RepairStage>().AsNoTracking().Where(s => s.Active && s.OwnerId == job.CompanyId && s.ReachedOn == happened).OrderBy(s => s.SortOrder)
+            .Select(s => (Guid?)s.Id).FirstOrDefaultAsync(ct).ConfigureAwait(false);
+        if (stage is { } id && job.RepairStageId != id)
+        {
+            job.RepairStageId = id;
+            await db.SaveChangesAsync(ct).ConfigureAwait(false);
+        }
     }
 
     private async Task<RepairDocumentDto> MadeAsync(DocumentDto made, CancellationToken ct)

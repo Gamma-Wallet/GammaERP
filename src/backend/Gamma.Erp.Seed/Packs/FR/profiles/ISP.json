@@ -11,8 +11,10 @@
   "ATAMPJ",
   "AV",
   "AVA",
+  "AVAJ",
   "AVAP",
   "AVP",
+  "AVPJ",
   "AVPP",
   "AVS",
   "BT",
@@ -21,8 +23,10 @@
   "CPS",
   "CPV",
   "DAN",
+  "DANJ",
   "DANP",
   "DEC",
+  "DECJ",
   "DECP",
   "DECPV",
   "DVS",
@@ -31,6 +35,7 @@
   "EG",
   "EGP",
   "ENC",
+  "ENCJ",
   "ENCP",
   "ENCPV",
   "ENTPV",
@@ -61,6 +66,7 @@
   "BANK",
   "OFFICE",
   "WAREHOUSE",
+  "POS_SHOP",
   "TILL"
  ]
 }

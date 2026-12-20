@@ -25,18 +25,23 @@
   "KGJJ",
   "KGJRJ",
   "MA",
+  "MAJ",
   "MAP",
   "MAR",
   "MP",
   "MPG",
+  "MPJ",
   "MPKP",
   "MPP",
   "MPQ",
   "MPR",
   "PK",
+  "PKJ",
   "PKR",
   "PP",
+  "PPJ",
   "PPP",
+  "PPPJ",
   "PPPR",
   "PPR",
   "PSH"
@@ -46,6 +51,7 @@
   "CASH_DESK",
   "BANK",
   "POINT_OF_SALE",
+  "POS_SHOP",
   "TILL"
  ]
 }

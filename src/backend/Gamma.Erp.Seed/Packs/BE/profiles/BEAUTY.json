@@ -8,12 +8,16 @@
   "ATAMJ",
   "ATAMPJ",
   "AVA",
+  "AVAJ",
   "AVAP",
   "AVP",
+  "AVPJ",
   "AVPP",
   "DAN",
+  "DANJ",
   "DANP",
   "DEC",
+  "DECJ",
   "DECP",
   "DECPV",
   "EAM",
@@ -21,6 +25,7 @@
   "EG",
   "EGP",
   "ENC",
+  "ENCJ",
   "ENCP",
   "ENCPV",
   "ERE",
@@ -46,6 +51,7 @@
   "CASH_DESK",
   "BANK",
   "POINT_OF_SALE",
+  "POS_SHOP",
   "TILL"
  ]
 }

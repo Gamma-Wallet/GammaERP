@@ -37,7 +37,7 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
         });
 
     [McpServerTool(Name = "stay", Title = "Book, check in, extend, check out or cancel a stay", ReadOnly = false, Destructive = true)]
-    [Description("A hotel stay, as the rooms grid does it: action book (a room from a first day to the day it is left, optional guest and price per night without VAT; holds the room, bills nothing), check-in (from its first day on, records today), extend (a later day it is left), check-out (ends the stay today, or at its planned end, and posts one bill for the nights slept at the room, to the walk-in client under the guest's name: final; the bill is then paid with pay_pos_bills; needs an open shift when the hotel asks for one), or cancel (a stay not yet checked out). Needs the POS screen. Show the user the change and get an explicit yes; then confirm=true.")]
+    [Description("A hotel stay, as the rooms grid does it: action book (a room from a first day to the day it is left, optional guest and price per night without VAT; holds the room, bills nothing), check-in (from its first day on, records today), extend (a later day it is left), check-out (ends the stay today, or at its planned end, and posts one bill for the nights slept (its line at the hotel, the room as the bill's place), to the walk-in client under the guest's name: final; the bill is then paid with pay_pos_bills; needs an open shift when the hotel asks for one), or cancel (a stay not yet checked out). Needs the POS screen. Show the user the change and get an explicit yes; then confirm=true.")]
     public Task<object> StayAsync(
         [Description("True only after the user said yes.")] bool confirm,
         [Description("book, check-in, extend, check-out or cancel.")] string action,
@@ -259,7 +259,5 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
             }
         });
 
-    private async Task<Guid> PlaceAsync(string given, CancellationToken ct) =>
-        await Registers.ElementAsync(s => Registers.CostCenters(db, request, visibility).LookupAsync(null, null, s, Registers.English, 1, Registers.MaxPage, ct), given, "cost centre")
-            .ConfigureAwait(false);
+    private Task<Guid> PlaceAsync(string given, CancellationToken ct) => Registers.PlaceAsync(db, request, visibility, given, ct);
 }

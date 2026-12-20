@@ -260,7 +260,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
         [Description("True only after the user said yes.")] bool confirm,
         [Description("The posted document's id.")] Guid id,
         [Description("The reversal's posting date (yyyy-mm-dd); today if left out.")] DateOnly? postingDate = null,
-        [Description("Optional, for a partial reversal: line id → quantity to reverse. Left out: the whole document.")] Dictionary<Guid, decimal>? quantities = null,
+        [Description("Optional, for a partial reversal: line id → quantity to reverse. A line not named is reversed whole: give 0 for every line to keep. Left out: the whole document.")] Dictionary<Guid, decimal>? quantities = null,
         CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
