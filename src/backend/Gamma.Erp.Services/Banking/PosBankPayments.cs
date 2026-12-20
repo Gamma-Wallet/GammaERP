@@ -294,7 +294,8 @@ public sealed class PosBankPayments(ErpDbContext db, Visibility visibility, Bank
     /// <summary>The bank the method's link at the point of sale names, its name, and its identity row.</summary>
     public async Task<(Guid BankId, string? Bank, BankConnection? Connection)> BankAsync(Guid pointOfSaleId, Guid paymentMethodId, CancellationToken ct)
     {
-        var nodes = await visibility.NodesAsync(ct).ConfigureAwait(false);
+        // A till works as its shop: someone signed in at the till sees the shop above it as configuration, as the till's settings do.
+        var nodes = await visibility.ConfigurationNodesAsync(ct).ConfigureAwait(false);
         if (!nodes.Contains(pointOfSaleId))
         {
             throw ValidationException.For("pointOfSaleId", "There is no such point of sale.");

@@ -319,7 +319,8 @@ export class RightsService {
 /** The API's refusal as field → message (a 422 / 403 ValidationProblem), or one general message. */
 /** The API's messages start with a code for programs ("StockError: …"); people read only the sentence. */
 export function withoutCode(message: string): string {
-  return message.replace(/\b[A-Z][A-Za-z]*Error: /g, '');
+  // The text after a code starts a sentence: its first letter is a capital.
+  return message.replace(/\b[A-Z][A-Za-z]*Error: (\S)?/g, (_, first?: string) => first?.toUpperCase() ?? '');
 }
 
 export function errorsOf(error: unknown): { fields: Record<string, string>; message: string } {

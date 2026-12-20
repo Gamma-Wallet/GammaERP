@@ -526,7 +526,7 @@ public sealed class RegisterTools(ErpDbContext db, RequestContext request, Visib
         return found.Count switch
         {
             1 => found[0].Id,
-            0 => throw new McpException($"There is no VAT group \"{key}\". Known: {string.Join(", ", groups.Select(v => $"{v.Code} ({v.Rate}%)"))}."),
+            0 => throw new McpException($"There is no VAT group \"{key}\". Known: {string.Join(", ", groups.Select(v => $"{v.Name?.In(Registers.English) ?? v.Code} ({v.Rate:0.##}%)"))}."),
             _ => throw new McpException($"Several VAT groups match \"{key}\": give its id."),
         };
     }
