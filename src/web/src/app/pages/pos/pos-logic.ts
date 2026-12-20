@@ -33,16 +33,24 @@ export function changeQuantity(lines: readonly OrderLine[], productId: string, s
   return lines.map(l => (l.productId === productId && (l.lot ?? null) === lot ? { ...l, quantity: l.quantity + step } : l)).filter(l => l.quantity > 0);
 }
 
-/** An amount with its VAT (a rate in percent), to the cent: what the guest pays. */
-export function withVat(amount: number, rate: number): number {
-  return Math.round(amount * (100 + rate)) / 100;
+/** An amount to the cent, half away from zero, as the server rounds a line. */
+function cents(amount: number): number {
+  return Math.sign(amount) * Math.round(Math.abs(amount) * 100 + 1e-9) / 100;
 }
 
-/** The order's total with VAT as the bill books it: each line's value and VAT unrounded, the total rounded to the cent once
- * (lines of 2.3247 and 1.4637 make 3.79, not 2.32 + 1.46). */
+/** An amount with its VAT (a rate in percent), each to the cent as a bill line books them: what the guest pays. */
+export function withVat(amount: number, rate: number): number {
+  const value = cents(amount);
+  return cents(value + cents((value * rate) / 100));
+}
+
+/** The order's total with VAT as the bill books it: each line's value and its VAT rounded to the cent, then added up. */
 export function orderTotal(lines: readonly OrderLine[], rate: number | ((line: OrderLine) => number) = 0): number {
   const of = typeof rate === 'number' ? () => rate : rate;
-  return Math.round(lines.reduce((sum, l) => sum + l.price * l.quantity * (100 + of(l)), 0)) / 100;
+  return cents(lines.reduce((sum, l) => {
+    const value = cents(l.price * l.quantity);
+    return sum + value + cents((value * of(l)) / 100);
+  }, 0));
 }
 
 /** What the guest gets back: received less due, never below zero; null while less than due is received. */

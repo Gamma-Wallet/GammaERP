@@ -968,7 +968,8 @@ export class Pos {
     void this.loadParties();
   }
 
-  /** Who may bring or take the money: the choices of the side the money type names (e.g. staff for money out, clients for money in). */
+  /** Who may bring or take the money: the choices of the side the money type names (e.g. staff for money out, clients for money in),
+   * owned by the till's shop or below it, not only by the till. */
   protected async loadParties(search = ''): Promise<void> {
     const type = this.cashType();
     const side = type?.form.from ?? type?.form.to ?? null;
@@ -977,7 +978,7 @@ export class Pos {
     if (!side) {
       return;
     }
-    const found = (await this.entities.lookup(side.scopeId, search, 30).catch(() => null))?.items ?? [];
+    const found = (await this.entities.lookup(side.scopeId, search, 30, this.settings()?.pointOfSaleId ?? null).catch(() => null))?.items ?? [];
     this.parties.set(found);
     const walkIn = this.settings()?.walkInClientId;
     this.partyId.set(found.find(p => p.id === walkIn)?.id ?? (found.length === 1 ? found[0].id : null));

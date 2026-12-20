@@ -28,7 +28,7 @@ public interface IEntityRows
     Task<IReadOnlyList<HistoryEntryDto>> HistoryAsync(Guid id, CancellationToken ct);
 
     /// <summary>A page of the elements the request may see, as the lookups list them.</summary>
-    Task<PageDto<LookupOptionDto>> LookupAsync(Guid? categoryId, Guid? typeId, string? search, string language, int page, int pageSize, CancellationToken ct);
+    Task<PageDto<LookupOptionDto>> LookupAsync(Guid? categoryId, Guid? typeId, string? search, string language, int page, int pageSize, CancellationToken ct, Guid? within = null);
 
     Task<IReadOnlyList<ElementDto>> AllElementsAsync(CancellationToken ct);
 

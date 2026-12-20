@@ -20,17 +20,13 @@ Cash put into or taken out of the cash desk outside a bill, such as ice bought f
 **Refused when**
 - The Record button is disabled until a person and an amount above zero are given.
 - "No document type is set for money {in or out}.": the settings hold no type.
-- "There is no one to choose.": the type's side has no elements the user may see. A cashier sees a person only with the right to read that category (the base pack gives Cashier and Waiter read on employees of the category Staff) and only when the person is owned by the till or a place below it: the node rule hides what is above the place the cashier works at, so staff made at the company are not listed. See [Open points](#open-points).
+- "There is no one to choose.": the type's side has no elements the user may see. A cashier sees a person only with the right to read that category (the base pack gives Cashier and Waiter read on employees of the category Staff) and only when the person is owned by the till's shop or a place below it: the list asks the lookup to look within the shop (`within`, founder 2026-12-20), so staff made at the shop or at any of its tills are listed. Staff made at the company, above the shop, are still not listed: make them at the shop.
 - "{type} has no cash-desk line.": the type has no cost-centre line.
 - "this document type has not been given to you or to one of your roles."
 - "Open a shift first: the point of sale of this cash desk has none open.": a point of sale that requires a shift uses this cash desk, and no shift is open on it. The server checks it on posting, also from the Documents screens. See [shifts.md](shifts.md).
 - Posting refusals, such as a closed period.
 
 **API:** `POST /documents`, `POST /documents/{id}/post`
-
-## Open points
-
-- Staff made at the company are not listed to a cashier at a till, because of the node rule. Whether the money-out list should look above the till is open.
 
 ## Related
 

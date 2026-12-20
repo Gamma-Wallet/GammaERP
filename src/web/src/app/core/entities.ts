@@ -222,10 +222,14 @@ export class EntityApi {
     return firstValueFrom(this.http.get<LookupScope[]>('/api/v1/lookups'));
   }
 
-  lookup(scopeId: string, search: string, pageSize = 50): Promise<Page<LookupOption>> {
+  /** A lookup's choices; within, a node above the user's (a till's shop), also lists what is owned there and below it. */
+  lookup(scopeId: string, search: string, pageSize = 50, within: string | null = null): Promise<Page<LookupOption>> {
     const params: Record<string, string> = { pageSize: String(pageSize) };
     if (search.trim()) {
       params['search'] = search.trim();
+    }
+    if (within) {
+      params['within'] = within;
     }
     return firstValueFrom(this.http.get<Page<LookupOption>>(`/api/v1/lookups/${scopeId}`, { params }));
   }

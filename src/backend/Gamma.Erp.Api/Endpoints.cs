@@ -972,8 +972,10 @@ public static class Endpoints
             return;
         }
 
+        // ?within= a node above the request's (a till's shop) also lists what is owned there: see Visibility.NodesWithinAsync.
         LookupEndpoints.Register<TElement>((http, category, type, search, language, page, pageSize, ct) =>
-            Service(http).LookupAsync(category, type, search, language, page, pageSize, ct));
+            Service(http).LookupAsync(category, type, search, language, page, pageSize, ct,
+                Guid.TryParse(http.Request.Query["within"], out var within) ? within : null));
 
         group.MapGet("/", (HttpContext http, Guid category, Guid? type, string? search, int? page, int? pageSize, CancellationToken ct) =>
             Service(http).ElementsAsync(category, type, search, page ?? 1, pageSize ?? 50, ct));

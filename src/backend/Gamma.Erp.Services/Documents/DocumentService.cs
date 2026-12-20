@@ -29,7 +29,7 @@ using DocumentEntities = EntityService<DocumentCategory, DocumentType, InterDocu
 /// <item>Transactions are never updated: every save switches the document's transactions and totals off and writes them again.
 /// Each transaction type, configuration and VAT group must
 /// be in the document type's configuration.</item>
-/// <item>A line: value = (price − discount per unit) × quantity, VAT = value × the VAT group's rate / 100, value with VAT =
+/// <item>A line: value = (price − discount per unit) × quantity, VAT = value × the VAT group's rate / 100, each rounded to the cent, value with VAT =
 /// value + VAT, discount 0 and quantity 1 by default; each amount in the local currency is the amount × the exchange rate.</item>
 /// <item>Posting is final: a posted document and its transactions never change or are switched off; a correction is a new document.</item>
 /// <item>A user editing a document holds it: others may read it but not change it until it is released or the hold

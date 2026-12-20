@@ -32,10 +32,15 @@ export function columnsOf(kinds: readonly LineKind[]): Set<LineField> {
   return new Set(fields.filter(f => kinds.some(k => uses(k.fill, f))));
 }
 
-/** A line's amounts as the server works them out (LineAmounts.Of): value = (price − discount) × quantity, VAT = value × rate / 100. */
+/** An amount to the cent, half away from zero, as the server rounds (LineAmounts). */
+export function cents(amount: number): number {
+  return Math.sign(amount) * Math.round(Math.abs(amount) * 100 + 1e-9) / 100;
+}
+
+/** A line's amounts as the server works them out (LineAmounts.Of): value = (price − discount) × quantity, VAT = value × rate / 100, each to the cent. */
 export function amountsOf(line: Line, rate: number): { value: number; vat: number; total: number } {
-  const value = ((line.price ?? 0) - (line.discount ?? 0)) * (line.quantity ?? 0);
-  const vat = (value * rate) / 100;
+  const value = cents(((line.price ?? 0) - (line.discount ?? 0)) * (line.quantity ?? 0));
+  const vat = cents((value * rate) / 100);
   return { value, vat, total: value + vat };
 }
 

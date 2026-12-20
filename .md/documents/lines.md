@@ -45,9 +45,11 @@ Steps:
 2. On types that pay open items, type the **Invoice number**: see [payments-and-open-invoices.md](payments-and-open-invoices.md).
 
 Result: on each line:
-- Net = (price − discount) × quantity
-- VAT amount = net × the VAT group's rate / 100
+- Net = (price − discount) × quantity, rounded to the cent
+- VAT amount = net × the VAT group's rate / 100, rounded to the cent
 - Total = net + VAT amount
+
+Rounding is half away from zero (0.005 becomes 0.01), so the document's total is the sum of its lines as a receipt prints them. When the value with VAT is typed instead, the VAT is rounded and the net is the rest, so the typed total stays.
 - Each Lcu amount = the amount × the exchange rate
 
 Totals below the grid show Discount, Net, VAT and Total.

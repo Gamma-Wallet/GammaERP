@@ -51,11 +51,46 @@ public sealed class Visibility(ErpDbContext db, RequestContext request)
             return _nodes;
         }
 
+        return _nodes = await BelowAsync(request.NodeId, ct).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// A node above the request's, up to its company, and every node below it (stopping at a company below it), for a list that asks to look
+    /// wider than the request's node: a till's money in or out lists the staff of its shop (the founder, 2026-12-20). Any other node, or one
+    /// above the company, gives the request's own <see cref="NodesAsync"/>.
+    /// </summary>
+    public async Task<HashSet<Guid>> NodesWithinAsync(Guid? within, CancellationToken ct)
+    {
+        if (within is not { } wide || wide == request.NodeId)
+        {
+            return await NodesAsync(ct).ConfigureAwait(false);
+        }
+
+        var parents = await ParentsAsync(ct).ConfigureAwait(false);
+        var company = await CompanyAsync(ct).ConfigureAwait(false);
+        for (Guid? node = request.NodeId; company is not null && node is { } n && parents.TryGetValue(n, out var parent); node = parent)
+        {
+            if (n == wide)
+            {
+                return await BelowAsync(wide, ct).ConfigureAwait(false);
+            }
+
+            if (n == company)
+            {
+                break;
+            }
+        }
+
+        return await NodesAsync(ct).ConfigureAwait(false);
+    }
+
+    private async Task<HashSet<Guid>> BelowAsync(Guid root, CancellationToken ct)
+    {
         var parents = await ParentsAsync(ct).ConfigureAwait(false);
         var companies = await CompaniesAsync(ct).ConfigureAwait(false);
         var children = parents.Where(c => c.Value is not null).ToLookup(c => c.Value!.Value, c => c.Key);
-        var nodes = new HashSet<Guid> { request.NodeId };
-        var queue = new Queue<Guid>([request.NodeId]);
+        var nodes = new HashSet<Guid> { root };
+        var queue = new Queue<Guid>([root]);
         while (queue.TryDequeue(out var node))
         {
             foreach (var child in children[node].Where(c => !companies.Contains(c) && nodes.Add(c)))
@@ -64,7 +99,7 @@ public sealed class Visibility(ErpDbContext db, RequestContext request)
             }
         }
 
-        return _nodes = nodes;
+        return nodes;
     }
 
     /// <summary>

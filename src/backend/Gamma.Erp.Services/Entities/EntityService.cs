@@ -433,9 +433,11 @@ public sealed class EntityService<TCategory, TType, TTypeCategory, TTypeInfo, TC
     /// The choices of a lookup property on this entity: the elements of one category, or of every category the
     /// request may read when none is named, optionally of one type and matching a code or name; by code, a page at a time. The same rights
     /// as the lists: read all / write / forward show the category's elements, read own only those given to the user or the user's roles.
+    /// <paramref name="within"/>, a node above the request's up to its company, also lists the elements owned there and below it
+    /// (<see cref="Visibility.NodesWithinAsync"/>).
     /// </summary>
     public async Task<PageDto<LookupOptionDto>> LookupAsync(Guid? categoryId, Guid? typeId, string? search, string language, int page, int pageSize,
-        CancellationToken ct)
+        CancellationToken ct, Guid? within = null)
     {
         (page, pageSize) = (Math.Max(page, 1), Math.Clamp(pageSize, 1, MaxPageSize));
         var categories = categoryId is { } one ? [one] : (await CategoriesAsync(ct).ConfigureAwait(false)).Where(c => c.Id is not null).Select(c => c.Id!.Value).ToList();
@@ -459,7 +461,7 @@ public sealed class EntityService<TCategory, TType, TTypeCategory, TTypeInfo, TC
             return new PageDto<LookupOptionDto>([], 0, page, pageSize);
         }
 
-        var nodes = await visibility.NodesAsync(ct).ConfigureAwait(false);
+        var nodes = await visibility.NodesWithinAsync(within, ct).ConfigureAwait(false);
         var userId = request.UserId;
         var roles = request.RoleIds.ToList();
         var inAll = db.Set<TElementCategory>().Where(l => seesAll.Contains(l.CategoryId)).Select(l => l.ElementId);
