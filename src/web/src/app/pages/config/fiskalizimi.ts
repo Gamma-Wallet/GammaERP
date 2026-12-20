@@ -149,19 +149,19 @@ function monthSoFar(): { from: string; to: string } {
               <h2>{{ 'Documents that are fiscalised' | t }}</h2>
               <div class="ticks">
                 @for (x of sales(); track x.id) {
-                  <ui-checkbox [checked]="fiscalise().has(x.id)" (checkedChange)="tick(fiscalise, x.id, $event)">{{ x.name }}</ui-checkbox>
+                  <ui-checkbox [checked]="fiscalise().has(x.id)" (checkedChange)="tick(fiscalise, x.id, $event)">{{ x.name }}@if (typeNote(x); as n) { <span class="note">{{ n }}</span> }</ui-checkbox>
                 }
               </div>
               <h3>{{ 'Cash put into the till (deposit)' | t }}</h3>
               <div class="ticks">
                 @for (x of d.choices?.documentTypes ?? []; track x.id) {
-                  @if (!x.isReversal) { <ui-checkbox [checked]="inList('deposit', x.id)" (checkedChange)="setCash('deposit', x.id, $event)">{{ x.name }}</ui-checkbox> }
+                  @if (!x.isReversal) { <ui-checkbox [checked]="inList('deposit', x.id)" (checkedChange)="setCash('deposit', x.id, $event)">{{ x.name }}@if (typeNote(x); as n) { <span class="note">{{ n }}</span> }</ui-checkbox> }
                 }
               </div>
               <h3>{{ 'Cash taken from the till (withdraw)' | t }}</h3>
               <div class="ticks">
                 @for (x of d.choices?.documentTypes ?? []; track x.id) {
-                  @if (!x.isReversal) { <ui-checkbox [checked]="inList('withdraw', x.id)" (checkedChange)="setCash('withdraw', x.id, $event)">{{ x.name }}</ui-checkbox> }
+                  @if (!x.isReversal) { <ui-checkbox [checked]="inList('withdraw', x.id)" (checkedChange)="setCash('withdraw', x.id, $event)">{{ x.name }}@if (typeNote(x); as n) { <span class="note">{{ n }}</span> }</ui-checkbox> }
                 }
               </div>
             </section>
@@ -174,7 +174,7 @@ function monthSoFar(): { from: string; to: string } {
                   <label>{{ f.label | t }}</label>
                   <select class="control" [value]="purchaseValue(f.key)" (change)="setPurchase(f.key, $any($event.target).value)">
                     <option value="">—</option>
-                    @for (x of purchaseChoices(f.key); track x.id) { <option [value]="x.id" [selected]="purchaseValue(f.key) === x.id">{{ x.name }}</option> }
+                    @for (x of purchaseChoices(f.key); track x.id) { <option [value]="x.id" [selected]="purchaseValue(f.key) === x.id">{{ x.name }}@if (typeNote(x); as n) { ({{ n }}) }</option> }
                   </select>
                 }
               </div>
@@ -322,13 +322,18 @@ function monthSoFar(): { from: string; to: string } {
     }
   `,
   styles: `
+    :host { display: block; padding: var(--space-5) var(--space-6) var(--space-6); }
+    h1 { font-size: var(--title-l); }
+    h2 { font-size: var(--title-s); margin: 0; }
+    h3 { margin: var(--space-2) 0 0; }
+    .message { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius); background: var(--critical-bg); color: var(--critical); }
     .head { display: flex; align-items: center; gap: var(--space-3); }
     .intro { max-width: 80ch; }
     .tabs { display: flex; gap: var(--space-2); margin: var(--space-3) 0; border-bottom: 1px solid var(--line); }
     .tabs button { background: none; border: 0; padding: var(--space-2) var(--space-3); cursor: pointer; color: var(--ink-muted); border-bottom: 2px solid transparent; }
     .tabs button.current { color: var(--ink); border-bottom-color: var(--primary); }
     .review { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-cell) var(--space-4); }
-    .card { margin-top: var(--space-4); max-width: 760px; display: grid; gap: var(--space-2); }
+    .card { margin-top: var(--space-4); max-width: 760px; display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--surface); }
     .card.wide { max-width: none; }
     .map { display: grid; grid-template-columns: minmax(180px, max-content) minmax(220px, 1fr); gap: var(--space-2) var(--space-3); align-items: center; }
     .ticks { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
@@ -343,7 +348,9 @@ function monthSoFar(): { from: string; to: string } {
     .pager { display: flex; gap: var(--space-3); align-items: center; justify-content: flex-end; margin-top: var(--space-2); }
     footer { display: flex; gap: var(--space-2); margin-top: var(--space-3); }
     .spacer { flex: 1; }
+    .note { margin-left: var(--space-1); color: var(--ink-muted); font-size: var(--text-sm, 0.85em); }
     .preview img { max-width: 100%; }
+    @media (max-width: 720px) { :host { padding: var(--space-4); } }
   `,
 })
 export class Fiskalizimi {
@@ -388,6 +395,17 @@ export class Fiskalizimi {
   protected readonly fiscalise = signal<Set<string>>(new Set());
   protected readonly operators = signal<FiskalizimiOperator[]>([]);
   protected readonly sales = computed(() => (this.data()?.choices?.documentTypes ?? []));
+  /** Document types whose name the company uses more than once: they show their folder and code, so they can be told apart. */
+  private readonly repeated = computed(() => {
+    const types = this.data()?.choices?.documentTypes ?? [];
+    const count = new Map<string, number>();
+    for (const x of types) { count.set(x.name, (count.get(x.name) ?? 0) + 1); }
+    return new Set(types.filter(x => (count.get(x.name) ?? 0) > 1).map(x => x.id));
+  });
+  protected typeNote(x: FiskalizimiItem): string | null {
+    if (!this.repeated().has(x.id)) { return null; }
+    return [x.group, x.code].filter(Boolean).join(' · ') || null;
+  }
 
   protected readonly filter = signal({ ...monthSoFar(), status: '', operation: '', page: 1 });
   protected readonly register = signal<FiskalizimiRegisterPage | null>(null);

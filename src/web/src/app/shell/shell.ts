@@ -8,6 +8,7 @@ import { filter, map } from 'rxjs';
 import { AuthService } from '../core/auth';
 import { DocumentApi } from '../core/documents';
 import { language, languageName } from '../core/i18n';
+import { HELP_URL } from '../core/links';
 import { MenuNode, itemAt, routeOf } from '../core/menu';
 import { SessionService } from '../core/session';
 import { text } from '../core/text';
@@ -33,6 +34,7 @@ import { TokensDialog } from './tokens-dialog';
 })
 export class Shell {
   protected readonly text = text;
+  protected readonly helpUrl = HELP_URL;
   protected readonly session = inject(SessionService);
   protected readonly language = language;
   protected readonly languageName = languageName;

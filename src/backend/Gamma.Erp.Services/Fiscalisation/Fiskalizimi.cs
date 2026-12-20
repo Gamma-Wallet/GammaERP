@@ -12,7 +12,9 @@ using Microsoft.EntityFrameworkCore;
 namespace Gamma.Erp.Services.Fiscalisation;
 
 /// <summary>A row the Fiskalizimi screen maps to an easyPos code: its id, name and what helps to choose (rate, code, cash).</summary>
-public sealed record FiskalizimiItem(Guid Id, string Name, string? Code, decimal? Rate = null, bool IsCash = false, bool Fiscalise = false, bool IsReversal = false);
+/// <remarks><c>Group</c> is the folder a document type sits in, so two types of the same name can be told apart.</remarks>
+public sealed record FiskalizimiItem(Guid Id, string Name, string? Code, decimal? Rate = null, bool IsCash = false, bool Fiscalise = false, bool IsReversal = false,
+    string? Group = null);
 
 /// <summary>An easyPos code with what it means.</summary>
 public sealed record FiskalizimiCode(string Code, string Label);
@@ -284,8 +286,11 @@ public sealed partial class Fiskalizimi(ErpDbContext db, RequestContext request,
         var groups = await db.Set<VatGroup>().AsNoTracking().Where(g => g.Active && g.OwnerId == company).OrderByDescending(g => g.Rate).ToListAsync(ct).ConfigureAwait(false);
         var methods = await db.Set<PaymentMethod>().AsNoTracking().Where(m => m.Active && m.OwnerId == company).ToListAsync(ct).ConfigureAwait(false);
         var units = await db.Set<Unit>().AsNoTracking().Where(u => u.Active && u.OwnerId == company).ToListAsync(ct).ConfigureAwait(false);
-        var types = await db.Set<DocumentType>().AsNoTracking().Where(t => t.Active && t.OwnerId == company && !t.NeverPosted).OrderBy(t => t.SortOrder).ToListAsync(ct)
+        // Folders of the type tree are not types a document is made of: only elements are offered, each with the name of the type it sits under.
+        var allTypes = await db.Set<DocumentType>().AsNoTracking().Where(t => t.Active && t.OwnerId == company).OrderBy(t => t.SortOrder).ToListAsync(ct)
             .ConfigureAwait(false);
+        var folders = allTypes.ToDictionary(t => t.Id, t => t.Name.In(language) ?? t.Code ?? "");
+        var types = allTypes.Where(t => t.IsElement && !t.NeverPosted).ToList();
         var centers = await db.Set<CostCenter>().AsNoTracking().Where(c => c.Active && (c.OwnerId == company || c.Id == company)).ToListAsync(ct).ConfigureAwait(false);
         var partnerTypes = await db.Set<Models.Partners.PartnerType>().AsNoTracking().Where(p => p.Active && p.OwnerId == company).ToListAsync(ct).ConfigureAwait(false);
         var partnerCategories = await db.Set<Models.Partners.PartnerCategory>().AsNoTracking().Where(p => p.Active && p.OwnerId == company).ToListAsync(ct)
@@ -294,7 +299,8 @@ public sealed partial class Fiskalizimi(ErpDbContext db, RequestContext request,
             [.. groups.Select(g => new FiskalizimiItem(g.Id, g.Name?.In(language) ?? g.Code ?? "", g.Code, g.Rate))],
             [.. methods.Select(m => new FiskalizimiItem(m.Id, m.Name?.In(language) ?? m.Code ?? "", m.Code, IsCash: m.IsCash))],
             [.. units.Select(u => new FiskalizimiItem(u.Id, u.Name.In(language) ?? u.Code ?? "", u.Code))],
-            [.. types.Select(t => new FiskalizimiItem(t.Id, t.Name.In(language) ?? t.Code ?? "", t.Code, Fiscalise: t.Fiscalise, IsReversal: t.IsReversal))],
+            [.. types.Select(t => new FiskalizimiItem(t.Id, t.Name.In(language) ?? t.Code ?? "", t.Code, Fiscalise: t.Fiscalise, IsReversal: t.IsReversal,
+                Group: t.IdSup is { } sup && folders.TryGetValue(sup, out var folder) ? folder : null))],
             [.. centers.Select(c => new FiskalizimiItem(c.Id, c.Name.In(language) ?? c.Code ?? "", c.Code))],
             [.. partnerTypes.Select(p => new FiskalizimiItem(p.Id, p.Name.In(language) ?? p.Code ?? "", p.Code))],
             [.. partnerCategories.Select(p => new FiskalizimiItem(p.Id, p.Name.In(language) ?? p.Code ?? "", p.Code))]);

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { HELP_URL, SITE_URL } from '../core/links';
 import { TranslatePipe } from '../core/t.pipe';
 
 /** The foot of every page: who it is powered by, and where to find out more. */
@@ -7,9 +8,9 @@ import { TranslatePipe } from '../core/t.pipe';
   imports: [TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <span>{{ 'Powered by' | t }} <a href="https://www.gamma-wallet.com/en" target="_blank" rel="noopener">Gamma Wallet</a></span>
+    <span>{{ 'Powered by' | t }} <a [href]="site" target="_blank" rel="noopener">Gamma Wallet</a></span>
     <span>{{ 'A cardless digital wallet for reward contracts' | t }}</span>
-    <a href="https://blog.gamma-wallet.com" target="_blank" rel="noopener">{{ 'Help' | t }}</a>
+    <a [href]="help" target="_blank" rel="noopener">{{ 'Help' | t }}</a>
     <span>© {{ year }} Gamma Wallet Ltd · {{ 'England and Wales, no. {0}' | t : '17168282' }}</span>
   `,
   styles: `
@@ -20,4 +21,6 @@ import { TranslatePipe } from '../core/t.pipe';
 })
 export class AppFooter {
   protected readonly year = new Date().getFullYear();
+  protected readonly site = SITE_URL;
+  protected readonly help = HELP_URL;
 }

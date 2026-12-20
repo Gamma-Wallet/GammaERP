@@ -302,6 +302,10 @@ public static class AuthEndpoints
     // The app's "critical" icon (lucide octagon-alert, ISC), so the error carries an icon and a word like every state in the app.
     private const string ErrorIcon = "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 16h.01\"/><path d=\"M12 8v4\"/><path d=\"M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z\"/></svg>";
 
+    /// <summary>The Gamma ERP help site and the Gamma Wallet website, linked from the sign-in pages.</summary>
+    private const string HelpUrl = "https://erphelp.gamma-wallet.com/";
+    private const string SiteUrl = "https://www.gamma-wallet.com/en";
+
     private static string Shell(string title, string body, string? language) => $$"""
         <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gamma ERP: {{title}}</title>
         <link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -313,6 +317,7 @@ public static class AuthEndpoints
         *{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--canvas);color:var(--ink);font:14px/1.45 var(--font-text);-webkit-font-smoothing:antialiased}
         header{height:52px;background:var(--topbar);color:var(--topbar-ink);display:flex;align-items:center;gap:10px;padding:0 20px;font-weight:600;letter-spacing:.01em}
         header img{display:block;height:26px;width:auto}
+        header nav{margin-left:auto;display:flex;gap:18px;font-weight:500}header nav a{color:var(--topbar-ink);text-decoration:none;opacity:.9}header nav a:hover{opacity:1;text-decoration:underline}
         main{flex:1;display:grid;place-items:center;padding:12vh 16px 32px}
         form,section{width:min(380px,100%);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-l);padding:32px;display:grid;gap:16px}
         h1{margin:0;font:500 31px/1.2 var(--font-title)}
@@ -327,8 +332,8 @@ public static class AuthEndpoints
         .new{margin:0;color:var(--muted);text-align:center}.new a{color:var(--link);text-decoration:none}.new a:hover{text-decoration:underline}
         footer{padding:12px 16px 20px;color:var(--muted);font-size:12px;text-align:center}footer a{color:inherit}
         </style></head><body>
-        <header><img src="{{Logo.Value}}" alt="Gamma"></header>
+        <header><img src="{{Logo.Value}}" alt="Gamma"><nav><a href="{{HelpUrl}}" target="_blank" rel="noopener">{{Word("Help", language)}}</a><a href="{{SiteUrl}}" target="_blank" rel="noopener">www.gamma-wallet.com</a></nav></header>
         <main>{{body}}</main>
-        <footer>{{Word("Powered by", language)}} <a href="https://www.gamma-wallet.com/en" target="_blank" rel="noopener">Gamma Wallet</a></footer></body></html>
+        <footer>{{Word("Powered by", language)}} <a href="{{SiteUrl}}" target="_blank" rel="noopener">Gamma Wallet</a> · <a href="{{HelpUrl}}" target="_blank" rel="noopener">{{Word("Help", language)}}</a></footer></body></html>
         """;
 }

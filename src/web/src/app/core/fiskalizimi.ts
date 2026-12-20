@@ -12,6 +12,8 @@ export interface FiskalizimiItem {
   isCash: boolean;
   fiscalise: boolean;
   isReversal: boolean;
+  /** The folder a document type sits in. */
+  group?: string | null;
 }
 
 export interface FiskalizimiCode {
