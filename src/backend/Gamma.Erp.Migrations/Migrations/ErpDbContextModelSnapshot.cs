@@ -3467,6 +3467,11 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("tenant_id");
 
+                    b.Property<decimal?>("OpeningBalance")
+                        .HasPrecision(19, 6)
+                        .HasColumnType("numeric(19,6)")
+                        .HasColumnName("opening_balance");
+
                     b.HasKey("Id")
                         .HasName("pk_tbl_bank_statement");
 
@@ -3579,6 +3584,11 @@ namespace Gamma.Erp.Migrations.Migrations
                     b.Property<int>("TextColumn")
                         .HasColumnType("integer")
                         .HasColumnName("text_column");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("kind");
 
                     b.HasKey("Id")
                         .HasName("pk_tbl_bank_statement_format");

@@ -70,6 +70,20 @@ interface Choices {
 }
 
 /** Bank statements, decided line by line by hand: match a line to a posted document of the bank, write a new one, or ignore it. */
+/** An upload's result; the balances only for a file that carries them (CAMT.053). */
+interface BankImport {
+  id: string | null;
+  added: number;
+  skipped: number;
+  openingBalance?: number | null;
+  bankBalance?: number | null;
+  bankBalanceDate?: string | null;
+  ledgerBalance?: number | null;
+  difference?: number | null;
+  warning?: string | null;
+  currency?: string | null;
+}
+
 @Component({
   selector: 'app-bank-statements',
   imports: [TranslatePipe, BankAccounts, Button, Field, Icon, Select],
@@ -126,6 +140,16 @@ interface Choices {
           @if (f.bankBalance !== null) { {{ 'Bank balance on {0}: {1}. Ledger: {2}. Difference: {3}.' | t: date(f.bankBalanceDate ?? f.to) : n(f.bankBalance) : n(f.ledgerBalance) : n(f.bankBalance - f.ledgerBalance) }} }
         </p>
       }
+      @if (uploadedResult(); as u) {
+        @if (u.bankBalance !== null && u.bankBalance !== undefined) {
+          <p class="result" role="status">
+            @if (u.openingBalance !== null && u.openingBalance !== undefined) { {{ 'Opening balance: {0}.' | t: n(u.openingBalance) }} }
+            {{ 'Bank balance on {0}: {1}. Ledger: {2}. Difference: {3}.' | t: date(u.bankBalanceDate ?? '') : n(u.bankBalance) : n(u.ledgerBalance ?? 0) : n(u.difference ?? 0) }}
+            @if (u.currency) { ({{ u.currency }}) }
+          </p>
+        }
+        @if (u.warning) { <p class="warning" role="alert">{{ u.warning }}</p> }
+      }
       <h2>{{ 'Statements' | t }}</h2>
       <div class="form">
         <ui-field [label]="'Bank' | t" [required]="true"><ui-select [options]="banks()" [value]="bank()" (valueChange)="bank.set($event)" /></ui-field>
@@ -161,6 +185,8 @@ export class BankStatements {
   private readonly bankApi = inject(BankConnectionsApi);
   private readonly accounts = viewChild(BankAccounts);
   protected readonly fetchedResult = signal<BankFetch | null>(null);
+  /** The last upload's result: for a CAMT.053 file, its balances next to the ledger's and a warning when the opening balance differs. */
+  protected readonly uploadedResult = signal<BankImport | null>(null);
 
   /** The statement open (query parameter), so going back from a document returns to it. */
   readonly statement = input<string | null>(null);
@@ -235,7 +261,8 @@ export class BankStatements {
     return this.run(async () => {
       const form = new FormData();
       form.append('file', file);
-      const result = await firstValueFrom(this.http.post<{ added: number; skipped: number }>(`${this.base}/import`, form, { params: { bankId: bank, formatId: format } }));
+      const result = await firstValueFrom(this.http.post<BankImport>(`${this.base}/import`, form, { params: { bankId: bank, formatId: format } }));
+      this.uploadedResult.set(result);
       this.toasts.good(t('{0} lines added, {1} already held.', result.added, result.skipped));
       await this.load();
     });

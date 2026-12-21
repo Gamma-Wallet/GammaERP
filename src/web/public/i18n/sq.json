@@ -1238,5 +1238,6 @@
 "Apply this update to the company? It adds and changes configuration rows as listed.": "Të zbatohet ky përditësim në kompani? Shton dhe ndryshon rreshtat e konfigurimit siç janë renditur.",
 "Update applied: {0} added, {1} changed, {2} switched off.": "Përditësimi u zbatua: {0} shtuar, {1} ndryshuar, {2} çaktivizuar.",
 "Posts to this chart only": "Regjistron vetëm në këtë plan llogarish",
-"Empty: the statutory chart, mapped to the others": "Bosh: plani ligjor, i pasqyruar në të tjerët"
+"Empty: the statutory chart, mapped to the others": "Bosh: plani ligjor, i pasqyruar në të tjerët",
+"Opening balance: {0}.": "Gjendja e hapjes: {0}."
 }

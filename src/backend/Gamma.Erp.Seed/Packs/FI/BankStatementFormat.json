@@ -17,5 +17,24 @@
   "MoneyInColumn": null,
   "MoneyOutColumn": null,
   "DecimalComma": false
+ },
+ {
+  "Key": "bank_statement_format:CAMT053",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "CAMT.053 (ISO 20022)"
+  },
+  "Kind": "camt053",
+  "Separator": ",",
+  "HeaderLines": 0,
+  "DateColumn": 0,
+  "DateFormat": "yyyy-MM-dd",
+  "TextColumn": 0,
+  "ReferenceColumn": null,
+  "AmountColumn": null,
+  "MoneyInColumn": null,
+  "MoneyOutColumn": null,
+  "DecimalComma": false
  }
 ]

@@ -23,7 +23,10 @@ public sealed class BankStatement : Row
 
     public DateOnly? PeriodTo { get; set; }
 
-    /// <summary>The bank's booked balance when it was fetched, shown next to the ledger's.</summary>
+    /// <summary>The balance the file opens with (a CAMT.053 statement's opening balance), checked against the ledger's on the day before.</summary>
+    public decimal? OpeningBalance { get; set; }
+
+    /// <summary>The bank's booked balance when it was fetched (or the balance a CAMT.053 file closes with), shown next to the ledger's.</summary>
     public decimal? BankBalance { get; set; }
 
     public DateOnly? BankBalanceDate { get; set; }

@@ -11,6 +11,7 @@ Columns count from 1. A statement has either one amount column, or one column fo
 | Column | Meaning |
 |--------|---------|
 | Name | What people choose at upload. |
+| Kind | `csv` (read by the columns below) or `camt053` (a CAMT.053 XML statement; the columns below are not used). See [Bank statements](../documents/bank-statements.md#camt053-files). |
 | Separator | What separates the columns. |
 | Header lines | How many lines at the top are not statement lines. |
 | Date column | The column of the date. |

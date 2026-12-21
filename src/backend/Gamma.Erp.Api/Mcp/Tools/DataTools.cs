@@ -58,12 +58,12 @@ public sealed class DataTools(ErpDbContext db, RequestContext request, Visibilit
         });
 
     [McpServerTool(Name = "import_bank_statement", Title = "Import a bank statement", ReadOnly = false, Destructive = false)]
-    [Description("Imports a bank statement file (base64) for a bank account in one of the company's statement formats, as the Bank statements screen does: its lines come in undecided, then are matched, ignored or cleared with decide_statement_line. Lines already imported are skipped. bank_statements lists the banks and formats with what=banks or formats. Needs the Bank statements screen. Show the user the bank, format and file and get an explicit yes; then confirm=true.")]
+    [Description("Imports a bank statement file (base64) for a bank account in one of the company's statement formats, as the Bank statements screen does: its lines come in undecided, then are matched, ignored or cleared with decide_statement_line. Lines already imported are skipped. A format of kind camt053 reads a CAMT.053 (ISO 20022) XML file; the result then carries the statement's opening and closing balance, the ledger's balance on the closing day, the difference, and a warning when the opening balance is not the ledger's on the day before (nothing is refused for it). bank_statements lists the banks and formats with what=banks or formats. Needs the Bank statements screen. Show the user the bank, format and file and get an explicit yes; then confirm=true.")]
     public Task<object> ImportBankStatementAsync(
         [Description("True only after the user said yes.")] bool confirm,
         [Description("The bank account (cost centre id or exact code).")] string bank,
         [Description("The statement format: its id (from the formats).")] Guid format,
-        [Description("The file's name, e.g. statement-2026-10.csv.")] string fileName,
+        [Description("The file's name, e.g. statement-2026-10.csv or statement-2026-10.xml.")] string fileName,
         [Description("The file's content, base64.")] string base64, CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {

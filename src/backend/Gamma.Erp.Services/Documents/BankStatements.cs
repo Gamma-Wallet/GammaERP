@@ -19,7 +19,10 @@ public sealed record BankStatementDto(Guid Id, Guid BankId, string? Bank, string
 public sealed record BankStatementLineDto(Guid Id, DateOnly Date, string? Text, string? Reference, decimal Amount, Guid? DocumentId, Guid? DocumentCategoryId, string? DocumentCode, bool DocumentReversed, bool Ignored,
     string? CounterpartyName = null, string? CounterpartyIban = null);
 
-public sealed record BankImportDto(Guid? Id, int Added, int Skipped);
+/// <summary>What an upload took, and for a file that carries balances (CAMT.053): the bank's opening and closing balance, the ledger's on the closing day,
+/// the difference, and a warning when the opening balance is not the ledger's on the day before.</summary>
+public sealed record BankImportDto(Guid? Id, int Added, int Skipped, decimal? OpeningBalance = null, decimal? BankBalance = null, DateOnly? BankBalanceDate = null,
+    decimal? LedgerBalance = null, decimal? Difference = null, string? Warning = null, string? Currency = null);
 
 public sealed record BankMatchDto(Guid Id, string? Code, string? Partner, DateOnly? Date, decimal Amount);
 
@@ -33,7 +36,7 @@ public sealed record BankLineChoicesDto(Guid BankId, string? Bank, IReadOnlyList
 /// that bank with the same amount, write a new document, or ignore it. Nothing is matched automatically and a statement posts nothing. Uploading a file again adds only lines not
 /// yet held.
 /// </summary>
-public sealed class BankStatements(ErpDbContext db, RequestContext request, Visibility visibility)
+public sealed class BankStatements(ErpDbContext db, RequestContext request, Visibility visibility, Reports.ReportService reports)
 {
     private const int MaxMatches = 50;
 
@@ -84,18 +87,39 @@ public sealed class BankStatements(ErpDbContext db, RequestContext request, Visi
 
         var format = await db.Set<BankStatementFormat>().AsNoTracking().FirstOrDefaultAsync(f => f.Id == formatId && f.Active && f.OwnerId == company, ct).ConfigureAwait(false)
             ?? throw ValidationException.For("formatId", "The file format does not exist.");
-        using var reader = new StreamReader(content, Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
-        var read = Read(await reader.ReadToEndAsync(ct).ConfigureAwait(false), format);
-        var statements = db.Set<BankStatement>().Where(s => s.Active && s.BankId == bankId).Select(s => s.Id);
-        var held = (await db.Set<BankStatementLine>().AsNoTracking().Where(l => l.Active && statements.Contains(l.StatementId)).Select(l => new { l.LineDate, l.Amount, l.Text, l.Reference }).ToListAsync(ct).ConfigureAwait(false))
-            .GroupBy(l => (l.LineDate, l.Amount, l.Text, l.Reference)).ToDictionary(g => g.Key, g => g.Count());
+        CamtRead? camt = null;
+        IReadOnlyList<BankStatementLine> read;
+        if (format.Kind == BankStatementFormat.Camt053)
+        {
+            camt = CamtStatement.Read(content);
+            read = camt.Lines;
+        }
+        else
+        {
+            using var reader = new StreamReader(content, Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
+            read = Read(await reader.ReadToEndAsync(ct).ConfigureAwait(false), format);
+        }
 
-        // Two equal lines in one file are two payments: only as many as are already held count as held.
+        var statements = db.Set<BankStatement>().Where(s => s.Active && s.BankId == bankId).Select(s => s.Id);
+        var heldLines = await db.Set<BankStatementLine>().AsNoTracking().Where(l => l.Active && statements.Contains(l.StatementId))
+            .Select(l => new { l.ExternalId, l.LineDate, l.Amount, l.Text, l.Reference }).ToListAsync(ct).ConfigureAwait(false);
+        var heldIds = heldLines.Where(l => l.ExternalId != null).Select(l => l.ExternalId!).ToHashSet(StringComparer.Ordinal);
+        var held = heldLines.Where(l => l.ExternalId == null).GroupBy(l => (l.LineDate, l.Amount, l.Text, l.Reference)).ToDictionary(g => g.Key, g => g.Count());
+
+        // A line with the bank's own reference is held when that reference is; otherwise two equal lines in one file are two payments: only as many as
+        // are already held count as held.
         var fresh = new List<BankStatementLine>();
         foreach (var line in read)
         {
             var key = (line.LineDate, line.Amount, line.Text, line.Reference);
-            if (held.TryGetValue(key, out var left) && left > 0)
+            if (line.ExternalId is { Length: > 0 } external)
+            {
+                if (heldIds.Add(external))
+                {
+                    fresh.Add(line);
+                }
+            }
+            else if (held.TryGetValue(key, out var left) && left > 0)
             {
                 held[key] = left - 1;
             }
@@ -105,12 +129,17 @@ public sealed class BankStatements(ErpDbContext db, RequestContext request, Visi
             }
         }
 
+        var balances = camt is null ? null : await BalancesAsync(company, bankId, camt, ct).ConfigureAwait(false);
         if (fresh.Count == 0)
         {
-            return new BankImportDto(null, 0, read.Count);
+            return balances is null ? new BankImportDto(null, 0, read.Count) : balances with { Skipped = read.Count };
         }
 
-        var statement = new BankStatement { BankId = bankId, FormatId = formatId, FileName = fileName, TenantId = request.TenantId, OwnerId = company };
+        var statement = new BankStatement
+        {
+            BankId = bankId, FormatId = formatId, FileName = fileName, TenantId = request.TenantId, OwnerId = company, OpeningBalance = camt?.Opening,
+            BankBalance = camt?.Closing, BankBalanceDate = camt?.ClosingDate, PeriodFrom = camt?.From, PeriodTo = camt?.To,
+        };
         db.Add(statement);
         foreach (var line in fresh)
         {
@@ -119,7 +148,39 @@ public sealed class BankStatements(ErpDbContext db, RequestContext request, Visi
         }
 
         await db.SaveChangesAsync(ct).ConfigureAwait(false);
-        return new BankImportDto(statement.Id, fresh.Count, read.Count - fresh.Count);
+        return balances is null ? new BankImportDto(statement.Id, fresh.Count, read.Count - fresh.Count)
+            : balances with { Id = statement.Id, Added = fresh.Count, Skipped = read.Count - fresh.Count };
+    }
+
+    /// <summary>
+    /// A CAMT.053 file's balances next to the ledger's, in the statement's currency (the company's own: its amounts; another: that currency's amounts on the
+    /// bank). The closing balance is compared with the ledger on its day; an opening balance that is not the ledger's on the day before gives a warning,
+    /// never a refusal (the founder's default, Q6).
+    /// </summary>
+    private async Task<BankImportDto> BalancesAsync(Guid company, Guid bankId, CamtRead camt, CancellationToken ct)
+    {
+        var currency = camt.Currency is null ? null
+            : await db.Set<Models.Currencies.Currency>().AsNoTracking().Where(c => c.Active && c.OwnerId == company && c.Code == camt.Currency).Select(c => new { c.Id, c.IsBase })
+                .FirstOrDefaultAsync(ct).ConfigureAwait(false);
+        async Task<decimal> LedgerAsync(DateOnly day)
+        {
+            var rows = await reports.CostCenterBalanceAsync(bankId, day, ct).ConfigureAwait(false) ?? [];
+            return currency is null || currency.IsBase ? rows.Sum(r => r.Balance) : rows.Where(r => r.CurrencyId == currency.Id).Sum(r => r.Debit - r.Credit);
+        }
+
+        decimal? ledger = camt.ClosingDate is { } closingDay ? await LedgerAsync(closingDay).ConfigureAwait(false) : null;
+        string? warning = null;
+        if (camt.Opening is { } opening && camt.OpeningDate is { } openingDay)
+        {
+            var before = await LedgerAsync(openingDay.AddDays(-1)).ConfigureAwait(false);
+            if (before != opening)
+            {
+                warning = string.Create(CultureInfo.InvariantCulture,
+                    $"The statement opens with {opening:0.00} on {openingDay:yyyy-MM-dd}; the ledger holds {before:0.00} at the end of {openingDay.AddDays(-1):yyyy-MM-dd} (difference {opening - before:0.00}): an earlier statement's lines may not be in the books yet.");
+            }
+        }
+
+        return new BankImportDto(null, 0, 0, camt.Opening, camt.Closing, camt.ClosingDate, ledger, camt.Closing is { } c && ledger is { } l ? c - l : null, warning, camt.Currency);
     }
 
     /// <summary>A statement's lines, in date order.</summary>

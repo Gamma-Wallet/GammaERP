@@ -9,6 +9,13 @@ public sealed class BankStatementFormat : Row
 {
     public TranslatedText Name { get; set; } = new();
 
+    /// <summary>The kind of file: <see cref="Csv"/> (columns, read by the settings below) or <see cref="Camt053"/> (the ISO 20022 statement, which ignores them).</summary>
+    public string Kind { get; set; } = Csv;
+
+    public const string Csv = "csv";
+
+    public const string Camt053 = "camt053";
+
     /// <summary>What separates the columns.</summary>
     public string Separator { get; set; } = ",";
 

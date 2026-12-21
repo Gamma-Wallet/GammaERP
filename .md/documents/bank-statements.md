@@ -10,7 +10,7 @@ Above the statements, the **Bank accounts** table lists the company's bank accou
 
 ## File formats
 
-A format says how one bank writes its file (`tbl_bank_statement_format`). The base pack has one: "Date, text, reference, amount": comma separated, one header line, dates as `yyyy-MM-dd`.
+A format says how one bank writes its file (`tbl_bank_statement_format`). Its **Kind** is `csv` (columns, read by the fields below) or `camt053` (the ISO 20022 CAMT.053 XML statement, which ignores them). The base pack has two: "Date, text, reference, amount" (csv: comma separated, one header line, dates as `yyyy-MM-dd`) and "CAMT.053 (ISO 20022)" (camt053).
 
 | Field | Meaning |
 |-------|---------|
@@ -24,6 +24,21 @@ A format says how one bank writes its file (`tbl_bank_statement_format`). The ba
 
 Cells may be quoted. Spaces and apostrophes in numbers are dropped, and so are thousands separators. The file is read as UTF-8.
 
+### CAMT.053 files
+
+Any version of camt.053 is read (elements are found by name, whatever the namespace). Each **booked** entry (`Ntry` with status BOOK) becomes a line; pending entries are left out.
+
+| Line field | Taken from |
+|------------|-----------|
+| Date | The booking date, else the value date |
+| Amount | `Amt`: money in (CRDT) positive, money out (DBIT) negative |
+| Text | The remittance information (`Ustrd`), else the entry's additional information |
+| Reference | The end-to-end id, else the structured creditor reference (`CdtrRefInf/Ref`) |
+| The bank's reference | `AcctSvcrRef`: an entry already held for the bank is never taken twice |
+| Other party, IBAN | The debtor for money in, the creditor for money out |
+
+The statement keeps the balances: the opening balance (`OPBD`, else `PRCD`) of the first statement in the file, the closing balance (`CLBD`) of the last, and the period. A file that is not XML, holds a DTD, has no statement, or has an entry without a date or an amount is refused whole.
+
 ## Actions
 
 ### Upload a statement
@@ -31,9 +46,11 @@ Cells may be quoted. Spaces and apostrophes in numbers are dropped, and so are t
 Steps:
 1. Pick the **Bank**: a cost centre of a type that takes bank statements. In the base pack that is the type Bank. A type takes them when its box "Bank accounts: bank statements are uploaded for them" is ticked: Company › Cost centres › Set up, the type editor. See [Cost centres](../company/cost-centres.md#mark-a-type-as-a-bank-or-a-production-point). With none, the screen says "Add a cost centre of type Bank first."
 2. Pick the **File format**. A single choice is picked for you.
-3. Pick the file under **Upload statement** (.csv or .txt).
+3. Pick the file under **Upload statement** (.csv or .txt; .xml for a CAMT.053 format).
 
 Result: "x lines added, y already held." A new statement holds the new lines. Lines of amount 0 and empty rows are left out. A line counts as already held when that bank has one with the same date, amount, text and reference. Two equal lines in one file are two payments: only as many as are held already are skipped. So a file can be uploaded again safely. If nothing is new, no statement is made.
+
+For a CAMT.053 file the screen then shows the balances, in the statement's currency: "Opening balance: x. Bank balance on <day>: y. Ledger: z. Difference: d." The ledger is the bank's balance in the books on the closing day, in the statement's currency: the company's own amounts, or for an account in another currency that currency's amounts. When the opening balance is not the ledger's at the end of the day before, a warning says so: "The statement opens with … the ledger holds … : an earlier statement's lines may not be in the books yet." It is a warning only; the lines come in all the same.
 
 Refused when:
 - The whole file is refused for one bad line: "Line n: the date can't be read." or "Line n: the amount can't be read."
@@ -43,7 +60,7 @@ Refused when:
 - Bank statements are uploaded in a company or one of its cost centres, not at the corporate.
 - On screen: "Choose a bank and a file format first."
 
-API: `GET bank-statements/banks`, `GET bank-statements/formats`, `POST bank-statements/import?bankId=&formatId=` with `file` as a form upload. The answer is `{ id, added, skipped }`.
+API: `GET bank-statements/banks`, `GET bank-statements/formats`, `POST bank-statements/import?bankId=&formatId=` with `file` as a form upload. The answer is `{ id, added, skipped }`, and for a CAMT.053 file also `openingBalance, bankBalance, bankBalanceDate, ledgerBalance, difference, warning, currency`. MCP: `import_bank_statement`.
 
 ### Fetch from the bank
 

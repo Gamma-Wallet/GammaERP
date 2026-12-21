@@ -1,0 +1,48 @@
+{
+ "name": "2026-12-21-camt-statements",
+ "title": "CAMT.053 bank statement format",
+ "country": "SK",
+ "since": "d2517163",
+ "made": "2026-12-21",
+ "entries": [
+  {
+   "op": "add",
+   "model": "BankStatementFormat",
+   "key": "bank_statement_format:CAMT053",
+   "row": {
+    "Key": "bank_statement_format:CAMT053",
+    "IdSup": null,
+    "Active": true,
+    "Name": {
+     "en": "CAMT.053 (ISO 20022)"
+    },
+    "Kind": "camt053",
+    "Separator": ",",
+    "HeaderLines": 0,
+    "DateColumn": 0,
+    "DateFormat": "yyyy-MM-dd",
+    "TextColumn": 0,
+    "ReferenceColumn": null,
+    "AmountColumn": null,
+    "MoneyInColumn": null,
+    "MoneyOutColumn": null,
+    "DecimalComma": false
+   },
+   "match": {
+    "AmountColumn": null,
+    "DateColumn": 0,
+    "DateFormat": "yyyy-MM-dd",
+    "DecimalComma": false,
+    "HeaderLines": 0,
+    "IdSup": null,
+    "Kind": "camt053",
+    "MoneyInColumn": null,
+    "MoneyOutColumn": null,
+    "ReferenceColumn": null,
+    "Separator": ",",
+    "TextColumn": 0
+   }
+  }
+ ],
+ "anchors": {}
+}
