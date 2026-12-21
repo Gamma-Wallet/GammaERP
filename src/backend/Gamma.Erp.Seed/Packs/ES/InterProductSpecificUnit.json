@@ -1,0 +1,10 @@
+[
+ {
+  "Key": "inter_product_specific_unit:diagnosis:DIAGNOSIS",
+  "IdSup": null,
+  "Active": true,
+  "ProductId": "product:DIAGNOSIS",
+  "UnitId": "unit:PIECE",
+  "SortOrder": 1.0
+ }
+]

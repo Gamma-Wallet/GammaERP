@@ -1,0 +1,15 @@
+[
+ {
+  "Key": "product:DIAGNOSIS",
+  "IdSup": null,
+  "Active": true,
+  "TypeId": "product_type:SERVICE",
+  "Code": "DIAGNOSIS",
+  "Name": {
+   "en": "Diagnosis"
+  },
+  "Description": null,
+  "IsComposite": false,
+  "VatGroupId": "vat_group:STANDARD"
+ }
+]

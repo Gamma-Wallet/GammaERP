@@ -152,6 +152,7 @@ A counter sale is a bill of the point of sale's bill type: write it with `save_d
 | `bank_statements` | The imported statements, a statement's lines, a line's matches and new-document types. Needs **Bank statements** | no |
 | `decide_statement_line` | `match` a line to a document, `ignore` it, `clear` the decision, or `remove` a statement | yes |
 | `repairs`, `repair` | The repairs board; `new`, `move`, `technician`, `offer`, `bill`, `decide`. Needs **Repairs** | `repair` yes |
+| `repair_bill_diagnosis` | A draft invoice for the diagnosis service of a refused repair (Point-of-sale settings › Diagnosis service) | yes |
 
 ## Front of house: hotel, cinema, restaurant, kitchen
 

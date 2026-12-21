@@ -53,5 +53,6 @@
   "POINT_OF_SALE",
   "POS_SHOP",
   "TILL"
- ]
+ ],
+ "Product": []
 }

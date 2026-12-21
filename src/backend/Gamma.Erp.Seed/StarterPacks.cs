@@ -144,10 +144,11 @@ public static class StarterPacks
     private static string KeyOf(JsonObject row) => row["Key"]?.GetValue<string>() ?? "";
 
     /// <summary>
-    /// A link the row can do without (a proposed default, <c>TypeInfo.DefaultElementId</c>): when its target is left out, the row
+    /// A link the row can do without (a proposed default, <c>TypeInfo.DefaultElementId</c>; a repair point's diagnosis service): when its target is left out, the row
     /// stays and the link is empty, instead of the row being left out too.
     /// </summary>
-    public static bool IsSoftLink(string property) => property == nameof(Gamma.Erp.Models.Base.TypeInfo.DefaultElementId);
+    public static bool IsSoftLink(string property) =>
+        property is nameof(Gamma.Erp.Models.Base.TypeInfo.DefaultElementId) or nameof(Gamma.Erp.Models.Products.PointOfSaleSetting.DiagnosisProductId);
 
     /// <summary>
     /// The keys of the rows not loaded: those of the groups not chosen, those the profile drops, and every row pointing at one of them

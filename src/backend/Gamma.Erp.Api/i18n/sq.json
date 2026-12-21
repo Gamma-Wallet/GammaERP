@@ -443,5 +443,9 @@
 "no document type of the company pays open items from {0} to {1}; mark one (Document types › Pays open items) with the bank on its From side and the supplier on its To side and lines.": "asnjë lloj dokumenti i kompanisë nuk paguan zëra të hapur nga {0} te {1}; shënoni një (Llojet e dokumenteve › Paguan zëra të hapur) me bankën në anën Nga dhe furnitorin në anën Te dhe në rreshta.",
 "Choose the payments to put in the file.": "Zgjidhni pagesat që do të futen në skedar.",
 "A payment does not exist in this company.": "Një pagesë nuk ekziston në këtë kompani.",
-"the SEPA file can't be made: {0}.": "skedari SEPA nuk mund të krijohet: {0}."
+"the SEPA file can't be made: {0}.": "skedari SEPA nuk mund të krijohet: {0}.",
+"the diagnosis is billed only when the client refuses the offer.": "diagnostikimi faturohet vetëm kur klienti refuzon ofertën.",
+"the offer has an invoice already.": "oferta ka tashmë një faturë.",
+"the repair point has no diagnosis service; choose it in Point-of-sale settings (Diagnosis service (a refused repair)).": "pika e riparimit nuk ka shërbim diagnostikimi; zgjidhe te Cilësimet e pikës së shitjes (Shërbimi i diagnostikimit (riparim i refuzuar)).",
+"the diagnosis service fits none of the invoice's lines.": "shërbimi i diagnostikimit nuk përshtatet me asnjë rresht të faturës."
 }

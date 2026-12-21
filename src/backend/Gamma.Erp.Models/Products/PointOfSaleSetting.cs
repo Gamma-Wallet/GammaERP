@@ -49,6 +49,13 @@ public sealed class PointOfSaleSetting : Row
     public bool? RequiresShift { get; set; }
 
     /// <summary>
+    /// The service a refused repair offer bills, for the diagnosis (the founder's approval of the open-gaps plan, 2026-12-21): "Bill the diagnosis" on the
+    /// repair board makes a draft invoice with it; empty: the next setting's.
+    /// </summary>
+    public Guid? DiagnosisProductId { get; set; }
+
+
+    /// <summary>
     /// The Gamma Business login (e-mail) of the one Retailer app connected to this point of sale (plan 10, the founder 2026-11-19): a bill paid
     /// "with the Gamma app" here is sent to Gamma for that staff member's Current bill screen; empty: the next setting's.
     /// </summary>

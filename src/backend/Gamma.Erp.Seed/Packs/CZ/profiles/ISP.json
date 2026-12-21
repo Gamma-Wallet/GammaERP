@@ -68,5 +68,6 @@
   "WAREHOUSE",
   "POS_SHOP",
   "TILL"
- ]
+ ],
+ "Product": []
 }

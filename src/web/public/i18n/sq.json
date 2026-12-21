@@ -1251,5 +1251,7 @@
   "{0} ticked.": "{0} të zgjedhura.",
   "No open supplier invoice is due by then.": "Asnjë faturë furnitori e hapur nuk skadon deri atëherë.",
   "{0} draft payments made.": "U krijuan {0} pagesa draft.",
-  "Due": "Afati"
+  "Due": "Afati",
+"Bill the diagnosis": "Faturo diagnostikimin",
+"Diagnosis service (a refused repair)": "Shërbimi i diagnostikimit (riparim i refuzuar)"
 }

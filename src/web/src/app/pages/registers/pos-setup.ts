@@ -22,6 +22,7 @@ const COLUMNS = [
   { key: 'walkInClientId', label: t('Client of a walk-in bill'), shown: 'walkInClient' },
   { key: 'paymentMethodId', label: t('Paid by default'), shown: 'paymentMethod' },
   { key: 'productId', label: t('A night is sold as'), shown: 'product' },
+  { key: 'diagnosisProductId', label: t('Diagnosis service (a refused repair)'), shown: 'diagnosisProduct' },
 ] as const;
 
 export interface PlaceRow {
@@ -138,9 +139,9 @@ export class PosSetup {
   readonly till = input(false);
   protected readonly tillNote = t("A till works as its shop: the cashier signs in here, bills take the shop's stock and record the till, and the till has its own shift. Give it its own cash desk to count its drawer on its own.");
 
-  /** What a night is sold as matters at a hotel only. */
+  /** What a night is sold as matters at a hotel only, the diagnosis service at a repair shop only. */
   protected readonly shownColumns = computed(() => this.till() ? COLUMNS.filter(c => c.key === 'cashDeskId')
-    : COLUMNS.filter(c => c.key !== 'productId' || this.settings()?.screen === 'stays'));
+    : COLUMNS.filter(c => (c.key !== 'productId' || this.settings()?.screen === 'stays') && (c.key !== 'diagnosisProductId' || this.settings()?.screen === 'repairs')));
   protected readonly message = signal<string | null>(null);
   protected readonly saving = signal(false);
   protected readonly settings = signal<PosSettings | null>(null);
@@ -189,7 +190,7 @@ export class PosSetup {
   }
 
   protected inherited(shown: (typeof COLUMNS)[number]['shown']): string {
-    return (shown === 'product' ? this.settings()?.product : this.settings()?.[shown]) ?? 'Not set';
+    return (shown === 'product' ? this.settings()?.product : shown === 'diagnosisProduct' ? this.settings()?.diagnosisProduct : this.settings()?.[shown]) ?? 'Not set';
   }
 
   protected set(key: string, value: string | boolean | null): void {

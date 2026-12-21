@@ -67,5 +67,8 @@
   "OFFICE",
   "WAREHOUSE",
   "POS_REPAIRS"
+ ],
+ "Product": [
+  "DIAGNOSIS"
  ]
 }

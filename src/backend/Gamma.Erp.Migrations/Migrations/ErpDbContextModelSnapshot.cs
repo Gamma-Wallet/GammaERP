@@ -12478,8 +12478,15 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("walk_in_client_id");
 
+                    b.Property<Guid?>("DiagnosisProductId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("diagnosis_product_id");
+
                     b.HasKey("Id")
                         .HasName("pk_tbl_point_of_sale_setting");
+
+                    b.HasIndex("DiagnosisProductId")
+                        .HasDatabaseName("ix_tbl_point_of_sale_setting_diagnosis_product_id");
 
                     b.HasIndex("BillTypeId")
                         .HasDatabaseName("ix_tbl_point_of_sale_setting_bill_type_id");
@@ -23938,6 +23945,12 @@ namespace Gamma.Erp.Migrations.Migrations
 
             modelBuilder.Entity("Gamma.Erp.Models.Products.PointOfSaleSetting", b =>
                 {
+                    b.HasOne("Gamma.Erp.Models.Products.Product", null)
+                        .WithMany()
+                        .HasForeignKey("DiagnosisProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_point_of_sale_setting_diagnosis_product_id");
+
                     b.HasOne("Gamma.Erp.Models.Documents.DocumentType", null)
                         .WithMany()
                         .HasForeignKey("BillTypeId")

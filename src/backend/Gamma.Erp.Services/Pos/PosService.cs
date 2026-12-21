@@ -40,7 +40,7 @@ public sealed record PosPrice(decimal Value, Guid? CurrencyId);
 public sealed record PosSettingsDto(Guid? PointOfSaleId, Guid? BillTypeId, string? BillType, Guid? MoneyInTypeId, string? MoneyInType, Guid? MoneyOutTypeId,
     string? MoneyOutType, Guid? CashDeskId, string? CashDesk, Guid? WalkInClientId, string? WalkInClient, Guid? PaymentMethodId, string? PaymentMethod,
     IReadOnlyList<string> Missing, string? Screen = null, Guid? ProductId = null, bool RequiresShift = true, Guid? OrderTypeId = null, string? OrderType = null,
-    string? Product = null, string? PointOfSale = null, Guid? TillId = null);
+    string? Product = null, string? PointOfSale = null, Guid? TillId = null, Guid? DiagnosisProductId = null, string? DiagnosisProduct = null);
 
 /// <summary>A property of a place (its type's property and the value it holds), e.g. a table's position or seats.</summary>
 public sealed record PosPropertyDto(Guid Id, string? Name, JsonNode? Value);
@@ -173,9 +173,11 @@ public sealed class PosService(ErpDbContext db, Visibility visibility, DocumentS
         var nightProduct = Pick(r => r.ProductId) is { } productId
             ? (await db.Set<Product>().AsNoTracking().FirstOrDefaultAsync(p => p.Id == productId, ct).ConfigureAwait(false))?.Name.In(language) : null;
         var shopName = shop is { } at ? (await NamesAsync([at], ct).ConfigureAwait(false)).GetValueOrDefault(at) : null;
+        var diagnosis = Pick(r => r.DiagnosisProductId);
+        var diagnosisName = diagnosis is { } dp ? (await db.Set<Product>().AsNoTracking().FirstOrDefaultAsync(p => p.Id == dp, ct).ConfigureAwait(false))?.Name.In(language) : null;
         return new PosSettingsDto(shop, bill, Name(bill), moneyIn, Name(moneyIn), moneyOut, Name(moneyOut), cashDesk, desk, client, partner?.In(language), method,
             paymentMethod?.In(language), missing, chain.Select(r => r.Screen).FirstOrDefault(v => v is not null), Pick(r => r.ProductId), chain.Select(r => r.RequiresShift).FirstOrDefault(v => v is not null) ?? true, Pick(r => r.OrderTypeId), Name(Pick(r => r.OrderTypeId)),
-            nightProduct, shopName, shop != pointOfSale ? pointOfSale : null);
+            nightProduct, shopName, shop != pointOfSale ? pointOfSale : null, diagnosis, diagnosisName);
     }
 
     /// <summary>

@@ -72,5 +72,8 @@
   "TILL",
   "POS_REPAIRS",
   "PRODUCTION_POINT"
+ ],
+ "Product": [
+  "DIAGNOSIS"
  ]
 }

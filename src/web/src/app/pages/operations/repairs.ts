@@ -96,6 +96,9 @@ interface Made {
                 <button uiButton variant="primary" [disabled]="busy()" (click)="postOffer(c)">{{ 'Post the offer' | t }}</button>
               } @else if (c.decision === 'accepted') {
                 <button uiButton variant="primary" [disabled]="busy()" (click)="act(c, 'bill')">{{ 'Make the bill' | t }}</button>
+              } @else if (c.decision === 'refused') {
+                <!-- A refused offer: the diagnosis is billed with the repair point's diagnosis service, as a draft to check. -->
+                <button uiButton [disabled]="busy()" (click)="act(c, 'diagnosis')">{{ 'Bill the diagnosis' | t }}</button>
               }
               <ui-select [options]="stageOptions()" [value]="c.repairStageId" [ariaLabel]="'Stage' | t" (valueChange)="move(c, $event)" />
             </article>
@@ -173,7 +176,7 @@ export class Repairs {
     return this.router.navigate(['/documents', category, id]);
   }
 
-  protected act(card: Card, action: 'offer' | 'bill'): Promise<void> {
+  protected act(card: Card, action: 'offer' | 'bill' | 'diagnosis'): Promise<void> {
     return this.run(async () => {
       const made = await firstValueFrom(this.http.post<Made>(`${this.base}/${card.id}/${action}`, null));
       await this.open(made.categoryId, made.id);

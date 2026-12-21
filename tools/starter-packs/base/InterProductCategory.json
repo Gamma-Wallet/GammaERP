@@ -1,0 +1,9 @@
+[
+ {
+  "Key": "inter_product_category:diagnosis:DIAGNOSIS",
+  "IdSup": null,
+  "Active": true,
+  "ElementId": "product:DIAGNOSIS",
+  "CategoryId": "product_category:SERVICE"
+ }
+]

@@ -73,6 +73,25 @@ Refused when:
 
 API: `POST repairs/{id}/bill`.
 
+### Bill the diagnosis
+
+When the client refuses the repair, the shop can still charge for finding the fault.
+
+Steps:
+1. On a refused card press **Bill the diagnosis**.
+2. Check the draft invoice (one line, the diagnosis service at its price) and post it.
+
+Result: a draft invoice of the type the offer makes, for the client, made from the offer. The card shows it like a normal bill. The service is the repair point's **Diagnosis service (a refused repair)** in Point-of-sale settings (`DiagnosisProductId`); the base pack proposes the product `DIAGNOSIS` (a service at the standard VAT rate) for car service, computer shop and electronics service companies. Its price comes from the price lists like any line.
+
+Refused when:
+- `NotAllowedError`: "the diagnosis is billed only when the client refuses the offer."
+- `NotAllowedError`: "the offer has an invoice already."
+- `NotConfiguredError`: "the repair point has no diagnosis service; choose it in Point-of-sale settings (Diagnosis service (a refused repair))."
+- `NotConfiguredError`: "the diagnosis service fits none of the invoice's lines."
+- `NotConfiguredError`: this offer makes no invoice.
+
+API: `POST repairs/{id}/diagnosis`. MCP: `repair_bill_diagnosis`.
+
 ### Move a job or give it a technician
 
 Steps:

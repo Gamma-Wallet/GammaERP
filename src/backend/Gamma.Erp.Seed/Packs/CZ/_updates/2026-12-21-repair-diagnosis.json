@@ -1,0 +1,138 @@
+{
+ "name": "2026-12-21-repair-diagnosis",
+ "title": "Repair diagnosis service",
+ "country": "CZ",
+ "since": "9ebf6ee9",
+ "made": "2026-12-21",
+ "entries": [
+  {
+   "op": "add",
+   "model": "InterProductCategory",
+   "key": "inter_product_category:diagnosis:DIAGNOSIS",
+   "row": {
+    "Key": "inter_product_category:diagnosis:DIAGNOSIS",
+    "IdSup": null,
+    "Active": true,
+    "ElementId": "product:DIAGNOSIS",
+    "CategoryId": "product_category:SERVICE"
+   },
+   "match": {
+    "CategoryId": "product_category:SERVICE",
+    "ElementId": "product:DIAGNOSIS",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterProductSpecificUnit",
+   "key": "inter_product_specific_unit:diagnosis:DIAGNOSIS",
+   "row": {
+    "Key": "inter_product_specific_unit:diagnosis:DIAGNOSIS",
+    "IdSup": null,
+    "Active": true,
+    "ProductId": "product:DIAGNOSIS",
+    "UnitId": "unit:PIECE",
+    "SortOrder": 1.0
+   },
+   "match": {
+    "IdSup": null,
+    "ProductId": "product:DIAGNOSIS",
+    "SortOrder": 1.0,
+    "UnitId": "unit:PIECE"
+   }
+  },
+  {
+   "op": "change",
+   "model": "PointOfSaleSetting",
+   "key": "point_of_sale_setting:POS_REPAIRS",
+   "before": {
+    "DiagnosisProductId": null
+   },
+   "after": {
+    "DiagnosisProductId": "product:DIAGNOSIS"
+   }
+  },
+  {
+   "op": "add",
+   "model": "Product",
+   "key": "product:DIAGNOSIS",
+   "row": {
+    "Key": "product:DIAGNOSIS",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "product_type:SERVICE",
+    "Code": "DIAGNOSIS",
+    "Name": {
+     "en": "Diagnosis",
+     "cs": "Diagnostika"
+    },
+    "Description": null,
+    "IsComposite": false,
+    "VatGroupId": "vat_group:CZ_21"
+   },
+   "match": {
+    "Code": "DIAGNOSIS"
+   }
+  }
+ ],
+ "anchors": {
+  "product_category:SERVICE": {
+   "model": "ProductCategory",
+   "match": {
+    "Code": "SERVICE"
+   }
+  },
+  "unit:PIECE": {
+   "model": "Unit",
+   "match": {
+    "Code": "PIECE"
+   }
+  },
+  "point_of_sale_setting:POS_REPAIRS": {
+   "model": "PointOfSaleSetting",
+   "match": {
+    "BillTypeId": null,
+    "CashDeskId": null,
+    "DiagnosisProductId": null,
+    "IdSup": null,
+    "MoneyInTypeId": null,
+    "MoneyOutTypeId": null,
+    "OrderTypeId": null,
+    "PaymentMethodId": null,
+    "PointOfSaleId": null,
+    "PointOfSaleTypeId": "cost_center_type:POS_REPAIRS",
+    "RequiresShift": false,
+    "Screen": "repairs",
+    "WalkInClientId": "partner:GENERAL"
+   }
+  },
+  "cost_center_type:POS_REPAIRS": {
+   "model": "CostCenterType",
+   "match": {
+    "Code": "POS_REPAIRS"
+   }
+  },
+  "partner:GENERAL": {
+   "model": "Partner",
+   "match": {
+    "Code": "GENERAL"
+   }
+  },
+  "product_type:SERVICE": {
+   "model": "ProductType",
+   "match": {
+    "Code": "SERVICE"
+   }
+  },
+  "vat_group:CZ_21": {
+   "model": "VatGroup",
+   "match": {
+    "Code": null,
+    "Depreciation": false,
+    "Description": null,
+    "IdSup": null,
+    "Rate": 21.0
+   }
+  }
+ }
+}

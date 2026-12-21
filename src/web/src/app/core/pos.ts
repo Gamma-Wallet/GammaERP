@@ -28,6 +28,8 @@ export interface PosSettings {
   requiresShift: boolean;
   /** What a night is sold as (its name). */
   product?: string | null;
+  /** The service a refused repair bills for the diagnosis (its name). */
+  diagnosisProduct?: string | null;
   /** The point of sale's name: the shop, when the user signed in at one of its tills. */
   pointOfSale?: string | null;
   /** The till the user signed in at, when it is below its point of sale. */

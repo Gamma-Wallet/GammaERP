@@ -5,6 +5,8 @@ using Gamma.Erp.Models.Documents.Dto;
 using Gamma.Erp.Models.Employees;
 using Gamma.Erp.Models.Partners;
 using Gamma.Erp.Models.Products;
+using Gamma.Erp.Models.Transactions;
+using Gamma.Erp.Models.Transactions.Dto;
 using Gamma.Erp.Persistence;
 using Gamma.Erp.Services.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -192,6 +194,69 @@ public sealed class RepairService(ErpDbContext db, RequestContext request, Visib
         var made = await documents.MakeAsync(offer.Id, target, ct).ConfigureAwait(false);
         await ReachAsync(job.Id, BillMade, ct).ConfigureAwait(false);
         return await MadeAsync(made, ct).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// The diagnosis charge on a refused offer (the founder's approval of the open-gaps plan, 2026-12-21): a draft invoice of the type the accepted offer
+    /// would have made, to the offer's client, with the repair point's diagnosis service, priced, united and taxed as a new line in the editor proposes.
+    /// It is linked to the offer, so the board shows it as the job's invoice and the decision can't change any more. A person checks and posts it.
+    /// </summary>
+    public async Task<RepairDocumentDto> BillDiagnosisAsync(Guid id, string language, CancellationToken ct)
+    {
+        var job = await JobAsync(id, ct).ConfigureAwait(false);
+        var offer = await OfferOfAsync(job, ct).ConfigureAwait(false);
+        if (offer.RefusedOn is null)
+        {
+            throw ValidationException.For("id", $"{ErrorCodes.NotAllowedError}: the diagnosis is billed only when the client refuses the offer.");
+        }
+
+        if (await (from l in db.Set<InterDocumentDocument>().AsNoTracking() join d in db.Set<Document>().AsNoTracking() on l.Document2Id equals d.Id
+                   where l.Active && d.Active && l.Document1Id == offer.Id select d.Id).AnyAsync(ct).ConfigureAwait(false))
+        {
+            throw ValidationException.For("id", $"{ErrorCodes.NotAllowedError}: the offer has an invoice already.");
+        }
+
+        var product = await DiagnosisProductAsync(ct).ConfigureAwait(false)
+            ?? throw ValidationException.For("diagnosisProductId", $"{ErrorCodes.NotConfiguredError}: the repair point has no diagnosis service; choose it in Point-of-sale settings (Diagnosis service (a refused repair)).");
+        var type = await db.Set<DocumentTypeFlow>().AsNoTracking().Where(f => f.Active && f.SourceTypeId == offer.TypeId && f.NeedsAcceptance).Select(f => (Guid?)f.TargetTypeId)
+            .FirstOrDefaultAsync(ct).ConfigureAwait(false) ?? throw ValidationException.For("typeId", $"{ErrorCodes.NotConfiguredError}: this offer makes no invoice.");
+        var intake = await db.Set<Document>().AsNoTracking().FirstAsync(d => d.Id == job.IntakeId, ct).ConfigureAwait(false);
+        var (clientId, clientName) = offer.ToId is { } to ? (to, offer.ToName) : (intake.ToId, intake.ToName);
+        var item = await db.Set<Models.Products.Product>().AsNoTracking().FirstAsync(p => p.Id == product, ct).ConfigureAwait(false);
+        var proposal = await documents.LineProposalAsync(type, product, clientId, null, null, language, ct).ConfigureAwait(false);
+        var scope = proposal.ScopeIds.Cast<Guid?>().FirstOrDefault()
+            ?? throw ValidationException.For("diagnosisProductId", $"{ErrorCodes.NotConfiguredError}: the diagnosis service fits none of the invoice's lines.");
+        var lineType = await db.Set<TransactionTypeConf>().AsNoTracking().Where(c => c.Id == scope).Select(c => c.TransactionTypeId).FirstAsync(ct).ConfigureAwait(false);
+        var vat = proposal.VatGroupId ?? (await documents.FormAsync(type, language, ct).ConfigureAwait(false)).VatGroups.Select(v => (Guid?)v.Id).FirstOrDefault();
+        var categories = await db.Set<InterDocumentTypeCategory>().AsNoTracking().Where(l => l.Active && l.TypeId == type).Select(l => l.CategoryId).ToListAsync(ct).ConfigureAwait(false);
+        var day = DateOnly.FromDateTime(clock.GetLocalNow().DateTime);
+        var saved = await documents.SaveAsync(new DocumentDto
+        {
+            TypeId = type, CategoryIds = categories, DocumentDate = day, PostingDate = day, FromId = offer.FromId ?? intake.FromId, FromName = offer.FromId is null ? intake.FromName : offer.FromName, ToId = clientId, ToName = clientName,
+            CreatedFromIds = [offer.Id],
+            Transactions = [new TransactionDto { TypeId = lineType!.Value, TypeConfId = scope, ElementId = product, ElementName = item.Name.In(language), ElementTypeId = item.TypeId,
+                UnitId = proposal.UnitId, VatGroupId = vat, Quantity = 1, Price = proposal.Price ?? 0, CurrencyId = proposal.CurrencyId }],
+        }, ct).ConfigureAwait(false);
+        await ReachAsync(job.Id, BillMade, ct).ConfigureAwait(false);
+        return await MadeAsync(saved, ct).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// The diagnosis service: the point-of-sale setting of the node the person works at (its own row, its kind's, the default), else the one service the
+    /// company's settings name, if they name only one.
+    /// </summary>
+    private async Task<Guid?> DiagnosisProductAsync(CancellationToken ct)
+    {
+        var nodes = await visibility.ConfigurationNodesAsync(ct).ConfigureAwait(false);
+        var (_, chain) = await Pos.PosPlaces.ChainAsync(db, nodes, request.NodeId, ct).ConfigureAwait(false);
+        if (chain.Select(r => r.DiagnosisProductId).FirstOrDefault(v => v is not null) is { } set)
+        {
+            return set;
+        }
+
+        var named = (await db.Set<PointOfSaleSetting>().AsNoTracking().Where(s => s.Active && s.DiagnosisProductId != null).ToListAsync(ct).ConfigureAwait(false))
+            .Where(s => s.OwnerId is { } o && nodes.Contains(o)).Select(s => s.DiagnosisProductId!.Value).Distinct().ToList();
+        return named.Count == 1 ? named[0] : null;
     }
 
     /// <summary>The client accepts the offer, or changes their mind: a person says so.</summary>

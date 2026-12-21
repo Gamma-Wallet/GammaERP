@@ -83,6 +83,7 @@
   "CashDeskId": null,
   "WalkInClientId": "partner:GENERAL",
   "PaymentMethodId": null,
-  "RequiresShift": false
+  "RequiresShift": false,
+  "DiagnosisProductId": "product:DIAGNOSIS"
  }
 ]

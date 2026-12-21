@@ -467,6 +467,7 @@ public static class Endpoints
         });
         repairs.MapPost("/{id:guid}/offer", (RepairService s, Guid id, CancellationToken ct) => s.OfferAsync(id, ct));
         repairs.MapPost("/{id:guid}/bill", (RepairService s, Guid id, CancellationToken ct) => s.BillAsync(id, ct));
+        repairs.MapPost("/{id:guid}/diagnosis", (RepairService s, Guid id, string? language, CancellationToken ct) => s.BillDiagnosisAsync(id, language ?? "en", ct));
         repairs.MapPost("/{id:guid}/decide", async (RepairService s, Guid id, bool accepted, CancellationToken ct) =>
         {
             await s.DecideAsync(id, accepted, ct);

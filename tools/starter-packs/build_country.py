@@ -229,6 +229,11 @@ def build(country):
                         for v in conf['vat']]
     pack['InterDocumentTypeVatGroup'] = [{**l, 'Key': f'{l["Key"]}:{v["rate"]}', 'VatGroupId': vat_key[v['rate']]} for l in pack['InterDocumentTypeVatGroup']
                                          for v in conf['vat'] if v['standard'] == (l['VatGroupId'] == 'vat_group:STANDARD')]
+    # A base product names the standard (or zero) rate; it becomes the country's own rate.
+    standard = next(vat_key[v['rate']] for v in conf['vat'] if v['standard'])
+    zero = next((vat_key[v['rate']] for v in conf['vat'] if float(v['rate']) == 0), standard)
+    for p in pack.get('Product', []):
+        p['VatGroupId'] = {'vat_group:STANDARD': standard, 'vat_group:ZERO': zero}.get(p.get('VatGroupId'), p.get('VatGroupId'))
     # ---------- The VAT return form (its boxes and what fills them; only countries that have one) ----------
     for n, b in enumerate(conf.get('vat_return', [])):
         box = f'vat_return_box:{b["code"]}'

@@ -621,7 +621,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
             .ToDictionary(t => t.Id, t => t.Name.In(Registers.English));
         var vatIds = d.Transactions.Select(t => t.VatGroupId).OfType<Guid>().Distinct().ToList();
         var vats = (await db.Set<Gamma.Erp.Models.Payments.VatGroup>().AsNoTracking().Where(v => vatIds.Contains(v.Id)).ToListAsync(ct).ConfigureAwait(false))
-            .ToDictionary(v => v.Id, v => v.Code);
+            .ToDictionary(v => v.Id, v => v.Code ?? v.Name?.In(TranslatedText.DefaultLanguage));
         var currencyIds = d.Totals.Select(t => t.CurrencyId).Concat(d.Transactions.Select(t => t.CurrencyId)).OfType<Guid>().Distinct().ToList();
         var currencies = (await db.Set<Gamma.Erp.Models.Currencies.Currency>().AsNoTracking().Where(c => currencyIds.Contains(c.Id)).ToListAsync(ct).ConfigureAwait(false))
             .ToDictionary(c => c.Id, c => c.Code);

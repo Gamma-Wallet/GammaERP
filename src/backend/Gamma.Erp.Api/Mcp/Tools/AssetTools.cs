@@ -313,6 +313,20 @@ public sealed class AssetTools(ErpDbContext db, RequestContext request, Visibili
             }
         });
 
+    [McpServerTool(Name = "repair_bill_diagnosis", Title = "Bill the diagnosis of a refused repair", ReadOnly = false, Destructive = false, Idempotent = false)]
+    [Description("When the client refused a repair's offer: makes a DRAFT invoice (never posted) for the diagnosis, to the offer's client, with the repair point's diagnosis service (Point-of-sale settings › Diagnosis service) at its proposed price, linked to the offer so the board shows it as the job's invoice. Refused when the offer is not refused, already has an invoice, or no diagnosis service is set. Post it with post_document after checking the price. Needs the Repairs screen. Show the user the card and get an explicit yes; then confirm=true.")]
+    public Task<object> RepairBillDiagnosisAsync(
+        [Description("True only after the user said yes.")] bool confirm,
+        [Description("The card's id (repairs lists them).")] Guid id, CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsYes(confirm, "billing the diagnosis of that repair");
+            Erp.NeedsPlace(request);
+            await Registers.Screen(visibility, "repairs", ct).ConfigureAwait(false);
+            var made = await repairs.BillDiagnosisAsync(Card(id), Registers.English, ct).ConfigureAwait(false);
+            return new { made.Id, made.CategoryId, posted = false };
+        });
+
     private static Guid Card(Guid id) => id == Guid.Empty ? throw new McpException("Give the repair card's id (repairs lists them).") : id;
 
     private async Task<Guid> BookAsync(string? given, CancellationToken ct)

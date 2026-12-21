@@ -48,6 +48,7 @@ The **Point of sale** tab, part "What it works with". An empty field takes what 
 | Order sent first, bill at payment | `OrderTypeId`: the order type a waiter sends; empty sends the bill itself |
 | Screen | `Screen`: Tables, Shop, Cinema / theatre, Hotel or Repair shop; empty takes its kind's |
 | Bills need an open shift | `RequiresShift`: Yes, No, or empty to take its kind's or the company's |
+| Diagnosis service (a refused repair; repair shops only) | `DiagnosisProductId`: the service billed by **Bill the diagnosis** on the repairs board |
 
 Steps:
 
