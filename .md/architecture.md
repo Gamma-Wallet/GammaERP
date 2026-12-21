@@ -173,8 +173,8 @@ The menu is the rule on the server too: a route that needs a screen answers 403 
 Each company has its own language plus English (`CostCenter.Language`, taken from the country's pack).
 
 - **Stored names:** `TranslatedText`, jsonb such as `{"en": "...", "sq": "..."}`. On save, a text missing in one of the two languages is copied from the other.
-- **Web:** `core/i18n.ts`. The English text is the key. The words are in `public/i18n/<language>.json` (`sq`, `it`, `el` today) and load before the app starts. A word without a translation stays in English.
-- **Server:** `Messages.Translate` uses `Gamma.Erp.Api/i18n/<language>.json` (`sq` today), English sentences as keys, `{0}` for values. A leading code such as `StockError:` stays as it is. Every call carries `?language=` when the screens are not in English.
+- **Web:** `core/i18n.ts`. The English text is the key. The words are in `public/i18n/<language>.json` (the 23 pack languages: bg, cs, da, de, el, es, et, fi, fr, hr, hu, it, lt, lv, mk, nl, pl, pt, ro, sk, sl, sq, sv) and load before the app starts. A word without a translation stays in English.
+- **Server:** `Messages.Translate` uses `Gamma.Erp.Api/i18n/<language>.json` (the same 23 languages), English sentences as keys, `{0}` for values. A leading code such as `StockError:` stays as it is. Every call carries `?language=` when the screens are not in English.
 - **Chart names** stay in the country's language.
 - **Printed documents** use the company's language, whatever the screens are in.
 
