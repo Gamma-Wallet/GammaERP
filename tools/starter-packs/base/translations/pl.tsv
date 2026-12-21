@@ -455,3 +455,6 @@ Transaction exchange loss	Ujemna różnica kursowa pozycji
 Revalue foreign currency	Przeszacowanie walut obcych
 Configuration updates	Aktualizacje konfiguracji
 Back-dated stock documents allowed	Dozwolone dokumenty magazynowe z datą wsteczną
+Payment run	Przebieg płatności
+IBAN	IBAN
+BIC	BIC

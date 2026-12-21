@@ -436,5 +436,12 @@
 "{0} has no client revaluation line that takes {1}.": "{0} nuk ka rresht rivlerësimi klienti që pranon {1}.",
 "{0} has no supplier revaluation line that takes {1}.": "{0} nuk ka rresht rivlerësimi furnitori që pranon {1}.",
 "{0} at {1} already moved on {2} with {3}; this document is dated {4}. Date it {5} or later.": "{0} në {1} ka lëvizur tashmë më {2} me {3}; ky dokument ka datën {4}. Vendosni datën {5} ose më vonë.",
-"{0} is not an account of the chart {1}; this type posts to that chart only.": "{0} nuk është llogari e planit kontabël {1}; ky lloj regjistron vetëm në atë plan."
+"{0} is not an account of the chart {1}; this type posts to that chart only.": "{0} nuk është llogari e planit kontabël {1}; ky lloj regjistron vetëm në atë plan.",
+"Tick the invoices to pay.": "Zgjidhni faturat për t'u paguar.",
+"The bank account does not exist.": "Llogaria bankare nuk ekziston.",
+"{0} is not an open supplier invoice on {1}.": "{0} nuk është faturë furnitori e hapur më {1}.",
+"no document type of the company pays open items from {0} to {1}; mark one (Document types › Pays open items) with the bank on its From side and the supplier on its To side and lines.": "asnjë lloj dokumenti i kompanisë nuk paguan zëra të hapur nga {0} te {1}; shënoni një (Llojet e dokumenteve › Paguan zëra të hapur) me bankën në anën Nga dhe furnitorin në anën Te dhe në rreshta.",
+"Choose the payments to put in the file.": "Zgjidhni pagesat që do të futen në skedar.",
+"A payment does not exist in this company.": "Një pagesë nuk ekziston në këtë kompani.",
+"the SEPA file can't be made: {0}.": "skedari SEPA nuk mund të krijohet: {0}."
 }

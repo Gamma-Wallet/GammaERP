@@ -86,6 +86,8 @@ Result: each invoice is checked and linked. Several lines may name the same invo
 
 Refused when: as above. One bad line refuses the whole payment.
 
+To pay the invoices of several suppliers due by a day in one go, use a [payment run](../currencies-and-payments/payment-runs.md): it makes these payments as drafts, one per supplier, and gives the SEPA file for the bank.
+
 ### Take a payment with no invoice
 
 Steps:

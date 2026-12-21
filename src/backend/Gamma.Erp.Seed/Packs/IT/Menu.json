@@ -2344,5 +2344,22 @@
   "DocumentCategoryId": null,
   "Icon": "menu",
   "AdminOnly": true
+ },
+ {
+  "Key": "menu:sepa:PAYMENT_RUN",
+  "IdSup": "menu:CURRENCIES_AREA",
+  "Active": true,
+  "IsElement": true,
+  "Code": "PAYMENT_RUN",
+  "Name": {
+   "en": "Payment run",
+   "it": "Distinta di pagamento"
+  },
+  "SortOrder": 16,
+  "Screen": "payment-run",
+  "Parameter": null,
+  "DocumentCategoryId": null,
+  "Icon": "credit-card",
+  "AdminOnly": false
  }
 ]

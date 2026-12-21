@@ -23,6 +23,7 @@
         <button uiButton (click)="print()"><ui-icon name="printer" />{{ 'Print' | t }}</button>
         <button uiButton (click)="email()">{{ 'E-mail' | t }}</button>
         <button uiButton (click)="repeat()"><ui-icon name="repeat" />{{ 'Repeat' | t }}</button>
+        @if (d.posted && form()?.paysOpenItems) { <button uiButton [disabled]="busy()" (click)="sepa()">{{ 'SEPA file' | t }}</button> }
       }
       <!-- E-invoicing (Jinius): a posted invoice of a type the company's connection allows is sent, then checked; paid there books the payment. -->
       @if (d.posted && einvoice(); as e) {

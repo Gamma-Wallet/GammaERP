@@ -455,3 +455,6 @@ Transaction exchange loss	Negativna tečajna razlika postavke
 Revalue foreign currency	Prevrednotenje tuje valute
 Configuration updates	Posodobitve nastavitev
 Back-dated stock documents allowed	Dovoljeni zalogovni dokumenti s preteklim datumom
+Payment run	Paketno plačilo
+IBAN	IBAN
+BIC	BIC

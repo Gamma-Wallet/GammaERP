@@ -62,6 +62,9 @@ Not covered: serial numbers on a reversal (whole or by quantity only); on a shee
 | `set_exchange_rates` | Saves one or many rates (currency, day, rate: one unit in the company's own currency) in one transaction: all or none | yes |
 | `revalue_currency_preview` | The open invoices in another currency on a day: open in currency, rate, carried, value at the rate, difference; and the document type that posts it | no |
 | `revalue_currency_make_draft` | Makes the draft Revaluation sheet of a day (one row per invoice whose value changed); post it with `post_document` | yes |
+| `payment_run_preview` | The open supplier invoices due by a day (all or some suppliers), with the supplier's IBAN and BIC | no |
+| `payment_run_make_draft` | Draft payments of the invoices given, one per supplier, from a bank account on a day; post them with `post_document` | yes |
+| `sepa_file` | The SEPA credit transfer file (pain.001.001.09) of posted or approved payments, as text; euro only, every supplier with an IBAN | no |
 | `read_configuration` | The configuration models, or a model's rows with filters and its columns; needs that configuration screen | no |
 | `open_banking_status` | The company's open banking provider: provider, environment, application id, return address, days, whether a key is set (fingerprint) and readable. Never the key (set it with `save_open_banking`, see Outside connections) | no |
 | `bank_accounts` | The company's bank accounts with IBAN, holder and connection; with a country, the banks the provider reaches there | no |

@@ -6,6 +6,7 @@ Everything under the **Currencies and payments** menu.
 |------|----------------|
 | [currencies-and-rates.md](currencies-and-rates.md) | Currencies and exchange rates by day |
 | [currency-revaluation.md](currency-revaluation.md) | Revaluing open invoices in another currency at a day's rate |
+| [payment-runs.md](payment-runs.md) | Paying supplier invoices due by a day in one run; the SEPA credit transfer file |
 | [payment-methods.md](payment-methods.md) | Payment methods, including whether one counts as cash |
 | [bank-statement-formats.md](bank-statement-formats.md) | How each bank writes its statement file |
 | [payment-methods-by-cost-centre.md](payment-methods-by-cost-centre.md) | Payment methods per cost centre |

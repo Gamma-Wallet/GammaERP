@@ -1,0 +1,346 @@
+{
+ "name": "2026-12-21-payment-runs",
+ "title": "Payment runs and SEPA files: supplier IBAN and BIC, Payment run menu item",
+ "country": "BG",
+ "since": "541231df",
+ "made": "2026-12-21",
+ "entries": [
+  {
+   "op": "add",
+   "model": "Menu",
+   "key": "menu:sepa:PAYMENT_RUN",
+   "row": {
+    "Key": "menu:sepa:PAYMENT_RUN",
+    "IdSup": "menu:CURRENCIES_AREA",
+    "Active": true,
+    "IsElement": true,
+    "Code": "PAYMENT_RUN",
+    "Name": {
+     "en": "Payment run",
+     "bg": "Пакетно плащане"
+    },
+    "SortOrder": 16,
+    "Screen": "payment-run",
+    "Parameter": null,
+    "DocumentCategoryId": null,
+    "Icon": "credit-card",
+    "AdminOnly": false
+   },
+   "match": {
+    "Code": "PAYMENT_RUN"
+   }
+  },
+  {
+   "op": "add",
+   "model": "PartnerTypeInfo",
+   "key": "partner_type_info:sepa:PERSON_IBAN",
+   "row": {
+    "Key": "partner_type_info:sepa:PERSON_IBAN",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "partner_type:PERSON",
+    "Name": {
+     "en": "IBAN",
+     "bg": "IBAN"
+    },
+    "Description": {
+     "en": "IBAN",
+     "bg": "IBAN"
+    },
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 6.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "IBAN"
+   },
+   "match": {
+    "Code": "IBAN",
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "SortOrder": 6.0,
+    "TypeId": "partner_type:PERSON"
+   }
+  },
+  {
+   "op": "add",
+   "model": "PartnerTypeInfo",
+   "key": "partner_type_info:sepa:PERSON_BIC",
+   "row": {
+    "Key": "partner_type_info:sepa:PERSON_BIC",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "partner_type:PERSON",
+    "Name": {
+     "en": "BIC",
+     "bg": "BIC"
+    },
+    "Description": {
+     "en": "BIC",
+     "bg": "BIC"
+    },
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 7.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "BIC"
+   },
+   "match": {
+    "Code": "BIC",
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "SortOrder": 7.0,
+    "TypeId": "partner_type:PERSON"
+   }
+  },
+  {
+   "op": "add",
+   "model": "PartnerTypeInfo",
+   "key": "partner_type_info:sepa:SME_IBAN",
+   "row": {
+    "Key": "partner_type_info:sepa:SME_IBAN",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "partner_type:SME",
+    "Name": {
+     "en": "IBAN",
+     "bg": "IBAN"
+    },
+    "Description": {
+     "en": "IBAN",
+     "bg": "IBAN"
+    },
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 6.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "IBAN"
+   },
+   "match": {
+    "Code": "IBAN",
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "SortOrder": 6.0,
+    "TypeId": "partner_type:SME"
+   }
+  },
+  {
+   "op": "add",
+   "model": "PartnerTypeInfo",
+   "key": "partner_type_info:sepa:SME_BIC",
+   "row": {
+    "Key": "partner_type_info:sepa:SME_BIC",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "partner_type:SME",
+    "Name": {
+     "en": "BIC",
+     "bg": "BIC"
+    },
+    "Description": {
+     "en": "BIC",
+     "bg": "BIC"
+    },
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 7.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "BIC"
+   },
+   "match": {
+    "Code": "BIC",
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "SortOrder": 7.0,
+    "TypeId": "partner_type:SME"
+   }
+  },
+  {
+   "op": "add",
+   "model": "PartnerTypeInfo",
+   "key": "partner_type_info:sepa:LTD_IBAN",
+   "row": {
+    "Key": "partner_type_info:sepa:LTD_IBAN",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "partner_type:LTD",
+    "Name": {
+     "en": "IBAN",
+     "bg": "IBAN"
+    },
+    "Description": {
+     "en": "IBAN",
+     "bg": "IBAN"
+    },
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 6.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "IBAN"
+   },
+   "match": {
+    "Code": "IBAN",
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "SortOrder": 6.0,
+    "TypeId": "partner_type:LTD"
+   }
+  },
+  {
+   "op": "add",
+   "model": "PartnerTypeInfo",
+   "key": "partner_type_info:sepa:LTD_BIC",
+   "row": {
+    "Key": "partner_type_info:sepa:LTD_BIC",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "partner_type:LTD",
+    "Name": {
+     "en": "BIC",
+     "bg": "BIC"
+    },
+    "Description": {
+     "en": "BIC",
+     "bg": "BIC"
+    },
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 7.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "BIC"
+   },
+   "match": {
+    "Code": "BIC",
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "SortOrder": 7.0,
+    "TypeId": "partner_type:LTD"
+   }
+  },
+  {
+   "op": "add",
+   "model": "PartnerTypeInfo",
+   "key": "partner_type_info:sepa:GROUP_COMPANY_IBAN",
+   "row": {
+    "Key": "partner_type_info:sepa:GROUP_COMPANY_IBAN",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "partner_type:GROUP_COMPANY",
+    "Name": {
+     "en": "IBAN",
+     "bg": "IBAN"
+    },
+    "Description": {
+     "en": "IBAN",
+     "bg": "IBAN"
+    },
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 6.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "IBAN"
+   },
+   "match": {
+    "Code": "IBAN",
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "SortOrder": 6.0,
+    "TypeId": "partner_type:GROUP_COMPANY"
+   }
+  },
+  {
+   "op": "add",
+   "model": "PartnerTypeInfo",
+   "key": "partner_type_info:sepa:GROUP_COMPANY_BIC",
+   "row": {
+    "Key": "partner_type_info:sepa:GROUP_COMPANY_BIC",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "partner_type:GROUP_COMPANY",
+    "Name": {
+     "en": "BIC",
+     "bg": "BIC"
+    },
+    "Description": {
+     "en": "BIC",
+     "bg": "BIC"
+    },
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 7.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "BIC"
+   },
+   "match": {
+    "Code": "BIC",
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "SortOrder": 7.0,
+    "TypeId": "partner_type:GROUP_COMPANY"
+   }
+  }
+ ],
+ "anchors": {
+  "menu:CURRENCIES_AREA": {
+   "model": "Menu",
+   "match": {
+    "Code": "CURRENCIES_AREA"
+   }
+  },
+  "partner_type:PERSON": {
+   "model": "PartnerType",
+   "match": {
+    "Code": "PERSON"
+   }
+  },
+  "partner_type:SME": {
+   "model": "PartnerType",
+   "match": {
+    "Code": "SME"
+   }
+  },
+  "partner_type:LTD": {
+   "model": "PartnerType",
+   "match": {
+    "Code": "LTD"
+   }
+  },
+  "partner_type:GROUP_COMPANY": {
+   "model": "PartnerType",
+   "match": {
+    "Code": "GROUP_COMPANY"
+   }
+  }
+ }
+}

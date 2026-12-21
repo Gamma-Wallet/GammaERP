@@ -58,6 +58,7 @@ export const routes: Routes = [
       { path: 'asset-value', loadComponent: () => import('./pages/operations/asset-value').then(m => m.AssetValue), canActivate: [menuScreenGuard] },
       { path: 'currencies', loadComponent: () => import('./pages/operations/currencies').then(m => m.Currencies), canActivate: [menuScreenGuard] },
       { path: 'currency-revaluation', loadComponent: () => import('./pages/operations/currency-revaluation').then(m => m.CurrencyRevaluation), canActivate: [menuScreenGuard] },
+      { path: 'payment-run', loadComponent: () => import('./pages/operations/payment-run').then(m => m.PaymentRun), canActivate: [menuScreenGuard] },
       { path: 'files', loadComponent: () => import('./pages/operations/files').then(m => m.Files), canActivate: [menuScreenGuard] },
       { path: 'reports/:report', loadComponent: () => import('./pages/reports/report-page').then(m => m.ReportPage), canActivate: [menuScreenGuard] },
       { path: ':screen', component: ScreenPage, canActivate: [menuScreenGuard] },

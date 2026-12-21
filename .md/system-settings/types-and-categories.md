@@ -126,6 +126,7 @@ The engine finds the properties it reads by their **Code**, never by their name.
 | `PHONE` | Clients and suppliers | The partner's phone: the repair client search, and making a repair client. |
 | `TAX_NUMBER` | Clients and suppliers | The partner's tax number in the VAT books and reports. |
 | `CITY` | Clients and suppliers | The partner's city in the VAT books and reports. |
+| `IBAN`, `BIC` | Clients and suppliers | Where a payment run's SEPA transfers go. See [Payment runs](../currencies-and-payments/payment-runs.md). |
 | `NEGATIVE_STOCK` | Cost centres (Company) | Negative stock allowed. See [Negative stock](../stock/negative-stock.md). |
 | `ALLOW_BACKDATED_STOCK` | Cost centres (Company) | Back-dated stock documents allowed. See [Back-dated stock documents](../stock/backdated-stock.md). |
 | `HOLD_TIMEOUT` | Cost centres (Company) | The hold timeout of drafts, in minutes. See [Drafts](../documents/drafts.md). |

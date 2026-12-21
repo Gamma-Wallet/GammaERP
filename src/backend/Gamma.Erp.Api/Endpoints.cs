@@ -848,6 +848,16 @@ public static class Endpoints
             .WithTags("currencies").RequireScreen("currency-revaluation");
         api.MapPost("/currency-revaluation/draft", (Gamma.Erp.Services.Currencies.CurrencyRevaluation s, DateOnly date, CancellationToken ct) => s.MakeDraftAsync(date, ct))
             .WithTags("currencies").RequireScreen("currency-revaluation");
+        // Payment runs: the open supplier invoices due by a day, the draft payments that pay them, and the SEPA file of approved or posted payments.
+        api.MapGet("/payment-run", (Gamma.Erp.Services.Banking.PaymentRuns s, DateOnly dueBy, [Microsoft.AspNetCore.Mvc.FromQuery] Guid[]? partnerIds, CancellationToken ct) =>
+            s.PreviewAsync(dueBy, partnerIds, ct)).WithTags("banking").RequireScreen("payment-run");
+        api.MapPost("/payment-run/drafts", (Gamma.Erp.Services.Banking.PaymentRuns s, Gamma.Erp.Services.Banking.PaymentRunInput input, CancellationToken ct) =>
+            s.MakeDraftsAsync(input, ct)).WithTags("banking").RequireScreen("payment-run");
+        api.MapPost("/payment-run/sepa", async (Gamma.Erp.Services.Banking.PaymentRuns s, Guid[] paymentIds, CancellationToken ct) =>
+        {
+            var file = await s.SepaAsync(paymentIds, ct).ConfigureAwait(false);
+            return Results.File(System.Text.Encoding.UTF8.GetBytes(file.Xml), "application/xml", file.FileName);
+        }).WithTags("banking").RequireScreen("payment-run");
 
         // Files: uploaded as multipart (field "file"), read back as a download that the browser never runs or renders in the page.
         var files = api.MapGroup("/files").WithTags("files").RequireScreen("files");

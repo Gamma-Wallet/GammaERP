@@ -1069,3 +1069,19 @@ unit_category:VOLUME	Name	Volume	Vëllim	Volume	Όγκος
 unit_type:VOLUME	Name	Volume	Vëllim	Volume	Όγκος
 unit_type:VOLUME	Description	Volume	Vëllim	Volume	Όγκος
 cost_center_type_info:allow_backdated_stock	Name	Back-dated stock documents allowed	Lejohen dokumentet e magazinës me datë të mëparshme	Documenti di magazzino retrodatati consentiti	Επιτρέπονται αναδρομικά έγγραφα αποθήκης
+partner_type_info:sepa:PERSON_IBAN	Name	IBAN	IBAN	IBAN	IBAN
+partner_type_info:sepa:PERSON_IBAN	Description	IBAN	IBAN	IBAN	IBAN
+partner_type_info:sepa:PERSON_BIC	Name	BIC	BIC	BIC	BIC
+partner_type_info:sepa:PERSON_BIC	Description	BIC	BIC	BIC	BIC
+partner_type_info:sepa:SME_IBAN	Name	IBAN	IBAN	IBAN	IBAN
+partner_type_info:sepa:SME_IBAN	Description	IBAN	IBAN	IBAN	IBAN
+partner_type_info:sepa:SME_BIC	Name	BIC	BIC	BIC	BIC
+partner_type_info:sepa:SME_BIC	Description	BIC	BIC	BIC	BIC
+partner_type_info:sepa:LTD_IBAN	Name	IBAN	IBAN	IBAN	IBAN
+partner_type_info:sepa:LTD_IBAN	Description	IBAN	IBAN	IBAN	IBAN
+partner_type_info:sepa:LTD_BIC	Name	BIC	BIC	BIC	BIC
+partner_type_info:sepa:LTD_BIC	Description	BIC	BIC	BIC	BIC
+partner_type_info:sepa:GROUP_COMPANY_IBAN	Name	IBAN	IBAN	IBAN	IBAN
+partner_type_info:sepa:GROUP_COMPANY_IBAN	Description	IBAN	IBAN	IBAN	IBAN
+partner_type_info:sepa:GROUP_COMPANY_BIC	Name	BIC	BIC	BIC	BIC
+partner_type_info:sepa:GROUP_COMPANY_BIC	Description	BIC	BIC	BIC	BIC

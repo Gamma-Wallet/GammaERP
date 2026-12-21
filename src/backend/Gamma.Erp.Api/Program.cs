@@ -39,6 +39,7 @@ builder.Services.AddScoped<Gamma.Erp.Services.Documents.MenuRightsService>();
 builder.Services.AddScoped<Gamma.Erp.Services.Reports.DashboardService>();
 builder.Services.AddScoped<OpenItems>();
 builder.Services.AddScoped<Gamma.Erp.Services.Currencies.CurrencyRevaluation>();
+builder.Services.AddScoped<Gamma.Erp.Services.Banking.PaymentRuns>();
 builder.Services.AddScoped<Approvals>();
 builder.Services.AddScoped<BankStatements>();
 builder.Services.AddScoped<RepairService>();

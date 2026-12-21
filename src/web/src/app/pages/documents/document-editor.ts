@@ -1,4 +1,6 @@
+import { HttpClient } from '@angular/common/http';
 import { OperationsApi } from '../../core/operations';
+import { downloadSepa } from '../../core/sepa';
 import { PropertyFile } from '../../ui/property-form';
 import { registerOptions } from '../operations/register-options';
 import { TranslatePipe } from '../../core/t.pipe';
@@ -46,6 +48,7 @@ export function documentToSave(document: DocumentData, lines: readonly LineDraft
 })
 export class DocumentEditor {
   private readonly api = inject(DocumentApi);
+  private readonly http = inject(HttpClient);
   private readonly entities = inject(EntityApi);
   private readonly session = inject(SessionService);
   private readonly router = inject(Router);
@@ -659,6 +662,17 @@ export class DocumentEditor {
     await this.act(async () => {
       const pdf = await this.api.pdf(id);
       window.open(URL.createObjectURL(pdf), '_blank', 'noopener');
+    });
+  }
+
+  /** The SEPA credit transfer file of a posted payment, downloaded for the bank (the Payment run screen's right is needed). */
+  protected async sepa(): Promise<void> {
+    const document = this.document();
+    if (!document?.id) {
+      return;
+    }
+    await this.act(async () => {
+      await downloadSepa(this.http, [document.id!], `SEPA-${document.code ?? document.id}.xml`);
     });
   }
 

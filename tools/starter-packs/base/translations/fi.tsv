@@ -455,3 +455,6 @@ Transaction exchange loss	Rivin kurssitappio
 Revalue foreign currency	Ulkomaan valuutan uudelleenarvostus
 Configuration updates	Asetusten päivitykset
 Back-dated stock documents allowed	Takautuvasti päivätyt varastotositteet sallittu
+Payment run	Maksuajo
+IBAN	IBAN
+BIC	BIC

@@ -48,10 +48,16 @@ public static class PropertyCodes
     /// <summary>How a company is consolidated into its group.</summary>
     public const string ConsolidationMethod = "CONSOLIDATION_METHOD";
 
+    /// <summary>A partner's bank account number (IBAN), where a payment run's transfers go.</summary>
+    public const string Iban = "IBAN";
+
+    /// <summary>The BIC of a partner's bank.</summary>
+    public const string Bic = "BIC";
+
     /// <summary>Every code the engine reads.</summary>
     public static readonly IReadOnlySet<string> All = new HashSet<string>(StringComparer.Ordinal)
     {
-        Country, Activity, TaxNumber, TradeName, Address, City, Phone, Email, Logo, Barcode, HoldTimeout, NegativeStock, AllowBackdatedStock, OwnershipShare, ConsolidationMethod,
+        Country, Activity, TaxNumber, TradeName, Address, City, Phone, Email, Logo, Barcode, HoldTimeout, NegativeStock, AllowBackdatedStock, OwnershipShare, ConsolidationMethod, Iban, Bic,
     };
 
     /// <summary>Whether the engine reads a property with this code.</summary>

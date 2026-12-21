@@ -1239,5 +1239,17 @@
 "Update applied: {0} added, {1} changed, {2} switched off.": "Përditësimi u zbatua: {0} shtuar, {1} ndryshuar, {2} çaktivizuar.",
 "Posts to this chart only": "Regjistron vetëm në këtë plan llogarish",
 "Empty: the statutory chart, mapped to the others": "Bosh: plani ligjor, i pasqyruar në të tjerët",
-"Opening balance: {0}.": "Gjendja e hapjes: {0}."
+"Opening balance: {0}.": "Gjendja e hapjes: {0}.",
+  "Payment run": "Pagesa në grup",
+  "Due by": "Me afat deri më",
+  "Payment day": "Data e pagesës",
+  "Make the draft payments": "Krijo pagesat draft",
+  "One draft payment per supplier, one line per invoice. Check and post them under Documents, then download the SEPA file for the bank (euro only).": "Një pagesë draft për çdo furnitor, një rresht për çdo faturë. Kontrollojini dhe postojini te Dokumentet, pastaj shkarkoni skedarin SEPA për bankën (vetëm në euro).",
+  "Draft payments made": "Pagesat draft të krijuara",
+  "SEPA file": "Skedari SEPA",
+  "Days overdue": "Ditë vonesë",
+  "{0} ticked.": "{0} të zgjedhura.",
+  "No open supplier invoice is due by then.": "Asnjë faturë furnitori e hapur nuk skadon deri atëherë.",
+  "{0} draft payments made.": "U krijuan {0} pagesa draft.",
+  "Due": "Afati"
 }
