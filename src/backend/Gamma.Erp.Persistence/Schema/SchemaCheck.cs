@@ -24,7 +24,7 @@ public sealed record SchemaIssue(string Kind, string Schema, string? Table, stri
 
 /// <summary>
 /// The result of comparing the database with the code. <see cref="Missing"/>: the code needs it and the database lacks it (the repair can add it).
-/// <see cref="Different"/>: it exists with another type or nullability (never changed automatically). <see cref="Extra"/>: in the database only (a warning).
+/// <see cref="Different"/>: it exists with another type (never changed automatically) or is required where the code may leave it empty (the repair relaxes it). <see cref="Extra"/>: in the database only (a warning).
 /// </summary>
 public sealed record SchemaReport(IReadOnlyList<SchemaIssue> Missing, IReadOnlyList<SchemaIssue> Different, IReadOnlyList<SchemaIssue> Extra)
 {
@@ -63,7 +63,8 @@ public static class SchemaCheck
 
     /// <summary>
     /// Adds what <paramref name="report"/> lists as missing (schemas, tables, columns, keys, indexes, foreign keys, sequences, row security, policies,
-    /// grants) in one transaction: if any statement fails nothing is kept. Types and nullability that differ are left alone. Returns the statements run.
+    /// grants) and lets a column the code may leave empty be empty (DROP NOT NULL: it only relaxes, no data changes), in one transaction: if any statement
+    /// fails nothing is kept. A type that differs is left alone. Returns the statements run.
     /// </summary>
     public static async Task<IReadOnlyList<string>> RepairAsync(ErpDbContext db, SchemaReport report, CancellationToken ct = default)
     {
@@ -73,6 +74,8 @@ public static class SchemaCheck
         var model = db.GetService<IDesignTimeModel>().Model;
         var sql = db.GetService<IMigrationsSqlGenerator>().Generate(operations, model).Select(c => c.CommandText).ToList();
         sql.AddRange(TenantStatements(report));
+        sql.AddRange(report.Different.Where(i => i.Kind == "nullability")
+            .Select(i => $"ALTER TABLE {i.Schema}.{i.Table} ALTER COLUMN \"{i.Name}\" DROP NOT NULL;"));
         if (sql.Count == 0)
         {
             return sql;

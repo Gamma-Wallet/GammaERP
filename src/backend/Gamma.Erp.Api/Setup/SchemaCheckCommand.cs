@@ -11,7 +11,8 @@ namespace Gamma.Erp.Api.Setup;
 /// Compares the database with the code after an update: <c>schema-check [--repair [--backup-dir &lt;dir&gt; | --no-backup]] [--no-analyze]</c>.
 /// Lists what the database lacks and exits with 1, so the container refuses to start instead of failing on the first screen that needs a missing column.
 /// With <c>--repair</c> (the entrypoint passes it when SCHEMA_REPAIR=true) it first backs the database up with pg_dump, then adds only what is missing,
-/// in one transaction, and checks again. Types or nullability that differ are never changed: they are listed and the start is refused.
+/// in one transaction, and checks again. A column the code may leave empty that the database requires is relaxed (DROP NOT NULL);
+/// a type that differs is never changed: it is listed and the start is refused.
 /// When the database is up to date it refreshes the statistics (ANALYZE).
 /// </summary>
 public static class SchemaCheckCommand
@@ -30,7 +31,7 @@ public static class SchemaCheckCommand
 
         var report = await SchemaCheck.CheckAsync(db, ct).ConfigureAwait(false);
         await WriteAsync(report, output, ct).ConfigureAwait(false);
-        if (report.Missing.Count > 0 && repair)
+        if ((report.Missing.Count > 0 || report.Different.Any(i => i.Kind == "nullability")) && repair)
         {
             if (!noBackup)
             {

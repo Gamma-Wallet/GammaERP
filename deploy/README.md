@@ -78,14 +78,14 @@ Every start of the `erp` container, so every update, runs three steps before the
 2. **Schema check** (`schema-check`): compares the database with the code: tables, columns, types, required columns, keys, indexes, foreign keys,
    sequences, and for every company table row-level security, the `tenant_isolation` policy and the `gamma_erp_tenant` role's rights.
    - Something **missing**: the list is printed (`docker compose logs erp`) and the container does not start.
-   - A column with **another type**, or one the code may leave empty that the database requires: listed, and the container does not start. These are never changed automatically.
+   - A column with **another type**, or one the code may leave empty that the database requires: listed, and the container does not start. A type is never changed automatically.
    - Things only in the database (an old column, an old table): a warning; the start goes on.
 3. **ANALYZE**: refreshes the database statistics, so the first screens after an update or a big import are not slow.
 
 With `SCHEMA_REPAIR=true` the check first writes a backup (`/data/backups/schema-repair-<time>.dump`, restore with `pg_restore`), then adds only what is
-missing (schemas, tables, columns, keys, indexes, foreign keys, sequences, row-level security, policies, rights) in one transaction: if one statement fails,
-nothing is kept and the container does not start. A missing required column on a table that already has rows cannot be added this way; the list says so.
-Set it back to `false` once the database is repaired. The check compares what the code's model describes; objects a migration adds in hand-written SQL
+missing (schemas, tables, columns, keys, indexes, foreign keys, sequences, row-level security, policies, rights) and lets a column the code may leave empty
+be empty (`DROP NOT NULL`, which changes no data), in one transaction: if one statement fails, nothing is kept and the container does not start.
+A required column added to a table with rows gets the type's zero value (false, 0, empty text), as a migration would give it. Set it back to `false` once the database is repaired. The check compares what the code's model describes; objects a migration adds in hand-written SQL
 (a conditional unique index, a check constraint) are not part of the comparison.
 
 `/health` says the same: `Healthy`, or `Unhealthy` with "Schema out of date: …" and the list. To run the check by hand:
