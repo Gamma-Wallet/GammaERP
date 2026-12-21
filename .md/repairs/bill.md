@@ -38,6 +38,10 @@ When the client comes back, the accepted offer becomes a draft sales invoice. Pa
 
 **API:** `POST /documents/{id}/post`
 
+### Bill the diagnosis
+
+When the client refuses the offer, **Bill the diagnosis** on the card makes a draft invoice of the type the offer makes, to the client, made from the offer, with one line: the repair point's *Diagnosis service (a refused repair)* (Point-of-sale settings). Check the price and post it. The shop's side is the offer's, or else the intake's. Refused when the offer is not refused, it has an invoice already, or no diagnosis service is set. API `POST /repairs/{id}/diagnosis`, MCP `repair_bill_diagnosis`. See [Repair documents](../documents/categories/repairs.md#bill-the-diagnosis).
+
 ### Take the payment
 
 Payment is the normal money document made in the Cash desk or Bank documents. A repair shop's settings set no shift, and this board has no pay screen.

@@ -26,7 +26,8 @@
   "CashDeskId": null,
   "WalkInClientId": "partner:GENERAL",
   "PaymentMethodId": null,
-  "OrderTypeId": "document_type:POS_ORDER"
+  "OrderTypeId": "document_type:POS_ORDER",
+  "SplitBills": true
  },
  {
   "Key": "point_of_sale_setting:POS_SHOP",

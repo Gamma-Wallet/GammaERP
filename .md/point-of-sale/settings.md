@@ -26,6 +26,8 @@ A place is a point of sale when its kind has a row. A place below one, such as a
 | `ProductId` | A night is sold as | Product of a hotel night. Shown only for a hotel | Hotel only | Empty: must be set for check-out |
 | `Screen` | Screen | Tables, Shop, Cinema / theatre, Hotel or Repair shop (`tables`, `shop`, `events`, `stays`, `repairs`). Empty takes its kind's | No | One per kind |
 | `RequiresShift` | Bills need an open shift | Yes, No, or empty to take its kind's or the company's. Empty at every level means they do | No | False for a repair shop, otherwise empty |
+| `SplitBills` | Split bills | Yes, No, or empty to take its kind's or the company's. Empty at every level means bills are not split. See [Split bills](split-bills.md) | No | True for a restaurant / café, otherwise empty |
+| `DiagnosisProductId` | Diagnosis service (a refused repair) | The service **Bill the diagnosis** bills on the repair board. Shown only for a repair shop | No | Diagnosis (repair shop row, car service / computer shop / electronics service companies) |
 
 The Point of sale screen lists a missing required column by name and will not open until it is set: bill, money in, money out, cash desk, walk-in client.
 
@@ -49,7 +51,7 @@ The Point of sale screen lists a missing required column by name and will not op
 2. Under *What it works with*, pick values. An empty field shows in grey what its kind or the company sets.
 3. Press Save the settings.
 
-**Result:** the point of sale's own row is saved. All ten columns can be set here: the seven above, plus *Order sent first, bill at payment*, *Screen* and *Bills need an open shift*. An empty one takes its kind's or the company's.
+**Result:** the point of sale's own row is saved. All the columns can be set here: the seven above, plus *Order sent first, bill at payment*, *Screen*, *Bills need an open shift* and *Split bills* (and *Diagnosis service* for a repair shop). An empty one takes its kind's or the company's.
 
 **Refused when:** you are not an administrator ("only an administrator changes the configuration"). The fields are disabled for others.
 

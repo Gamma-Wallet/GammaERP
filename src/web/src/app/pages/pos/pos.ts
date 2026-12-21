@@ -6,7 +6,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { DocumentApi, DocumentForm, HeldLot } from '../../core/documents';
 import { EntityApi, LookupOption, REGISTERS, errorsOf } from '../../core/entities';
-import { BankPaymentLine, BankQr, FiscalReceipt, WalletBill, PosApi, PosBarcode, PosPlace, PosSettings, PosStay, SaleMenu, UnpaidBill, PosShift, PosShiftSummary, PosContract } from '../../core/pos';
+import { BankPaymentLine, BankQr, FiscalReceipt, OrderItem, WalletBill, PosApi, PosBarcode, PosPlace, PosSettings, PosStay, SaleMenu, UnpaidBill, PosShift, PosShiftSummary, PosContract } from '../../core/pos';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { SessionService } from '../../core/session';
 import { PosEvents } from './pos-events';
@@ -135,7 +135,24 @@ export class Pos {
   // Pay
   protected readonly payBills = signal<UnpaidBill[]>([]);
   protected readonly chosen = signal<ReadonlySet<string>>(new Set());
-  protected readonly due = computed(() => this.payBills().filter(b => this.chosen().has(b.id)).reduce((sum, b) => sum + Math.round(b.open * 100), 0) / 100);
+  /**
+   * Split bills (the founder, 2026-12-21; where the point of sale's settings allow them): a part of the one bill in the pay list (equal shares or a typed
+   * amount; the bill is issued, and fiscalised, with the first part's method and stays open until the parts add up), or a table's items billed apart.
+   */
+  protected readonly part = signal<number | null>(null);
+  protected readonly shareCount = signal(0);
+  protected readonly sharesLeft = signal(0);
+  protected readonly shareKeys = [2, 3, 4];
+  protected readonly shareNote = computed(() => this.sharesLeft() > 0 ? t('Share {0} of {1}', this.shareCount() - this.sharesLeft() + 1, this.shareCount()) : null);
+  protected readonly itemsMode = signal(false);
+  protected readonly items = signal<OrderItem[]>([]);
+  protected readonly picked = signal<ReadonlyMap<string, number>>(new Map());
+  protected readonly pickedTotal = computed(() => Math.round(this.items().reduce((sum, i) => sum + (this.picked().get(i.lineId) ?? 0) * i.unitTotal, 0) * 100) / 100);
+  /** The bill just issued from chosen items: once paid, Pay opens again with what is left at the table. */
+  private afterItems = false;
+  protected readonly due = computed(() => this.part()
+    ?? (this.itemsMode() && this.pending() === 'table' ? this.pickedTotal()
+      : this.payBills().filter(b => this.chosen().has(b.id)).reduce((sum, b) => sum + Math.round(b.open * 100), 0) / 100));
   protected readonly methodId = signal<string | null>(null);
   /**
    * A bill still to issue (Fiskalizimi, 2026-12-19): the basket, or the table's open orders, become a posted bill only when the cashier pays, so the
@@ -213,7 +230,9 @@ export class Pos {
         this.toasts.good(t('Paid {0}: the bank confirmed it, the bill is paid.', this.n(qr!.amount)));
         this.fiscal.set(await this.api.fiscalReceipts(billIds).catch(() => []));
         this.wallet.set(await this.api.walletBills([link.paymentId]).catch(() => []));
-        this.show(this.home());
+        if (!await this.nextPart(billIds)) {
+          this.show(this.home());
+        }
       } else if (link.status === 'Paid' && link.settleError) {
         this.linkNote.set(t('Paid at the bank, but the bill could not be paid by itself: {0} Press Paid.', link.settleError));
       } else if (link.gammaErrors) {
@@ -494,8 +513,15 @@ export class Pos {
       }
       this.busy.set(true);
       this.message.set(null);
+      const items = this.itemsMode() ? [...this.picked()].filter(([, quantity]) => quantity > 0).map(([lineId, quantity]) => ({ lineId, quantity })) : null;
+      if (items && !items.length) {
+        this.busy.set(false);
+        this.message.set(t('Choose the items to bill.'));
+        return false;
+      }
+      let made: string | null = null;
       try {
-        await this.api.billOrders(settings.billTypeId, settings.orderTypeId, table.id, method);
+        made = (await this.api.billOrders(settings.billTypeId, settings.orderTypeId, table.id, method, items, this.pointOfSale()?.id ?? null)).id ?? null;
         await this.loadTableBills();
       } catch (error) {
         this.message.set(errorsOf(error).message);
@@ -503,8 +529,11 @@ export class Pos {
       } finally {
         this.busy.set(false);
       }
-      this.payBills.set(this.tableBills());
-      ids = this.tableBills().map(b => b.id);
+      // A split by items pays only the bill just made; the rest of the table stays open.
+      this.payBills.set(items ? this.tableBills().filter(b => b.id === made) : this.tableBills());
+      ids = this.payBills().map(b => b.id);
+      this.afterItems = !!items;
+      this.itemsMode.set(false);
     }
     this.chosen.set(new Set(this.payBills().map(b => b.id)));
     this.pending.set(null);
@@ -759,6 +788,12 @@ export class Pos {
   }
 
   protected startPay(bills: UnpaidBill[]): void {
+    this.part.set(null);
+    this.shareCount.set(0);
+    this.sharesLeft.set(0);
+    this.itemsMode.set(false);
+    this.picked.set(new Map());
+    this.afterItems = false;
     this.payBills.set(bills);
     this.chosen.set(new Set(bills.map(b => b.id)));
     this.pending.set(null);
@@ -806,17 +841,99 @@ export class Pos {
     this.message.set(null);
     try {
       await this.api.pay({ billTypeId: settings.billTypeId, paymentTypeId: settings.moneyInTypeId, cashDeskId: settings.cashDeskId, billIds: ids,
-        paymentMethodId: this.methodId(), pointOfSaleId: this.pointOfSale()?.id ?? null });
+        paymentMethodId: this.methodId(), pointOfSaleId: this.pointOfSale()?.id ?? null, amount: this.part() });
       const change = this.change();
       this.toasts.good(`Paid ${this.n(this.due())}${change ? `; change ${this.n(change)}` : ''}.`);
       // What the tax authority answered for the bills just paid: the fiscal QR, or Not fiscalised with Send again.
       this.fiscal.set(await this.api.fiscalReceipts(ids).catch(() => this.fiscal()));
-      this.show(this.home());
+      if (!await this.nextPart(ids)) {
+        this.show(this.home());
+      }
     } catch (error) {
       this.message.set(errorsOf(error).message);
     } finally {
       this.busy.set(false);
     }
+  }
+
+  // ---------- Split bills ----------
+
+  /** Equal shares: the bill's open amount over the shares; after each one the next share is what is left over the shares left (the last pays the rest). */
+  protected share(count: number): void {
+    const open = this.payBills()[0]?.open ?? 0;
+    this.shareCount.set(count);
+    this.sharesLeft.set(count);
+    this.part.set(Math.round(open / count * 100) / 100);
+    this.received.set('');
+  }
+
+  /** A typed part of the bill; empty pays it whole. */
+  protected setPart(value: string): void {
+    const amount = Number(value);
+    this.shareCount.set(0);
+    this.sharesLeft.set(0);
+    this.part.set(value === '' || !(amount > 0) ? null : Math.round(amount * 100) / 100);
+    this.received.set('');
+  }
+
+  protected whole(): void {
+    this.setPart('');
+  }
+
+  /** Split by items: the table's order lines still to bill, each picked with + and −. */
+  protected async toggleItems(): Promise<void> {
+    const [settings, table] = [this.settings(), this.table()];
+    if (this.itemsMode() || !settings?.orderTypeId || !table) {
+      this.itemsMode.set(false);
+      return;
+    }
+    this.items.set(await this.api.orderItems(settings.orderTypeId, table.id).catch(error => {
+      this.message.set(errorsOf(error).message);
+      return [];
+    }));
+    this.picked.set(new Map());
+    this.part.set(null);
+    this.itemsMode.set(this.items().length > 0);
+  }
+
+  protected pick(item: OrderItem, step: number): void {
+    this.picked.update(map => {
+      const next = new Map(map);
+      next.set(item.lineId, Math.min(item.left, Math.max(0, (next.get(item.lineId) ?? 0) + step)));
+      return next;
+    });
+  }
+
+  /**
+   * After a payment: a part leaves the bill open, so Pay stays on it with the next share (any method, the bill keeps the one it was issued with); a bill of
+   * chosen items paid opens Pay again with what is left at the table. False when nothing is left: back to the home screen.
+   */
+  private async nextPart(ids: string[]): Promise<boolean> {
+    const type = this.settings()?.billTypeId;
+    if (this.part() !== null && type) {
+      const left = (await this.api.unpaid(type, null, null, this.pointOfSale()?.id ?? null).catch(() => [])).filter(b => ids.includes(b.id));
+      if (left.length) {
+        const shares = this.sharesLeft() - 1;
+        this.payBills.set(left);
+        this.chosen.set(new Set(left.map(b => b.id)));
+        this.sharesLeft.set(Math.max(shares, 0));
+        this.part.set(shares > 1 ? Math.round(left[0].open / shares * 100) / 100 : null);
+        this.methodLocked.set(false);
+        this.received.set('');
+        return true;
+      }
+    }
+    this.part.set(null);
+    this.sharesLeft.set(0);
+    if (this.afterItems) {
+      this.afterItems = false;
+      await this.loadTableBills();
+      if (this.tableOrders().length) {
+        this.payTable();
+        return true;
+      }
+    }
+    return false;
   }
 
   /** Reads the bank once: the money-in lines of the amount due that may be this payment. */
@@ -945,13 +1062,15 @@ export class Pos {
     this.message.set(null);
     try {
       const paid = await this.api.payByBank({ billTypeId: settings.billTypeId, paymentTypeId: settings.moneyInTypeId, cashDeskId: settings.cashDeskId, billIds: ids,
-        paymentMethodId: this.methodId(), pointOfSaleId: this.pointOfSale()?.id ?? null }, line);
+        paymentMethodId: this.methodId(), pointOfSaleId: this.pointOfSale()?.id ?? null, amount: this.part() }, line);
       this.toasts.good(t('Paid {0} by bank; the bank line is matched.', this.n(this.due())));
       // Confirmation 2: what the tax authority answered (when the bill's type is declared).
       this.fiscal.set(await this.api.fiscalReceipts(ids).catch(() => []));
       // Then Gamma Wallet: the payment's bill and its QR for the customer (or why it is held).
       this.wallet.set(await this.api.walletBills(paid.map(d => d.id!).filter(x => !!x)).catch(() => []));
-      this.show(this.home());
+      if (!await this.nextPart(ids)) {
+        this.show(this.home());
+      }
     } catch (error) {
       this.message.set(errorsOf(error).message);
     } finally {

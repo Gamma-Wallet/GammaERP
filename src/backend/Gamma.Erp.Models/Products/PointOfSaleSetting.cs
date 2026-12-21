@@ -49,6 +49,12 @@ public sealed class PointOfSaleSetting : Row
     public bool? RequiresShift { get; set; }
 
     /// <summary>
+    /// Whether a bill may be split (the founder, 2026-12-21: bars and restaurants only): a table's items billed apart, or one bill paid in parts; empty: the next
+    /// setting's, and in the end it may not.
+    /// </summary>
+    public bool? SplitBills { get; set; }
+
+    /// <summary>
     /// The service a refused repair offer bills, for the diagnosis (the founder's approval of the open-gaps plan, 2026-12-21): "Bill the diagnosis" on the
     /// repair board makes a draft invoice with it; empty: the next setting's.
     /// </summary>

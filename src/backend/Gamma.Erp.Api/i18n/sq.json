@@ -447,5 +447,10 @@
 "the diagnosis is billed only when the client refuses the offer.": "diagnostikimi faturohet vetëm kur klienti refuzon ofertën.",
 "the offer has an invoice already.": "oferta ka tashmë një faturë.",
 "the repair point has no diagnosis service; choose it in Point-of-sale settings (Diagnosis service (a refused repair)).": "pika e riparimit nuk ka shërbim diagnostikimi; zgjidhe te Cilësimet e pikës së shitjes (Shërbimi i diagnostikimit (riparim i refuzuar)).",
-"the diagnosis service fits none of the invoice's lines.": "shërbimi i diagnostikimit nuk përshtatet me asnjë rresht të faturës."
+"the diagnosis service fits none of the invoice's lines.": "shërbimi i diagnostikimit nuk përshtatet me asnjë rresht të faturës.",
+"this point of sale does not split bills; an administrator allows it in Point-of-sale settings (Split bills).": "kjo pikë shitjeje nuk i ndan faturat; një administrator e lejon te Cilësimet e pikës së shitjes (Ndarja e faturës).",
+"A part is paid on one bill: choose only that bill.": "Një pjesë paguhet për një faturë: zgjidh vetëm atë faturë.",
+"The part must be more than 0 and at most what is open: {0}.": "Pjesa duhet të jetë më shumë se 0 dhe jo më shumë se sa është e hapur: {0}.",
+"An item is not on an open order of this table.": "Një artikull nuk është në një porosi të hapur të kësaj tavoline.",
+"{0}: choose more than 0 and at most {1}.": "{0}: zgjidh më shumë se 0 dhe jo më shumë se {1}."
 }

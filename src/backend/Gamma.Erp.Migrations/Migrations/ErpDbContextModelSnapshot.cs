@@ -12482,6 +12482,10 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("diagnosis_product_id");
 
+                    b.Property<bool?>("SplitBills")
+                        .HasColumnType("boolean")
+                        .HasColumnName("split_bills");
+
                     b.HasKey("Id")
                         .HasName("pk_tbl_point_of_sale_setting");
 

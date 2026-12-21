@@ -1,0 +1,59 @@
+{
+ "name": "2026-12-21-split-bills",
+ "title": "Split bills at bars and restaurants",
+ "country": "IE",
+ "since": "5cf595af",
+ "made": "2026-12-21",
+ "entries": [
+  {
+   "op": "change",
+   "model": "PointOfSaleSetting",
+   "key": "point_of_sale_setting:POS_RESTAURANT",
+   "before": {
+    "SplitBills": null
+   },
+   "after": {
+    "SplitBills": true
+   }
+  }
+ ],
+ "anchors": {
+  "point_of_sale_setting:POS_RESTAURANT": {
+   "model": "PointOfSaleSetting",
+   "match": {
+    "BillTypeId": null,
+    "CashDeskId": null,
+    "DiagnosisProductId": null,
+    "IdSup": null,
+    "MoneyInTypeId": null,
+    "MoneyOutTypeId": null,
+    "OrderTypeId": "document_type:POS_ORDER",
+    "PaymentMethodId": null,
+    "PointOfSaleId": null,
+    "PointOfSaleTypeId": "cost_center_type:POS_RESTAURANT",
+    "RequiresShift": null,
+    "Screen": "tables",
+    "SplitBills": null,
+    "WalkInClientId": "partner:GENERAL"
+   }
+  },
+  "document_type:POS_ORDER": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PSO"
+   }
+  },
+  "cost_center_type:POS_RESTAURANT": {
+   "model": "CostCenterType",
+   "match": {
+    "Code": "POS_RESTAURANT"
+   }
+  },
+  "partner:GENERAL": {
+   "model": "Partner",
+   "match": {
+    "Code": "GENERAL"
+   }
+  }
+ }
+}

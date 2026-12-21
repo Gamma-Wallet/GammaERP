@@ -26,6 +26,8 @@ export interface PosSettings {
   orderType?: string | null;
   /** Bills need an open shift. */
   requiresShift: boolean;
+  /** Whether bills may be split here (split by items, or paid in parts). */
+  splitBills?: boolean;
   /** What a night is sold as (its name). */
   product?: string | null;
   /** The service a refused repair bills for the diagnosis (its name). */
@@ -174,7 +176,27 @@ export interface PosContract {
   lastPayment: string | null;
 }
 
+/** An order line still to bill (split bills). */
+export interface OrderItem {
+  orderId: string;
+  lineId: string;
+  productId: string | null;
+  product: string | null;
+  quantity: number;
+  left: number;
+  /** One unit with VAT, company currency. */
+  unitTotal: number;
+}
+
+/** An order line and the quantity of it a split bill takes. */
+export interface BillItem {
+  lineId: string;
+  quantity: number;
+}
+
 export interface PayBills {
+  /** A part of the one chosen bill (split bills); its open amount when left out. */
+  amount?: number | null;
   billTypeId: string;
   paymentTypeId: string;
   cashDeskId: string;
@@ -284,9 +306,18 @@ export class PosApi {
     return firstValueFrom(this.http.get<UnpaidBill[]>(`${this.base}/orders/open`, { params: { type, table } }));
   }
 
-  /** The table's open orders as one posted bill, paid by the method the cashier chose (the bill is issued, and fiscalised, at payment). */
-  billOrders(billTypeId: string, orderTypeId: string, tableId: string, paymentMethodId: string | null = null): Promise<DocumentData> {
-    return firstValueFrom(this.http.post<DocumentData>(`${this.base}/orders/bill`, { billTypeId, orderTypeId, tableId, paymentMethodId }));
+  /** The order lines of a table still to bill: what a split by items chooses from. */
+  orderItems(type: string, table: string): Promise<OrderItem[]> {
+    return firstValueFrom(this.http.get<OrderItem[]>(`${this.base}/orders/items`, { params: { type, table } }));
+  }
+
+  /**
+   * The table's open orders as one posted bill, paid by the method the cashier chose (the bill is issued, and fiscalised, at payment); with items, only those
+   * order lines and quantities (a split by items, where the point of sale allows split bills).
+   */
+  billOrders(billTypeId: string, orderTypeId: string, tableId: string, paymentMethodId: string | null = null, items: BillItem[] | null = null,
+    pointOfSaleId: string | null = null): Promise<DocumentData> {
+    return firstValueFrom(this.http.post<DocumentData>(`${this.base}/orders/bill`, { billTypeId, orderTypeId, tableId, paymentMethodId, items, pointOfSaleId }));
   }
 
   cancelOrder(id: string): Promise<void> {

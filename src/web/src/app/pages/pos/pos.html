@@ -218,11 +218,41 @@
                 <li>
                   <label>
                     <input type="checkbox" [checked]="chosen().has(b.id)" [disabled]="b.id === '__to-issue__'" (change)="toggle(b.id)" />
-                    <span>{{ b.code }}@if (b.table) { · {{ b.table }} }</span><strong>{{ n(b.open) }}</strong>
+                    <span>{{ b.code }}@if (b.table) { · {{ b.table }} }</span><strong>{{ n(b.id === '__to-issue__' && itemsMode() ? pickedTotal() : b.open) }}</strong>
                   </label>
                 </li>
               }
             </ul>
+            @if (settings()?.splitBills) {
+              @if (pending() === 'table') {
+                <div class="methods">
+                  <button type="button" [class.current]="itemsMode()" [attr.aria-pressed]="itemsMode()" [disabled]="busy()" (click)="toggleItems()">{{ 'Split by items' | t }}</button>
+                </div>
+                @if (itemsMode()) {
+                  <ul class="split-items" [attr.aria-label]="'Items to bill' | t">
+                    @for (i of items(); track i.lineId) {
+                      <li>
+                        <span>{{ i.product }} <small class="muted">{{ n(i.unitTotal) }}</small></span>
+                        <button type="button" [attr.aria-label]="'One less' | t" (click)="pick(i, -1)">−</button>
+                        <strong>{{ picked().get(i.lineId) ?? 0 }} / {{ i.left }}</strong>
+                        <button type="button" [attr.aria-label]="'One more' | t" (click)="pick(i, 1)">+</button>
+                      </li>
+                    }
+                  </ul>
+                }
+              }
+              @if (payBills().length === 1 && !itemsMode()) {
+                <div class="methods split" role="group" [attr.aria-label]="'Split the bill' | t">
+                  @for (k of shareKeys; track k) {
+                    <button type="button" [class.current]="shareCount() === k" [attr.aria-pressed]="shareCount() === k" (click)="share(k)">{{ 'Split' | t }} {{ k }}</button>
+                  }
+                  <input type="number" inputmode="decimal" min="0" step="0.01" [value]="part() ?? ''" [placeholder]="'Part to pay' | t" [attr.aria-label]="'Part to pay' | t"
+                    (change)="setPart($any($event.target).value)" />
+                  @if (part() !== null) { <button type="button" (click)="whole()">{{ 'Whole bill' | t }}</button> }
+                </div>
+                @if (shareNote()) { <p class="muted">{{ shareNote() }}</p> }
+              }
+            }
             <div class="total"><span>{{ 'To pay' | t }}</span><strong>{{ n(due()) }}</strong></div>
             <div class="methods" role="radiogroup" [attr.aria-label]="'Payment method' | t">
               @for (m of methods(); track m.id) {

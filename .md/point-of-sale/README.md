@@ -12,6 +12,7 @@ The touch screen for selling at a restaurant, shop, cinema or hotel, plus the re
 | [stays.md](stays.md) | Hotel: rooms, booking a stay, check-in, check-out |
 | [repair-shop.md](repair-shop.md) | Repair shop: opens the repair board |
 | [paying.md](paying.md) | Paying bills, change, unpaid bills |
+| [split-bills.md](split-bills.md) | Splitting a table's bill by items, or paying one bill in equal shares or parts |
 | [money-in-out.md](money-in-out.md) | Money into and out of the cash desk outside a bill |
 | [contracts.md](contracts.md) | Taking a point-of-sale contract's monthly payment at the till |
 | [lot-picker.md](lot-picker.md) | Choosing the lot of a product that tracks lots |

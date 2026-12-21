@@ -116,7 +116,7 @@ The registers are `partners`, `products`, `accounts`, `units`, `cost-centres`, `
 | `point_of_sale_of` | The point of sale a place works as (a till: its shop) | no |
 | `lots_held` | The lots a place holds of a product (or the products tracked by lots) | no |
 | `unpaid_pos_bills` | A point of sale's open bills and its settings (bill and payment types, cash desk, walk-in client, method, what is missing); needs **POS** | no |
-| `pay_pos_bills` | Pays named bills, a table's or all, one money document per client, posted at once; needs **POS** | yes, final |
+| `pay_pos_bills` | Pays named bills, a table's or all, one money document per client, posted at once; `amount` pays a part of one bill (split bills); needs **POS** | yes, final |
 
 A counter sale is a bill of the point of sale's bill type: write it with `save_draft_document` and post it, then pay it with `pay_pos_bills`.
 
@@ -162,7 +162,7 @@ A counter sale is a bill of the point of sale's bill type: write it with `save_d
 | `stay` | `book` a room, `check-in`, `extend`, `check-out` (posts the bill for the nights: final), `cancel`. Works on real dates: a check-out bills today | yes |
 | `shows` | A cinema's or theatre's shows from a day on, or a show's taken seats | no |
 | `book_seats` | `book` seats at a show (one posted bill, final) or `cancel` a booking by its bill (reversed whole) | yes, final |
-| `pos_orders`, `bill_pos_orders` | Waiters' open orders; `bill` them (one posted bill) or `cancel` one | `bill_pos_orders` yes |
+| `pos_orders`, `bill_pos_orders` | Waiters' open orders (`items=true`: the order lines still to bill); `bill` them (one posted bill; `items` bills only those lines and quantities: a split by items) or `cancel` one | `bill_pos_orders` yes |
 | `production_display`, `mark_produced` | Production points and their boards; mark order lines made (posts the production) or undo | `mark_produced` yes |
 | `pos_info` | A point of sale's settings, places, current menus, barcodes, payment methods | no |
 

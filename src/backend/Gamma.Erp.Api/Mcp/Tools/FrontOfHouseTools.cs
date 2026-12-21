@@ -137,9 +137,10 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
     // ---------- Restaurant: orders sent by waiters ----------
 
     [McpServerTool(Name = "pos_orders", Title = "Open orders of a restaurant", ReadOnly = true)]
-    [Description("The orders sent by the waiters and not yet billed, of a point of sale's order type (from its settings), optionally at one table: each with table, client, total. Orders themselves are written with save_draft_document (the order type) and post_document. Needs the POS screen.")]
+    [Description("The orders sent by the waiters and not yet billed in full, of a point of sale's order type (from its settings), optionally at one table: each with table, client and what is left to bill; with items=true, the order lines still to bill instead (line id, product, quantity left, one unit with VAT), what a split by items chooses from. Orders themselves are written with save_draft_document (the order type) and post_document. Needs the POS screen.")]
     public Task<object> PosOrdersAsync([Description(PointHelp)] string pointOfSale,
-        [Description("Optional: one table (id or exact code).")] string? table = null, CancellationToken ct = default) =>
+        [Description("Optional: one table (id or exact code).")] string? table = null,
+        [Description("True: the order lines still to bill, not the orders.")] bool items = false, CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
@@ -148,17 +149,19 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
             var settings = await pos.SettingsAsync(point, Registers.English, ct).ConfigureAwait(false);
             var orderType = settings.OrderTypeId ?? throw new McpException("This point of sale sends no orders: its bill is written at once.");
             var tableId = table is null ? (Guid?)null : await PlaceAsync(table, ct).ConfigureAwait(false);
-            return await orders.OpenAsync(orderType, tableId, ct).ConfigureAwait(false);
+            return items ? await orders.ItemsAsync(orderType, tableId, ct).ConfigureAwait(false) : await orders.OpenAsync(orderType, tableId, ct).ConfigureAwait(false);
         });
 
     [McpServerTool(Name = "bill_pos_orders", Title = "Bill or cancel waiters' orders", ReadOnly = false, Destructive = true)]
-    [Description("Waiters' orders, as the till does it: action bill (the named orders, or all of a table's, become one posted bill of the point of sale's bill type: final; then paid with pay_pos_bills), or cancel (an order not billed is switched off). Needs the POS screen. Show the user the orders and the total and get an explicit yes; then confirm=true.")]
+    [Description("Waiters' orders, as the till does it: action bill (the named orders, or all of a table's, become one posted bill of the point of sale's bill type: final; then paid with pay_pos_bills; with items, only those order lines and quantities: a split by items, where the point of sale's settings allow split bills; pos_orders items=true lists them), or cancel (an order not billed is switched off). Needs the POS screen. Show the user the orders and the total and get an explicit yes; then confirm=true.")]
     public Task<object> BillPosOrdersAsync(
         [Description("True only after the user said yes.")] bool confirm,
         [Description("bill or cancel.")] string action,
         [Description(PointHelp)] string pointOfSale,
         [Description("bill: optional, the table (id or exact code) whose orders are billed.")] string? table = null,
-        [Description("bill: optional, the orders' ids; cancel: the one order's id.")] IReadOnlyList<Guid>? orderIds = null, CancellationToken ct = default) =>
+        [Description("bill: optional, the orders' ids; cancel: the one order's id.")] IReadOnlyList<Guid>? orderIds = null,
+        [Description("bill: optional, a split by items: order line id → quantity to bill (pos_orders items=true lists the lines).")] IReadOnlyDictionary<Guid, decimal>? items = null,
+        CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsYes(confirm, "the orders to bill or cancel (a bill is posted at once: final)");
@@ -171,7 +174,8 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
                     var settings = await pos.SettingsAsync(point, Registers.English, ct).ConfigureAwait(false);
                     var tableId = table is null ? (Guid?)null : await PlaceAsync(table, ct).ConfigureAwait(false);
                     var made = await orders.BillAsync(new BillOrdersRequest(settings.BillTypeId ?? throw new McpException("The point of sale has no bill type."),
-                        settings.OrderTypeId ?? throw new McpException("This point of sale sends no orders."), tableId, orderIds), ct).ConfigureAwait(false);
+                        settings.OrderTypeId ?? throw new McpException("This point of sale sends no orders."), tableId, orderIds, null,
+                        items is { Count: > 0 } ? [.. items.Select(i => new BillItem(i.Key, i.Value))] : null, settings.PointOfSaleId ?? point), ct).ConfigureAwait(false);
                     return new { made.Id, made.Code, made.Posted, note = "Pay it with pay_pos_bills." };
                 case "CANCEL":
                     var order = orderIds is { Count: 1 } one ? one[0] : throw new McpException("Give the one order to cancel.");

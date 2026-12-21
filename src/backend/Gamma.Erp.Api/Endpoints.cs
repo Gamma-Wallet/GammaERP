@@ -726,6 +726,7 @@ public static class Endpoints
 
         // Orders: sent by a waiter, billed at payment.
         pos.MapGet("/orders/open", (Gamma.Erp.Services.Pos.PosOrders s, Guid type, Guid? table, CancellationToken ct) => s.OpenAsync(type, table, ct));
+        pos.MapGet("/orders/items", (Gamma.Erp.Services.Pos.PosOrders s, Guid type, Guid? table, CancellationToken ct) => s.ItemsAsync(type, table, ct));
         pos.MapPost("/orders/bill", (Gamma.Erp.Services.Pos.PosOrders s, Gamma.Erp.Services.Pos.BillOrdersRequest body, CancellationToken ct) => s.BillAsync(body, ct));
         pos.MapDelete("/orders/{id:guid}", async (Gamma.Erp.Services.Pos.PosOrders s, Guid id, CancellationToken ct) =>
         {
@@ -1037,7 +1038,8 @@ public static class Endpoints
         }
 
         var (bankId, _, _) = await bank.BankAsync(place, method, ct);
-        var due = chosen.Sum(b => b.Open);
+        // A part of one bill (split bills) is what the bank line must bring; PayAsync checks the point of sale allows it.
+        var due = pay.Amount ?? chosen.Sum(b => b.Open);
         await bank.CheckLineAsync(bankId, request.BankLine, due, ct);
         var paid = await pos.PayAsync(pay, ct);
         var lineId = await bank.KeepAsync(bankId, request.BankLine, paid[0].Id!.Value, ct);

@@ -225,7 +225,7 @@ public sealed class OperationTools(ErpDbContext db, RequestContext request, Visi
         });
 
     [McpServerTool(Name = "pay_pos_bills", Title = "Pay a till's open bills", ReadOnly = false, Destructive = true)]
-    [Description("Pays open bills of a point of sale, as the till's Pay does: the named bills, a table's, or all of them, with one money document per client (the point of sale's payment type, into its cash desk, or where the payment method's link sends it), linked to the bills it pays and posted at once, so it is final. Needs the POS screen. Show the user the bills and the amount, say it is final, and get an explicit yes; then confirm=true.")]
+    [Description("Pays open bills of a point of sale, as the till's Pay does: the named bills, a table's, or all of them, with one money document per client (the point of sale's payment type, into its cash desk, or where the payment method's link sends it), linked to the bills it pays and posted at once, so it is final. With amount, a part of one bill (split bills, where the point of sale's settings allow them): the bill stays open until its parts add up. Needs the POS screen. Show the user the bills and the amount, say it is final, and get an explicit yes; then confirm=true.")]
     public Task<object> PayPosBillsAsync(
         [Description("True only after the user said yes.")] bool confirm,
         [Description("The point of sale or till: id or exact code.")] string pointOfSale,
@@ -233,7 +233,8 @@ public sealed class OperationTools(ErpDbContext db, RequestContext request, Visi
         [Description("Optional: pay every open bill of this table or place (id or exact code).")] string? table = null,
         [Description("True: pay every open bill of the point of sale.")] bool all = false,
         [Description("Optional: the payment method (id, code or name); the point of sale's when left out.")] string? method = null,
-        [Description("Optional: the day; today when left out.")] DateOnly? date = null, CancellationToken ct = default) =>
+        [Description("Optional: the day; today when left out.")] DateOnly? date = null,
+        [Description("Optional: pay only this part of the one named bill (split bills); its open amount when left out.")] decimal? amount = null, CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsYes(confirm, "the bills to pay, the amount and the method, and that the payment is posted at once (final)");
@@ -253,7 +254,7 @@ public sealed class OperationTools(ErpDbContext db, RequestContext request, Visi
 
             var tableId = table is null ? (Guid?)null : await PlaceAsync(table, ct).ConfigureAwait(false);
             var methodId = method is null ? settings.PaymentMethodId : await MethodAsync(method, ct).ConfigureAwait(false);
-            var paid = await pos.PayAsync(new PayBillsRequest(billType, moneyIn, desk, bills, tableId, all, methodId, date, settings.PointOfSaleId ?? point), ct).ConfigureAwait(false);
+            var paid = await pos.PayAsync(new PayBillsRequest(billType, moneyIn, desk, bills, tableId, all, methodId, date, settings.PointOfSaleId ?? point, amount), ct).ConfigureAwait(false);
             return new { payments = paid.Select(Shown) };
         });
 

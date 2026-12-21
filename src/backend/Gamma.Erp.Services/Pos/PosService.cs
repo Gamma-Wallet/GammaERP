@@ -35,12 +35,15 @@ public sealed record UnpaidBillDto(Guid Id, string? Code, Guid? TableId, string?
 /// to show and the columns still empty in both (what an administrator has to set before the point of sale can sell or take money).
 /// </summary>
 /// <summary>A product's price at the till: in the company's currency at today's rates.</summary>
+/// <summary>An order line still to bill (split bills): its order, the line, the product, what was ordered, what is left to bill and what one unit comes to with VAT.</summary>
+public sealed record OrderItemDto(Guid OrderId, Guid LineId, Guid? ProductId, string? Product, decimal Quantity, decimal Left, decimal UnitTotal);
+
 public sealed record PosPrice(decimal Value, Guid? CurrencyId);
 
 public sealed record PosSettingsDto(Guid? PointOfSaleId, Guid? BillTypeId, string? BillType, Guid? MoneyInTypeId, string? MoneyInType, Guid? MoneyOutTypeId,
     string? MoneyOutType, Guid? CashDeskId, string? CashDesk, Guid? WalkInClientId, string? WalkInClient, Guid? PaymentMethodId, string? PaymentMethod,
     IReadOnlyList<string> Missing, string? Screen = null, Guid? ProductId = null, bool RequiresShift = true, Guid? OrderTypeId = null, string? OrderType = null,
-    string? Product = null, string? PointOfSale = null, Guid? TillId = null, Guid? DiagnosisProductId = null, string? DiagnosisProduct = null);
+    string? Product = null, string? PointOfSale = null, Guid? TillId = null, Guid? DiagnosisProductId = null, string? DiagnosisProduct = null, bool SplitBills = false);
 
 /// <summary>A property of a place (its type's property and the value it holds), e.g. a table's position or seats.</summary>
 public sealed record PosPropertyDto(Guid Id, string? Name, JsonNode? Value);
@@ -60,7 +63,7 @@ public sealed record PosPlaceDto(Guid Id, Guid? ParentId, string? Code, string? 
 /// (its line is the cash desk), how, and on which day.
 /// </summary>
 public sealed record PayBillsRequest(Guid BillTypeId, Guid PaymentTypeId, Guid CashDeskId, IReadOnlyList<Guid>? BillIds = null, Guid? TableId = null, bool All = false,
-    Guid? PaymentMethodId = null, DateOnly? Date = null, Guid? PointOfSaleId = null);
+    Guid? PaymentMethodId = null, DateOnly? Date = null, Guid? PointOfSaleId = null, decimal? Amount = null);
 
 /// <summary>
 /// A contract the till takes payments for: a posted document of a type whose flow makes the point of sale's bill type, written from its shop, not ended;
@@ -177,7 +180,7 @@ public sealed class PosService(ErpDbContext db, Visibility visibility, DocumentS
         var diagnosisName = diagnosis is { } dp ? (await db.Set<Product>().AsNoTracking().FirstOrDefaultAsync(p => p.Id == dp, ct).ConfigureAwait(false))?.Name.In(language) : null;
         return new PosSettingsDto(shop, bill, Name(bill), moneyIn, Name(moneyIn), moneyOut, Name(moneyOut), cashDesk, desk, client, partner?.In(language), method,
             paymentMethod?.In(language), missing, chain.Select(r => r.Screen).FirstOrDefault(v => v is not null), Pick(r => r.ProductId), chain.Select(r => r.RequiresShift).FirstOrDefault(v => v is not null) ?? true, Pick(r => r.OrderTypeId), Name(Pick(r => r.OrderTypeId)),
-            nightProduct, shopName, shop != pointOfSale ? pointOfSale : null, diagnosis, diagnosisName);
+            nightProduct, shopName, shop != pointOfSale ? pointOfSale : null, diagnosis, diagnosisName, chain.Select(r => r.SplitBills).FirstOrDefault(v => v is not null) ?? false);
     }
 
     /// <summary>
@@ -221,16 +224,46 @@ public sealed class PosService(ErpDbContext db, Visibility visibility, DocumentS
         })];
     }
 
-    /// <summary>The orders of a type not billed or cancelled yet, of one table or all, in the shape of a bill: what they will come to.</summary>
+    /// <summary>
+    /// The orders of a type not billed in full or cancelled, of one table or all, in the shape of a bill: what is left of them comes to. Split bills (the founder,
+    /// 2026-12-21): a bill may take only some items of an order, so an order stays open while one of its lines has a quantity no bill line took yet (each bill line
+    /// points at the order line it bills). An order made into a document whose lines don't point at its lines was billed whole, as before.
+    /// </summary>
     internal static async Task<IReadOnlyList<UnpaidBillDto>> OpenOrdersAsync(ErpDbContext db, HashSet<Guid> companies, Guid orderType, Guid? table, CancellationToken ct)
     {
-        var billed = db.Set<InterDocumentDocument>().Where(l => l.Active).Join(db.Set<Document>().Where(d => d.Active), l => l.Document2Id, d => d.Id, (l, d) => l.Document1Id);
-        var orders = await db.Set<Document>().AsNoTracking().Where(d => d.Active && d.TypeId == orderType && !d.Posted && companies.Contains(d.CompanyId) && (table == null || d.TableId == table) && !billed.Contains(d.Id))
+        var orders = await db.Set<Document>().AsNoTracking().Where(d => d.Active && d.TypeId == orderType && !d.Posted && companies.Contains(d.CompanyId) && (table == null || d.TableId == table))
             .OrderBy(d => d.CreatedOn).ToListAsync(ct).ConfigureAwait(false);
-        var ids = orders.Select(o => (Guid?)o.Id).ToList();
-        var totals = await db.Set<DocumentTotal>().AsNoTracking().Where(t => t.Active && ids.Contains(t.DocumentId)).GroupBy(t => t.DocumentId!.Value)
-            .Select(g => new { Id = g.Key, Total = g.Sum(t => t.ValueVatLcu ?? 0) }).ToDictionaryAsync(x => x.Id, x => x.Total, ct).ConfigureAwait(false);
-        return [.. orders.Select(o => new UnpaidBillDto(o.Id, o.Code, o.TableId, null, o.ToId, o.ToName, o.CreatedBy, o.CreatedOn, totals.GetValueOrDefault(o.Id), 0, 0, totals.GetValueOrDefault(o.Id)))];
+        var left = await OrderLinesLeftAsync(db, [.. orders.Select(o => o.Id)], ct).ConfigureAwait(false);
+        return [.. orders.Where(o => left.Any(l => l.OrderId == o.Id)).Select(o =>
+        {
+            var open = Math.Round(left.Where(l => l.OrderId == o.Id).Sum(l => l.Left * l.UnitTotal), 2);
+            return new UnpaidBillDto(o.Id, o.Code, o.TableId, null, o.ToId, o.ToName, o.CreatedBy, o.CreatedOn, open, 0, 0, open);
+        })];
+    }
+
+    /// <summary>The order lines still to bill: what each line was ordered, what bills took of it, and what one unit comes to with VAT (company currency).</summary>
+    internal static async Task<IReadOnlyList<OrderItemDto>> OrderLinesLeftAsync(ErpDbContext db, List<Guid> orderIds, CancellationToken ct)
+    {
+        if (orderIds.Count == 0)
+        {
+            return [];
+        }
+
+        var lines = await db.Set<Transaction>().AsNoTracking().Where(t => t.Active && t.DocumentId != null && orderIds.Contains(t.DocumentId.Value)).ToListAsync(ct).ConfigureAwait(false);
+        var lineIds = lines.Select(l => (Guid?)l.Id).ToList();
+        var billed = await (from t in db.Set<Transaction>().AsNoTracking() join d in db.Set<Document>().AsNoTracking() on t.DocumentId equals d.Id
+                            where t.Active && d.Active && lineIds.Contains(t.IdSup) select new { Line = t.IdSup!.Value, t.Quantity }).ToListAsync(ct).ConfigureAwait(false);
+        var taken = billed.GroupBy(b => b.Line).ToDictionary(g => g.Key, g => g.Sum(b => b.Quantity ?? 0));
+        // Orders made into a document whose lines point at none of theirs: billed whole (before split bills).
+        var linked = await (from l in db.Set<InterDocumentDocument>().AsNoTracking() join d in db.Set<Document>().AsNoTracking() on l.Document2Id equals d.Id
+                            where l.Active && d.Active && l.Document1Id != null && orderIds.Contains(l.Document1Id.Value) select l.Document1Id!.Value).Distinct().ToListAsync(ct).ConfigureAwait(false);
+        var whole = linked.Where(o => !lines.Any(l => l.DocumentId == o && taken.ContainsKey(l.Id))).ToHashSet();
+        return [.. lines.Where(l => !whole.Contains(l.DocumentId!.Value)).Select(l =>
+        {
+            var quantity = l.Quantity ?? 0;
+            return new OrderItemDto(l.DocumentId!.Value, l.Id, l.ElementId, l.ElementName, quantity, quantity - taken.GetValueOrDefault(l.Id),
+                quantity == 0 ? 0 : (l.ValueVatLcu ?? 0) / quantity);
+        }).Where(i => i.Left > 0).OrderBy(i => i.OrderId).ThenBy(i => i.LineId)];
     }
 
     /// <summary>The posted bills of a type not yet paid in full that the request sees, of one waiter (the user who wrote them) or table, or all.</summary>
@@ -285,6 +318,27 @@ public sealed class PosService(ErpDbContext db, Visibility visibility, DocumentS
         if (chosen.Count == 0)
         {
             throw ValidationException.For("billIds", "There is no open bill to pay.");
+        }
+
+        // A part of one bill (split bills, the founder 2026-12-21): only where the point of sale's settings allow it; the bill stays open until its parts add up.
+        if (pay.Amount is { } part)
+        {
+            if (pay.PointOfSaleId is not { } at || !(await SettingsAsync(at, TranslatedText.DefaultLanguage, ct).ConfigureAwait(false)).SplitBills)
+            {
+                throw ValidationException.For("amount", $"{ErrorCodes.NotAllowedError}: this point of sale does not split bills; an administrator allows it in Point-of-sale settings (Split bills).");
+            }
+
+            if (chosen.Count != 1)
+            {
+                throw ValidationException.For("amount", "A part is paid on one bill: choose only that bill.");
+            }
+
+            if (part <= 0 || Math.Round(part, 2) > Math.Round(chosen[0].Open, 2))
+            {
+                throw ValidationException.For("amount", $"The part must be more than 0 and at most what is open: {chosen[0].Open:0.00}.");
+            }
+
+            chosen = [chosen[0] with { Open = Math.Round(part, 2) }];
         }
 
         // The method's money goes where its link at the point of sale says (card payments to the bank, say); else to the settings' cash desk.

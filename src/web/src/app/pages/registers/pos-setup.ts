@@ -83,6 +83,9 @@ export function typesUnder(types: readonly ElementType[], parentType: string | n
       <ui-field [label]="'Bills need an open shift' | t">
         <ui-select [options]="$any(shiftOptions)" [value]="$any(own()['requiresShift'] ?? null)" [placeholder]="(settings()?.requiresShift === false ? 'No' : 'Yes') | t" [ariaLabel]="'Bills need an open shift' | t" [disabled]="!canWrite()" (valueChange)="set('requiresShift', $any($event))" />
       </ui-field>
+      <ui-field [label]="'Split bills' | t" [hint]="'Items of a table billed apart, or one bill paid in parts (bars and restaurants)' | t">
+        <ui-select [options]="$any(shiftOptions)" [value]="$any(own()['splitBills'] ?? null)" [placeholder]="(settings()?.splitBills ? 'Yes' : 'No') | t" [ariaLabel]="'Split bills' | t" [disabled]="!canWrite()" (valueChange)="set('splitBills', $any($event))" />
+      </ui-field>
     </div>
     @if (canWrite()) {
       <div class="row"><span class="spacer"></span><button uiButton variant="primary" [disabled]="saving()" (click)="save()">{{ saving() ? ('Saving…' | t) : ('Save the settings' | t) }}</button></div>

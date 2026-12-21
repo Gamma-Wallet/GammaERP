@@ -1253,5 +1253,17 @@
   "{0} draft payments made.": "U krijuan {0} pagesa draft.",
   "Due": "Afati",
 "Bill the diagnosis": "Faturo diagnostikimin",
-"Diagnosis service (a refused repair)": "Shërbimi i diagnostikimit (riparim i refuzuar)"
+"Diagnosis service (a refused repair)": "Shërbimi i diagnostikimit (riparim i refuzuar)",
+"Split bills": "Ndarja e faturës",
+"Items of a table billed apart, or one bill paid in parts (bars and restaurants)": "Artikujt e një tavoline faturohen veç e veç, ose një faturë paguhet me pjesë (bare dhe restorante)",
+"Split by items": "Ndaj sipas artikujve",
+"Items to bill": "Artikujt për t'u faturuar",
+"One less": "Një më pak",
+"One more": "Një më shumë",
+"Split the bill": "Ndaj faturën",
+"Split": "Ndaj",
+"Part to pay": "Pjesa për të paguar",
+"Whole bill": "Gjithë fatura",
+"Share {0} of {1}": "Pjesa {0} nga {1}",
+"Choose the items to bill.": "Zgjidh artikujt për t'u faturuar."
 }

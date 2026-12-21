@@ -97,7 +97,10 @@ public sealed partial class PaymentLinkSettlement(IServiceScopeFactory scopes, I
                     throw ValidationException.For("billIds", "The bill is no longer open (paid at the till already?).");
                 }
 
-                if (decimal.Round(bills.Sum(b => b.Open), 2, MidpointRounding.AwayFromZero) != decimal.Round(link.Amount, 2))
+                // The link asked for what was open, or for a part of one bill (split bills: the bill stays open for the next part).
+                var open = decimal.Round(bills.Sum(b => b.Open), 2, MidpointRounding.AwayFromZero);
+                var asked = decimal.Round(link.Amount, 2);
+                if (open != asked && !(bills.Count == 1 && asked > 0 && asked < open))
                 {
                     throw ValidationException.For("billIds", "The bill's amount changed after the payment link was made: press Paid at the till.");
                 }
@@ -106,9 +109,9 @@ public sealed partial class PaymentLinkSettlement(IServiceScopeFactory scopes, I
                 var line = new BankPaymentLine(notice.ExternalId, notice.BookedOn, notice.Amount, notice.Reference, notice.ProviderReference ?? notice.Reference, notice.PayerName,
                     notice.PayerIban, notice.Booked, true, notice.Kind);
                 // Paid with the Gamma app: Gamma's open bill is marked paid, with the bank's text (Gamma finds its payment code in it).
-                var open = link.GammaBillId is { } gammaBill ? new OpenGammaBill(gammaBill, link.GammaBillCode, link.GammaLink, notice.Reference, notice.ProviderReference) : null;
+                var gamma = link.GammaBillId is { } gammaBill ? new OpenGammaBill(gammaBill, link.GammaBillCode, link.GammaLink, notice.Reference, notice.ProviderReference) : null;
                 var request = new PayByBankRequest(new PayBillsRequest(billType, moneyIn, cashDesk, [.. bills.Select(b => b.Id)], PaymentMethodId: link.PaymentMethodId,
-                    PointOfSaleId: link.PointOfSaleId), line, open);
+                    PointOfSaleId: link.PointOfSaleId, Amount: asked < open ? asked : null), line, gamma);
                 var paid = await Endpoints.PayByBankAsync(pos, sp.GetRequiredService<PosBankPayments>(), sp.GetRequiredService<FiscalReceipts>(),
                     sp.GetRequiredService<GammaWalletBills>(), request, ct).ConfigureAwait(false);
                 paymentId = paid[0].Id;
