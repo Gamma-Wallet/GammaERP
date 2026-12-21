@@ -1271,5 +1271,15 @@
 "Journal to copy": "Ditari për t'u kopjuar",
 "Make": "Krijo",
 "The chart has its group adjustment journal already: {0}": "Plani i llogarive e ka tashmë ditarin e rregullimeve të grupit: {0}",
-"Group adjustment journal made: {0}": "U krijua ditari i rregullimeve të grupit: {0}"
+"Group adjustment journal made: {0}": "U krijua ditari i rregullimeve të grupit: {0}",
+"Re-map a period": "Rihart lidhjet e një periudhe",
+"Group adjustment journal": "Ditari i rregullimeve të grupit",
+"The current account mapping applied to the statutory entries of the period, compared with what the chart holds from mapping and earlier re-maps. Adjustments posted to the chart by hand are left out. The differences are made as a draft: check it and post it under Documents.": "Lidhja aktuale e llogarive zbatohet mbi regjistrimet ligjore të periudhës dhe krahasohet me atë që plani mban nga lidhja dhe nga rihartimet e mëparshme. Rregullimet e kontabilizuara me dorë në plan lihen jashtë. Diferencat krijohen si draft: kontrollojeni dhe kontabilizojeni te Dokumentet.",
+"Map these accounts first: {0}": "Lidhni më parë këto llogari: {0}",
+"These accounts are mapped twice: {0}": "Këto llogari janë të lidhura dy herë: {0}",
+"{0} is a re-map of this chart not posted yet: post it or delete it first.": "{0} është një rihartim i këtij plani ende i pakontabilizuar: kontabilizojeni ose fshijeni më parë.",
+"The chart has no group adjustment journal: make one in System settings › Document types.": "Plani nuk ka ditar rregullimesh të grupit: krijoni një te Cilësimet e sistemit › Llojet e dokumenteve.",
+"By the current mapping": "Sipas lidhjes aktuale",
+"The chart holds": "Plani mban",
+"The chart holds what the current mapping gives.": "Plani mban atë që jep lidhja aktuale."
 }

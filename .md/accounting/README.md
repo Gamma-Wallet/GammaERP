@@ -9,6 +9,7 @@ Everything under the **Accounting setup** menu: the accounts, how documents post
 | [chart-setup.md](chart-setup.md) | Chart types and categories |
 | [account-mapping.md](account-mapping.md) | Account mapping: the account of another chart each statutory account is posted on |
 | [chart-only-documents.md](chart-only-documents.md) | Document types that post to one chart only (a group adjustment journal) |
+| [remap-period.md](remap-period.md) | Re-map a period: a chart's past entries brought to today's mapping, as a draft group adjustment |
 | [statement-lines.md](statement-lines.md) | Balance sheet lines and profit and loss lines |
 | [posting-scenarios.md](posting-scenarios.md) | Posting scenarios: which accounts a document line goes to |
 | [scenario-lines.md](scenario-lines.md) | The lines of a scenario: account, side, amount, place |

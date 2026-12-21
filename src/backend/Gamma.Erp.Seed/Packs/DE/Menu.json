@@ -2361,5 +2361,22 @@
   "DocumentCategoryId": null,
   "Icon": "credit-card",
   "AdminOnly": false
+ },
+ {
+  "Key": "menu:chart_remap:CHART_REMAP",
+  "IdSup": "menu:ACCOUNTING_SETUP",
+  "Active": true,
+  "IsElement": true,
+  "Code": "CHART_REMAP",
+  "Name": {
+   "en": "Re-map a period",
+   "de": "Zeitraum neu zuordnen"
+  },
+  "SortOrder": 85,
+  "Screen": "chart-remap",
+  "Parameter": null,
+  "DocumentCategoryId": null,
+  "Icon": "git-branch",
+  "AdminOnly": false
  }
 ]

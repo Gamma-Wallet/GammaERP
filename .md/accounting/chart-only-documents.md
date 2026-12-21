@@ -43,5 +43,6 @@ See [Closed periods](closed-periods.md): a lock with a chart closes only that ch
 ## Related
 
 - [Account mapping](account-mapping.md)
+- [Re-map a period](remap-period.md)
 - [Closed periods](closed-periods.md)
 - [Document types](../system-settings/document-types.md)

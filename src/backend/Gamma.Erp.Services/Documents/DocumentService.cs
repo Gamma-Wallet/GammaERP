@@ -60,6 +60,7 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
 
     // The group's sale a company's draft is being made from, while SaveForCompanyAsync saves it: lines may stay open for the company to fill in.
     private Guid? _groupSale;
+    private Guid? _remaps;
 
     // Debit and credit of a sheet's journals so far, while the sheet posts them: each may be one-sided, the sheet balances.
     private (decimal Debit, decimal Credit)? _sheetTotals;
@@ -303,6 +304,20 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
         finally
         {
             _groupSale = null;
+        }
+    }
+
+    /// <summary>Saves a re-map of a period (<see cref="Posting.ChartRemap"/>): the sheet and its rows carry the chart they bring to today's mapping.</summary>
+    internal async Task<SheetDto> SaveRemapAsync(SheetDto dto, Guid chartCategory, CancellationToken ct)
+    {
+        _remaps = chartCategory;
+        try
+        {
+            return await SaveSheetAsync(dto, ct).ConfigureAwait(false);
+        }
+        finally
+        {
+            _remaps = null;
         }
     }
 
@@ -772,6 +787,7 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
             (document.CompanyId, document.Posted) = (_company, false);
             (document.ReversedDocumentId, document.ReversedDocumentCode) = (_reversing?.Id, _reversing?.Code);
             document.GroupSaleId = _groupSale;
+            document.RemapsChartCategoryId = _remaps;
         }
 
         (document.PostingDate, document.DocumentDate, document.FromId, document.FromName, document.ToId, document.ToName) =

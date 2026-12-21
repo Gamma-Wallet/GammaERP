@@ -69,4 +69,10 @@ public sealed class Document : Element
 
     /// <summary>The group's sale this purchase was made from: written when it is made, never changed. The company can't see the sale; its number is the external number.</summary>
     public Guid? GroupSaleId { get; set; }
+
+    /// <summary>
+    /// For a re-map of a period (Accounting › Re-map a period): the chart it brings to today's account mapping. Written when it is made, never changed; a re-map
+    /// counts the entries of earlier re-maps of the chart as mapped ones.
+    /// </summary>
+    public Guid? RemapsChartCategoryId { get; set; }
 }

@@ -28,7 +28,7 @@ Steps:
 2. Choose Chart1, the statutory account, and Chart2, the account of the other chart.
 3. Press **Save**.
 
-Result: postings from now on also write the entry on the Chart2 account. Documents already posted do not change.
+Result: postings from now on also write the entry on the Chart2 account. Documents already posted do not change; to bring a chart's past entries to the new mapping, use [Re-map a period](remap-period.md).
 
 Refused when: as in [Configuration lists](configuration-lists.md).
 
@@ -54,6 +54,7 @@ A document type that [posts to one chart only](chart-only-documents.md) is not m
 
 ## Related
 
+- [Re-map a period](remap-period.md)
 - [Chart of accounts](chart-of-accounts.md)
 - [Chart setup](chart-setup.md)
 - [Posting](../documents/posting.md)

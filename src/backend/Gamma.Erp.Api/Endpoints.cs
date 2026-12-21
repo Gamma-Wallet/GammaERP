@@ -852,6 +852,11 @@ public static class Endpoints
             .WithTags("currencies").RequireScreen("currency-revaluation");
         api.MapPost("/currency-revaluation/draft", (Gamma.Erp.Services.Currencies.CurrencyRevaluation s, DateOnly date, CancellationToken ct) => s.MakeDraftAsync(date, ct))
             .WithTags("currencies").RequireScreen("currency-revaluation");
+        // Re-map a period: a chart's past entries brought to today's account mapping, as a draft group adjustment.
+        api.MapGet("/chart-remap", (Gamma.Erp.Services.Posting.ChartRemap s, Guid chartCategoryId, DateOnly from, DateOnly to, CancellationToken ct) =>
+            s.PreviewAsync(new Gamma.Erp.Services.Posting.RemapInput(chartCategoryId, from, to), ct)).WithTags("accounting").RequireScreen("chart-remap");
+        api.MapPost("/chart-remap/draft", (Gamma.Erp.Services.Posting.ChartRemap s, Gamma.Erp.Services.Posting.RemapInput input, CancellationToken ct) => s.MakeDraftAsync(input, ct))
+            .WithTags("accounting").RequireScreen("chart-remap");
         // Payment runs: the open supplier invoices due by a day, the draft payments that pay them, and the SEPA file of approved or posted payments.
         api.MapGet("/payment-run", (Gamma.Erp.Services.Banking.PaymentRuns s, DateOnly dueBy, [Microsoft.AspNetCore.Mvc.FromQuery] Guid[]? partnerIds, CancellationToken ct) =>
             s.PreviewAsync(dueBy, partnerIds, ct)).WithTags("banking").RequireScreen("payment-run");

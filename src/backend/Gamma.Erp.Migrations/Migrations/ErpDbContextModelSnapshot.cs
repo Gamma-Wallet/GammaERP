@@ -3929,8 +3929,15 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("type_id");
 
+                    b.Property<Guid?>("RemapsChartCategoryId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("remaps_chart_category_id");
+
                     b.HasKey("Id")
                         .HasName("pk_tbl_document");
+
+                    b.HasIndex("RemapsChartCategoryId")
+                        .HasDatabaseName("ix_tbl_document_remaps_chart_category_id");
 
                     b.HasIndex("CompanyId")
                         .HasDatabaseName("ix_tbl_document_company_id");
@@ -20300,6 +20307,12 @@ namespace Gamma.Erp.Migrations.Migrations
 
             modelBuilder.Entity("Gamma.Erp.Models.Documents.Document", b =>
                 {
+                    b.HasOne("Gamma.Erp.Models.Charts.ChartCategory", null)
+                        .WithMany()
+                        .HasForeignKey("RemapsChartCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_document_remaps_chart_category_id");
+
                     b.HasOne("Gamma.Erp.Models.CostCenters.CostCenter", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")

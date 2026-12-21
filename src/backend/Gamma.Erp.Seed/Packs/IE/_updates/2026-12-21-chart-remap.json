@@ -1,0 +1,41 @@
+{
+ "name": "2026-12-21-chart-remap",
+ "title": "Re-map a period",
+ "country": "IE",
+ "since": "80af6eeb",
+ "made": "2026-12-21",
+ "entries": [
+  {
+   "op": "add",
+   "model": "Menu",
+   "key": "menu:chart_remap:CHART_REMAP",
+   "row": {
+    "Key": "menu:chart_remap:CHART_REMAP",
+    "IdSup": "menu:ACCOUNTING_SETUP",
+    "Active": true,
+    "IsElement": true,
+    "Code": "CHART_REMAP",
+    "Name": {
+     "en": "Re-map a period"
+    },
+    "SortOrder": 85,
+    "Screen": "chart-remap",
+    "Parameter": null,
+    "DocumentCategoryId": null,
+    "Icon": "git-branch",
+    "AdminOnly": false
+   },
+   "match": {
+    "Code": "CHART_REMAP"
+   }
+  }
+ ],
+ "anchors": {
+  "menu:ACCOUNTING_SETUP": {
+   "model": "Menu",
+   "match": {
+    "Code": "ACCOUNTING_SETUP"
+   }
+  }
+ }
+}

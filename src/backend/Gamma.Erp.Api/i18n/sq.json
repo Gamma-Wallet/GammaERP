@@ -458,5 +458,13 @@
 "There is no such document type in this company.": "Nuk ka një lloj të tillë dokumenti në këtë kompani.",
 "Choose a journal sheet type: one that holds journals, posts to the statutory chart and is not a reversal.": "Zgjidhni një lloj flete ditari: një që mban ditarë, kontabilizon në planin ligjor të llogarive dhe nuk është anulim.",
 "the sheet has no journal with an account line (a line kind whose scope takes accounts).": "fleta nuk ka asnjë ditar me rresht llogarie (një lloj rreshti fusha e të cilit merr llogari).",
-"Choose which journal of the sheet to copy: {0}.": "Zgjidhni cilin ditar të fletës të kopjoni: {0}."
+"Choose which journal of the sheet to copy: {0}.": "Zgjidhni cilin ditar të fletës të kopjoni: {0}.",
+"{0} is a re-map of this chart not posted yet: post it or delete it first.": "{0} është një rihartim i këtij plani ende i pakontabilizuar: kontabilizojeni ose fshijeni më parë.",
+"There is nothing to re-map from {0} to {1}: the chart {2} holds what today's mapping gives.": "Nuk ka asgjë për të rihartuar nga {0} deri më {1}: plani {2} mban atë që jep lidhja e sotme.",
+"Choose one of the chart's group adjustment journals.": "Zgjidhni një nga ditarët e rregullimeve të grupit të planit.",
+"the chart {0} has no group adjustment journal; make one (System settings › Document types › Make a group adjustment journal).": "plani {0} nuk ka ditar rregullimesh të grupit; krijoni një (Cilësimet e sistemit › Llojet e dokumenteve › Krijo një ditar rregullimesh të grupit).",
+"Choose which group adjustment journal takes the re-map: {0}.": "Zgjidhni cili ditar rregullimesh të grupit merr rihartimin: {0}.",
+"{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} kërkon saktësisht një lloj rreshti, atë për llogaritë e planit.",
+"The period starts after it ends.": "Periudha fillon pasi mbaron.",
+"the statutory chart holds the entries themselves; choose a chart they are mapped to.": "plani ligjor mban vetë regjistrimet; zgjidhni një plan ku ato lidhen."
 }
