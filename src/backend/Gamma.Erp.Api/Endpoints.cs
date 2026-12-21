@@ -378,6 +378,8 @@ public static class Endpoints
         documents.MapGet("/types/{id:guid}/users", (Gamma.Erp.Services.Configuration.ConfigurationService s, Guid id, CancellationToken ct) => s.DocumentTypeUsersAsync(id, ct));
         documents.MapPut("/types/{id:guid}/settings", (Gamma.Erp.Services.Configuration.ConfigurationService s, Guid id,
             Gamma.Erp.Services.Configuration.DocumentTypeSettings settings, CancellationToken ct) => s.SetDocumentTypeAsync(id, settings, ct));
+        documents.MapPost("/types/group-journal", (Gamma.Erp.Services.Configuration.GroupJournals s, Gamma.Erp.Services.Configuration.GroupJournalInput input,
+            CancellationToken ct) => s.MakeAsync(input, ct));
 
         // Who may do what: rights per user or role, where a user works, passwords.
         // The whole menu and what a user or role was given of it: for administrators only.

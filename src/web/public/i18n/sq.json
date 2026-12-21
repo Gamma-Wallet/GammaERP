@@ -1265,5 +1265,11 @@
 "Part to pay": "Pjesa për të paguar",
 "Whole bill": "Gjithë fatura",
 "Share {0} of {1}": "Pjesa {0} nga {1}",
-"Choose the items to bill.": "Zgjidh artikujt për t'u faturuar."
+"Choose the items to bill.": "Zgjidh artikujt për t'u faturuar.",
+"Make a group adjustment journal": "Krijo një ditar rregullimesh të grupit",
+"A copy of this sheet and one of its journals that posts to the chosen chart only, with its own line kind for the accounts of that chart.": "Një kopje e kësaj flete dhe e një prej ditarëve të saj që kontabilizon vetëm në planin e zgjedhur të llogarive, me llojin e vet të rreshtit për llogaritë e atij plani.",
+"Journal to copy": "Ditari për t'u kopjuar",
+"Make": "Krijo",
+"The chart has its group adjustment journal already: {0}": "Plani i llogarive e ka tashmë ditarin e rregullimeve të grupit: {0}",
+"Group adjustment journal made: {0}": "U krijua ditari i rregullimeve të grupit: {0}"
 }

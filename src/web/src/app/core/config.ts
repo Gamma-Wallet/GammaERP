@@ -27,6 +27,15 @@ export interface ConfigChoice {
 /** A configuration row as the API sends it: its columns by name, its id, owner and history fields. */
 export type ConfigRow = Record<string, unknown> & { id?: string };
 
+/** A made (or found) group adjustment journal. */
+export interface GroupJournal {
+  sheetTypeId: string;
+  sheetCode: string | null;
+  journalTypeId: string;
+  journalCode: string | null;
+  existed: boolean;
+}
+
 export interface DocumentTypeSettings {
   neverPosted: boolean;
   allowsPartialReversal: boolean;
@@ -95,6 +104,11 @@ export class ConfigApi {
 
   saveDocumentTypeSettings(id: string, settings: DocumentTypeSettings): Promise<DocumentTypeSettings> {
     return firstValueFrom(this.http.put<DocumentTypeSettings>(`/api/v1/documents/types/${id}/settings`, settings));
+  }
+
+  /** Makes a group adjustment journal: a copy of a journal sheet type and one of its journals that posts to the chart only. */
+  makeGroupJournal(input: { chartCategoryId: string; sheetTypeId: string; journalTypeId: string | null }): Promise<GroupJournal> {
+    return firstValueFrom(this.http.post<GroupJournal>('/api/v1/documents/types/group-journal', input));
   }
 
   documentTypeUsers(id: string): Promise<{ userIds: string[]; roleIds: string[] }> {

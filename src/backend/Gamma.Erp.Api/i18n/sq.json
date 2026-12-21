@@ -452,5 +452,11 @@
 "A part is paid on one bill: choose only that bill.": "Një pjesë paguhet për një faturë: zgjidh vetëm atë faturë.",
 "The part must be more than 0 and at most what is open: {0}.": "Pjesa duhet të jetë më shumë se 0 dhe jo më shumë se sa është e hapur: {0}.",
 "An item is not on an open order of this table.": "Një artikull nuk është në një porosi të hapur të kësaj tavoline.",
-"{0}: choose more than 0 and at most {1}.": "{0}: zgjidh më shumë se 0 dhe jo më shumë se {1}."
+"{0}: choose more than 0 and at most {1}.": "{0}: zgjidh më shumë se 0 dhe jo më shumë se {1}.",
+"There is no such chart in this company.": "Nuk ka një plan të tillë llogarish në këtë kompani.",
+"the statutory chart takes the ordinary journals; choose the group chart.": "plani ligjor i llogarive merr ditarët e zakonshëm; zgjidhni planin e grupit.",
+"There is no such document type in this company.": "Nuk ka një lloj të tillë dokumenti në këtë kompani.",
+"Choose a journal sheet type: one that holds journals, posts to the statutory chart and is not a reversal.": "Zgjidhni një lloj flete ditari: një që mban ditarë, kontabilizon në planin ligjor të llogarive dhe nuk është anulim.",
+"the sheet has no journal with an account line (a line kind whose scope takes accounts).": "fleta nuk ka asnjë ditar me rresht llogarie (një lloj rreshti fusha e të cilit merr llogari).",
+"Choose which journal of the sheet to copy: {0}.": "Zgjidhni cilin ditar të fletës të kopjoni: {0}."
 }

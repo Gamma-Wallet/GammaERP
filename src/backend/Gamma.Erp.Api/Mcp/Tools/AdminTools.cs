@@ -9,6 +9,7 @@ using Gamma.Erp.Services.Configuration;
 using Gamma.Erp.Services.Documents;
 using Gamma.Erp.Services.Entities;
 using Gamma.Erp.Services.Platform;
+using Microsoft.EntityFrameworkCore;
 using ModelContextProtocol;
 using ModelContextProtocol.Server;
 
@@ -23,7 +24,7 @@ namespace Gamma.Erp.Api.Mcp.Tools;
 public sealed class AdminTools(ErpDbContext db, RequestContext request, Visibility visibility, AccessService access, TokenService tokens, AuditService audit,
     SkinService skins, SetupService setup, StatutoryChartService statutory, ConfigurationService configuration, DocumentService documents,
     Gamma.Erp.Services.Printing.PrintService print, SchemaHealthCheck schema, Gamma.Erp.Api.Setup.PackUpdateService packUpdates,
-    Gamma.Erp.Api.Setup.DatabaseMigrations migrations)
+    Gamma.Erp.Api.Setup.DatabaseMigrations migrations, GroupJournals groupJournals)
 {
     // ---------- Users: sign-in name, e-mail, password ----------
 
@@ -373,6 +374,29 @@ public sealed class AdminTools(ErpDbContext db, RequestContext request, Visibili
             }
 
             return new { type = typeDto.Code ?? Registers.Name(typeDto.Name), settings, users = await configuration.DocumentTypeUsersAsync(id, ct).ConfigureAwait(false) };
+        });
+
+    [McpServerTool(Name = "make_group_journal", Title = "Make a group adjustment journal", ReadOnly = false, Destructive = false, Idempotent = true)]
+    [Description("Makes the group adjustment journal of a non-statutory chart (e.g. the group IFRS chart), as System settings › Document types › Make group adjustment journal does: a copy of a journal sheet type and one of its journals (the one named; needed when the sheet has several with an account line, which the refusal lists), and their reversal types, each posting to that chart only; the journal keeps only its account line, as a new line kind whose scope takes that chart's accounts, with its fill rules and posting scenario. Adds configuration only. When the chart has its journal already, answers it (existed=true). Needs an administrator's explicit yes; then confirm=true.")]
+    public Task<object> MakeGroupJournalAsync(
+        [Description("True only after the administrator said yes.")] bool confirm,
+        [Description("The chart (chart category): id, code or name; not the statutory chart.")] string chart,
+        [Description("The journal sheet type to copy: id, code or name.")] string sheetType,
+        [Description("Which of its journals to copy (id, code or name); may be left out when the sheet has only one with an account line.")] string? journalType = null,
+        CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsYes(confirm, "the group adjustment journal to make (configuration rows only)");
+            Erp.NeedsPlace(request);
+            var company = await visibility.CompanyAsync(ct).ConfigureAwait(false) ?? throw new McpException("Choose one of the company's nodes first.");
+            var charts = await db.Set<Gamma.Erp.Models.Charts.ChartCategory>().AsNoTracking().Where(c => c.Active && c.OwnerId == company).ToListAsync(ct).ConfigureAwait(false);
+            var category = charts.FirstOrDefault(c => c.Id.ToString() == chart.Trim() || string.Equals(c.Code, chart.Trim(), StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(c.Name.In(Registers.English), chart.Trim(), StringComparison.OrdinalIgnoreCase))
+                ?? throw new McpException($"There is no chart \"{chart}\". Charts: {string.Join(", ", charts.Select(c => c.Code ?? c.Name.In(Registers.English)))}.");
+            var types = await documents.Entities.TypesAsync(ct).ConfigureAwait(false);
+            var sheet = Registers.Type(types, sheetType, "document").Id!.Value;
+            Guid? journal = journalType is null ? null : Registers.Type(types, journalType, "document").Id;
+            return await groupJournals.MakeAsync(new GroupJournalInput(category.Id, sheet, journal), ct).ConfigureAwait(false);
         });
 
     // ---------- A document's details ----------

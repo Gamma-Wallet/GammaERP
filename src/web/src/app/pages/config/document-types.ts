@@ -89,6 +89,15 @@ export function groupTypes(categories: readonly Category[], types: readonly Elem
                   }
                   @if (admin()) { <div><button uiButton variant="primary" (click)="saveSettings()">{{ 'Save' | t }}</button></div> }
                 </div>
+                @if (admin() && !s.isReversal && !s.chartCategoryId && journalOptions().length) {
+                  <div class="form">
+                    <h3>{{ 'Make a group adjustment journal' | t }}</h3>
+                    <p class="muted">{{ 'A copy of this sheet and one of its journals that posts to the chosen chart only, with its own line kind for the accounts of that chart.' | t }}</p>
+                    <ui-field [label]="'Chart' | t"><ui-select [options]="chartOptions()" [value]="groupChartId()" (valueChange)="groupChartId.set($event)" /></ui-field>
+                    <ui-field [label]="'Journal to copy' | t"><ui-select [options]="journalOptions()" [value]="groupJournalId()" (valueChange)="groupJournalId.set($event)" /></ui-field>
+                    <div><button uiButton (click)="makeGroupJournal()" [disabled]="!groupChartId()">{{ 'Make' | t }}</button></div>
+                  </div>
+                }
               }
             }
             @case ('users') {
@@ -187,6 +196,11 @@ export class DocumentTypes {
   protected readonly chartOptions = signal<SelectOption<string | null>[]>([{ value: null, label: '—' }]);
   /** Every type, those under another too: the choices on the General tab. */
   private readonly allTypes = signal<ElementType[]>([]);
+  /** The journals under the chosen sheet: the one copied into a group adjustment journal. */
+  protected readonly journalOptions = computed<SelectOption<string | null>[]>(() =>
+    this.allTypes().filter(t => t.idSup === this.typeId()).map(t => ({ value: t.id as string | null, label: `${t.code ?? ''} ${textIn(t.name)}`.trim() })));
+  protected readonly groupChartId = signal<string | null>(null);
+  protected readonly groupJournalId = signal<string | null>(null);
   protected readonly kindOptions = computed<SelectOption[]>(() =>
     this.kinds().map(k => ({ value: String(k['id']), label: this.kindNames().get(String(k['transactionTypeId'])) ?? String(k['transactionTypeId']) })));
 
@@ -224,6 +238,8 @@ export class DocumentTypes {
   protected async choose(type: ElementType): Promise<void> {
     this.typeId.set(type.id);
     this.kindId.set(null);
+    this.groupChartId.set(null);
+    this.groupJournalId.set(null);
     this.settings.set(null);
     this.message.set(null);
     try {
@@ -254,6 +270,22 @@ export class DocumentTypes {
     try {
       this.settings.set(await this.config.saveDocumentTypeSettings(id, settings));
       this.toasts.good(t('Settings saved.'));
+    } catch (error) {
+      this.message.set(errorsOf(error).message);
+    }
+  }
+
+  protected async makeGroupJournal(): Promise<void> {
+    const sheetTypeId = this.typeId();
+    const chartCategoryId = this.groupChartId();
+    if (!sheetTypeId || !chartCategoryId) {
+      return;
+    }
+    this.message.set(null);
+    try {
+      const made = await this.config.makeGroupJournal({ chartCategoryId, sheetTypeId, journalTypeId: this.groupJournalId() });
+      this.toasts.good(t(made.existed ? 'The chart has its group adjustment journal already: {0}' : 'Group adjustment journal made: {0}', `${made.sheetCode} / ${made.journalCode}`));
+      await this.load();
     } catch (error) {
       this.message.set(errorsOf(error).message);
     }
