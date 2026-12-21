@@ -1202,5 +1202,8 @@
 "Last paid": "Paguar së fundi",
 "Ends": "Mbaron",
 "Take payment": "Merr pagesën",
-"No running contract of this shop.": "Asnjë kontratë në fuqi në këtë dyqan."
+"No running contract of this shop.": "Asnjë kontratë në fuqi në këtë dyqan.",
+"Open in its currency": "Të hapura në monedhën e vet",
+"Exchange gain": "Fitim nga kursi",
+"Exchange loss": "Humbje nga kursi"
 }

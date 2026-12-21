@@ -131,6 +131,13 @@ public sealed class MovementService(ErpDbContext db)
             return result;
         }
 
+        // A payment's exchange difference (written by its cover) settles the paid partner's balance in the company's currency only: a gain debits it, a loss
+        // credits it; a reversal takes it back the other way.
+        var exchanged = transactions.Any(t => (t.ExchangeGainLcu ?? 0) != 0 || (t.ExchangeLossLcu ?? 0) != 0);
+        var paidPartners = exchanged
+            ? (await db.Set<Models.Partners.Partner>().AsNoTracking().Where(p => p.Id == document.FromId || p.Id == document.ToId).Select(p => p.Id).ToListAsync(ct).ConfigureAwait(false)).ToHashSet()
+            : [];
+        var reversing = exchanged && await db.Set<DocumentType>().AsNoTracking().AnyAsync(d => d.Id == document.TypeId && d.IsReversal, ct).ConfigureAwait(false);
         var errors = new Dictionary<string, string>();
         var stock = new Dictionary<(IEntityType Table, Guid Holder, Guid Product, Guid Unit), (decimal Change, List<int> Lines, string? Name, bool Checks)>();
         foreach (var (isFrom, entity, balance, productValue, checks, layers) in sides)
@@ -155,6 +162,12 @@ public sealed class MovementService(ErpDbContext db)
                 {
                     var lcu = readBalance(t);
                     plan.Balance(balanceTable, element, holder, t, isFrom ? 0 : lcu / rate, isFrom ? lcu / rate : 0, isFrom ? 0 : lcu, isFrom ? lcu : 0);
+                    var difference = (t.ExchangeGainLcu ?? 0) - (t.ExchangeLossLcu ?? 0);
+                    if (difference != 0 && paidPartners.Contains(holder))
+                    {
+                        var debit = reversing ? difference < 0 : difference > 0;
+                        plan.Balance(balanceTable, element, holder, t, 0, 0, debit ? Math.Abs(difference) : 0, debit ? 0 : Math.Abs(difference));
+                    }
                 }
 
                 if (!isFrom && layers == CostLayerBook.ShareTaken && Direction(t) == ValueOnly)

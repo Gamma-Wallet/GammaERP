@@ -132,7 +132,10 @@ export function draftOf(line: Line): LineDraft {
               }
               @if (form().paysOpenItems) {
                 <td><input class="control" [attr.aria-label]="'Invoice number' | t" [value]="line.referenceNumber ?? ''" [disabled]="readOnly()"
-                  (input)="set(i, { referenceNumber: $any($event.target).value.trim() || null })" (keydown.enter)="enter(last)" /></td>
+                  (input)="set(i, { referenceNumber: $any($event.target).value.trim() || null })" (keydown.enter)="enter(last)" />
+                  @if (line.exchangeGainLcu) { <small class="exchange">{{ 'Exchange gain' | t }} {{ line.exchangeGainLcu.toFixed(2) }}</small> }
+                  @if (line.exchangeLossLcu) { <small class="exchange">{{ 'Exchange loss' | t }} {{ line.exchangeLossLcu.toFixed(2) }}</small> }
+                </td>
               }
               @if (placeSide(); as side) {
                 <td><ui-select [options]="placeOptions(line)" [searchable]="true" [value]="side === 'from' ? (line.fromId ?? null) : (line.toId ?? null)" [disabled]="readOnly()"
@@ -226,6 +229,7 @@ export function draftOf(line: Line): LineDraft {
     .lot { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); padding-top: var(--space-hair); }
     .serials { padding: var(--space-hair) 0 0; border: 0; background: none; color: var(--muted); font-size: var(--text-xs); text-decoration: underline; cursor: pointer; }
     .serials.short { color: var(--critical); }
+    .exchange { display: block; padding: var(--space-hair) 0 0; color: var(--muted); font-size: var(--text-xs); }
   `,
 })
 export class LineGrid {

@@ -825,6 +825,8 @@ migration_item:VAT_RETURN_BOX_RULES	Name	VAT return box rules	Rregullat e kutive
 elements:asset_cost	Name	Transaction asset cost	Kosto e aktivit të veprimit	Costo del cespite	Κόστος παγίου
 elements:asset_depreciated	Name	Transaction asset depreciation	Amortizimi i aktivit të veprimit	Ammortamento del cespite	Απόσβεση παγίου
 elements:asset_book_value	Name	Transaction asset book value	Vlera kontabël e aktivit të veprimit	Valore contabile del cespite	Λογιστική αξία παγίου
+elements:exchange_gain	Name	Transaction exchange gain	Fitimi nga kursi i këmbimit i veprimit	Utile su cambi della riga	Συναλλαγματικό κέρδος γραμμής
+elements:exchange_loss	Name	Transaction exchange loss	Humbja nga kursi i këmbimit i veprimit	Perdita su cambi della riga	Συναλλαγματική ζημιά γραμμής
 partner:GENERAL	Name	General client	Klient i përgjithshëm	Cliente generico	Γενικός πελάτης
 dashboard_item:OVERDUE_CLIENTS	Name	Overdue from clients	Vonesa nga klientët	Scaduto dai clienti	Ληξιπρόθεσμα από πελάτες
 dashboard_item:OVERDUE_SUPPLIERS	Name	Overdue to suppliers	Vonesa ndaj furnitorëve	Scaduto verso fornitori	Ληξιπρόθεσμα σε προμηθευτές

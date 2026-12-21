@@ -2275,6 +2275,13 @@
   "CategoryId": "chart_category:STATUTORY"
  },
  {
+  "Key": "inter_chart_category:66902",
+  "IdSup": null,
+  "Active": true,
+  "ElementId": "chart:66902",
+  "CategoryId": "chart_category:STATUTORY"
+ },
+ {
   "Key": "inter_chart_category:67",
   "IdSup": null,
   "Active": true,
@@ -2685,6 +2692,13 @@
   "IdSup": null,
   "Active": true,
   "ElementId": "chart:76901",
+  "CategoryId": "chart_category:STATUTORY"
+ },
+ {
+  "Key": "inter_chart_category:76902",
+  "IdSup": null,
+  "Active": true,
+  "ElementId": "chart:76902",
   "CategoryId": "chart_category:STATUTORY"
  },
  {

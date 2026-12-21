@@ -119,7 +119,9 @@
     "production": "320",
     "waste": "643",
     "asset_sale_income": "7630",
-    "asset_sale_cost": "6630"
+    "asset_sale_cost": "6630",
+    "exchange_gain": "754",
+    "exchange_loss": "654"
   },
   "cash_account": "570",
   "bank_account": "550",

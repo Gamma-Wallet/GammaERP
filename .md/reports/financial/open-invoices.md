@@ -18,10 +18,10 @@ Steps:
 Opened from a row of [Ageing](ageing.md), it keeps that row's day and partner.
 
 Shows:
-- Table: Document, Client or supplier, Side, Date, Due date, Total, Open amount, Days late.
+- Table: Document, Client or supplier, Side, Date, Due date, Total, Open amount, Currency, Open in its currency, Days late. Total and Open amount are in the company's currency. Currency and Open in its currency are the invoice's own; for an invoice in the company's currency they repeat it.
 - Total of the open amounts.
 
-What is open: the invoice's total with VAT, less the payments linked to it (not those reversed), less its own reversals, all up to the day. Rows with nothing open are left out. The due date is the invoice's, or else its date; days late count from it.
+What is open: the invoice's total with VAT, less the payments linked to it (not those reversed), less its own reversals, all up to the day. In the company's currency, the payments count with their exchange difference, so a fully paid invoice in another currency leaves nothing. A row is left out when nothing is open in the invoice's own currency. See [Exchange difference](../../documents/payments-and-open-invoices.md#exchange-difference). The due date is the invoice's, or else its date; days late count from it.
 
 Result: nothing changes. Clicking a row opens the document.
 

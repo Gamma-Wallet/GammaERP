@@ -327,6 +327,7 @@
 668	Shpenzime financiare të tjera	Other financial expenses
 669	Humbje nga këmbimet dhe përkthimet valutore	Foreign exchange losses
 66901	Humbje nga azhurnimi i arkës/bankës	Losses on revaluing cash and bank
+66902	Humbje nga kursi i këmbimit në shlyerjen e të drejtave dhe detyrimeve	Losses on settling receivables and payables in foreign currency
 67	Shpenzime të tjera jo korente	Other non-current expenses
 672	Vlera kontabël e aktiveve afatgjata të shitura	Carrying amount of non-current assets sold
 677	Humbje nga gabime të lejuara në ushtrimet e mëparshme	Prior-period errors, losses
@@ -386,6 +387,7 @@
 768	Të ardhura të tjera financiare	Other financial income
 769	Fitim nga këmbimet valutore	Foreign exchange gains
 76901	Fitime nga azhurnimi i arkës/bankës	Gains on revaluing cash and bank
+76902	Fitime nga kursi i këmbimit në shlyerjen e të drejtave dhe detyrimeve	Gains on settling receivables and payables in foreign currency
 77	Të ardhura të tjera jo korente	Other non-current income
 771	Të ardhura nga rivlerësimi	Revaluation gains
 772	Të ardhura nga shitja e aktiveve afatgjata	Proceeds from sales of non-current assets

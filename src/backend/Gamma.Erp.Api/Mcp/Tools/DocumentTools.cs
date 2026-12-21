@@ -36,7 +36,7 @@ public sealed record DraftLine(
     [property: Description("Lot, for a product that tracks lots.")] string? Lot = null,
     [property: Description("Serial numbers, one per unit, for a product that tracks them.")] IReadOnlyList<string>? Serials = null,
     [property: Description("The lot's expiry date (yyyy-mm-dd), on a purchase of a product that tracks lots.")] DateOnly? LotExpiry = null,
-    [property: Description("On a payment or receipt (a type that pays open items): the number of the invoice this line pays, exactly as open_items shows it; the line must cover all that is open of it. Left out: money on account, covering no invoice.")] string? InvoiceNumber = null);
+    [property: Description("On a payment or receipt (a type that pays open items): the number of the invoice this line pays, exactly as open_items shows it; the line must cover all that is open of it, in the invoice's currency (openInCurrency; a line in another currency counts at the payment day's rate, and posting books the exchange gain or loss). Left out: money on account, covering no invoice.")] string? InvoiceNumber = null);
 
 /// <summary>A row of a journal sheet as Claude gives it: one journal under the sheet, debit or credit, as the sheet's grid holds it.</summary>
 public sealed record SheetRow(
@@ -666,7 +666,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
                 t.Id, n = i + 1, kind = kinds.GetValueOrDefault(t.TypeId), element = t.ElementName, elementId = t.ElementId, unit = t.UnitName, t.Quantity, t.Price, t.Discount,
                 vatGroup = t.VatGroupId is { } v ? vats.GetValueOrDefault(v) : null, t.Value, t.Vat, total = t.ValueVat,
                 currency = t.CurrencyId is { } c ? currencies.GetValueOrDefault(c) : null, t.ExchangeRate, totalLcu = t.ValueVatLcu,
-                from = t.FromName, to = t.ToName, t.Debit, t.Credit, t.Lot, lotExpiry = t.LotExpiryDate, invoiceNumber = t.ReferenceNumber, serials = t.Serials.Count == 0 ? null : t.Serials.Select(s => s.Serial),
+                from = t.FromName, to = t.ToName, t.Debit, t.Credit, t.Lot, lotExpiry = t.LotExpiryDate, invoiceNumber = t.ReferenceNumber, paidInInvoiceCurrency = t.CoveredAmount, exchangeGain = t.ExchangeGainLcu, exchangeLoss = t.ExchangeLossLcu, serials = t.Serials.Count == 0 ? null : t.Serials.Select(s => s.Serial),
                 reversibleLeft = reversible is null ? (decimal?)null : reversible.GetValueOrDefault(t.Id!.Value),
             }),
             totals = d.Totals.Select(t => new

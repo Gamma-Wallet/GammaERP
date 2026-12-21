@@ -420,14 +420,16 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
             throw ValidationException.For("shift", noShift);
         }
 
-        // The movements first: they give each line the stock cost it took (first in, first out), which the entries can read.
-        var movements = await new MovementService(db).PostingPlanAsync(document, lines, ct).ConfigureAwait(false);
+        // The payment's cover first: it writes the exchange difference each line carries, which the partner's balance and the entries read.
         var openItems = new OpenItems(db, visibility);
         var kind = await db.Set<DocumentType>().AsNoTracking().FirstAsync(t => t.Id == document.TypeId, ct).ConfigureAwait(false);
         if (kind.PaysOpenItems)
         {
             await openItems.CoverAsync(document, lines, ct).ConfigureAwait(false);
         }
+
+        // The movements next: they give each line the stock cost it took (first in, first out), which the entries can read.
+        var movements = await new MovementService(db).PostingPlanAsync(document, lines, ct).ConfigureAwait(false);
 
         if (kind.HoldsOpenItem && document.DueDate is null)
         {
@@ -555,6 +557,7 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
                 ElementTypeId = line.ElementTypeId, UnitId = line.UnitId, UnitName = line.UnitName, Price = line.Price, Discount = line.Discount, Quantity = take,
                 VatGroupId = line.VatGroupId, CurrencyId = line.CurrencyId, ExchangeRate = line.ExchangeRate,
                 FromId = line.ToId, FromName = line.ToName, ToId = line.FromId, ToName = line.FromName, Debit = line.Credit * share, Credit = line.Debit * share,
+                CoveredAmount = line.CoveredAmount * share, ExchangeGainLcu = Share(line.ExchangeGainLcu, share), ExchangeLossLcu = Share(line.ExchangeLossLcu, share),
             });
         }
 
@@ -955,6 +958,9 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
                 DiscountLcu = (discount ?? 0) * x1, ValueLcu = value * x1, VatLcu = vat * x1, ValueVatLcu = (value + vat) * x1, Debit = dto.Debit, Credit = dto.Credit,
                 ReferenceNumber = string.IsNullOrWhiteSpace(dto.ReferenceNumber) ? null : dto.ReferenceNumber.Trim(), ReferenceDocumentTypeId = dto.ReferenceDocumentTypeId,
                 Lot = string.IsNullOrWhiteSpace(dto.Lot) ? null : dto.Lot.Trim(), LotExpiryDate = dto.LotExpiryDate,
+                // Set by posting a payment; a reversal carries its original's, so its mirrored scenarios take them back.
+                CoveredAmount = _reversing is null ? null : dto.CoveredAmount,
+                ExchangeGainLcu = _reversing is null ? null : dto.ExchangeGainLcu, ExchangeLossLcu = _reversing is null ? null : dto.ExchangeLossLcu,
             });
         }
 
@@ -1013,6 +1019,9 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
             };
         });
 
+    /// <summary>A part of a line's company-currency amount, to the cent; null stays null.</summary>
+    private static decimal? Share(decimal? amount, decimal share) => amount is { } a ? Math.Round(a * share, 2, MidpointRounding.AwayFromZero) : null;
+
     private static int Line(Transaction t) => int.TryParse(t.Code, NumberStyles.None, CultureInfo.InvariantCulture, out var n) ? n : int.MaxValue;
 
     private static TransactionDto ToDto(Transaction t) => new()
@@ -1023,7 +1032,7 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
         ToName = t.ToName, ElementId = t.ElementId, ElementName = t.ElementName, CurrencyName = t.CurrencyName, CurrencyId = t.CurrencyId,
         VatGroupId = t.VatGroupId, UnitId = t.UnitId, UnitName = t.UnitName, Price = t.Price, Discount = t.Discount, Quantity = t.Quantity,
         Value = t.Value, Vat = t.Vat, ValueVat = t.ValueVat, ExchangeRate = t.ExchangeRate, DiscountLcu = t.DiscountLcu, ValueLcu = t.ValueLcu,
-        VatLcu = t.VatLcu, ValueVatLcu = t.ValueVatLcu, CostLcu = t.CostLcu, Posted = t.Posted, ElementTypeId = t.ElementTypeId, Debit = t.Debit, Credit = t.Credit,
+        VatLcu = t.VatLcu, ValueVatLcu = t.ValueVatLcu, CostLcu = t.CostLcu, CoveredAmount = t.CoveredAmount, ExchangeGainLcu = t.ExchangeGainLcu, ExchangeLossLcu = t.ExchangeLossLcu, Posted = t.Posted, ElementTypeId = t.ElementTypeId, Debit = t.Debit, Credit = t.Credit,
         ReferenceNumber = t.ReferenceNumber, ReferenceDocumentTypeId = t.ReferenceDocumentTypeId, Lot = t.Lot, LotExpiryDate = t.LotExpiryDate,
     };
 

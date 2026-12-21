@@ -42,6 +42,10 @@ export interface Line {
   id?: string | null;
   /** On a payment: the internal code of the document it covers. */
   referenceNumber?: string | null;
+  /** On a posted payment: what the line paid of that document in its currency, and the exchange gain or loss in the company's currency. */
+  coveredAmount?: number | null;
+  exchangeGainLcu?: number | null;
+  exchangeLossLcu?: number | null;
   lot?: string | null;
   lotExpiryDate?: string | null;
   tracksLot?: boolean;

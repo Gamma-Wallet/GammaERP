@@ -3900,6 +3900,18 @@
   "IsComposite": false
  },
  {
+  "Key": "chart:66902",
+  "IdSup": "chart:669",
+  "Active": true,
+  "TypeId": "chart_type:6",
+  "Code": "66902",
+  "Name": {
+   "en": "Losses on settling receivables and payables in foreign currency",
+   "sq": "Humbje nga kursi i këmbimit në shlyerjen e të drejtave dhe detyrimeve"
+  },
+  "IsComposite": false
+ },
+ {
   "Key": "chart:67",
   "IdSup": "chart:6",
   "Active": true,
@@ -4604,6 +4616,18 @@
   "Name": {
    "en": "Gains on revaluing cash and bank",
    "sq": "Fitime nga azhurnimi i arkës/bankës"
+  },
+  "IsComposite": false
+ },
+ {
+  "Key": "chart:76902",
+  "IdSup": "chart:769",
+  "Active": true,
+  "TypeId": "chart_type:7",
+  "Code": "76902",
+  "Name": {
+   "en": "Gains on settling receivables and payables in foreign currency",
+   "sq": "Fitime nga kursi i këmbimit në shlyerjen e të drejtave dhe detyrimeve"
   },
   "IsComposite": false
  },

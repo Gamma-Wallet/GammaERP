@@ -7,7 +7,7 @@ import json, os
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROLES = {'clients': '2201', 'output_vat': '4401', 'suppliers': '4101', 'input_vat': '2401', 'employee_advances': '2303', 'goods_sales': '5001',
          'goods_purchases': '6001', 'client_advances': '4104', 'supplier_prepayments': '2302', 'wages_payable': '4203', 'rent_expense': '7101', 'services_sales': '5002', 'services_purchases': '7205',
-         'asset_assets': '1103', 'asset_land': '1101', 'asset_buildings': '1102', 'asset_office': '1105', 'asset_vehicles': '1104', 'asset_computers': '1106', 'asset_furniture': '1105', 'asset_intangible': '1302'}
+         'asset_assets': '1103', 'asset_land': '1101', 'asset_buildings': '1102', 'asset_office': '1105', 'asset_vehicles': '1104', 'asset_computers': '1106', 'asset_furniture': '1105', 'asset_intangible': '1302', 'exchange_gain': '5203', 'exchange_loss': '7503'}
 CLASS_ROLES = {'1': ['fixed_assets'], '5': ['income'], '6': ['inventories'], '7': ['expenses']}
 ACCOUNTS = {'assets': ('7602', '1203'), 'land': (None, None), 'buildings': ('7601', '1202'), 'office': ('7604', '1205'), 'vehicles': ('7603', '1204'),
             'computers': ('7605', '1206'), 'furniture': ('7604', '1205'), 'intangible': ('7606', '1402')}

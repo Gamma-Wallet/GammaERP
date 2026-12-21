@@ -418,5 +418,8 @@
 "{0} is not one of its choices.": "{0} nuk është një nga zgjedhjet e saj.",
 "{0} is not one of the line's {1}.": "{0} nuk është një nga {1} e rreshtit.",
 "{0} is used on a document or a price, so it stays.": "{0} përdoret në një dokument ose çmim, ndaj mbetet.",
-"{0}.{1} is not a link.": "{0}.{1} nuk është lidhje."
+"{0}.{1} is not a link.": "{0}.{1} nuk është lidhje.",
+"a payment covers the whole document: {0} has {1} open in its currency, the payment gives {2}.": "një pagesë mbulon gjithë dokumentin: {0} ka {1} të hapura në monedhën e vet, pagesa jep {2}.",
+"{0} is in another currency, which has no exchange rate on {1}; enter the rate first.": "{0} është në një monedhë tjetër, që nuk ka kurs këmbimi më {1}; vendosni kursin më parë.",
+"the transaction {0} has an exchange difference its scenario does not post; give the scenario its exchange gain and loss lines.": "veprimi {0} ka një diferencë kursi që skenari i tij nuk e regjistron; jepini skenarit rreshtat e fitimit dhe humbjes nga kursi."
 }

@@ -74,6 +74,15 @@ public sealed record TransactionDto : ElementDto
     /// <summary>What the stock the line moved cost (first in, first out), set on posting.</summary>
     public decimal? CostLcu { get; init; }
 
+    /// <summary>What the line pays of the open document it names, in that document's currency, set on posting.</summary>
+    public decimal? CoveredAmount { get; init; }
+
+    /// <summary>The exchange gain in the company's currency, set on posting (read only).</summary>
+    public decimal? ExchangeGainLcu { get; init; }
+
+    /// <summary>The exchange loss in the company's currency, set on posting (read only).</summary>
+    public decimal? ExchangeLossLcu { get; init; }
+
     public bool Posted { get; init; }
 
     public Guid? ElementTypeId { get; init; }

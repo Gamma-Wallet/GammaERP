@@ -76,6 +76,21 @@ public sealed class Transaction : Element
     /// <summary>On the sale of a fixed asset: its book value when sold.</summary>
     public decimal? AssetBookValueLcu { get; set; }
 
+    /// <summary>
+    /// On a payment line that pays an open document: what it pays of that document in the document's own currency, set on posting at the
+    /// payment day's rate when the line is in another currency. Kept so a later change of a rate never changes what was paid.
+    /// </summary>
+    public decimal? CoveredAmount { get; set; }
+
+    /// <summary>
+    /// On a payment line that pays a document in another currency: the company-currency gain the rates make, the difference between what the
+    /// document still carried and what the payment brings; set on posting (on a revaluation line, by the revaluation). At most one of gain and loss.
+    /// </summary>
+    public decimal? ExchangeGainLcu { get; set; }
+
+    /// <summary>The company-currency loss the rates make on the same terms as <see cref="ExchangeGainLcu"/>.</summary>
+    public decimal? ExchangeLossLcu { get; set; }
+
     public bool Posted { get; set; }
 
     public Guid? ElementTypeId { get; set; }

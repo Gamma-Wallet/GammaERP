@@ -362,7 +362,8 @@ export const REPORT_DEFS: Record<string, ReportDef> = {
     key: 'open-items', filters: ['day', 'partner'], required: [],
     data: v => ({ path: 'reports/open-items', params: { to: v.to ?? '', partner: (v.partner as string) ?? '' } }),
     columns: [text('code', 'Document', '130px'), text('partner', 'Client or supplier'), text('side', 'Side', '110px'), { key: 'date', label: t('Date'), format: 'date', width: '110px' },
-      { key: 'dueDate', label: t('Due date'), format: 'date', width: '110px' }, num('total', 'Total'), num('open', 'Open amount'), num('daysOverdue', 'Days late', '100px')],
+      { key: 'dueDate', label: t('Due date'), format: 'date', width: '110px' }, num('total', 'Total'), num('open', 'Open amount'), text('currencyCode', 'Currency', '80px'),
+      num('openInCurrency', 'Open in its currency'), num('daysOverdue', 'Days late', '100px')],
     view: data => {
       const rows = data as { id: string; receivable: boolean; open: number }[];
       // Clients' and suppliers' open amounts go opposite ways: they are summed apart, never into one total.

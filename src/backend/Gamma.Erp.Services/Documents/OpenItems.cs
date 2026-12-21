@@ -8,8 +8,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Gamma.Erp.Services.Documents;
 
-/// <summary>A posted invoice not yet covered: Receivable when the client owes it, otherwise it is owed to the supplier.</summary>
-public sealed record OpenItemDto(Guid Id, string? Code, DateOnly? Date, DateOnly? DueDate, Guid PartnerId, string? Partner, bool Receivable, decimal Total, decimal Open, int DaysOverdue);
+/// <summary>
+/// A posted invoice not yet covered: Receivable when the client owes it, otherwise it is owed to the supplier. <c>Total</c> and <c>Open</c> are in the
+/// company's currency (<c>Open</c> is what the invoice still carries there, revaluations and exchange differences included); <c>CurrencyId</c>,
+/// <c>TotalInCurrency</c> and <c>OpenInCurrency</c> are in the invoice's own currency (the company's when it is written in it).
+/// </summary>
+public sealed record OpenItemDto(Guid Id, string? Code, DateOnly? Date, DateOnly? DueDate, Guid PartnerId, string? Partner, bool Receivable, decimal Total, decimal Open, int DaysOverdue,
+    Guid? CurrencyId = null, decimal TotalInCurrency = 0, decimal OpenInCurrency = 0, string? CurrencyCode = null);
 
 /// <summary>What one partner has open, by how late it is.</summary>
 public sealed record AgeingRowDto(Guid PartnerId, string? Partner, bool Receivable, decimal NotDue, decimal Days30, decimal Days60, decimal Days90, decimal Over90, decimal Total);
@@ -17,6 +22,9 @@ public sealed record AgeingRowDto(Guid PartnerId, string? Partner, bool Receivab
 /// <summary>
 /// Which invoices are open, and payments closing them (the founder, 2026-11-02): a payment line names the internal code of the document it pays, by hand, and must cover all that
 /// is open on it. Nothing is matched automatically, nothing closes in part. A payment line naming no document stays credit from the payer.
+/// An invoice in another currency is open in its own currency (the founder's approval of the open-gaps plan, 2026-12-21): a payment covers it when what it pays
+/// in that currency (its lines in another currency at the payment day's rate) equals what is open there, and the company-currency difference between what the
+/// invoice still carries and what the payment brings is the exchange gain or loss, written on the payment line for its scenario to post.
 /// </summary>
 public sealed class OpenItems(ErpDbContext db, Visibility visibility)
 {
@@ -30,35 +38,58 @@ public sealed class OpenItems(ErpDbContext db, Visibility visibility)
         var ids = documents.Select(d => d.Id).ToList();
         var sides = documents.SelectMany(d => new[] { d.FromId, d.ToId }).OfType<Guid>().Distinct().ToList();
         var partners = (await db.Set<Partner>().AsNoTracking().Where(p => sides.Contains(p.Id)).Select(p => p.Id).ToListAsync(ct).ConfigureAwait(false)).ToHashSet();
-        var totals = await db.Set<DocumentTotal>().AsNoTracking().Where(t => t.Active && t.DocumentId != null && ids.Contains(t.DocumentId.Value)).GroupBy(t => t.DocumentId!.Value)
-            .Select(g => new { Id = g.Key, Total = g.Sum(t => t.ValueVatLcu ?? 0) }).ToDictionaryAsync(x => x.Id, x => x.Total, ct).ConfigureAwait(false);
+        var bases = await BaseCurrenciesAsync(companies, ct).ConfigureAwait(false);
+        var codes = await db.Set<Models.Currencies.Currency>().AsNoTracking().Where(c => c.OwnerId != null && companies.Contains(c.OwnerId.Value))
+            .ToDictionaryAsync(c => c.Id, c => c.Code, ct).ConfigureAwait(false);
+        var totals = (await db.Set<DocumentTotal>().AsNoTracking().Where(t => t.Active && t.DocumentId != null && ids.Contains(t.DocumentId.Value))
+            .Select(t => new { Id = t.DocumentId!.Value, t.CurrencyId, ValueVat = t.ValueVat ?? 0, Lcu = t.ValueVatLcu ?? 0 }).ToListAsync(ct).ConfigureAwait(false)).ToLookup(t => t.Id);
         var payments = await (from l in db.Set<InterDocumentDocument>().AsNoTracking()
                               join b in db.Set<Document>().AsNoTracking() on l.Document1Id equals b.Id
                               join p in db.Set<Document>().AsNoTracking() on l.Document2Id equals p.Id
                               join t in db.Set<Transaction>().AsNoTracking() on p.Id equals t.DocumentId
                               where l.Active && t.Active && p.Active && p.Posted && p.PostingDate <= asOf && ids.Contains(b.Id) && t.ReferenceNumber == b.Code
-                              select new { Bill = b.Id, Payment = p.Id, p.PostingDate, Amount = t.ValueVatLcu ?? 0 }).ToListAsync(ct).ConfigureAwait(false);
+                              select new
+                              {
+                                  Bill = b.Id, Payment = p.Id, p.PostingDate, Amount = t.ValueVatLcu ?? 0, t.CurrencyId, InCurrency = t.ValueVat ?? 0, t.CoveredAmount,
+                                  Gain = t.ExchangeGainLcu ?? 0, Loss = t.ExchangeLossLcu ?? 0,
+                              }).ToListAsync(ct).ConfigureAwait(false);
         var paymentIds = payments.Select(p => (Guid?)p.Payment).Distinct().ToList();
         var undone = (await db.Set<Document>().AsNoTracking().Where(r => r.Active && r.Posted && r.PostingDate <= asOf && paymentIds.Contains(r.ReversedDocumentId))
             .Select(r => r.ReversedDocumentId!.Value).ToListAsync(ct).ConfigureAwait(false)).ToHashSet();
         var reversed = await (from r in db.Set<Document>().AsNoTracking() join t in db.Set<DocumentTotal>().AsNoTracking() on r.Id equals t.DocumentId
                               where r.Active && t.Active && r.Posted && r.PostingDate <= asOf && r.ReversedDocumentId != null && ids.Contains(r.ReversedDocumentId.Value)
-                              select new { Bill = r.ReversedDocumentId!.Value, r.PostingDate, Total = t.ValueVatLcu ?? 0 }).ToListAsync(ct).ConfigureAwait(false);
+                              select new { Bill = r.ReversedDocumentId!.Value, r.PostingDate, Total = t.ValueVatLcu ?? 0, InCurrency = t.ValueVat ?? 0 }).ToListAsync(ct).ConfigureAwait(false);
         // In the currency of the day asked: what was posted before a change of the company's currency, at its rate.
         var periods = await Gamma.Erp.Services.Currencies.CurrencyHistory.PeriodsAsync(db, companies, asOf, ct).ConfigureAwait(false);
         decimal At(decimal amount, DateOnly? day) => Gamma.Erp.Services.Currencies.CurrencyHistory.Scale(amount, Gamma.Erp.Services.Currencies.CurrencyHistory.FactorOn(periods, day));
         return [.. documents.Select(d =>
         {
-            var total = At(totals.GetValueOrDefault(d.Id), d.PostingDate);
-            var open = total - payments.Where(p => p.Bill == d.Id && !undone.Contains(p.Payment)).Sum(p => At(p.Amount, p.PostingDate))
-                - reversed.Where(r => r.Bill == d.Id).Sum(r => At(r.Total, r.PostingDate));
             var receivable = d.ToId is { } to && partners.Contains(to);
             var partner = receivable ? d.ToId : d.FromId is { } from && partners.Contains(from) ? d.FromId : null;
+            var rows = totals[d.Id].ToList();
+            // An invoice written in one currency other than the company's is open in that currency; otherwise in the company's.
+            var currency = rows.Select(r => r.CurrencyId).Distinct().ToList() is [{ } only] && only != bases.GetValueOrDefault(d.CompanyId) ? only : (Guid?)null;
+            var total = At(rows.Sum(r => r.Lcu), d.PostingDate);
+            var paid = payments.Where(p => p.Bill == d.Id && !undone.Contains(p.Payment)).ToList();
+            var back = reversed.Where(r => r.Bill == d.Id).ToList();
+            // What the payments took off what the invoice carries in the company's currency: what they brought, less a gain or plus a loss on what is owed
+            // to us, the other way round on what we owe (a payment that brings more than the invoice carried gains on a receivable, loses on a payable).
+            var settled = paid.Sum(p => At(receivable ? p.Amount - p.Gain + p.Loss : p.Amount + p.Gain - p.Loss, p.PostingDate));
+            var open = total - settled - back.Sum(r => At(r.Total, r.PostingDate));
+            var (totalIn, openIn) = currency is { } c
+                ? (rows.Sum(r => r.ValueVat), rows.Sum(r => r.ValueVat) - paid.Sum(p => p.CoveredAmount ?? (p.CurrencyId == c ? p.InCurrency : 0)) - back.Sum(r => r.InCurrency))
+                : (total, open);
             var due = d.DueDate ?? d.DocumentDate ?? d.PostingDate;
             return (Item: new OpenItemDto(d.Id, d.Code, d.DocumentDate ?? d.PostingDate, due, partner ?? Guid.Empty, receivable ? d.ToName : d.FromName, receivable, total, open,
-                due is { } day ? Math.Max(0, asOf.DayNumber - day.DayNumber) : 0), Partner: partner);
-        }).Where(x => x.Partner is not null && Math.Round(x.Item.Open, 2) > 0).Select(x => x.Item).OrderBy(x => x.Partner).ThenBy(x => x.DueDate)];
+                due is { } day ? Math.Max(0, asOf.DayNumber - day.DayNumber) : 0, currency, totalIn, openIn,
+                codes.GetValueOrDefault(currency ?? bases.GetValueOrDefault(d.CompanyId))), Partner: partner);
+        }).Where(x => x.Partner is not null && Math.Round(x.Item.OpenInCurrency, 2) > 0).Select(x => x.Item).OrderBy(x => x.Partner).ThenBy(x => x.DueDate)];
     }
+
+    /// <summary>Each company's base currency (the one its amounts in company currency are in).</summary>
+    private async Task<Dictionary<Guid, Guid>> BaseCurrenciesAsync(IReadOnlyCollection<Guid> companies, CancellationToken ct) =>
+        (await db.Set<Models.Currencies.Currency>().AsNoTracking().Where(c => c.Active && c.IsBase && c.OwnerId != null && companies.Contains(c.OwnerId.Value))
+            .Select(c => new { Company = c.OwnerId!.Value, c.Id }).ToListAsync(ct).ConfigureAwait(false)).GroupBy(c => c.Company).ToDictionary(g => g.Key, g => g.First().Id);
 
     /// <summary>The open invoices on a day per partner: not due yet, 1–30, 31–60, 61–90 and over 90 days late.</summary>
     public async Task<IReadOnlyList<AgeingRowDto>> AgeingAsync(DateOnly asOf, CancellationToken ct)
@@ -78,13 +109,20 @@ public sealed class OpenItems(ErpDbContext db, Visibility visibility)
     }
 
     /// <summary>
-    /// Checks a payment before it posts: every document its lines name must be open at that partner and be covered in full. Links the payment to each, so the reports and a
-    /// reversal find it.
+    /// Checks a payment before it posts: every document its lines name must be open at that partner and be covered in full, in that document's currency. Links the
+    /// payment to each, so the reports and a reversal find it, and writes on the lines what each pays in the document's currency and the exchange gain or loss
+    /// (on the last line naming the document), which the payment's scenarios post and the partner's balance takes in the company's currency.
     /// </summary>
     public async Task CoverAsync(Document payment, IReadOnlyList<Transaction> lines, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(payment);
         ArgumentNullException.ThrowIfNull(lines);
+        foreach (var line in lines)
+        {
+            // Worked out again on every posting, never taken from what a draft or a copy carried.
+            (line.CoveredAmount, line.ExchangeGainLcu, line.ExchangeLossLcu) = (null, null, null);
+        }
+
         var named = lines.Where(l => !string.IsNullOrWhiteSpace(l.ReferenceNumber)).GroupBy(l => l.ReferenceNumber!.Trim(), StringComparer.Ordinal).ToList();
         if (named.Count == 0 || payment.PostingDate is not { } day)
         {
@@ -95,19 +133,72 @@ public sealed class OpenItems(ErpDbContext db, Visibility visibility)
         // Money from the partner covers what they owe us; money to them covers what we owe them (the side the partner stands on says which).
         var receivable = partner is not null && partner == payment.FromId;
         var open = partner is null ? [] : (await ListAsync(day, partner, ct).ConfigureAwait(false)).Where(i => i.Receivable == receivable).ToList();
+        var baseCurrency = (await BaseCurrenciesAsync([payment.CompanyId], ct).ConfigureAwait(false)).GetValueOrDefault(payment.CompanyId);
         var errors = new Dictionary<string, string>();
         foreach (var group in named)
         {
-            var paid = Math.Round(group.Sum(l => l.ValueVatLcu ?? 0), 2);
             if (open.FirstOrDefault(i => i.Code == group.Key) is not { } item)
             {
                 errors[$"referenceNumber.{group.Key}"] = $"{ErrorCodes.OpenItemError}: there is no open document {group.Key} of this client or supplier.";
+                continue;
             }
-            else if (Math.Round(item.Open, 2) != paid)
+
+            var brought = Math.Round(group.Sum(l => l.ValueVatLcu ?? 0), 2);
+            if (item.CurrencyId is not { } currency)
             {
-                errors[$"referenceNumber.{group.Key}"] = $"{ErrorCodes.OpenItemError}: a payment covers the whole document: {group.Key} has {item.Open.ToString("0.00", CultureInfo.InvariantCulture)} open, the payment gives {paid.ToString("0.00", CultureInfo.InvariantCulture)}.";
+                // An invoice in the company's currency: the payment covers it in that currency, whatever its lines' currency.
+                if (Math.Round(item.Open, 2) != brought)
+                {
+                    errors[$"referenceNumber.{group.Key}"] = $"{ErrorCodes.OpenItemError}: a payment covers the whole document: {group.Key} has {Money(item.Open)} open, the payment gives {Money(brought)}.";
+                    continue;
+                }
+
+                foreach (var line in group)
+                {
+                    line.CoveredAmount = line.ValueVatLcu;
+                }
             }
-            else if (!await db.Set<InterDocumentDocument>().AnyAsync(l => l.Document1Id == item.Id && l.Document2Id == payment.Id, ct).ConfigureAwait(false))
+            else
+            {
+                // What each line pays in the invoice's currency: its own amount when it is written in it, otherwise its company-currency amount at the day's rate.
+                decimal? rate = null;
+                foreach (var line in group)
+                {
+                    if (line.CurrencyId == currency)
+                    {
+                        line.CoveredAmount = line.ValueVat ?? 0;
+                        continue;
+                    }
+
+                    rate ??= await Currencies.CurrencyService.RateOnAsync(db, currency, baseCurrency, day, ct).ConfigureAwait(false);
+                    if (rate is not > 0)
+                    {
+                        errors[$"referenceNumber.{group.Key}"] = $"{ErrorCodes.OpenItemError}: {group.Key} is in another currency, which has no exchange rate on {day:yyyy-MM-dd}; enter the rate first.";
+                        break;
+                    }
+
+                    line.CoveredAmount = Math.Round((line.ValueVatLcu ?? 0) / rate.Value, 2, MidpointRounding.AwayFromZero);
+                }
+
+                if (errors.ContainsKey($"referenceNumber.{group.Key}"))
+                {
+                    continue;
+                }
+
+                var paid = Math.Round(group.Sum(l => l.CoveredAmount ?? 0), 2);
+                if (Math.Round(item.OpenInCurrency, 2) != paid)
+                {
+                    errors[$"referenceNumber.{group.Key}"] = $"{ErrorCodes.OpenItemError}: a payment covers the whole document: {group.Key} has {Money(item.OpenInCurrency)} open in its currency, the payment gives {Money(paid)}.";
+                    continue;
+                }
+
+                // More company currency than the invoice carries gains on what is owed to us and loses on what we owe.
+                var difference = Math.Round(receivable ? brought - item.Open : item.Open - brought, 2);
+                var last = group.Last();
+                (last.ExchangeGainLcu, last.ExchangeLossLcu) = difference > 0 ? (difference, (decimal?)null) : difference < 0 ? ((decimal?)null, -difference) : ((decimal?)null, (decimal?)null);
+            }
+
+            if (!await db.Set<InterDocumentDocument>().AnyAsync(l => l.Document1Id == item.Id && l.Document2Id == payment.Id, ct).ConfigureAwait(false))
             {
                 db.Add(new InterDocumentDocument { Document1Id = item.Id, Document2Id = payment.Id, TenantId = payment.TenantId, OwnerId = payment.OwnerId });
             }
@@ -118,4 +209,6 @@ public sealed class OpenItems(ErpDbContext db, Visibility visibility)
             throw new ValidationException(errors);
         }
     }
+
+    private static string Money(decimal amount) => amount.ToString("0.00", CultureInfo.InvariantCulture);
 }

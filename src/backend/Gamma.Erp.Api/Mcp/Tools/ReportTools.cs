@@ -84,7 +84,7 @@ public sealed class ReportTools(ReportService reports, StockReportService stock,
         });
 
     [McpServerTool(Name = "open_items", Title = "Open invoices", ReadOnly = true)]
-    [Description("The invoices still open on a day (receivable from clients and payable to suppliers): number, partner, date, due date, total, open amount, days overdue, with the open totals. Filter by one partner.")]
+    [Description("The invoices still open on a day (receivable from clients and payable to suppliers): number, partner, date, due date, total, open amount (company currency), days overdue, with the open totals; and the invoice's own currency with its total and open amount in it. A payment must cover openInCurrency: lines in another currency count at the payment day's rate, and the exchange gain or loss is booked on posting. Filter by one partner.")]
     public Task<object> OpenItemsAsync([Description("The day (yyyy-mm-dd); today when left out.")] DateOnly? to = null,
         [Description("Optional: one partner (id or exact code).")] string? partner = null,
         [Description("Page number, from 1.")] int? page = null, [Description("Rows per page: 25 if not given, at most 100.")] int? pageSize = null, CancellationToken ct = default) =>
@@ -103,6 +103,7 @@ public sealed class ReportTools(ReportService reports, StockReportService stock,
                 items = rows.OrderByDescending(r => r.DaysOverdue).Skip((p - 1) * size).Take(size).Select(r => new
                 {
                     r.Id, number = r.Code, r.Partner, side = r.Receivable ? "receivable" : "payable", r.Date, r.DueDate, r.Total, r.Open, r.DaysOverdue,
+                    currency = r.CurrencyCode, totalInCurrency = r.TotalInCurrency, openInCurrency = r.OpenInCurrency,
                 }),
             };
         });

@@ -2517,6 +2517,30 @@
   "Code": 11
  },
  {
+  "Key": "elements:exchange_gain",
+  "Active": true,
+  "ElementsTypeId": "elements_type:11",
+  "Name": {
+   "en": "Transaction exchange gain",
+   "es": "Diferencia positiva de cambio de la línea"
+  },
+  "Table": "tbl_transaction",
+  "Record": "exchange_gain_lcu",
+  "Code": 12
+ },
+ {
+  "Key": "elements:exchange_loss",
+  "Active": true,
+  "ElementsTypeId": "elements_type:11",
+  "Name": {
+   "en": "Transaction exchange loss",
+   "es": "Diferencia negativa de cambio de la línea"
+  },
+  "Table": "tbl_transaction",
+  "Record": "exchange_loss_lcu",
+  "Code": 13
+ },
+ {
   "Key": "elements:register_product",
   "Active": true,
   "ElementsTypeId": "elements_type:1",

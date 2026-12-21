@@ -72,6 +72,14 @@ public sealed class PostingService(ErpDbContext db)
             }
 
             var amounts = await AmountsAsync(lines, ct).ConfigureAwait(false);
+            // A payment's exchange difference is never dropped silently: the scenario must have a line reading each one the transaction carries.
+            if (((t.ExchangeGainLcu ?? 0) != 0 && !lines.Any(l => l.ValueElementsId is { } v && amounts.TryGetValue(v, out var r) && r(t) == t.ExchangeGainLcu))
+                || ((t.ExchangeLossLcu ?? 0) != 0 && !lines.Any(l => l.ValueElementsId is { } v && amounts.TryGetValue(v, out var r) && r(t) == t.ExchangeLossLcu)))
+            {
+                errors[$"{at}.exchange"] = $"{ErrorCodes.NotConfiguredError}: the transaction {t.Code} has an exchange difference its scenario does not post; give the scenario its exchange gain and loss lines.";
+                continue;
+            }
+
             foreach (var line in lines)
             {
                 // Written on its side only when the side has an element.
