@@ -22,7 +22,7 @@ namespace Gamma.Erp.Api.Mcp.Tools;
 [McpServerToolType]
 public sealed class AdminTools(ErpDbContext db, RequestContext request, Visibility visibility, AccessService access, TokenService tokens, AuditService audit,
     SkinService skins, SetupService setup, StatutoryChartService statutory, ConfigurationService configuration, DocumentService documents,
-    Gamma.Erp.Services.Printing.PrintService print, SchemaHealthCheck schema)
+    Gamma.Erp.Services.Printing.PrintService print, SchemaHealthCheck schema, Gamma.Erp.Api.Setup.PackUpdateService packUpdates)
 {
     // ---------- Users: sign-in name, e-mail, password ----------
 
@@ -181,6 +181,34 @@ public sealed class AdminTools(ErpDbContext db, RequestContext request, Visibili
                     .ConfigureAwait(false),
                 _ => throw new McpException("What is users, sign-ins, activity, rows or change."),
             };
+        });
+
+    // ---------- Pack updates ----------
+
+    [McpServerTool(Name = "pack_updates", Title = "Configuration updates of the company's pack", ReadOnly = true, Idempotent = true)]
+    [Description("The updates of the company's country pack (new and changed configuration rows, e.g. posting scenarios, for companies made before them), oldest first, with when each was applied. With name: what applying it would do, row by row: add (new row), exists (the company has it), change, off (switched off), left out with the reason (the company changed the row itself, or lacks a row it needs) or nothing. Changes nothing. Administrators only.")]
+    public Task<object> PackUpdatesAsync([Description("Optional: an update's name, to see what applying it would do.")] string? name = null, CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsPlace(request);
+            Registers.Administrator(request);
+            return string.IsNullOrWhiteSpace(name)
+                ? await packUpdates.ListAsync(ct).ConfigureAwait(false)
+                : await packUpdates.PlanAsync(name.Trim(), ct).ConfigureAwait(false);
+        });
+
+    [McpServerTool(Name = "apply_pack_update", Title = "Apply a configuration update", ReadOnly = false, Destructive = false, Idempotent = false)]
+    [Description("Applies one update of the company's pack: adds, changes and switches off configuration rows as pack_updates with that name showed, all or nothing, and records it (once per company). Rows the company changed itself, or that need rows it lacks, are left out and listed. First show the user the plan (pack_updates with name) and get an explicit yes; then confirm=true. Administrators only.")]
+    public Task<object> ApplyPackUpdateAsync(
+        [Description("True only after the user said yes to the plan.")] bool confirm,
+        [Description("The update's name, from pack_updates.")] string name, CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsYes(confirm, "the update's plan");
+            Erp.NeedsPlace(request);
+            Registers.Administrator(request);
+            var plan = await packUpdates.ApplyAsync(name.Trim(), ct).ConfigureAwait(false);
+            return new { plan.Name, added = plan.Add, changed = plan.Change, switchedOff = plan.Off, leftOut = plan.Rows.Where(r => r.Outcome == "left out") };
         });
 
     // ---------- Database ----------

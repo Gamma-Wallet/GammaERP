@@ -29,6 +29,8 @@ export const routes: Routes = [
       { path: 'entities/:entity', loadComponent: () => import('./pages/registers/register-page').then(m => m.RegisterPage) },
       { path: 'config/:model', loadComponent: () => import('./pages/config/config-page').then(m => m.ConfigPage) },
       { path: 'skins', loadComponent: () => import('./pages/config/skins').then(m => m.Skins), canActivate: [menuScreenGuard] },
+      // Fixed address, no menu guard: the page opens before its own menu item arrives with an update; the server lets administrators only.
+      { path: 'pack-updates', loadComponent: () => import('./pages/config/pack-updates').then(m => m.PackUpdates) },
       { path: 'document-types', loadComponent: () => import('./pages/config/document-types').then(m => m.DocumentTypes) },
       { path: 'rights', loadComponent: () => import('./pages/config/rights').then(m => m.Rights) },
       { path: 'production', loadComponent: () => import('./pages/operations/production').then(m => m.Production), canActivate: [menuScreenGuard] },

@@ -25,7 +25,7 @@ public static class StarterPacks
     internal static readonly Dictionary<string, string> Files = Resources.GetManifestResourceNames()
         .Where(n => n.StartsWith("Packs", StringComparison.Ordinal)).ToDictionary(n => n.Replace(Path.DirectorySeparatorChar, '/').Replace('\\', '/'), n => n, StringComparer.Ordinal);
 
-    private static readonly Dictionary<string, Type> Models = typeof(Row).Assembly.GetTypes()
+    internal static readonly Dictionary<string, Type> Models = typeof(Row).Assembly.GetTypes()
         .Where(t => t is { IsClass: true, IsAbstract: false } && typeof(Row).IsAssignableFrom(t))
         .ToDictionary(t => t.Name, StringComparer.Ordinal);
 
@@ -187,7 +187,7 @@ public static class StarterPacks
         return left;
     }
 
-    private static object? Convert(JsonNode? value, Type target, Func<string, Guid> id)
+    internal static object? Convert(JsonNode? value, Type target, Func<string, Guid> id)
     {
         var plain = Nullable.GetUnderlyingType(target) ?? target;
         if (value is null)

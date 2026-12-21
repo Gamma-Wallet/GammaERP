@@ -244,6 +244,7 @@ builder.Services.AddRateLimiter(options =>
     };
 });
 builder.Services.AddSingleton<Gamma.Erp.Api.Setup.SchemaHealthCheck>();
+builder.Services.AddScoped<Gamma.Erp.Api.Setup.PackUpdateService>();
 builder.Services.AddHealthChecks().AddCheck<Gamma.Erp.Api.Setup.SchemaHealthCheck>("schema");
 builder.Services.AddProblemDetails();
 
@@ -311,6 +312,12 @@ if (args.FirstOrDefault() == Gamma.Erp.Api.Setup.CreateCompanyCommand.Name)
     return await Gamma.Erp.Api.Setup.CreateCompanyCommand.RunAsync(command.ServiceProvider.GetRequiredService<Gamma.Erp.Api.Setup.SetupService>(),
         command.ServiceProvider.GetRequiredService<ErpDbContext>(), args,
         Environment.GetEnvironmentVariable(Gamma.Erp.Api.Setup.CreateCompanyCommand.PasswordSetting), Console.Out, CancellationToken.None);
+}
+
+if (args.FirstOrDefault() == Gamma.Erp.Api.Setup.PackUpdateCommand.Name)
+{
+    await using var command = app.Services.CreateAsyncScope();
+    return await Gamma.Erp.Api.Setup.PackUpdateCommand.RunAsync(command.ServiceProvider.GetRequiredService<ErpDbContext>(), args, Console.Out, CancellationToken.None);
 }
 
 await app.RunAsync();

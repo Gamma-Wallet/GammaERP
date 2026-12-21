@@ -1219,5 +1219,22 @@
 "Payable": "Për t'u paguar",
 "No rate": "Pa kurs",
 "No open invoice in another currency.": "Asnjë faturë e hapur në monedhë tjetër.",
-"{0} made as a draft.": "{0} u krijua si draft."
+"{0} made as a draft.": "{0} u krijua si draft.",
+"Configuration updates": "Përditësimet e konfigurimit",
+"New and changed configuration of your country pack, for a company made before it. Nothing changes until you apply an update.": "Konfigurim i ri dhe i ndryshuar i paketës së shtetit tuaj, për një kompani të krijuar para tij. Asgjë nuk ndryshon derisa të zbatoni një përditësim.",
+"Update": "Përditësimi",
+"Applied": "Zbatuar",
+"Not yet": "Ende jo",
+"Your country pack has no updates.": "Paketa e shtetit tuaj nuk ka përditësime.",
+"{0} to add, {1} to change, {2} to switch off, {3} left out, {4} there already.": "{0} për t'u shtuar, {1} për t'u ndryshuar, {2} për t'u çaktivizuar, {3} të lëna jashtë, {4} ekzistojnë.",
+"This update was applied to the company.": "Ky përditësim është zbatuar në kompani.",
+"Apply the update": "Zbato përditësimin",
+"Outcome": "Rezultati",
+"Why": "Pse",
+"There already": "Ekziston",
+"Switched off": "Çaktivizuar",
+"Left out": "Lënë jashtë",
+"Nothing to do": "Asgjë për të bërë",
+"Apply this update to the company? It adds and changes configuration rows as listed.": "Të zbatohet ky përditësim në kompani? Shton dhe ndryshon rreshtat e konfigurimit siç janë renditur.",
+"Update applied: {0} added, {1} changed, {2} switched off.": "Përditësimi u zbatua: {0} shtuar, {1} ndryshuar, {2} çaktivizuar."
 }

@@ -91,6 +91,13 @@ A required column added to a table with rows gets the type's zero value (false, 
 `/health` says the same: `Healthy`, or `Unhealthy` with "Schema out of date: …" and the list. To run the check by hand:
 `docker compose exec erp dotnet /app/Gamma.Erp.Api.dll schema-check` (add `--repair --backup-dir /data/backups` to repair).
 
+### Configuration of companies made before an update
+
+The migrations change the tables; they never touch a company's configuration (posting scenarios, accounts, menu items…). When a release changes the
+country packs, it ships **configuration updates**. After updating, an administrator opens System settings › Configuration updates in each company,
+reads what an update would do and applies it; or from the server:
+`docker compose exec erp dotnet /app/Gamma.Erp.Api.dll pack-update --company CODE [--apply]`. See `.md/system-settings/configuration-updates.md`.
+
 ## Building only the images
 
 From the repository root:

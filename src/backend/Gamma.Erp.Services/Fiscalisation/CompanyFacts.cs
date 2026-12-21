@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Gamma.Erp.Services.Fiscalisation;
 
 /// <summary>A company's own properties (its country, NIPT, address…), found by the property's code on the company type, whatever its name.</summary>
-internal static class CompanyFacts
+public static class CompanyFacts
 {
     public const string Country = PropertyCodes.Country;
     public const string TaxNumber = PropertyCodes.TaxNumber;

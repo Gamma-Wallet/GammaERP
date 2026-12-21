@@ -351,6 +351,12 @@ public static class Endpoints
             CancellationToken ct) => await s.CostCenterLedgerAsync(id, from, to, language ?? "en", ct) is { } pdf ? Pdf(pdf) : Results.NotFound()).WithTags("cost-centers").RequireReport("cost-center-ledger");
 
         // The company's configuration rows (the engine's rules), read and written as plain JSON; the query string filters by column.
+        // Pack updates: new and changed configuration rows for a company made before them, previewed and applied by an administrator.
+        var packUpdates = api.MapGroup("/pack-updates").WithTags("configuration").RequireAdministrator();
+        packUpdates.MapGet("/", (Gamma.Erp.Api.Setup.PackUpdateService s, CancellationToken ct) => s.ListAsync(ct));
+        packUpdates.MapGet("/{name}", (Gamma.Erp.Api.Setup.PackUpdateService s, string name, CancellationToken ct) => s.PlanAsync(name, ct));
+        packUpdates.MapPost("/{name}/apply", (Gamma.Erp.Api.Setup.PackUpdateService s, string name, CancellationToken ct) => s.ApplyAsync(name, ct));
+
         var config = api.MapGroup("/config").WithTags("configuration");
         config.MapGet("/", () => Gamma.Erp.Services.Configuration.ConfigurationService.Models.Keys.Order());
         config.MapGet("/{model}", (Gamma.Erp.Services.Configuration.ConfigurationService s, HttpContext http, string model, CancellationToken ct) =>

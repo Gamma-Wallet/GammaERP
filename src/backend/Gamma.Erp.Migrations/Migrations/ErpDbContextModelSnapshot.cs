@@ -10853,6 +10853,93 @@ namespace Gamma.Erp.Migrations.Migrations
                     b.ToTable("tbl_migration_run", "platform");
                 });
 
+            modelBuilder.Entity("Gamma.Erp.Models.Platform.PackUpdate", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<bool>("Active")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("active");
+
+                    b.Property<int>("Added")
+                        .HasColumnType("integer")
+                        .HasColumnName("added");
+
+                    b.Property<int>("Changed")
+                        .HasColumnType("integer")
+                        .HasColumnName("changed");
+
+                    b.Property<string>("Country")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("country");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by");
+
+                    b.Property<DateTimeOffset>("CreatedOn")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_on");
+
+                    b.Property<Guid?>("IdChange")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_change");
+
+                    b.Property<Guid?>("IdSup")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_sup");
+
+                    b.Property<int>("LeftOut")
+                        .HasColumnType("integer")
+                        .HasColumnName("left_out");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("name");
+
+                    b.Property<Guid?>("OwnerId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("owner_id");
+
+                    b.Property<string>("Report")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("report");
+
+                    b.Property<int>("SwitchedOff")
+                        .HasColumnType("integer")
+                        .HasColumnName("switched_off");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tenant_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_tbl_pack_update");
+
+                    b.HasIndex("CreatedBy")
+                        .HasDatabaseName("ix_tbl_pack_update_created_by");
+
+                    b.HasIndex("IdChange")
+                        .HasDatabaseName("ix_tbl_pack_update_id_change");
+
+                    b.HasIndex("IdSup")
+                        .HasDatabaseName("ix_tbl_pack_update_id_sup");
+
+                    b.HasIndex("OwnerId")
+                        .HasDatabaseName("ix_tbl_pack_update_owner_id");
+
+                    b.HasIndex("TenantId")
+                        .HasDatabaseName("ix_tbl_pack_update_tenant_id");
+
+                    b.ToTable("tbl_pack_update", "platform");
+                });
+
             modelBuilder.Entity("Gamma.Erp.Models.Platform.Report", b =>
                 {
                     b.Property<Guid>("Id")
@@ -23132,6 +23219,33 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_tbl_migration_run_owner_id");
+                });
+
+            modelBuilder.Entity("Gamma.Erp.Models.Platform.PackUpdate", b =>
+                {
+                    b.HasOne("Gamma.Erp.Models.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_pack_update_created_by");
+
+                    b.HasOne("Gamma.Erp.Models.Platform.PackUpdate", null)
+                        .WithMany()
+                        .HasForeignKey("IdChange")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_pack_update_id_change");
+
+                    b.HasOne("Gamma.Erp.Models.Platform.PackUpdate", null)
+                        .WithMany()
+                        .HasForeignKey("IdSup")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_pack_update_id_sup");
+
+                    b.HasOne("Gamma.Erp.Models.CostCenters.CostCenter", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_pack_update_owner_id");
                 });
 
             modelBuilder.Entity("Gamma.Erp.Models.Platform.Report", b =>

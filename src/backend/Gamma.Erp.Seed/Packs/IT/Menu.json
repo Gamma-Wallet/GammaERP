@@ -2327,5 +2327,22 @@
   "DocumentCategoryId": null,
   "Icon": "coins",
   "AdminOnly": false
+ },
+ {
+  "Key": "menu:pack_updates:PACK_UPDATES",
+  "IdSup": "menu:SYSTEM_SETTINGS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "PACK_UPDATES",
+  "Name": {
+   "en": "Configuration updates",
+   "it": "Aggiornamenti della configurazione"
+  },
+  "SortOrder": 110,
+  "Screen": "pack-updates",
+  "Parameter": null,
+  "DocumentCategoryId": null,
+  "Icon": "menu",
+  "AdminOnly": true
  }
 ]
