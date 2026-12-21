@@ -242,7 +242,8 @@ builder.Services.AddRateLimiter(options =>
         await rejected.HttpContext.Response.WriteAsync(AuthEndpoints.TooManyTries, ct);
     };
 });
-builder.Services.AddHealthChecks();
+builder.Services.AddSingleton<Gamma.Erp.Api.Setup.SchemaHealthCheck>();
+builder.Services.AddHealthChecks().AddCheck<Gamma.Erp.Api.Setup.SchemaHealthCheck>("schema");
 builder.Services.AddProblemDetails();
 
 builder.Services.Configure<Microsoft.AspNetCore.Builder.ForwardedHeadersOptions>(options =>
@@ -274,11 +275,27 @@ if (app.Environment.IsDevelopment())
 {
     app.MapApiReference();
 }
-app.MapHealthChecks("/health");
+// The status word first (Healthy, Unhealthy), then why: the container's probe reads the word.
+app.MapHealthChecks("/health", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
+{
+    ResponseWriter = (context, report) =>
+    {
+        context.Response.ContentType = "text/plain; charset=utf-8";
+        var why = string.Join(Environment.NewLine, report.Entries.Select(e => $"{e.Key}: {e.Value.Description}"));
+        return context.Response.WriteAsync($"{report.Status}{Environment.NewLine}{why}");
+    },
+});
 app.MapAuth();
 app.MapApi();
 Gamma.Erp.Api.Banking.PaymentLinkPages.Map(app);
 app.MapGammaMcp();
+
+// After an update: does the database match the code (the entrypoint runs this before the API starts)?
+if (args.FirstOrDefault() == Gamma.Erp.Api.Setup.SchemaCheckCommand.Name)
+{
+    await using var check = app.Services.CreateAsyncScope();
+    return await Gamma.Erp.Api.Setup.SchemaCheckCommand.RunAsync(check.ServiceProvider.GetRequiredService<ErpDbContext>(), args, Console.Out, CancellationToken.None);
+}
 
 // The sign-in tables are this host's own; the business schema is migrated by its own migrations (the dev seed or the deployment).
 await using (var scope = app.Services.CreateAsyncScope())

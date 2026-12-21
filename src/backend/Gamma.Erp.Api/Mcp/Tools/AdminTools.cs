@@ -22,7 +22,7 @@ namespace Gamma.Erp.Api.Mcp.Tools;
 [McpServerToolType]
 public sealed class AdminTools(ErpDbContext db, RequestContext request, Visibility visibility, AccessService access, TokenService tokens, AuditService audit,
     SkinService skins, SetupService setup, StatutoryChartService statutory, ConfigurationService configuration, DocumentService documents,
-    Gamma.Erp.Services.Printing.PrintService print)
+    Gamma.Erp.Services.Printing.PrintService print, SchemaHealthCheck schema)
 {
     // ---------- Users: sign-in name, e-mail, password ----------
 
@@ -180,6 +180,25 @@ public sealed class AdminTools(ErpDbContext db, RequestContext request, Visibili
                 "CHANGE" => (object)await audit.ChangeAsync(table ?? throw new McpException("Give the table."), id ?? throw new McpException("Give the row's id."), Registers.English, ct)
                     .ConfigureAwait(false),
                 _ => throw new McpException("What is users, sign-ins, activity, rows or change."),
+            };
+        });
+
+    // ---------- Database ----------
+
+    [McpServerTool(Name = "schema_status", Title = "Does the database match the code", ReadOnly = true, Idempotent = true)]
+    [Description("Whether the database matches this version of the code, as /health reports it: upToDate, missing (tables, columns, keys, indexes, row security, policies, grants the code needs and the database lacks), different (a column with another type or nullability) and warnings (things only in the database). Checked at every start; missing things stop the start unless SCHEMA_REPAIR=true adds them. Administrators only.")]
+    public Task<object> SchemaStatusAsync(CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsPlace(request);
+            Registers.Administrator(request);
+            var report = await schema.CurrentAsync(ct).ConfigureAwait(false);
+            return new
+            {
+                upToDate = report.UpToDate,
+                missing = report.Missing.Select(i => i.ToString()),
+                different = report.Different.Select(i => i.ToString()),
+                warnings = report.Extra.Select(i => i.ToString()),
             };
         });
 

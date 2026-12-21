@@ -22,9 +22,10 @@ COPY --from=build /out/migrate ./migrate
 COPY deploy/entrypoint.sh ./entrypoint.sh
 RUN chmod 0755 ./entrypoint.sh ./migrate
 # The Kerberos library Npgsql looks for when it connects (not used for sign-in here; without it every start logs an error).
-RUN apt-get update && apt-get install -y --no-install-recommends libgssapi-krb5-2 && rm -rf /var/lib/apt/lists/*
+# pg_dump: the backup taken before a schema repair (SCHEMA_REPAIR=true).
+RUN apt-get update && apt-get install -y --no-install-recommends libgssapi-krb5-2 postgresql-client && rm -rf /var/lib/apt/lists/*
 # /data: the files and the sign-in keys, a volume of the host.
-RUN mkdir -p /data/files /data/keys && chown -R $APP_UID /data
+RUN mkdir -p /data/files /data/keys /data/backups && chown -R $APP_UID /data
 ENV ASPNETCORE_HTTP_PORTS=8080 \
     DOTNET_RUNNING_IN_CONTAINER=true \
     Files__Root=/data/files \

@@ -32,6 +32,10 @@ services:
     environment:
       ConnectionStrings__Erp: "Host=db;Port=5432;Database=${POSTGRES_DB:-gamma_erp};Username=${POSTGRES_USER:-gamma_erp};Password=${POSTGRES_PASSWORD}"
       MIGRATE_ON_START: ${MIGRATE_ON_START:-true}
+      # After the migrations the start compares the database with the code and stops if something is missing;
+      # SCHEMA_REPAIR=true backs up (to the volume's backups folder) and adds what is missing instead.
+      SCHEMA_CHECK_ON_START: ${SCHEMA_CHECK_ON_START:-true}
+      SCHEMA_REPAIR: ${SCHEMA_REPAIR:-false}
       Auth__RedirectUris__0: ${AUTH_REDIRECT_URI:-http://127.0.0.1:8090/signed-in}
       Auth__RequireHttps: ${AUTH_REQUIRE_HTTPS:-true}
       Auth__SignInLimitPerMinute: ${AUTH_SIGN_IN_LIMIT:-10}
@@ -54,7 +58,7 @@ services:
     # No port of its own: the screens' container is the way in.
     healthcheck:
       # No curl in the image: bash's own TCP.
-      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q Healthy <&3"]
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -qx Healthy <&3"]
       interval: 5s
       retries: 30
 

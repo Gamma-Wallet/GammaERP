@@ -174,6 +174,7 @@ Shows are configuration rows (`save_configuration_row`, model `pos-shows`). Each
 | `my_account` | The signed-in user's rights, menu, screen language, own password | language, password |
 | `tokens` | Personal tokens: list, make (value shown once), revoke; an administrator lists or revokes another user's | make, revoke |
 | `audit` | User activity: users, sign-ins, activity per table, a table's rows, one row's change | no |
+| `schema_status` | Whether the database matches this version of the code: what is missing, different, or only in the database (administrators) | no |
 
 ## Set-up, documents, files
 

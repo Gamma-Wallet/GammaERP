@@ -52,13 +52,15 @@ A forgotten password's code goes to the address on the user's Sign-in tab, so th
 | `FILES_MAX_BYTES` | The largest file accepted, 10 MB by default. |
 | `MAIL_HOST`, `MAIL_PORT`, `MAIL_SECURITY`, `MAIL_USER`, `MAIL_PASSWORD`, `MAIL_FROM` | The mail server used to send documents as PDF and forgotten password codes. Leave `MAIL_HOST` empty to keep e-mail off. `MAIL_SECURITY` is `StartTls` (the default) or `SslOnConnect`. |
 | `MIGRATE_ON_START` | `true` by default. Set `false` to run the migrations yourself. |
+| `SCHEMA_CHECK_ON_START` | `true` by default: after the migrations the start compares the database with the code (see [Updates](#updates)) and stops if something is missing. |
+| `SCHEMA_REPAIR` | `false` by default. `true`: when the check finds something missing, back the database up to `/data/backups` (pg_dump) and add only what is missing, then check again. |
 
 ## Data
 
 | Volume | Holds |
 |---|---|
 | `db-data` | The database. |
-| `erp-data` (`/data`) | The uploaded files (`/data/files`) and the keys of the sign-in cookies (`/data/keys`). |
+| `erp-data` (`/data`) | The uploaded files (`/data/files`), the keys of the sign-in cookies (`/data/keys`) and the backups taken before a schema repair (`/data/backups`). |
 
 Back up both. A file row in the database without its bytes in `/data/files` cannot be read back. The API checks every file
 against the hash it saved when the file was uploaded.
@@ -67,6 +69,27 @@ against the hash it saved when the file was uploaded.
 
 `ERP_TAG` in `.env` picks the image version: `gamma` (the latest Gamma release, the default) or an exact version such as `0.1.0-gamma`.
 To update: `docker compose pull && docker compose up -d`. The API brings the database to the new schema when it starts; back up first.
+
+## Updates
+
+Every start of the `erp` container, so every update, runs three steps before the API:
+
+1. **Migrations** (`/app/migrate`), unless `MIGRATE_ON_START=false`.
+2. **Schema check** (`schema-check`): compares the database with the code: tables, columns, types, required columns, keys, indexes, foreign keys,
+   sequences, and for every company table row-level security, the `tenant_isolation` policy and the `gamma_erp_tenant` role's rights.
+   - Something **missing**: the list is printed (`docker compose logs erp`) and the container does not start.
+   - A column with **another type**, or one the code may leave empty that the database requires: listed, and the container does not start. These are never changed automatically.
+   - Things only in the database (an old column, an old table): a warning; the start goes on.
+3. **ANALYZE**: refreshes the database statistics, so the first screens after an update or a big import are not slow.
+
+With `SCHEMA_REPAIR=true` the check first writes a backup (`/data/backups/schema-repair-<time>.dump`, restore with `pg_restore`), then adds only what is
+missing (schemas, tables, columns, keys, indexes, foreign keys, sequences, row-level security, policies, rights) in one transaction: if one statement fails,
+nothing is kept and the container does not start. A missing required column on a table that already has rows cannot be added this way; the list says so.
+Set it back to `false` once the database is repaired. The check compares what the code's model describes; objects a migration adds in hand-written SQL
+(a conditional unique index, a check constraint) are not part of the comparison.
+
+`/health` says the same: `Healthy`, or `Unhealthy` with "Schema out of date: …" and the list. To run the check by hand:
+`docker compose exec erp dotnet /app/Gamma.Erp.Api.dll schema-check` (add `--repair --backup-dir /data/backups` to repair).
 
 ## Building only the images
 

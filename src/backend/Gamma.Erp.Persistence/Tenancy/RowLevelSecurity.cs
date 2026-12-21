@@ -13,22 +13,14 @@ public static class RowLevelSecurity
     {
         ArgumentNullException.ThrowIfNull(migrationBuilder);
 
-        migrationBuilder.Sql($"""
-            DO $$
-            BEGIN
-              IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '{TenantConnectionInterceptor.TenantRole}') THEN
-                CREATE ROLE {TenantConnectionInterceptor.TenantRole} NOLOGIN NOBYPASSRLS;
-              END IF;
-            END $$;
-            GRANT {TenantConnectionInterceptor.TenantRole} TO CURRENT_USER;
-            """);
+        migrationBuilder.Sql(TenantRoleSql());
     }
 
     /// <summary>Lets the tenant role use a schema.</summary>
     public static void GrantSchema(MigrationBuilder migrationBuilder, string schema)
     {
         ArgumentNullException.ThrowIfNull(migrationBuilder);
-        migrationBuilder.Sql($"GRANT USAGE ON SCHEMA {schema} TO {TenantConnectionInterceptor.TenantRole};");
+        migrationBuilder.Sql(GrantSchemaSql(schema));
     }
 
     /// <summary>
@@ -43,9 +35,7 @@ public static class RowLevelSecurity
 
         migrationBuilder.Sql($"""
             ALTER TABLE {schema}.{table} ENABLE ROW LEVEL SECURITY;
-            CREATE POLICY tenant_isolation ON {schema}.{table}
-              USING (tenant_id = NULLIF(current_setting('{TenantConnectionInterceptor.TenantSetting}', true), '')::uuid)
-              WITH CHECK (tenant_id = NULLIF(current_setting('{TenantConnectionInterceptor.TenantSetting}', true), '')::uuid);
+            {PolicySql(schema, table)}
             GRANT {privileges} ON {schema}.{table} TO {TenantConnectionInterceptor.TenantRole};
             """);
     }
@@ -62,6 +52,30 @@ public static class RowLevelSecurity
     public static void GrantSequences(MigrationBuilder migrationBuilder, string schema)
     {
         ArgumentNullException.ThrowIfNull(migrationBuilder);
-        migrationBuilder.Sql($"GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA {schema} TO {TenantConnectionInterceptor.TenantRole};");
+        migrationBuilder.Sql(GrantSequencesSql(schema));
     }
+
+    /// <summary>The SQL that creates the tenant role (if absent) and lets the connecting user switch to it.</summary>
+    public static string TenantRoleSql() => $"""
+        DO $$
+        BEGIN
+          IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '{TenantConnectionInterceptor.TenantRole}') THEN
+            CREATE ROLE {TenantConnectionInterceptor.TenantRole} NOLOGIN NOBYPASSRLS;
+          END IF;
+        END $$;
+        GRANT {TenantConnectionInterceptor.TenantRole} TO CURRENT_USER;
+        """;
+
+    /// <summary>The SQL that lets the tenant role use a schema.</summary>
+    public static string GrantSchemaSql(string schema) => $"GRANT USAGE ON SCHEMA {schema} TO {TenantConnectionInterceptor.TenantRole};";
+
+    /// <summary>The SQL of the <c>tenant_isolation</c> policy: a tenant reads, adds and changes only its own rows.</summary>
+    public static string PolicySql(string schema, string table) => $"""
+        CREATE POLICY tenant_isolation ON {schema}.{table}
+          USING (tenant_id = NULLIF(current_setting('{TenantConnectionInterceptor.TenantSetting}', true), '')::uuid)
+          WITH CHECK (tenant_id = NULLIF(current_setting('{TenantConnectionInterceptor.TenantSetting}', true), '')::uuid);
+        """;
+
+    /// <summary>The SQL that lets the tenant role use the identity sequences of a schema.</summary>
+    public static string GrantSequencesSql(string schema) => $"GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA {schema} TO {TenantConnectionInterceptor.TenantRole};";
 }

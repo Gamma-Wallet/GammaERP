@@ -23,7 +23,7 @@ How Gamma ERP is built: its projects, its data pattern, and how a request and a 
  PostgreSQL 16   15 business schemas with row-level security, plus the auth schema
 
  Gamma.Erp.Seed (starter packs)      used by Setup/ and create-company
- Gamma.Erp.Migrations (Initial)      run as the /app/migrate bundle when the container starts
+ Gamma.Erp.Migrations (Initial + later) run as the /app/migrate bundle when the container starts, then schema-check
 ```
 
 ## Projects and layers
@@ -32,7 +32,7 @@ How Gamma ERP is built: its projects, its data pattern, and how a request and a 
 |---|---|---|
 | `src/backend/Gamma.Erp.Models` | Classes of every table and their DTOs. One folder per area. | nothing |
 | `src/backend/Gamma.Erp.Persistence` | `ErpDbContext`, `ModelMapping` (maps every model the same way), `HistoryInterceptor`, tenancy. | Models |
-| `src/backend/Gamma.Erp.Migrations` | The EF migration `Initial` and the design-time factory. | Persistence |
+| `src/backend/Gamma.Erp.Migrations` | The EF migrations (`Initial`, frozen, and one per later change) and the design-time factory. | Persistence |
 | `src/backend/Gamma.Erp.Seed` | Starter packs (`Packs/<country>/`, embedded), `Organisation`, `CompanyCopy`, `ActivityCatalogue`. | Persistence |
 | `src/backend/Gamma.Erp.Services` | All business rules. Refusals are `ValidationException` with a code from `ErrorCodes`. The message starts with the code (`StockError: …`) for programs and Claude; the web shows only the sentence after it (`withoutCode` in `core/entities.ts`). | Persistence |
 | `src/backend/Gamma.Erp.Api` | REST under `/api/v1`, sign-in, set-up, the `create-company` command, translated messages. | Services, Seed, Migrations |
@@ -134,9 +134,17 @@ A pack is a set of JSON files, one per model, in `Gamma.Erp.Seed/Packs/<country>
 
 There is no public sign-up. The first company is made on the server by the `create-company` command. See [Create a company](getting-started/create-a-company.md). Further companies of a group start from the entry page. See [Add a company to a group](getting-started/add-a-company-to-a-group.md).
 
-## The EF migration
+## The EF migrations
 
-The business schema has one migration, `20261102201304_Initial`, in `Gamma.Erp.Migrations`. It makes the schemas and tables, then sets up the tenant role and row-level security through the `RowLevelSecurity` helpers.
+The business schema starts with `20261104122314_Initial`, in `Gamma.Erp.Migrations`. It makes the schemas and tables, then sets up the tenant role and row-level security through the `RowLevelSecurity` helpers.
+
+`Initial` is **frozen** at commit cf7460b6 (2026-12-21), the schema customer databases were built from. It is never edited again: every later change to the schema is a migration of its own after it (`dotnet ef migrations add <Name>` in `Gamma.Erp.Migrations`), for example `20261221123835_ExchangeDifference`. A new table with a `tenant_id` column gets its row-level security in its migration through the same helpers.
+
+### The schema check at every start
+
+After `/app/migrate`, the container runs `schema-check` (`Gamma.Erp.Persistence/Schema/SchemaCheck.cs`, command in `Gamma.Erp.Api/Setup/SchemaCheckCommand.cs`). It reads the PostgreSQL catalogue and compares it with the EF model: tables, columns, types, nullability, primary and unique keys, indexes, foreign keys, sequences, and for every table with `tenant_id` row-level security, the `tenant_isolation` policy and the tenant role's SELECT, INSERT and UPDATE. Missing or different things stop the start; things only in the database are warnings. Then ANALYZE. `SCHEMA_REPAIR=true` adds what is missing after a pg_dump backup, in one transaction, building the statements from the EF model (as a migration would) and the `RowLevelSecurity` SQL; it never changes or drops anything. `/health` (and the MCP tool `schema_status`) report the same result. See [deploy/README.md](../deploy/README.md#updates).
+
+The release workflow upgrades a database made by the previous release with the new image and runs the check before anything is published.
 
 The sign-in tables have their own migration, `20261029182131_Auth`, in `Gamma.Erp.Api/Auth/Migrations`. The API applies it itself at start-up.
 
