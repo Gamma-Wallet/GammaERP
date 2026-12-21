@@ -57,6 +57,9 @@ public record TypeInfoDto : RowDto
     /// <summary>The fixed key the engine finds the property by, if any.</summary>
     public string? Code { get; init; }
 
+    /// <summary>The engine reads it by its code (<see cref="PropertyCodes"/>): the code can't be changed and the property can't be removed. Read-only.</summary>
+    public bool UsedByErp { get; init; }
+
     public Dictionary<string, string>? Description { get; init; }
 
     public bool Required { get; init; }

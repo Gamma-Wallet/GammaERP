@@ -40,6 +40,8 @@ export interface Property {
   shownForChoiceId?: string | null;
   /** A fixed key the engine finds the property by, e.g. BARCODE. */
   code?: string | null;
+  /** The engine reads it by its code: the code can't be changed and the property can't be removed (read-only, from the API). */
+  usedByErp?: boolean;
   choices: PropertyChoice[];
   active?: boolean;
 }

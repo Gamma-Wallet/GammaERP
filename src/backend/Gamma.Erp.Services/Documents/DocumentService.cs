@@ -50,7 +50,7 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
     /// The company property (on the Company cost-centre type, next to NIPT, address…) that says how many minutes a hold lasts without
     /// being renewed; empty means it lasts until it is released.
     /// </summary>
-    public const string HoldTimeoutCode = "HOLD_TIMEOUT";
+    public const string HoldTimeoutCode = PropertyCodes.HoldTimeout;
 
     private DocumentEntities? _entities;
     private Guid _company;

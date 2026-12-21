@@ -128,11 +128,20 @@ The engine finds the properties it reads by their **Code**, never by their name.
 | `CITY` | Clients and suppliers | The partner's city in the VAT books and reports. |
 | `NEGATIVE_STOCK` | Cost centres (Company) | Negative stock allowed. See [Negative stock](../stock/negative-stock.md). |
 | `HOLD_TIMEOUT` | Cost centres (Company) | The hold timeout of drafts, in minutes. See [Drafts](../documents/drafts.md). |
-| `COUNTRY` | Cost centres (Company) | The company's country, used by posting. |
+| `COUNTRY` | Cost centres (Company) | The company's country, used by posting, fiscalisation and adding a company to the group. |
+| `ACTIVITY` | Cost centres (Company) | The company's activity code from the catalogue; set when a company is made or added to the group. |
+| `OWNERSHIP_SHARE`, `CONSOLIDATION_METHOD` | Cost centres (Company, in a group) | The group's share in the company and how it is consolidated. |
 | `TRADE_NAME`, `TAX_NUMBER`, `ADDRESS`, `PHONE`, `EMAIL` | Cost centres (Company) | The places under the company's name in the header of every PDF, in this order; the label is the property's name, the value printed when set. |
 | `LOGO` | Cost centres (Company) | The company's logo (a Photo, PNG or JPEG): printed at the top of every PDF the company prints, above its name. Excel exports stay without it. |
 
-Clearing or changing a code stops the system reading that property.
+The list lives in one place in the code (`PropertyCodes`). A property with one of these codes shows "Used by the ERP: the code stays, the name can change" under its Code: the code can't be edited and the property can't be removed (the remove button is off). The name, kind of form and choices can still change. The same holds through Claude: `register_setup` marks these properties `usedByErp`, and `save_register_type` refuses the change.
+
+Refused when (on saving the type):
+- The code {code} is used by the ERP and can't be changed; the name can.
+- {name} ({code}) is used by the ERP and can't be removed; rename it instead.
+- {code} is used by the ERP and can't be switched off.
+
+A new property may take one of these codes, e.g. `PHONE` on a new client type, so the system reads it too.
 
 ### Copy properties from another type
 

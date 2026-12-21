@@ -32,10 +32,10 @@ public static class Organisation
         var corporateType = new CostCenterType { Id = Guid.CreateVersion7(), Code = "CORPORATE", Name = Text("Corporate", "Korporata"), IsElement = true };
         var companyType = new CostCenterType { Id = Guid.CreateVersion7(), IdSup = corporateType.Id, Code = "COMPANY", Name = Text("Company", "Kompani"), IsElement = true, KeepsBooks = true };
         var companyCategory = new CostCenterCategory { Id = Guid.CreateVersion7(), Code = "COMPANIES", Name = Text("Companies", "Kompani"), IsElement = true };
-        var country = new CostCenterTypeInfo { Id = Guid.CreateVersion7(), TypeId = companyType.Id, Name = Text("Country", "Shteti"), Code = "COUNTRY", Kind = PropertyKind.Text, Required = true };
-        var activity = new CostCenterTypeInfo { Id = Guid.CreateVersion7(), TypeId = companyType.Id, Name = Text(ActivityProperty, "Aktiviteti"), Kind = PropertyKind.Text, Required = true };
+        var country = new CostCenterTypeInfo { Id = Guid.CreateVersion7(), TypeId = companyType.Id, Name = Text("Country", "Shteti"), Code = PropertyCodes.Country, Kind = PropertyKind.Text, Required = true };
+        var activity = new CostCenterTypeInfo { Id = Guid.CreateVersion7(), TypeId = companyType.Id, Name = Text(ActivityProperty, "Aktiviteti"), Code = PropertyCodes.Activity, Kind = PropertyKind.Text, Required = true };
         var (ownership, method, choices) = Ownership(companyType.Id);
-        var corporateCountryInfo = new CostCenterTypeInfo { Id = Guid.CreateVersion7(), TypeId = corporateType.Id, Name = Text("Country", "Shteti"), Code = "COUNTRY", Kind = PropertyKind.Text };
+        var corporateCountryInfo = new CostCenterTypeInfo { Id = Guid.CreateVersion7(), TypeId = corporateType.Id, Name = Text("Country", "Shteti"), Code = PropertyCodes.Country, Kind = PropertyKind.Text };
         var corporate = new CostCenter { Id = corporateId, TypeId = corporateType.Id, Code = "CORPORATE", Name = TranslatedText.Both(corporateName, StarterPacks.Language(corporateCountry)),
             Language = StarterPacks.Language(corporateCountry) };
         // The organisation's own definitions (what a corporate and a company are) belong to no single node: every node reads them.
@@ -85,9 +85,11 @@ public static class Organisation
         ArgumentNullException.ThrowIfNull(organisation);
         ArgumentNullException.ThrowIfNull(setup);
         var settings = await db.Set<CostCenterTypeInfo>().AsNoTracking().Where(i => i.TypeId == organisation.CompanyType).ToListAsync(ct).ConfigureAwait(false);
-        Guid Setting(string name) => settings.Single(i => i.Name.In(TranslatedText.DefaultLanguage) == name).Id;
-        return AddCompany(db, organisation.TenantId, organisation.Corporate, organisation.CompanyType, organisation.CompanyCategory, Setting("Country"),
-            Setting(ActivityProperty), setup);
+        // Found by code, so a company may rename and translate them.
+        Guid Setting(string code) => settings.Where(i => i.Active && i.Code == code).Select(i => i.Id).FirstOrDefault() is var id && id != Guid.Empty ? id
+            : throw new InvalidOperationException($"The Company type has no property with the code {code}.");
+        return AddCompany(db, organisation.TenantId, organisation.Corporate, organisation.CompanyType, organisation.CompanyCategory, Setting(PropertyCodes.Country),
+            Setting(PropertyCodes.Activity), setup);
     }
 
     private static Guid AddCompany(ErpDbContext db, Guid tenantId, Guid corporateId, Guid companyType, Guid companyCategory, Guid country, Guid activity, CompanySetup setup)
@@ -112,8 +114,8 @@ public static class Organisation
         ArgumentNullException.ThrowIfNull(setup);
         var companyType = new CostCenterType { Id = Guid.CreateVersion7(), Code = "COMPANY", Name = Text("Company", "Kompani"), IsElement = true, KeepsBooks = true };
         var companyCategory = new CostCenterCategory { Id = Guid.CreateVersion7(), Code = "COMPANIES", Name = Text("Companies", "Kompani"), IsElement = true };
-        var country = new CostCenterTypeInfo { Id = Guid.CreateVersion7(), TypeId = companyType.Id, Name = Text("Country", "Shteti"), Code = "COUNTRY", Kind = PropertyKind.Text, Required = true };
-        var activity = new CostCenterTypeInfo { Id = Guid.CreateVersion7(), TypeId = companyType.Id, Name = Text(ActivityProperty, "Aktiviteti"), Kind = PropertyKind.Text, Required = true };
+        var country = new CostCenterTypeInfo { Id = Guid.CreateVersion7(), TypeId = companyType.Id, Name = Text("Country", "Shteti"), Code = PropertyCodes.Country, Kind = PropertyKind.Text, Required = true };
+        var activity = new CostCenterTypeInfo { Id = Guid.CreateVersion7(), TypeId = companyType.Id, Name = Text(ActivityProperty, "Aktiviteti"), Code = PropertyCodes.Activity, Kind = PropertyKind.Text, Required = true };
         foreach (var row in new Row[] { companyType, companyCategory, country, activity })
         {
             Own(db, row, tenantId, null);
@@ -308,8 +310,8 @@ public static class Organisation
 
     private static (CostCenterTypeInfo Ownership, CostCenterTypeInfo Method, IEnumerable<Row> Choices) Ownership(Guid companyType)
     {
-        var ownership = new CostCenterTypeInfo { Id = Guid.CreateVersion7(), TypeId = companyType, Name = Text(OwnershipProperty, "Pronësia %"), Kind = PropertyKind.Number };
-        var method = new CostCenterTypeInfo { Id = Guid.CreateVersion7(), TypeId = companyType, Name = Text(ConsolidationProperty, "Metoda e konsolidimit"), Kind = PropertyKind.List };
+        var ownership = new CostCenterTypeInfo { Id = Guid.CreateVersion7(), TypeId = companyType, Name = Text(OwnershipProperty, "Pronësia %"), Code = PropertyCodes.OwnershipShare, Kind = PropertyKind.Number };
+        var method = new CostCenterTypeInfo { Id = Guid.CreateVersion7(), TypeId = companyType, Name = Text(ConsolidationProperty, "Metoda e konsolidimit"), Code = PropertyCodes.ConsolidationMethod, Kind = PropertyKind.List };
         Row[] choices =
         [
             new CostCenterTypeInfoChoice { TypeInfoId = method.Id, Name = Text("Full (subsidiary)", "E plotë (filial)") },
@@ -320,7 +322,7 @@ public static class Organisation
         return (ownership, method, choices);
     }
 
-    /// <summary>The company setting (a property of the Company type, next to Country) holding its activity's code from the catalogue.</summary>
+    /// <summary>The English name of the company setting (a property of the Company type, code ACTIVITY) holding its activity's code from the catalogue.</summary>
     public const string ActivityProperty = "Activity";
 
     private static JsonObject Activity(string code) => new() { ["en"] = ActivityCatalogue.PathOf(code)[^1].Code };

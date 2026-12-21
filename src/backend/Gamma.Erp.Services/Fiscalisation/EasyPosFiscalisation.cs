@@ -1,3 +1,4 @@
+using Gamma.Erp.Models.Base;
 using System.Globalization;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
@@ -408,7 +409,7 @@ public sealed partial class EasyPosFiscalisation(ErpDbContext db, Visibility vis
 
         var name = await db.Set<Partner>().AsNoTracking().Where(p => p.Id == client).Select(p => p.Name).FirstOrDefaultAsync(ct).ConfigureAwait(false);
         var address = await PartnerPropertyAsync(client, CompanyFacts.Address, ct).ConfigureAwait(false);
-        var town = await PartnerPropertyAsync(client, "CITY", ct).ConfigureAwait(false);
+        var town = await PartnerPropertyAsync(client, PropertyCodes.City, ct).ConfigureAwait(false);
         if (address is null || town is null)
         {
             throw new FiscalConfigurationException($"The client {document.ToName} has a NIPT: fill in its address and city (the client's properties), the tax system needs them.");

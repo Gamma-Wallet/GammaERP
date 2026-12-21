@@ -1,3 +1,4 @@
+using Gamma.Erp.Models.Base;
 using System.Globalization;
 using System.Text.Json.Nodes;
 using Gamma.Erp.Models.Base.Dto;
@@ -289,7 +290,7 @@ public sealed class SupplierInvoices(ErpDbContext db, RequestContext request, Vi
 
         Put(CompanyFacts.TaxNumber, (string?)seller["IDNum"]);
         Put(CompanyFacts.Address, (string?)seller["Address"]);
-        Put("CITY", (string?)seller["Town"]);
+        Put(PropertyCodes.City, (string?)seller["Town"]);
         var partners = new EntityService<PartnerCategory, PartnerType, InterPartnerTypeCategory, PartnerTypeInfo, PartnerTypeInfoChoice, Partner, PartnerInfo, InterPartnerCategory,
             PartnerAccess>(db, request, visibility);
         var name = (string?)seller["Name"] ?? (string?)seller["IDNum"] ?? "Supplier";

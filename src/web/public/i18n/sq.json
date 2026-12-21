@@ -1205,5 +1205,7 @@
 "No running contract of this shop.": "Asnjë kontratë në fuqi në këtë dyqan.",
 "Open in its currency": "Të hapura në monedhën e vet",
 "Exchange gain": "Fitim nga kursi",
-"Exchange loss": "Humbje nga kursi"
+"Exchange loss": "Humbje nga kursi",
+"Used by the ERP: the code stays, the name can change": "Përdoret nga ERP-ja: kodi mbetet, emri mund të ndryshojë",
+"Used by the ERP: it can't be removed": "Përdoret nga ERP-ja: nuk mund të hiqet"
 }

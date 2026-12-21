@@ -68,9 +68,9 @@ public sealed record VatReturnDto(DateOnly From, DateOnly To, IReadOnlyList<VatA
 public sealed partial class ReportService(ErpDbContext db, Visibility visibility)
 {
     /// <summary>The partner properties the VAT books show, by their English name in the pack (the founder, 2026-11-01); a company that renames one sees it empty.</summary>
-    public const string TaxNumberProperty = "TAX_NUMBER";
+    public const string TaxNumberProperty = PropertyCodes.TaxNumber;
 
-    public const string CityProperty = "CITY";
+    public const string CityProperty = PropertyCodes.City;
 
     /// <summary>
     /// The trial balance of a chart (by default the company's statutory chart) for a period: per account, the balance before the period, the

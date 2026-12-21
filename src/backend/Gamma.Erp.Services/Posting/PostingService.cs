@@ -134,7 +134,7 @@ public sealed class PostingService(ErpDbContext db)
     }
 
     /// <summary>The company setting (a property of the Company type) holding its country, carried by the entries of its other charts.</summary>
-    public const string CountryCode = "COUNTRY";
+    public const string CountryCode = PropertyCodes.Country;
 
     /// <summary>
     /// The statutory entries again on every other chart the company posts to (the corporate's, IFRS…): each account on the account the

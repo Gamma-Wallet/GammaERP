@@ -523,7 +523,7 @@ public sealed class MovementService(ErpDbContext db)
     /// The start of the English name of the company properties (Company cost-centre type) that say whether an entity's stock may go negative,
     /// e.g. "Negative stock allowed (partners)"; each points at its entity, which tells them apart.
     /// </summary>
-    public const string NegativeStockCode = "NEGATIVE_STOCK";
+    public const string NegativeStockCode = PropertyCodes.NegativeStock;
 
     /// <summary>
     /// The company's setting for an entity's stock (e.g. its warehouses, its partners): its value of the <see cref="NegativeStockCode"/>

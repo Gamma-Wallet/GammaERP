@@ -241,7 +241,7 @@ public sealed class RegisterTools(ErpDbContext db, RequestContext request, Visib
         });
 
     [McpServerTool(Name = "save_register_type", Title = "Add or change a register's type", ReadOnly = false, Destructive = false)]
-    [Description("Adds or changes a type of a register, as its Set up screen does: name, code, the type above it, its categories, whether it is a folder of types, its properties (each given one is added, or changes the type's property with that code or name; the others stay), and its code range. Product types also take the VAT group, lots, serial numbers, fixed asset and their units; cost-centre types whether they take bank statements or are production points. Needs the register's Set up screen (a product type's units: an administrator). Show the user what will be saved and get an explicit yes; then confirm=true.")]
+    [Description("Adds or changes a type of a register, as its Set up screen does: name, code, the type above it, its categories, whether it is a folder of types, its properties (each given one is added, or changes the type's property with that code or name; the others stay; a property the ERP reads, usedByErp in register_setup, keeps its code and is never switched off), and its code range. Product types also take the VAT group, lots, serial numbers, fixed asset and their units; cost-centre types whether they take bank statements or are production points. Needs the register's Set up screen (a product type's units: an administrator). Show the user what will be saved and get an explicit yes; then confirm=true.")]
     public Task<object> SaveRegisterTypeAsync(
         [Description("True only after the user said yes.")] bool confirm,
         [Description(RegisterHelp)] string register,

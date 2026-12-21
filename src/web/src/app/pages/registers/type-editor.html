@@ -59,8 +59,8 @@
             <ui-field [label]="'Kind' | t">
               <ui-select [options]="kinds" [value]="p.kind" (valueChange)="setProperty(i, { kind: $event ?? Kind.Text })" />
             </ui-field>
-            <ui-field [label]="'Code' | t" [hint]="'A key the system reads, e.g. BARCODE. Empty for most' | t">
-              <input class="control" [value]="p.code ?? ''" (input)="setProperty(i, { code: $any($event.target).value.trim().toUpperCase() || null })" />
+            <ui-field [label]="'Code' | t" [hint]="(p.usedByErp ? 'Used by the ERP: the code stays, the name can change' : 'A key the system reads, e.g. BARCODE. Empty for most') | t">
+              <input class="control" [value]="p.code ?? ''" [readOnly]="!!p.usedByErp" (input)="setProperty(i, { code: $any($event.target).value.trim().toUpperCase() || null })" />
             </ui-field>
             @if (p.kind === Kind.Lookup) {
               <ui-field [label]="'Picks from' | t" [required]="true">
@@ -89,7 +89,7 @@
             <div class="row-buttons">
               <button uiButton variant="quiet" size="small" [iconOnly]="true" [attr.aria-label]="'Move up' | t" [disabled]="first" (click)="move(i, -1)"><ui-icon name="arrow-up" [size]="14" /></button>
               <button uiButton variant="quiet" size="small" [iconOnly]="true" [attr.aria-label]="'Move down' | t" [disabled]="last" (click)="move(i, 1)"><ui-icon name="arrow-down" [size]="14" /></button>
-              <button uiButton variant="quiet" size="small" [iconOnly]="true" [attr.aria-label]="'Remove property' | t" (click)="removeProperty(i)"><ui-icon name="trash" [size]="14" /></button>
+              <button uiButton variant="quiet" size="small" [iconOnly]="true" [attr.aria-label]="'Remove property' | t" [disabled]="!!p.usedByErp" [attr.title]="p.usedByErp ? ('Used by the ERP: it can\'t be removed' | t) : null" (click)="removeProperty(i)"><ui-icon name="trash" [size]="14" /></button>
             </div>
           </div>
           @if (errorOf(i)) { <p class="property-error">{{ errorOf(i) }}</p> }

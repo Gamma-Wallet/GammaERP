@@ -35,7 +35,7 @@ public sealed record NewRepairRequest(Guid? PartnerId, string? Name, string? Pho
 public sealed class RepairService(ErpDbContext db, RequestContext request, Visibility visibility, DocumentService documents, TimeProvider clock)
 {
     /// <summary>The code of the partner property that holds the phone.</summary>
-    private const string PhoneCode = "PHONE";
+    private const string PhoneCode = PropertyCodes.Phone;
 
     private const int FinalDaysShown = 30, ClientsShown = 10;
 

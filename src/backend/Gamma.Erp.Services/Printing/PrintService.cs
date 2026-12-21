@@ -1,3 +1,4 @@
+using Gamma.Erp.Models.Base;
 using Gamma.Erp.Models.CostCenters;
 using Gamma.Erp.Models.Documents;
 using Gamma.Erp.Models.Platform;
@@ -135,10 +136,10 @@ public sealed partial class PrintService(ErpDbContext db, DocumentService docume
     private static string Number(decimal? value, System.Globalization.CultureInfo culture) => value is { } v ? v.ToString("0.###", culture) : "";
 
     /// <summary>The company's property that holds its logo (a photo): found by this code, whatever its name.</summary>
-    public const string LogoCode = "LOGO";
+    public const string LogoCode = PropertyCodes.Logo;
 
     /// <summary>The company's details printed under its name, in this order, when they are filled in: found by code, labelled by the property's name.</summary>
-    public static readonly string[] DetailCodes = ["TRADE_NAME", "TAX_NUMBER", "ADDRESS", "PHONE", "EMAIL"];
+    public static readonly string[] DetailCodes = [PropertyCodes.TradeName, PropertyCodes.TaxNumber, PropertyCodes.Address, PropertyCodes.Phone, PropertyCodes.Email];
 
     private async Task<Letterhead> RequestCompanyAsync(string language, CancellationToken ct) =>
         await visibility.CompanyAsync(ct).ConfigureAwait(false) is { } company ? await CompanyNameAsync(company, language, ct).ConfigureAwait(false) : new Letterhead("");

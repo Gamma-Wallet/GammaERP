@@ -421,5 +421,8 @@
 "{0}.{1} is not a link.": "{0}.{1} nuk është lidhje.",
 "a payment covers the whole document: {0} has {1} open in its currency, the payment gives {2}.": "një pagesë mbulon gjithë dokumentin: {0} ka {1} të hapura në monedhën e vet, pagesa jep {2}.",
 "{0} is in another currency, which has no exchange rate on {1}; enter the rate first.": "{0} është në një monedhë tjetër, që nuk ka kurs këmbimi më {1}; vendosni kursin më parë.",
-"the transaction {0} has an exchange difference its scenario does not post; give the scenario its exchange gain and loss lines.": "veprimi {0} ka një diferencë kursi që skenari i tij nuk e regjistron; jepini skenarit rreshtat e fitimit dhe humbjes nga kursi."
+"the transaction {0} has an exchange difference its scenario does not post; give the scenario its exchange gain and loss lines.": "veprimi {0} ka një diferencë kursi që skenari i tij nuk e regjistron; jepini skenarit rreshtat e fitimit dhe humbjes nga kursi.",
+"{0} ({1}) is used by the ERP and can't be removed; rename it instead.": "{0} ({1}) përdoret nga ERP-ja dhe nuk mund të hiqet; ndryshojini emrin.",
+"The code {0} is used by the ERP and can't be changed; the name can.": "Kodi {0} përdoret nga ERP-ja dhe nuk mund të ndryshohet; emri po.",
+"{0} is used by the ERP and can't be switched off.": "{0} përdoret nga ERP-ja dhe nuk mund të çaktivizohet."
 }

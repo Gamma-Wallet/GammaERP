@@ -317,7 +317,7 @@ internal static class Registers
     /// <summary>A type's properties as Claude reads them: code, name, kind, whether required, the choices of a list.</summary>
     public static IEnumerable<object> Properties(ElementTypeDto type) => type.Properties.Where(p => p.Active).OrderBy(p => p.SortOrder).Select(p => new
     {
-        p.Id, p.Code, name = Name(p.Name), kind = p.Kind.ToString(), p.Required,
+        p.Id, p.Code, usedByErp = p.UsedByErp ? true : (bool?)null, name = Name(p.Name), kind = p.Kind.ToString(), p.Required,
         choices = p.Choices.Count == 0 ? null : p.Choices.Where(c => c.Active).Select(c => new { c.Id, name = Name(c.Name) }),
     });
 

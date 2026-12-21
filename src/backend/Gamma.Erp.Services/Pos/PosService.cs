@@ -80,7 +80,7 @@ public sealed class PosService(ErpDbContext db, Visibility visibility, DocumentS
 {
     /// <summary>The product property (on the product types) that holds its barcode (the founder, 2026-10-31: barcodes are properties of products).</summary>
     /// <summary>The code of the product property that holds the barcode (configuration: the property carries it, whatever its name).</summary>
-    public const string BarcodeCode = "BARCODE";
+    public const string BarcodeCode = PropertyCodes.Barcode;
 
     /// <summary>The menus open at a time (by default now) at a point of sale (or those for every point of sale), each with its products and prices.</summary>
     public async Task<IReadOnlyList<SaleMenuDto>> CurrentMenusAsync(Guid? pointOfSale, TimeOnly? at, string language, CancellationToken ct)

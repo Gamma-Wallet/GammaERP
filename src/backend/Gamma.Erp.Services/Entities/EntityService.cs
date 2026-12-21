@@ -224,12 +224,31 @@ public sealed class EntityService<TCategory, TType, TTypeCategory, TTypeInfo, TC
 
         foreach (var gone in existing.Where(p => p.Active && wanted.All(w => w.Id != p.Id)))
         {
+            // The engine finds it by its code: removing it would silently switch off what reads it.
+            if (PropertyCodes.UsedByErp(gone.Code))
+            {
+                throw ValidationException.For("properties", $"{gone.Name.In(TranslatedText.DefaultLanguage)} ({gone.Code}) is used by the ERP and can't be removed; rename it instead.");
+            }
+
             gone.Active = false;
         }
 
         foreach (var (dto, i) in wanted.Select((w, i) => (w, i)))
         {
             var property = dto.Id is { } id ? existing.FirstOrDefault(p => p.Id == id) : null;
+            if (property is { Active: true } && PropertyCodes.UsedByErp(property.Code))
+            {
+                if (!string.Equals(dto.Code?.Trim(), property.Code, StringComparison.OrdinalIgnoreCase))
+                {
+                    throw ValidationException.For($"properties[{i}].code", $"The code {property.Code} is used by the ERP and can't be changed; the name can.");
+                }
+
+                if (!dto.Active)
+                {
+                    throw ValidationException.For($"properties[{i}].active", $"{property.Code} is used by the ERP and can't be switched off.");
+                }
+            }
+
             if (property is null)
             {
                 property = new TTypeInfo { TypeId = type.Id, OwnerId = owner };
@@ -985,7 +1004,7 @@ public sealed class EntityService<TCategory, TType, TTypeCategory, TTypeInfo, TC
         SortOrder = t.SortOrder, CategoryIds = [.. links.Select(l => l.CategoryId)],
         Properties = [.. properties.Select(p => new TypeInfoDto
         {
-            Id = p.Id, OwnerId = p.OwnerId, Active = p.Active, Name = Values(p.Name), Code = p.Code, Description = p.Description is null ? null : Values(p.Description), Required = p.Required,
+            Id = p.Id, OwnerId = p.OwnerId, Active = p.Active, Name = Values(p.Name), Code = p.Code, UsedByErp = PropertyCodes.UsedByErp(p.Code), Description = p.Description is null ? null : Values(p.Description), Required = p.Required,
             Kind = p.Kind, SortOrder = p.SortOrder, ElementsId = p.ElementsId, IsFile = p.IsFile, ShownForChoiceId = p.ShownForChoiceId,
             Choices = [.. choices[p.Id].Select(c => new TypeInfoChoiceDto { Id = c.Id, Active = c.Active, Name = Values(c.Name), Description = c.Description is null ? null : Values(c.Description) })],
         })],

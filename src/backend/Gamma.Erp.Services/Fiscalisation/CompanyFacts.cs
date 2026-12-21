@@ -9,9 +9,9 @@ namespace Gamma.Erp.Services.Fiscalisation;
 /// <summary>A company's own properties (its country, NIPT, address…), found by the property's code on the company type, whatever its name.</summary>
 internal static class CompanyFacts
 {
-    public const string Country = "COUNTRY";
-    public const string TaxNumber = "TAX_NUMBER";
-    public const string Address = "ADDRESS";
+    public const string Country = PropertyCodes.Country;
+    public const string TaxNumber = PropertyCodes.TaxNumber;
+    public const string Address = PropertyCodes.Address;
 
     /// <summary>The company's value of the property with this code, as text; null when it has none.</summary>
     public static async Task<string?> PropertyAsync(ErpDbContext db, Guid company, string code, CancellationToken ct)
