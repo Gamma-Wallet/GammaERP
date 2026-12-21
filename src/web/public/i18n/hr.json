@@ -72,7 +72,7 @@
 "Asset": "Imovina",
 "Asset (product)": "Imovina (proizvod)",
 "Asset history": "Povijest imovine",
-"Asset registered ({0} value{1}).": "Imovina registrirana ({0} vrijednost{1}).",
+"Asset registered (values: {0}).": "Imovina registrirana (vrijednosti: {0}).",
 "Assets": "Imovina",
 "Assign to stock": "Dodijeli zalihi",
 "Assign {0}": "Dodijeli {0}",

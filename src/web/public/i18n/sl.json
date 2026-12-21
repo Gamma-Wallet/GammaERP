@@ -72,7 +72,7 @@
 "Asset": "Osnovno sredstvo",
 "Asset (product)": "Osnovno sredstvo (izdelek)",
 "Asset history": "Zgodovina osnovnega sredstva",
-"Asset registered ({0} value{1}).": "Osnovno sredstvo registrirano ({0} vrednost{1}).",
+"Asset registered (values: {0}).": "Osnovno sredstvo registrirano (vrednosti: {0}).",
 "Assets": "Osnovna sredstva",
 "Assign to stock": "Dodeli zalogi",
 "Assign {0}": "Dodeli {0}",

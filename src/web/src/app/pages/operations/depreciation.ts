@@ -287,7 +287,7 @@ export class Depreciation {
     await this.act(async () => {
       const ids = await this.api.registerAsset({ productId: this.asset()!, unitId: this.unit()!, bookId: this.book()!, initialValue: Number(this.value()),
         startDate: this.start(), months: this.months() ? Number(this.months()) : null, defaultCostCenterId: this.costCenter() });
-      this.toasts.good(t('Asset registered ({0} value{1}).', ids.length, ids.length === 1 ? '' : 's'));
+      this.toasts.good(t('Asset registered (values: {0}).', ids.length));
       this.value.set('');
       this.assets.set(await this.api.assets(this.book()!));
     });

@@ -72,7 +72,7 @@
 "Asset": "Środek trwały",
 "Asset (product)": "Środek trwały (produkt)",
 "Asset history": "Historia środka trwałego",
-"Asset registered ({0} value{1}).": "Zarejestrowano środek trwały ({0} wartość{1}).",
+"Asset registered (values: {0}).": "Środek trwały zarejestrowany (wartości: {0}).",
 "Assets": "Środki trwałe",
 "Assign to stock": "Przypisz do zapasu",
 "Assign {0}": "Przypisz {0}",

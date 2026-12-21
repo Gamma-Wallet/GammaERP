@@ -72,7 +72,7 @@
 "Asset": "Activo",
 "Asset (product)": "Activo (producto)",
 "Asset history": "Historial del activo",
-"Asset registered ({0} value{1}).": "Activo registrado ({0} valor{1}).",
+"Asset registered (values: {0}).": "Activo registrado (valores: {0}).",
 "Assets": "Activos fijos",
 "Assign to stock": "Asignar al stock",
 "Assign {0}": "Asignar {0}",

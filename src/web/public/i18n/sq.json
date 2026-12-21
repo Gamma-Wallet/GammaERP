@@ -72,7 +72,7 @@
 "Asset": "Aktivi",
 "Asset (product)": "Aktiv (produkt)",
 "Asset history": "Historiku i aktivit",
-"Asset registered ({0} value{1}).": "Aktivi u regjistrua ({0} vlera{1}).",
+"Asset registered (values: {0}).": "Aktivi u regjistrua (vlera: {0}).",
 "Assets": "Aktivet",
 "Assign to stock": "Cakto në gjendje",
 "Assign {0}": "Cakto {0}",

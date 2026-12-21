@@ -72,7 +72,7 @@
 "Asset": "Immobilisation",
 "Asset (product)": "Immobilisation (produit)",
 "Asset history": "Historique de l'immobilisation",
-"Asset registered ({0} value{1}).": "Immobilisation enregistrée ({0} valeur{1}).",
+"Asset registered (values: {0}).": "Immobilisation enregistrée (valeurs : {0}).",
 "Assets": "Immobilisations",
 "Assign to stock": "Affecter au stock",
 "Assign {0}": "Affecter {0}",

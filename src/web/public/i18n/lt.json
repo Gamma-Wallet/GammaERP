@@ -72,7 +72,7 @@
 "Asset": "Turtas",
 "Asset (product)": "Turtas (produktas)",
 "Asset history": "Turto istorija",
-"Asset registered ({0} value{1}).": "Turtas užregistruotas ({0} vertė{1}).",
+"Asset registered (values: {0}).": "Turtas užregistruotas (vertės: {0}).",
 "Assets": "Turtas",
 "Assign to stock": "Priskirti atsargoms",
 "Assign {0}": "Priskirti {0}",

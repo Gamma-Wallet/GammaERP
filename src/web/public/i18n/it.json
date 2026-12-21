@@ -72,7 +72,7 @@
 "Asset": "Cespite",
 "Asset (product)": "Cespite (prodotto)",
 "Asset history": "Storico del cespite",
-"Asset registered ({0} value{1}).": "Cespite registrato ({0} valore{1}).",
+"Asset registered (values: {0}).": "Cespite registrato (valori: {0}).",
 "Assets": "Cespiti",
 "Assign to stock": "Assegna al magazzino",
 "Assign {0}": "Assegna {0}",

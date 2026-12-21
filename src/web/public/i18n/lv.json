@@ -72,7 +72,7 @@
 "Asset": "Aktīvs",
 "Asset (product)": "Aktīvs (produkts)",
 "Asset history": "Aktīva vēsture",
-"Asset registered ({0} value{1}).": "Aktīvs reģistrēts ({0} vērtība{1}).",
+"Asset registered (values: {0}).": "Līdzeklis reģistrēts (vērtības: {0}).",
 "Assets": "Aktīvi",
 "Assign to stock": "Piešķirt krājumiem",
 "Assign {0}": "Piešķirt {0}",

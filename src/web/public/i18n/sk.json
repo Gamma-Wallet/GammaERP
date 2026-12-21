@@ -72,7 +72,7 @@
 "Asset": "Majetok",
 "Asset (product)": "Majetok (produkt)",
 "Asset history": "História majetku",
-"Asset registered ({0} value{1}).": "Majetok zaregistrovaný ({0} hodnota{1}).",
+"Asset registered (values: {0}).": "Majetok zaevidovaný (hodnoty: {0}).",
 "Assets": "Majetok",
 "Assign to stock": "Priradiť k zásobám",
 "Assign {0}": "Priradiť {0}",

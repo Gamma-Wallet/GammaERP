@@ -72,7 +72,7 @@
 "Asset": "Aktiv",
 "Asset (product)": "Aktiv (produkt)",
 "Asset history": "Aktivhistorik",
-"Asset registered ({0} value{1}).": "Aktiv registreret ({0} værdi{1}).",
+"Asset registered (values: {0}).": "Aktiv registreret (værdier: {0}).",
 "Assets": "Aktiver",
 "Assign to stock": "Tildel til lager",
 "Assign {0}": "Tildel {0}",

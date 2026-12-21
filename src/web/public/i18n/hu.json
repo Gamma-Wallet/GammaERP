@@ -72,7 +72,7 @@
 "Asset": "Eszköz",
 "Asset (product)": "Eszköz (termék)",
 "Asset history": "Eszköz előzményei",
-"Asset registered ({0} value{1}).": "Eszköz nyilvántartásba véve ({0} érték{1}).",
+"Asset registered (values: {0}).": "Eszköz nyilvántartásba véve (értékek: {0}).",
 "Assets": "Eszközök",
 "Assign to stock": "Hozzárendelés készlethez",
 "Assign {0}": "{0} hozzárendelése",

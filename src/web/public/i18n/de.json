@@ -72,7 +72,7 @@
 "Asset": "Anlage",
 "Asset (product)": "Anlage (Produkt)",
 "Asset history": "Anlagenhistorie",
-"Asset registered ({0} value{1}).": "Anlage erfasst ({0} Wert{1}).",
+"Asset registered (values: {0}).": "Anlage erfasst (Werte: {0}).",
 "Assets": "Anlagen",
 "Assign to stock": "Dem Lager zuordnen",
 "Assign {0}": "{0} zuordnen",
