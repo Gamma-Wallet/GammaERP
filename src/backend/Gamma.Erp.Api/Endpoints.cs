@@ -837,6 +837,11 @@ public static class Endpoints
             s.SetRateAsync(rate, ct)).WithTags("currencies").RequireScreen("currencies").RequireAdministrator();
         api.MapGet("/exchange-rates/rate", async (Gamma.Erp.Services.Currencies.CurrencyService s, Guid currency, DateOnly date, CancellationToken ct) =>
             Results.Ok(new { rate = await s.RateAsync(currency, date, ct) })).WithTags("currencies");
+        // Foreign-currency revaluation: the open invoices in another currency at a day's rate, and the draft that posts the differences.
+        api.MapGet("/currency-revaluation", (Gamma.Erp.Services.Currencies.CurrencyRevaluation s, DateOnly date, CancellationToken ct) => s.PreviewAsync(date, ct))
+            .WithTags("currencies").RequireScreen("currency-revaluation");
+        api.MapPost("/currency-revaluation/draft", (Gamma.Erp.Services.Currencies.CurrencyRevaluation s, DateOnly date, CancellationToken ct) => s.MakeDraftAsync(date, ct))
+            .WithTags("currencies").RequireScreen("currency-revaluation");
 
         // Files: uploaded as multipart (field "file"), read back as a download that the browser never runs or renders in the page.
         var files = api.MapGroup("/files").WithTags("files").RequireScreen("files");

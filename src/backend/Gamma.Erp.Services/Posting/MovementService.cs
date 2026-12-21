@@ -138,6 +138,13 @@ public sealed class MovementService(ErpDbContext db)
             ? (await db.Set<Models.Partners.Partner>().AsNoTracking().Where(p => p.Id == document.FromId || p.Id == document.ToId).Select(p => p.Id).ToListAsync(ct).ConfigureAwait(false)).ToHashSet()
             : [];
         var reversing = exchanged && await db.Set<DocumentType>().AsNoTracking().AnyAsync(d => d.Id == document.TypeId && d.IsReversal, ct).ConfigureAwait(false);
+        // A revaluation's difference settles the partner on the line (it stands on no side of the document), in the company's currency only.
+        if (exchanged && await db.Set<InterDocumentTypeTransactionType>().AsNoTracking()
+                .AnyAsync(l => l.DocumentTypeId == document.TypeId && l.RevaluesReceivables != null, ct).ConfigureAwait(false))
+        {
+            RevaluedPartners(plan, transactions, reversing);
+        }
+
         var errors = new Dictionary<string, string>();
         var stock = new Dictionary<(IEntityType Table, Guid Holder, Guid Product, Guid Unit), (decimal Change, List<int> Lines, string? Name, bool Checks)>();
         foreach (var (isFrom, entity, balance, productValue, checks, layers) in sides)
@@ -577,6 +584,28 @@ public sealed class MovementService(ErpDbContext db)
             {
                 plan.Balance(balance, element, holder, t, debit / rate, credit / rate, debit, credit);
             }
+        }
+    }
+
+    /// <summary>Each revaluation line's gain debits its partner's balance and its loss credits it, in the company's currency only (the other way on a reversal).</summary>
+    private void RevaluedPartners(Movements plan, IReadOnlyList<Transaction> transactions, bool reversing)
+    {
+        var partner = db.Model.FindEntityType(typeof(Models.Partners.Partner))!;
+        if (Find($"{partner.GetTableName()}_balance") is not { } balanceTable)
+        {
+            return;
+        }
+
+        foreach (var t in transactions)
+        {
+            var difference = (t.ExchangeGainLcu ?? 0) - (t.ExchangeLossLcu ?? 0);
+            if (difference == 0 || t.ElementId is not { } holder)
+            {
+                continue;
+            }
+
+            var debit = reversing ? difference < 0 : difference > 0;
+            plan.Balance(balanceTable, partner, holder, t, 0, 0, debit ? Math.Abs(difference) : 0, debit ? 0 : Math.Abs(difference));
         }
     }
 

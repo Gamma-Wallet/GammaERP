@@ -428,6 +428,15 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
             await openItems.CoverAsync(document, lines, ct).ConfigureAwait(false);
         }
 
+        // A foreign-currency revaluation: its line types say whether they revalue receivables or payables.
+        var revalues = await db.Set<InterDocumentTypeTransactionType>().AsNoTracking()
+            .Where(l => l.DocumentTypeId == document.TypeId && l.TransactionTypeId != null && l.RevaluesReceivables != null)
+            .ToDictionaryAsync(l => l.TransactionTypeId!.Value, l => l.RevaluesReceivables!.Value, ct).ConfigureAwait(false);
+        if (revalues.Count > 0)
+        {
+            await openItems.RevalueAsync(document, lines, revalues, ct).ConfigureAwait(false);
+        }
+
         // The movements next: they give each line the stock cost it took (first in, first out), which the entries can read.
         var movements = await new MovementService(db).PostingPlanAsync(document, lines, ct).ConfigureAwait(false);
 

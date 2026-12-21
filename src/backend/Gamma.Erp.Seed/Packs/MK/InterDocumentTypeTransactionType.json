@@ -2808,6 +2808,26 @@
   "ElementCreditValueElementsId": null
  },
  {
+  "Key": "inter_document_type_transaction_type:revaluation:CLIENT",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:REVALUATION_JOURNAL",
+  "TransactionTypeId": "transaction_type:CLIENT",
+  "ElementDebitValueElementsId": null,
+  "ElementCreditValueElementsId": null,
+  "RevaluesReceivables": true
+ },
+ {
+  "Key": "inter_document_type_transaction_type:revaluation:SUPPLIER",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:REVALUATION_JOURNAL",
+  "TransactionTypeId": "transaction_type:SUPPLIER",
+  "ElementDebitValueElementsId": null,
+  "ElementCreditValueElementsId": null,
+  "RevaluesReceivables": false
+ },
+ {
   "IdSup": null,
   "Active": true,
   "Key": "inter_document_type_transaction_type:OPENING_STOCK",

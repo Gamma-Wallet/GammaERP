@@ -5080,5 +5080,27 @@
   },
   "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:reversals:REVERSAL_WRITE_OFF:WRITTEN_OFF",
   "ElementsId": "elements:3"
+ },
+ {
+  "Key": "scenario:revaluation:CLIENT",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Client",
+   "fr": "Client"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:revaluation:CLIENT",
+  "ElementsId": "elements:8"
+ },
+ {
+  "Key": "scenario:revaluation:SUPPLIER",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Supplier",
+   "fr": "Fournisseur"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:revaluation:SUPPLIER",
+  "ElementsId": "elements:6"
  }
 ]

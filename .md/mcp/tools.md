@@ -60,6 +60,8 @@ Not covered: serial numbers on a reversal (whole or by quantity only); on a shee
 | `list_currencies`, `exchange_rates` | The company's currencies; a currency's rates in a period | no |
 | `exchange_rate_on` | The rate a document of a day takes (the latest on or before it) | no |
 | `set_exchange_rates` | Saves one or many rates (currency, day, rate: one unit in the company's own currency) in one transaction: all or none | yes |
+| `revalue_currency_preview` | The open invoices in another currency on a day: open in currency, rate, carried, value at the rate, difference; and the document type that posts it | no |
+| `revalue_currency_make_draft` | Makes the draft Revaluation sheet of a day (one row per invoice whose value changed); post it with `post_document` | yes |
 | `read_configuration` | The configuration models, or a model's rows with filters and its columns; needs that configuration screen | no |
 | `open_banking_status` | The company's open banking provider: provider, environment, application id, return address, days, whether a key is set (fingerprint) and readable. Never the key (set it with `save_open_banking`, see Outside connections) | no |
 | `bank_accounts` | The company's bank accounts with IBAN, holder and connection; with a country, the banks the provider reaches there | no |

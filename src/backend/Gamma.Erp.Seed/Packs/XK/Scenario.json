@@ -5170,6 +5170,28 @@
   "ElementsId": "elements:3"
  },
  {
+  "Key": "scenario:revaluation:CLIENT",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Client",
+   "sq": "Klient"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:revaluation:CLIENT",
+  "ElementsId": "elements:8"
+ },
+ {
+  "Key": "scenario:revaluation:SUPPLIER",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Supplier",
+   "sq": "Furnitor"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:revaluation:SUPPLIER",
+  "ElementsId": "elements:6"
+ },
+ {
   "IdSup": null,
   "Active": true,
   "Key": "scenario:OPENING_STOCK",

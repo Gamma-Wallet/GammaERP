@@ -1207,5 +1207,17 @@
 "Exchange gain": "Fitim nga kursi",
 "Exchange loss": "Humbje nga kursi",
 "Used by the ERP: the code stays, the name can change": "Përdoret nga ERP-ja: kodi mbetet, emri mund të ndryshojë",
-"Used by the ERP: it can't be removed": "Përdoret nga ERP-ja: nuk mund të hiqet"
+"Used by the ERP: it can't be removed": "Përdoret nga ERP-ja: nuk mund të hiqet",
+"Revalue foreign currency": "Rivlerëso monedhat e huaja",
+"Make the draft": "Krijo draftin",
+"The revaluation is made as a draft: check it and post it under Documents. Later payments count from the revalued amount.": "Rivlerësimi krijohet si draft: kontrolloje dhe kontabilizoje te Dokumentet. Pagesat e mëvonshme llogariten nga shuma e rivlerësuar.",
+"No document type of the company revalues foreign currency.": "Asnjë lloj dokumenti i kompanisë nuk rivlerëson monedhat e huaja.",
+"Open in currency": "E hapur në monedhë",
+"Carried": "Mbartur",
+"At the rate": "Me kursin",
+"Receivable": "Për t'u arkëtuar",
+"Payable": "Për t'u paguar",
+"No rate": "Pa kurs",
+"No open invoice in another currency.": "Asnjë faturë e hapur në monedhë tjetër.",
+"{0} made as a draft.": "{0} u krijua si draft."
 }

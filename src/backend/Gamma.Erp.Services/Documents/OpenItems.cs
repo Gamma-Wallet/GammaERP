@@ -210,5 +210,95 @@ public sealed class OpenItems(ErpDbContext db, Visibility visibility)
         }
     }
 
+    /// <summary>
+    /// Checks a foreign-currency revaluation before it posts (the founder's approval of the open-gaps plan, 2026-12-21): each line names an open invoice in another
+    /// currency of the partner on the line, and its line type says whether it revalues receivables or payables (<paramref name="revalues"/>, by line type). Writes on
+    /// each line the difference between what is open in the invoice's currency at the posting day's rate and what the invoice carries in the company's currency, as the
+    /// exchange gain or loss its scenario posts, and links the revaluation to the invoice, so the invoice carries the new amount from then on.
+    /// </summary>
+    public async Task RevalueAsync(Document revaluation, IReadOnlyList<Transaction> lines, IReadOnlyDictionary<Guid, bool> revalues, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(revaluation);
+        ArgumentNullException.ThrowIfNull(lines);
+        ArgumentNullException.ThrowIfNull(revalues);
+        foreach (var line in lines)
+        {
+            (line.CoveredAmount, line.ExchangeGainLcu, line.ExchangeLossLcu) = (null, null, null);
+        }
+
+        if (revaluation.PostingDate is not { } day)
+        {
+            return;
+        }
+
+        var baseCurrency = (await BaseCurrenciesAsync([revaluation.CompanyId], ct).ConfigureAwait(false)).GetValueOrDefault(revaluation.CompanyId);
+        var open = new Dictionary<Guid, IReadOnlyList<OpenItemDto>>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var errors = new Dictionary<string, string>();
+        foreach (var (line, i) in lines.Select((l, i) => (l, i)))
+        {
+            var at = $"transactions[{i}].referenceNumber";
+            var code = line.ReferenceNumber?.Trim();
+            if (!revalues.TryGetValue(line.TypeId, out var receivable))
+            {
+                errors[at] = $"{ErrorCodes.NotConfiguredError}: line {i + 1} is not a revaluation line of this document type.";
+                continue;
+            }
+
+            if (string.IsNullOrEmpty(code) || line.ElementId is not { } partner)
+            {
+                errors[at] = $"{ErrorCodes.OpenItemError}: line {i + 1} names the client or supplier and the invoice it revalues.";
+                continue;
+            }
+
+            if (!seen.Add(code))
+            {
+                errors[at] = $"{ErrorCodes.OpenItemError}: {code} is revalued twice in this document.";
+                continue;
+            }
+
+            if (!open.TryGetValue(partner, out var items))
+            {
+                open[partner] = items = await ListAsync(day, partner, ct).ConfigureAwait(false);
+            }
+
+            if (items.FirstOrDefault(x => x.Code == code && x.Receivable == receivable) is not { } item)
+            {
+                errors[at] = receivable
+                    ? $"{ErrorCodes.OpenItemError}: there is no open document {code} this client owes."
+                    : $"{ErrorCodes.OpenItemError}: there is no open document {code} owed to this supplier.";
+                continue;
+            }
+
+            if (item.CurrencyId is not { } currency)
+            {
+                errors[at] = $"{ErrorCodes.OpenItemError}: {code} is in the company's currency: there is nothing to revalue.";
+                continue;
+            }
+
+            var rate = await Currencies.CurrencyService.RateOnAsync(db, currency, baseCurrency, day, ct).ConfigureAwait(false);
+            if (rate is not > 0)
+            {
+                errors[at] = $"{ErrorCodes.OpenItemError}: {code} is in another currency, which has no exchange rate on {day:yyyy-MM-dd}; enter the rate first.";
+                continue;
+            }
+
+            // More company currency than the invoice carries gains on what is owed to us and loses on what we owe.
+            var now = Math.Round(item.OpenInCurrency * rate.Value, 2, MidpointRounding.AwayFromZero);
+            var difference = Math.Round(receivable ? now - item.Open : item.Open - now, 2);
+            line.CoveredAmount = 0;
+            (line.ExchangeGainLcu, line.ExchangeLossLcu) = difference > 0 ? (difference, (decimal?)null) : difference < 0 ? ((decimal?)null, -difference) : ((decimal?)null, (decimal?)null);
+            if (!await db.Set<InterDocumentDocument>().AnyAsync(l => l.Document1Id == item.Id && l.Document2Id == revaluation.Id, ct).ConfigureAwait(false))
+            {
+                db.Add(new InterDocumentDocument { Document1Id = item.Id, Document2Id = revaluation.Id, TenantId = revaluation.TenantId, OwnerId = revaluation.OwnerId });
+            }
+        }
+
+        if (errors.Count > 0)
+        {
+            throw new ValidationException(errors);
+        }
+    }
+
     private static string Money(decimal amount) => amount.ToString("0.00", CultureInfo.InvariantCulture);
 }

@@ -424,5 +424,15 @@
 "the transaction {0} has an exchange difference its scenario does not post; give the scenario its exchange gain and loss lines.": "veprimi {0} ka një diferencë kursi që skenari i tij nuk e regjistron; jepini skenarit rreshtat e fitimit dhe humbjes nga kursi.",
 "{0} ({1}) is used by the ERP and can't be removed; rename it instead.": "{0} ({1}) përdoret nga ERP-ja dhe nuk mund të hiqet; ndryshojini emrin.",
 "The code {0} is used by the ERP and can't be changed; the name can.": "Kodi {0} përdoret nga ERP-ja dhe nuk mund të ndryshohet; emri po.",
-"{0} is used by the ERP and can't be switched off.": "{0} përdoret nga ERP-ja dhe nuk mund të çaktivizohet."
+"{0} is used by the ERP and can't be switched off.": "{0} përdoret nga ERP-ja dhe nuk mund të çaktivizohet.",
+"line {0} is not a revaluation line of this document type.": "rreshti {0} nuk është rresht rivlerësimi i këtij lloji dokumenti.",
+"line {0} names the client or supplier and the invoice it revalues.": "rreshti {0} emërton klientin ose furnitorin dhe faturën që rivlerëson.",
+"{0} is revalued twice in this document.": "{0} rivlerësohet dy herë në këtë dokument.",
+"there is no open document {0} this client owes.": "nuk ka dokument të hapur {0} që ky klient detyrohet.",
+"there is no open document {0} owed to this supplier.": "nuk ka dokument të hapur {0} që i detyrohemi këtij furnitori.",
+"{0} is in the company's currency: there is nothing to revalue.": "{0} është në monedhën e kompanisë: nuk ka asgjë për të rivlerësuar.",
+"no document type of the company revalues foreign currency; mark the client and supplier lines of one (Document types › line types).": "asnjë lloj dokumenti i kompanisë nuk rivlerëson monedhat e huaja; shëno rreshtat e klientit dhe furnitorit te njëri prej tyre (Llojet e dokumenteve › llojet e rreshtave).",
+"There is nothing to revalue on {0}: no open invoice in another currency changed value at that day's rate.": "Nuk ka asgjë për të rivlerësuar më {0}: asnjë faturë e hapur në monedhë tjetër nuk ndryshoi vlerë me kursin e asaj dite.",
+"{0} has no client revaluation line that takes {1}.": "{0} nuk ka rresht rivlerësimi klienti që pranon {1}.",
+"{0} has no supplier revaluation line that takes {1}.": "{0} nuk ka rresht rivlerësimi furnitori që pranon {1}."
 }

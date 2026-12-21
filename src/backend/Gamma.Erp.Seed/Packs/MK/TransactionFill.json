@@ -5074,5 +5074,41 @@
   "Vat": 2,
   "DefaultQuantity": 1,
   "DefaultDiscount": 0
+ },
+ {
+  "Key": "transaction_fill:revaluation:CLIENT",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:revaluation:CLIENT",
+  "TransactionType": 1,
+  "VatGroup": 2,
+  "Element": 1,
+  "Unit": 2,
+  "Location": 1,
+  "UnitPriceWithoutVat": 0,
+  "Discount": 2,
+  "Quantity": 2,
+  "PriceWithoutVat": 0,
+  "Vat": 0,
+  "DefaultQuantity": 1,
+  "DefaultDiscount": 0
+ },
+ {
+  "Key": "transaction_fill:revaluation:SUPPLIER",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:revaluation:SUPPLIER",
+  "TransactionType": 1,
+  "VatGroup": 2,
+  "Element": 1,
+  "Unit": 2,
+  "Location": 1,
+  "UnitPriceWithoutVat": 0,
+  "Discount": 2,
+  "Quantity": 2,
+  "PriceWithoutVat": 0,
+  "Vat": 0,
+  "DefaultQuantity": 1,
+  "DefaultDiscount": 0
  }
 ]

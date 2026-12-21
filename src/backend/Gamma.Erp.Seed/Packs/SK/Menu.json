@@ -2310,5 +2310,22 @@
   "DocumentCategoryId": null,
   "Icon": "menu",
   "AdminOnly": true
+ },
+ {
+  "Key": "menu:revaluation:CURRENCY_REVALUATION",
+  "IdSup": "menu:CURRENCIES_AREA",
+  "Active": true,
+  "IsElement": true,
+  "Code": "CURRENCY_REVALUATION",
+  "Name": {
+   "en": "Revalue foreign currency",
+   "sk": "Precenenie cudzej meny"
+  },
+  "SortOrder": 15,
+  "Screen": "currency-revaluation",
+  "Parameter": null,
+  "DocumentCategoryId": null,
+  "Icon": "coins",
+  "AdminOnly": false
  }
 ]

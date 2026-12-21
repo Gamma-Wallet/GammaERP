@@ -56,6 +56,7 @@ When a payment covers an invoice in another currency, the rates rarely match: th
   - loss: debit the exchange loss account, credit the partner's account
 - **The partner's balance.** It takes the difference in Lcu only, so after the payment the invoice carries nothing, in its currency or in Lcu.
 - **Reversing.** Reversing the payment takes the difference back: the reversal carries the same amounts and posts them the other way.
+- **After a revaluation.** An invoice revalued at a month end carries the revalued amount; the payment's difference counts from it (see [revalue foreign currency](../currencies-and-payments/currency-revaluation.md)).
 
 **Configuration** (no rule in code). The value codes are "Transaction exchange gain" and "Transaction exchange loss". Every pack gives the scenarios of Payment, Receipt and their journal, recurring and reversal types four lines that use them. The gain and loss accounts per country are:
 - generic chart: 5203 / 7503

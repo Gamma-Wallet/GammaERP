@@ -15067,6 +15067,10 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("owner_id");
 
+                    b.Property<bool?>("RevaluesReceivables")
+                        .HasColumnType("boolean")
+                        .HasColumnName("revalues_receivables");
+
                     b.Property<Guid>("TenantId")
                         .HasColumnType("uuid")
                         .HasColumnName("tenant_id");
