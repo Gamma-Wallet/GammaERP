@@ -24,7 +24,7 @@ public sealed class YearClosing(ErpDbContext db, RequestContext request, Visibil
             ?? throw ValidationException.For("company", "Configuration belongs to a company: choose one of its nodes.");
         var from = await reports.FiscalYearStartAsync(day, ct).ConfigureAwait(false);
         var to = from.AddYears(1).AddDays(-1);
-        var closed = await db.Set<PostingLock>().AsNoTracking().Where(l => l.OwnerId == company && l.Active).Select(l => (DateOnly?)l.LockedUntil).MaxAsync(ct).ConfigureAwait(false);
+        var closed = await Posting.PostingLocks.ClosedEverywhereUntilAsync(db, company, ct).ConfigureAwait(false);
         var neverPosted = db.Set<DocumentType>().Where(t => t.NeverPosted).Select(t => t.Id);
         var drafts = await db.Set<Document>().AsNoTracking().CountAsync(d => d.Active && !d.Posted && d.CompanyId == company && !neverPosted.Contains(d.TypeId)
             && (d.PostingDate ?? d.DocumentDate) <= to, ct).ConfigureAwait(false);
@@ -62,7 +62,7 @@ public sealed class YearClosing(ErpDbContext db, RequestContext request, Visibil
         }
 
         var company = await visibility.CompanyAsync(ct).ConfigureAwait(false);
-        var locks = await db.Set<PostingLock>().Where(l => l.OwnerId == company && l.Active).ToListAsync(ct).ConfigureAwait(false);
+        var locks = await db.Set<PostingLock>().Where(l => l.OwnerId == company && l.Active && l.ChartCategoryId == null).ToListAsync(ct).ConfigureAwait(false);
         if (locks.FirstOrDefault() is { } row)
         {
             row.LockedUntil = year.To;

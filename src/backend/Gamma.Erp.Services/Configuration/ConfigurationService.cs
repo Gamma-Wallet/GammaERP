@@ -19,7 +19,7 @@ namespace Gamma.Erp.Services.Configuration;
 /// <summary>The settings of a document type that are not its entity's (its reversal, whether it posts).</summary>
 public sealed record DocumentTypeSettings(bool NeverPosted, bool AllowsPartialReversal, bool IsReversal, Guid? ReversedDocumentTypeId, bool SendsToProduction = false, Guid? ProductionDocumentTypeId = null, bool SellsProducedProduct = false, bool StartsRepair = false, bool CanBeAccepted = false,
     bool HoldsOpenItem = false, bool PaysOpenItems = false, bool BillsByPlan = false, bool NeedsApproval = false, bool SellsAssets = false,
-    bool ProducedOnProductionScreen = false, bool? Fiscalise = null);
+    bool ProducedOnProductionScreen = false, bool? Fiscalise = null, Guid? ChartCategoryId = null);
 
 /// <summary>
 /// The company's configuration rows (VAT posting groups, payment methods and their cash desks / banks and document
@@ -311,6 +311,13 @@ public sealed partial class ConfigurationService(ErpDbContext db, RequestContext
         (type.SendsToProduction, type.ProductionDocumentTypeId, type.SellsProducedProduct, type.StartsRepair, type.CanBeAccepted) = (settings.SendsToProduction, settings.ProductionDocumentTypeId, settings.SellsProducedProduct, settings.StartsRepair, settings.CanBeAccepted);
         (type.HoldsOpenItem, type.PaysOpenItems, type.BillsByPlan, type.NeedsApproval, type.SellsAssets) = (settings.HoldsOpenItem, settings.PaysOpenItems, settings.BillsByPlan, settings.NeedsApproval, settings.SellsAssets);
         type.ProducedOnProductionScreen = settings.ProducedOnProductionScreen;
+        // The one chart its documents post to (a group adjustment journal); empty: the statutory chart, mapped to the others.
+        if (settings.ChartCategoryId is { } chart && !await db.Set<Models.Charts.ChartCategory>().AnyAsync(k => k.Id == chart && k.Active, ct).ConfigureAwait(false))
+        {
+            throw ValidationException.For("chartCategoryId", "There is no such chart.");
+        }
+
+        type.ChartCategoryId = settings.ChartCategoryId;
         // Declared to the tax authority once paid (plan 4.3c); left out, it stays as it is.
         type.Fiscalise = settings.Fiscalise ?? type.Fiscalise;
         await SaveOrRefuseAsync(ct).ConfigureAwait(false);

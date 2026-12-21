@@ -64,6 +64,9 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
     // Debit and credit of a sheet's journals so far, while the sheet posts them: each may be one-sided, the sheet balances.
     private (decimal Debit, decimal Credit)? _sheetTotals;
 
+    // A sheet whose journals were just posted, each checked against the closed periods of its own charts.
+    private Guid? _journalsChecked;
+
     // The reversal sheet a journal's reversal is being made under, while ReverseSheetAsync makes them: it posts them together.
     private Guid? _reversalUnder;
 
@@ -371,7 +374,7 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
             throw ValidationException.For("postingDate", "A document is posted on its posting date: it has none.");
         }
 
-        var closed = await db.Set<PostingLock>().AsNoTracking().Where(l => l.OwnerId == document.CompanyId).Select(l => (DateOnly?)l.LockedUntil).MaxAsync(ct).ConfigureAwait(false);
+        var closed = _journalsChecked == document.Id ? null : await PostingLocks.ClosedUntilAsync(db, document.CompanyId, document.TypeId, ct).ConfigureAwait(false);
         if (closed is { } until && document.PostingDate <= until)
         {
             throw ValidationException.For("postingDate", $"{ErrorCodes.PeriodClosedError}: the period is closed up to {until:yyyy-MM-dd}.");

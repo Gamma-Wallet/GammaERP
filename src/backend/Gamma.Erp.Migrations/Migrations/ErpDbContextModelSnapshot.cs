@@ -4462,8 +4462,15 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("tenant_id");
 
+                    b.Property<Guid?>("ChartCategoryId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("chart_category_id");
+
                     b.HasKey("Id")
                         .HasName("pk_tbl_document_type");
+
+                    b.HasIndex("ChartCategoryId")
+                        .HasDatabaseName("ix_tbl_document_type_chart_category_id");
 
                     b.HasIndex("CreatedBy")
                         .HasDatabaseName("ix_tbl_document_type_created_by");
@@ -5521,8 +5528,15 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("tenant_id");
 
+                    b.Property<Guid?>("ChartCategoryId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("chart_category_id");
+
                     b.HasKey("Id")
                         .HasName("pk_tbl_posting_lock");
+
+                    b.HasIndex("ChartCategoryId")
+                        .HasDatabaseName("ix_tbl_posting_lock_chart_category_id");
 
                     b.HasIndex("CreatedBy")
                         .HasDatabaseName("ix_tbl_posting_lock_created_by");
@@ -20496,6 +20510,12 @@ namespace Gamma.Erp.Migrations.Migrations
 
             modelBuilder.Entity("Gamma.Erp.Models.Documents.DocumentType", b =>
                 {
+                    b.HasOne("Gamma.Erp.Models.Charts.ChartCategory", null)
+                        .WithMany()
+                        .HasForeignKey("ChartCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_document_type_chart_category_id");
+
                     b.HasOne("Gamma.Erp.Models.Users.User", null)
                         .WithMany()
                         .HasForeignKey("CreatedBy")
@@ -21072,6 +21092,12 @@ namespace Gamma.Erp.Migrations.Migrations
 
             modelBuilder.Entity("Gamma.Erp.Models.Documents.PostingLock", b =>
                 {
+                    b.HasOne("Gamma.Erp.Models.Charts.ChartCategory", null)
+                        .WithMany()
+                        .HasForeignKey("ChartCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_posting_lock_chart_category_id");
+
                     b.HasOne("Gamma.Erp.Models.Users.User", null)
                         .WithMany()
                         .HasForeignKey("CreatedBy")

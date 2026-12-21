@@ -78,6 +78,7 @@ export function groupTypes(categories: readonly Category[], types: readonly Elem
                   <ui-checkbox [checked]="s.billsByPlan" [disabled]="!admin()" (checkedChange)="setSettings({ billsByPlan: $event })">{{ 'A contract billed by a plan' | t }}</ui-checkbox>
                   <ui-checkbox [checked]="s.needsApproval" [disabled]="!admin()" (checkedChange)="setSettings({ needsApproval: $event })">{{ 'Over the limit of its writer it waits for approval' | t }}</ui-checkbox>
                   <ui-checkbox [checked]="s.sellsAssets" [disabled]="!admin()" (checkedChange)="setSettings({ sellsAssets: $event })">{{ 'Its posted documents sell the fixed assets on their lines' | t }}</ui-checkbox>
+                  <ui-field [label]="'Posts to this chart only' | t" [hint]="'Empty: the statutory chart, mapped to the others' | t"><ui-select [options]="chartOptions()" [value]="s.chartCategoryId ?? null" [disabled]="!admin()" (valueChange)="setSettings({ chartCategoryId: $event })" /></ui-field>
                   <ui-checkbox [checked]="s.startsRepair" [disabled]="!admin()" (checkedChange)="setSettings({ startsRepair: $event })">{{ 'A new repair job opens this type' | t }}</ui-checkbox>
                   <ui-checkbox [checked]="s.canBeAccepted" [disabled]="!admin()" (checkedChange)="setSettings({ canBeAccepted: $event })">{{ 'Can be marked accepted or refused by the client' | t }}</ui-checkbox>
                   <ui-checkbox [checked]="s.isReversal" [disabled]="!admin()" (checkedChange)="setSettings({ isReversal: $event })">{{ 'This type is a reversal' | t }}</ui-checkbox>
@@ -182,6 +183,8 @@ export class DocumentTypes {
   protected readonly type = computed(() => this.types().find(t => t.id === this.typeId()) ?? null);
   protected readonly typeOptions = computed<SelectOption<string | null>[]>(() =>
     [{ value: null, label: '—' }, ...this.allTypes().filter(t => t.id !== this.typeId()).map(t => ({ value: t.id as string | null, label: `${t.code} ${textIn(t.name)}` }))]);
+  /** The charts (top chart categories) a type may post to only. */
+  protected readonly chartOptions = signal<SelectOption<string | null>[]>([{ value: null, label: '—' }]);
   /** Every type, those under another too: the choices on the General tab. */
   private readonly allTypes = signal<ElementType[]>([]);
   protected readonly kindOptions = computed<SelectOption[]>(() =>
@@ -208,6 +211,8 @@ export class DocumentTypes {
     const roles = await this.entities.categories(REGISTERS['users']).catch(() => []);
     this.roleOptions.set(roles.filter(r => r.isElement).map(r => ({ value: r.id!, label: textIn(r.name) })));
     this.userOptions.set((await this.entities.users().catch(() => [])).map(u => ({ value: u.id, label: u.name, hint: u.code ?? undefined })));
+    const charts = await this.entities.categories(REGISTERS['charts']).catch(() => []);
+    this.chartOptions.set([{ value: null, label: '—' }, ...charts.filter(c => !c.idSup && c.id).map(c => ({ value: c.id as string | null, label: `${c.code ?? ''} ${textIn(c.name)}`.trim() }))]);
     const transactionTypes = await this.entities.types(REGISTERS['transactions']).catch(() => []);
     this.kindNames.set(new Map(transactionTypes.map(t => [t.id!, `${t.code ?? ''} ${textIn(t.name)}`.trim()])));
   }

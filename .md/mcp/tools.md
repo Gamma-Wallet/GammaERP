@@ -186,7 +186,7 @@ Shows are configuration rows (`save_configuration_row`, model `pos-shows`). Each
 |---|---|---|
 | `save_skin` | The skin in use, a skin's file, upload, back to built-in, switch off (administrators) | yes |
 | `group_setup` | Starter-pack lists, a group's own books, linking the group's companies as partners, the statutory chart | yes |
-| `document_type_settings` | A document type's General settings and users; set only the ones given (administrators) | yes |
+| `document_type_settings` | A document type's General settings (including `ChartCategoryId`, the one chart it posts to) and users; set only the ones given (administrators) | yes |
 | `document_details` | Posting preview, history, neighbours, what is left to reverse, a sheet's journals, flows, documents made, the PDF (base64), a line's proposal | no |
 | `release_all_documents` | Lets go of every document the user holds | the holds |
 | `files` | The file store: list, info, read (base64), upload (base64), remove | upload, remove |

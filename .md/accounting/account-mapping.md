@@ -45,6 +45,8 @@ Result: the row stops counting. If the chart still has other mappings, a posting
 
 API: `DELETE /config/chart-mappings/{id}`
 
+A document type that [posts to one chart only](chart-only-documents.md) is not mapped: its entries go to that chart as they are.
+
 ## What refuses a posting
 
 - `MappingError: in chart {c}, {code} has no account.` A statutory account posted has no mapping in a chart the company posts to. Add the row.

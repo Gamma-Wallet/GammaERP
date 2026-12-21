@@ -43,6 +43,8 @@ export interface DocumentTypeSettings {
   sellsAssets: boolean;
   isReversal: boolean;
   reversedDocumentTypeId: string | null;
+  /** The one chart its documents post to (a group adjustment journal); null: the statutory chart, mapped to the others. */
+  chartCategoryId?: string | null;
 }
 
 const JSON_HEADERS = new HttpHeaders({ 'Content-Type': 'application/json' });

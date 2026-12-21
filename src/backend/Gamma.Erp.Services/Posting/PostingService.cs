@@ -125,7 +125,13 @@ public sealed class PostingService(ErpDbContext db)
             errors["entries"] = $"{ErrorCodes.UnbalancedError}: debit {debit} ≠ credit {credit}.";
         }
 
-        if (errors.Count == 0)
+        // A type with its own chart (a group adjustment journal) posts there only, unmapped; any other posts the statutory chart, mapped to the rest.
+        var ownChart = await db.Set<DocumentType>().AsNoTracking().Where(d => d.Id == document.TypeId).Select(d => d.ChartCategoryId).FirstOrDefaultAsync(ct).ConfigureAwait(false);
+        if (errors.Count == 0 && ownChart is { } own)
+        {
+            entries = await OnOwnChartAsync(document.CompanyId, own, entries, errors, ct).ConfigureAwait(false);
+        }
+        else if (errors.Count == 0)
         {
             entries.AddRange(await MappedAsync(document.CompanyId, entries, errors, ct).ConfigureAwait(false));
         }
@@ -180,6 +186,32 @@ public sealed class PostingService(ErpDbContext db)
         }
 
         return mapped;
+    }
+
+    /// <summary>
+    /// The entries of a document whose type posts to one chart: every account must be of that chart; they are written as they are, carrying the
+    /// company's country when the chart is not the statutory one (as mapped entries do).
+    /// </summary>
+    private async Task<List<PostingEntry>> OnOwnChartAsync(Guid company, Guid chartCategory, List<PostingEntry> entries, Dictionary<string, string> errors, CancellationToken ct)
+    {
+        var accounts = entries.Select(e => e.ChartId).Distinct().ToList();
+        var inChart = await db.Set<InterChartCategory>().AsNoTracking().Where(c => c.Active && c.CategoryId == chartCategory && accounts.Contains(c.ElementId))
+            .Select(c => c.ElementId).Distinct().ToListAsync(ct).ConfigureAwait(false);
+        var category = await db.Set<ChartCategory>().AsNoTracking().Where(k => k.Id == chartCategory).Select(k => new { k.Code, k.IsStatutory }).FirstOrDefaultAsync(ct).ConfigureAwait(false);
+        if (accounts.Except(inChart).ToList() is { Count: > 0 } outside)
+        {
+            var codes = await db.Set<Chart>().AsNoTracking().Where(c => outside.Contains(c.Id)).Select(c => c.Code).ToListAsync(ct).ConfigureAwait(false);
+            errors["entries.chart"] = $"{ErrorCodes.NotConfiguredError}: {string.Join(", ", codes)} is not an account of the chart {category?.Code}; this type posts to that chart only.";
+            return entries;
+        }
+
+        if (category is null || category.IsStatutory)
+        {
+            return entries;
+        }
+
+        var country = await CountryAsync(company, ct).ConfigureAwait(false);
+        return [.. entries.Select(e => e with { Country = country })];
     }
 
     /// <summary>The codes of the entries' accounts that have active accounts under them.</summary>

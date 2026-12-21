@@ -434,5 +434,7 @@
 "no document type of the company revalues foreign currency; mark the client and supplier lines of one (Document types › line types).": "asnjë lloj dokumenti i kompanisë nuk rivlerëson monedhat e huaja; shëno rreshtat e klientit dhe furnitorit te njëri prej tyre (Llojet e dokumenteve › llojet e rreshtave).",
 "There is nothing to revalue on {0}: no open invoice in another currency changed value at that day's rate.": "Nuk ka asgjë për të rivlerësuar më {0}: asnjë faturë e hapur në monedhë tjetër nuk ndryshoi vlerë me kursin e asaj dite.",
 "{0} has no client revaluation line that takes {1}.": "{0} nuk ka rresht rivlerësimi klienti që pranon {1}.",
-"{0} has no supplier revaluation line that takes {1}.": "{0} nuk ka rresht rivlerësimi furnitori që pranon {1}."
+"{0} has no supplier revaluation line that takes {1}.": "{0} nuk ka rresht rivlerësimi furnitori që pranon {1}.",
+"{0} at {1} already moved on {2} with {3}; this document is dated {4}. Date it {5} or later.": "{0} në {1} ka lëvizur tashmë më {2} me {3}; ky dokument ka datën {4}. Vendosni datën {5} ose më vonë.",
+"{0} is not an account of the chart {1}; this type posts to that chart only.": "{0} nuk është llogari e planit kontabël {1}; ky lloj regjistron vetëm në atë plan."
 }

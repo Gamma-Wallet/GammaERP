@@ -448,7 +448,7 @@ public sealed class DepreciationService(ErpDbContext db, RequestContext request,
     private async Task ClosedPeriodAsync(DateOnly date, CancellationToken ct)
     {
         var company = await new Visibility(db, request).CompanyAsync(ct).ConfigureAwait(false);
-        var until = await db.Set<PostingLock>().AsNoTracking().Where(l => l.OwnerId == company && l.Active).Select(l => (DateOnly?)l.LockedUntil).MaxAsync(ct).ConfigureAwait(false);
+        var until = company is { } c ? await Posting.PostingLocks.ClosedUntilAsync(db, c, null, ct).ConfigureAwait(false) : null;
         if (until is { } closed && date <= closed)
         {
             throw ValidationException.For("date", $"{ErrorCodes.PeriodClosedError}: {date:yyyy-MM-dd} is in a closed period (up to {closed:yyyy-MM-dd}).");

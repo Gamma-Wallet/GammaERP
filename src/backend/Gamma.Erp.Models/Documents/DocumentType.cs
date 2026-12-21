@@ -55,6 +55,13 @@ public sealed class DocumentType : ElementType
     /// <summary>The production document made when a production point says a line of this type was produced.</summary>
     public Guid? ProductionDocumentTypeId { get; set; }
 
+    /// <summary>
+    /// The one chart its documents post to (e.g. a group adjustment journal on the group's chart): they take accounts of that chart only, write
+    /// their entries there as they are (nothing on the statutory chart, no mapping) and must balance in it. Empty: the statutory chart, mapped to
+    /// the others.
+    /// </summary>
+    public Guid? ChartCategoryId { get; set; }
+
     /// <summary>Its orders are listed on the Production screen, to be produced from their recipes.</summary>
     public bool ProducedOnProductionScreen { get; set; }
 

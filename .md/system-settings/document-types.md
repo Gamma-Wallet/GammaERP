@@ -53,6 +53,7 @@ Steps:
 | A contract billed by a plan | `BillsByPlan` | Its documents carry a billing plan. See [Billing plan](../contracts/billing-plan.md). |
 | Over the limit of its writer it waits for approval | `NeedsApproval` | A document over its writer's approval limit waits. See [Approvals](../documents/approvals.md). |
 | Its posted documents sell the fixed assets on their lines | `SellsAssets` | Posting marks the fixed assets on its lines sold. See [Selling an asset](../fixed-assets/selling-an-asset.md). |
+| Posts to this chart only | `ChartCategoryId` | Its documents post to that chart only, unmapped (a group adjustment journal). Empty: the statutory chart, mapped to the others. See [Documents that post to one chart only](../accounting/chart-only-documents.md). |
 
 3. Press **Save**. All the boxes are saved together.
 

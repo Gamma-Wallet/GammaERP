@@ -123,7 +123,18 @@ public sealed partial class DocumentService
             _sheetTotals = null;
         }
 
-        var posted = await PostOneAsync(id, ct).ConfigureAwait(false);
+        // The sheet's closed period is its journals': each was checked on the charts its type writes to (a group adjustment on the group chart).
+        _journalsChecked = id;
+        DocumentDto posted;
+        try
+        {
+            posted = await PostOneAsync(id, ct).ConfigureAwait(false);
+        }
+        finally
+        {
+            _journalsChecked = null;
+        }
+
         if (transaction is not null)
         {
             await transaction.CommitAsync(ct).ConfigureAwait(false);
