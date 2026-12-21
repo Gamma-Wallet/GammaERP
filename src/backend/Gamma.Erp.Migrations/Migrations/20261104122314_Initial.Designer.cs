@@ -15364,11 +15364,6 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("numeric(19,6)")
                         .HasColumnName("cost_lcu");
 
-                    b.Property<decimal?>("CoveredAmount")
-                        .HasPrecision(19, 6)
-                        .HasColumnType("numeric(19,6)")
-                        .HasColumnName("covered_amount");
-
                     b.Property<Guid?>("CreatedBy")
                         .HasColumnType("uuid")
                         .HasColumnName("created_by");
@@ -15429,16 +15424,6 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasPrecision(28, 10)
                         .HasColumnType("numeric(28,10)")
                         .HasColumnName("exchange_rate");
-
-                    b.Property<decimal?>("ExchangeGainLcu")
-                        .HasPrecision(19, 6)
-                        .HasColumnType("numeric(19,6)")
-                        .HasColumnName("exchange_gain_lcu");
-
-                    b.Property<decimal?>("ExchangeLossLcu")
-                        .HasPrecision(19, 6)
-                        .HasColumnType("numeric(19,6)")
-                        .HasColumnName("exchange_loss_lcu");
 
                     b.Property<Guid?>("FromId")
                         .HasColumnType("uuid")
