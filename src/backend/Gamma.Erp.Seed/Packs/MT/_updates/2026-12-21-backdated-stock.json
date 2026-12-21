@@ -1,0 +1,44 @@
+{
+ "name": "2026-12-21-backdated-stock",
+ "title": "Back-dated stock documents: company setting to allow them",
+ "country": "MT",
+ "since": "80a656be",
+ "made": "2026-12-21",
+ "entries": [
+  {
+   "op": "add",
+   "model": "CostCenterTypeInfo",
+   "key": "cost_center_type_info:allow_backdated_stock",
+   "row": {
+    "Key": "cost_center_type_info:allow_backdated_stock",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "cost_center_type:COMPANY",
+    "Name": {
+     "en": "Back-dated stock documents allowed"
+    },
+    "Required": false,
+    "Kind": 2,
+    "SortOrder": 32,
+    "IsFile": false,
+    "Code": "ALLOW_BACKDATED_STOCK"
+   },
+   "match": {
+    "Code": "ALLOW_BACKDATED_STOCK",
+    "DefaultElementId": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 2,
+    "Required": false,
+    "SortOrder": 32,
+    "TypeId": "cost_center_type:COMPANY"
+   }
+  }
+ ],
+ "anchors": {
+  "cost_center_type:COMPANY": {
+   "organisation": "CompanyType"
+  }
+ }
+}

@@ -828,5 +828,20 @@
   "SortOrder": 31.0,
   "ElementsId": "elements:1",
   "IsFile": false
+ },
+ {
+  "Key": "cost_center_type_info:allow_backdated_stock",
+  "IdSup": null,
+  "Active": true,
+  "TypeId": "cost_center_type:COMPANY",
+  "Name": {
+   "en": "Back-dated stock documents allowed",
+   "da": "Tilbagedaterede lagerbilag tilladt"
+  },
+  "Required": false,
+  "Kind": 2,
+  "SortOrder": 32,
+  "IsFile": false,
+  "Code": "ALLOW_BACKDATED_STOCK"
  }
 ]

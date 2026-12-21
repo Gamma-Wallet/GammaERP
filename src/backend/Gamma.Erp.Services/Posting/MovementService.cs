@@ -146,6 +146,7 @@ public sealed class MovementService(ErpDbContext db)
         }
 
         var errors = new Dictionary<string, string>();
+        bool? backdatedAllowed = null;
         var stock = new Dictionary<(IEntityType Table, Guid Holder, Guid Product, Guid Unit), (decimal Change, List<int> Lines, string? Name, bool Checks)>();
         foreach (var (isFrom, entity, balance, productValue, checks, layers) in sides)
         {
@@ -323,6 +324,17 @@ public sealed class MovementService(ErpDbContext db)
                     $"{(-change).ToString("0.###", CultureInfo.InvariantCulture)} are needed; " +
                     (elsewhere.Count == 0 ? "no other place has them." : "take them from " + string.Join(", ",
                         elsewhere.Select(e => $"{names.GetValueOrDefault(e.Id, e.Id.ToString())} ({e.Quantity.ToString("0.###", CultureInfo.InvariantCulture)})")) + ".");
+                continue;
+            }
+
+            // Posting refuses a stock line dated before the last posted movement of the product at the place, unless the company allows it
+            // (later costs are not worked out again).
+            if (withSerials && specific is not null && document.PostingDate is { } day && !(backdatedAllowed ??= await BackdatedStockAllowedAsync(document.CompanyId, ct).ConfigureAwait(false))
+                && await LaterMovementAsync(table, holderColumn, holder, specific.Value, document.Id, day, ct).ConfigureAwait(false) is { } later)
+            {
+                var place = (await NamesAsync(table, [holder], ct).ConfigureAwait(false)).GetValueOrDefault(holder, holder.ToString());
+                errors[$"transactions[{lines[0]}].stock"] = $"{ErrorCodes.StockError}: {name} at {place} already moved on {later.Date:yyyy-MM-dd} with {later.Code}; " +
+                    $"this document is dated {day:yyyy-MM-dd}. Date it {later.Date:yyyy-MM-dd} or later.";
                 continue;
             }
 
@@ -546,6 +558,33 @@ public sealed class MovementService(ErpDbContext db)
                             select new { v.Value }).ToListAsync(ct).ConfigureAwait(false);
         var value = values.FirstOrDefault()?.Value;
         return value is null || value.GetValue<decimal>() != 0;
+    }
+
+    /// <summary>The company's value of the <see cref="PropertyCodes.AllowBackdatedStock"/> property: 1 = a stock document may be dated before the
+    /// last movement of its product at its place; 0 or empty = it may not.</summary>
+    private async Task<bool> BackdatedStockAllowedAsync(Guid company, CancellationToken ct)
+    {
+        var value = await (from v in db.Set<Models.CostCenters.CostCenterInfo>().AsNoTracking()
+                           join p in db.Set<Models.CostCenters.CostCenterTypeInfo>().AsNoTracking() on v.TypeInfoId equals p.Id
+                           where v.ElementId == company && p.Kind == PropertyKind.Number && p.Code == PropertyCodes.AllowBackdatedStock
+                           select v.Value).FirstOrDefaultAsync(ct).ConfigureAwait(false);
+        return value is not null && value.GetValue<decimal>() != 0;
+    }
+
+    /// <summary>
+    /// The latest posted document after the day that moved the product at the place: every change of a stock row names its document, and the
+    /// history keeps each earlier change, so the row's history lists every document that moved it.
+    /// </summary>
+    private async Task<(string? Code, DateOnly Date)?> LaterMovementAsync(IEntityType table, string holderColumn, Guid holder, Guid specific, Guid self, DateOnly day,
+        CancellationToken ct)
+    {
+        var set = (IQueryable<object>)typeof(DbContext).GetMethod(nameof(DbContext.Set), Type.EmptyTypes)!.MakeGenericMethod(table.ClrType).Invoke(db, null)!;
+        var documents = await set.IgnoreQueryFilters().AsNoTracking()
+            .Where(r => EF.Property<Guid?>(r, holderColumn) == holder && EF.Property<Guid?>(r, "ProductSpecificUnitId") == specific && EF.Property<Guid?>(r, "DocumentId") != null)
+            .Select(r => EF.Property<Guid>(r, "DocumentId")).Distinct().ToListAsync(ct).ConfigureAwait(false);
+        var later = await db.Set<Document>().AsNoTracking().Where(d => documents.Contains(d.Id) && d.Id != self && d.Posted && d.PostingDate > day)
+            .OrderByDescending(d => d.PostingDate).Select(d => new { d.Code, d.PostingDate }).FirstOrDefaultAsync(ct).ConfigureAwait(false);
+        return later is null ? null : (later.Code, later.PostingDate!.Value);
     }
 
     private IEntityType? Find(string table) => db.Model.GetEntityTypes().FirstOrDefault(e => e.GetTableName() == table);

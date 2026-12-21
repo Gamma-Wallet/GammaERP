@@ -71,5 +71,6 @@ These have their own checks at posting, whatever this setting says. See [lots](l
 
 - [Cost centres](../company/cost-centres.md)
 - [Cost layers](cost-layers.md)
+- [Back-dated stock documents](backdated-stock.md)
 - [Orders to produce](production.md)
 - [Convert stock between units](convert-stock.md)

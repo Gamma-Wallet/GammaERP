@@ -127,6 +127,7 @@ The engine finds the properties it reads by their **Code**, never by their name.
 | `TAX_NUMBER` | Clients and suppliers | The partner's tax number in the VAT books and reports. |
 | `CITY` | Clients and suppliers | The partner's city in the VAT books and reports. |
 | `NEGATIVE_STOCK` | Cost centres (Company) | Negative stock allowed. See [Negative stock](../stock/negative-stock.md). |
+| `ALLOW_BACKDATED_STOCK` | Cost centres (Company) | Back-dated stock documents allowed. See [Back-dated stock documents](../stock/backdated-stock.md). |
 | `HOLD_TIMEOUT` | Cost centres (Company) | The hold timeout of drafts, in minutes. See [Drafts](../documents/drafts.md). |
 | `COUNTRY` | Cost centres (Company) | The company's country, used by posting, fiscalisation and adding a company to the group. |
 | `ACTIVITY` | Cost centres (Company) | The company's activity code from the catalogue; set when a company is made or added to the group. |

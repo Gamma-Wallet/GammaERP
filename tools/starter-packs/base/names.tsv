@@ -1068,3 +1068,4 @@ unit:ML	Description	ml	ml	ml	ml
 unit_category:VOLUME	Name	Volume	Vëllim	Volume	Όγκος
 unit_type:VOLUME	Name	Volume	Vëllim	Volume	Όγκος
 unit_type:VOLUME	Description	Volume	Vëllim	Volume	Όγκος
+cost_center_type_info:allow_backdated_stock	Name	Back-dated stock documents allowed	Lejohen dokumentet e magazinës me datë të mëparshme	Documenti di magazzino retrodatati consentiti	Επιτρέπονται αναδρομικά έγγραφα αποθήκης

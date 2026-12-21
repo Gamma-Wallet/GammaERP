@@ -39,6 +39,9 @@ public static class PropertyCodes
     /// <summary>Whether an entity's stock may go negative; several such properties on the Company type, told apart by the entity they point at.</summary>
     public const string NegativeStock = "NEGATIVE_STOCK";
 
+    /// <summary>Whether a company's stock documents may be dated before the last movement of their product at their place (1 = yes; empty = no).</summary>
+    public const string AllowBackdatedStock = "ALLOW_BACKDATED_STOCK";
+
     /// <summary>A company's share in its group (percent), for consolidation.</summary>
     public const string OwnershipShare = "OWNERSHIP_SHARE";
 
@@ -48,7 +51,7 @@ public static class PropertyCodes
     /// <summary>Every code the engine reads.</summary>
     public static readonly IReadOnlySet<string> All = new HashSet<string>(StringComparer.Ordinal)
     {
-        Country, Activity, TaxNumber, TradeName, Address, City, Phone, Email, Logo, Barcode, HoldTimeout, NegativeStock, OwnershipShare, ConsolidationMethod,
+        Country, Activity, TaxNumber, TradeName, Address, City, Phone, Email, Logo, Barcode, HoldTimeout, NegativeStock, AllowBackdatedStock, OwnershipShare, ConsolidationMethod,
     };
 
     /// <summary>Whether the engine reads a property with this code.</summary>

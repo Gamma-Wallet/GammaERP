@@ -11,4 +11,5 @@ Making products, converting stock, tracking batches and single units, and how st
 | [lots.md](lots.md) | Lot tracking, lots on lines, expiry, the Assign tab, refusals |
 | [serial-numbers.md](serial-numbers.md) | The serial register, moves, assigning numbers, numbers on lines |
 | [negative-stock.md](negative-stock.md) | The negative stock setting and the stock checks |
+| [backdated-stock.md](backdated-stock.md) | Refusing stock documents dated before the last movement, and the setting that allows them |
 | [cost-layers.md](cost-layers.md) | Cost layers, first in first out |
