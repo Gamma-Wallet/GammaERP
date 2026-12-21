@@ -177,6 +177,8 @@ Shows are configuration rows (`save_configuration_row`, model `pos-shows`). Each
 | `tokens` | Personal tokens: list, make (value shown once), revoke; an administrator lists or revokes another user's | make, revoke |
 | `audit` | User activity: users, sign-ins, activity per table, a table's rows, one row's change | no |
 | `schema_status` | Whether the database matches this version of the code: what is missing, different, or only in the database (administrators) | no |
+| `database_migrations` | The database migrations applied and missing, whether the ERP is limited until they run, and whether this server allows `apply_migrations` (administrators) | no |
+| `apply_migrations` | Backs the database up, runs the missing migrations, checks the schema; only where the server sets `MCP_MIGRATIONS=true` (administrators) | yes |
 | `pack_updates` | The updates of the company's pack and when each was applied; with a name, what applying it would do row by row (administrators) | no |
 | `apply_pack_update` | Applies one update: adds, changes and switches off configuration rows, all or nothing, once per company (administrators) | yes |
 

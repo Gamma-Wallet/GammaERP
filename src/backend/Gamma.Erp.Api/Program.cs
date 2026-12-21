@@ -244,6 +244,7 @@ builder.Services.AddRateLimiter(options =>
     };
 });
 builder.Services.AddSingleton<Gamma.Erp.Api.Setup.SchemaHealthCheck>();
+builder.Services.AddSingleton<Gamma.Erp.Api.Setup.DatabaseMigrations>();
 builder.Services.AddScoped<Gamma.Erp.Api.Setup.PackUpdateService>();
 builder.Services.AddHealthChecks().AddCheck<Gamma.Erp.Api.Setup.SchemaHealthCheck>("schema");
 builder.Services.AddProblemDetails();
@@ -266,6 +267,8 @@ if (app.Configuration.GetValue("ForwardedHeaders:Enabled", false))
 }
 
 app.UseMiddleware<ErrorMiddleware>();
+// While database migrations are missing the screens' API is closed; the MCP's database tools (and sign-in, health) still answer.
+app.Use(Gamma.Erp.Api.Setup.DatabaseMigrationsGate.MiddlewareAsync);
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
@@ -318,6 +321,17 @@ if (args.FirstOrDefault() == Gamma.Erp.Api.Setup.PackUpdateCommand.Name)
 {
     await using var command = app.Services.CreateAsyncScope();
     return await Gamma.Erp.Api.Setup.PackUpdateCommand.RunAsync(command.ServiceProvider.GetRequiredService<ErpDbContext>(), args, Console.Out, CancellationToken.None);
+}
+
+// Missing database migrations (a server that does not migrate when it starts): the ERP starts limited to the administrator's database tools.
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var missing = await app.Services.GetRequiredService<Gamma.Erp.Api.Setup.DatabaseMigrations>().CheckAtStartAsync(CancellationToken.None);
+    if (missing.Count > 0)
+    {
+        Console.WriteLine($"Database migrations missing ({missing.Count}): {string.Join(", ", missing)}. The ERP answers only the database tools until they run "
+            + "(MCP apply_migrations where MCP_MIGRATIONS=true, or restart with MIGRATE_ON_START=true).");
+    }
 }
 
 await app.RunAsync();

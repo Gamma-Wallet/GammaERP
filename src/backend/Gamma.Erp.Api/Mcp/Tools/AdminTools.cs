@@ -22,7 +22,8 @@ namespace Gamma.Erp.Api.Mcp.Tools;
 [McpServerToolType]
 public sealed class AdminTools(ErpDbContext db, RequestContext request, Visibility visibility, AccessService access, TokenService tokens, AuditService audit,
     SkinService skins, SetupService setup, StatutoryChartService statutory, ConfigurationService configuration, DocumentService documents,
-    Gamma.Erp.Services.Printing.PrintService print, SchemaHealthCheck schema, Gamma.Erp.Api.Setup.PackUpdateService packUpdates)
+    Gamma.Erp.Services.Printing.PrintService print, SchemaHealthCheck schema, Gamma.Erp.Api.Setup.PackUpdateService packUpdates,
+    Gamma.Erp.Api.Setup.DatabaseMigrations migrations)
 {
     // ---------- Users: sign-in name, e-mail, password ----------
 
@@ -228,6 +229,38 @@ public sealed class AdminTools(ErpDbContext db, RequestContext request, Visibili
                 different = report.Different.Select(i => i.ToString()),
                 warnings = report.Extra.Select(i => i.ToString()),
             };
+        });
+
+    [McpServerTool(Name = "database_migrations", Title = "The database migrations applied and missing", ReadOnly = true, Idempotent = true)]
+    [Description("The database migrations this server has applied and those this version of the code still needs (missing), whether the ERP is limited to the database tools until they run (outOfDate), and whether this server lets apply_migrations run them (enabled: the server setting MCP_MIGRATIONS=true). Administrators only.")]
+    public Task<object> DatabaseMigrationsAsync(CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsPlace(request);
+            Registers.Administrator(request);
+            var status = await migrations.StatusAsync(ct).ConfigureAwait(false);
+            return new { status.Enabled, status.OutOfDate, missing = status.Missing, appliedCount = status.Applied.Count, lastApplied = status.Applied.Count > 0 ? status.Applied[^1] : null };
+        });
+
+    [McpServerTool(Name = "apply_migrations", Title = "Run the missing database migrations", ReadOnly = false, Destructive = false)]
+    [Description("Runs the database migrations this server lacks, as the server does when it starts: first a backup of the whole database (pg_dump to the server's backup folder; if it fails nothing is changed), then the missing migrations, then the schema check against the code and the statistics. It changes the database for every company on the server, so it runs only where the server sets MCP_MIGRATIONS=true. List them with database_migrations, tell the administrator which will run, and get an explicit yes; then confirm=true. backup=false only when the administrator says they have a backup of their own. Administrators only.")]
+    public Task<object> ApplyMigrationsAsync(
+        [Description("True only after the administrator said yes to running the missing migrations.")] bool confirm = false,
+        [Description("False only when the administrator has a backup of their own and says to skip it; true by default.")] bool backup = true,
+        CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsPlace(request);
+            Registers.Administrator(request);
+            Erp.NeedsYes(confirm, "running the missing migrations");
+            try
+            {
+                return await migrations.ApplyAsync(backup, ct).ConfigureAwait(false);
+            }
+            catch (InvalidOperationException refused)
+            {
+                throw new McpException(refused.Message);
+            }
         });
 
     // ---------- Skins ----------

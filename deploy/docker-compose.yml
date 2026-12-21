@@ -36,6 +36,8 @@ services:
       # SCHEMA_REPAIR=true backs up (to the volume's backups folder) and adds what is missing instead.
       SCHEMA_CHECK_ON_START: ${SCHEMA_CHECK_ON_START:-true}
       SCHEMA_REPAIR: ${SCHEMA_REPAIR:-false}
+      # MCP_MIGRATIONS=true (with MIGRATE_ON_START=false): an administrator runs missing migrations from the ERP (MCP apply_migrations), after a backup.
+      MCP_MIGRATIONS: ${MCP_MIGRATIONS:-false}
       Auth__RedirectUris__0: ${AUTH_REDIRECT_URI:-http://127.0.0.1:8090/signed-in}
       Auth__RequireHttps: ${AUTH_REQUIRE_HTTPS:-true}
       Auth__SignInLimitPerMinute: ${AUTH_SIGN_IN_LIMIT:-10}

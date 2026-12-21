@@ -54,6 +54,8 @@ A forgotten password's code goes to the address on the user's Sign-in tab, so th
 | `MIGRATE_ON_START` | `true` by default. Set `false` to run the migrations yourself. |
 | `SCHEMA_CHECK_ON_START` | `true` by default: after the migrations the start compares the database with the code (see [Updates](#updates)) and stops if something is missing. |
 | `SCHEMA_REPAIR` | `false` by default. `true`: when the check finds something missing, back the database up to `/data/backups` (pg_dump) and add only what is missing, then check again. |
+| `MCP_MIGRATIONS` | `false` by default. `true` (with `MIGRATE_ON_START=false`): an administrator runs missing migrations from the ERP (MCP `apply_migrations`), after a backup; the container starts even when migrations are missing. See [Running migrations from the ERP](#running-migrations-from-the-erp). |
+| `BACKUP_DIR` | Where `apply_migrations` writes its backup; `/data/backups` by default. |
 
 ## Data
 
@@ -90,6 +92,22 @@ A required column added to a table with rows gets the type's zero value (false, 
 
 `/health` says the same: `Healthy`, or `Unhealthy` with "Schema out of date: …" and the list. To run the check by hand:
 `docker compose exec erp dotnet /app/Gamma.Erp.Api.dll schema-check` (add `--repair --backup-dir /data/backups` to repair).
+
+### Running migrations from the ERP
+
+For a server whose operator wants to decide when the database changes: set `MIGRATE_ON_START=false` and `MCP_MIGRATIONS=true`.
+
+- **Starting with migrations missing:** the container starts anyway (the schema check's list is printed, the start goes on). Until the migrations run, the screens' API answers 503 "The database is out of date", and `/health` is Unhealthy. Sign-in and the MCP server still answer.
+- **See what is missing:** MCP `database_migrations` (administrators): the migrations applied, those missing, and whether runs are allowed here.
+- **Run them:** MCP `apply_migrations` (administrators, after an explicit yes):
+  1. It backs up the whole database with pg_dump to `BACKUP_DIR` (`migrations-<time>.dump`; restore with `pg_restore`). If the backup fails, nothing is changed.
+  2. It applies the missing migrations.
+  3. It runs the schema check and ANALYZE.
+  4. The ERP opens again.
+
+  `backup=false` skips the backup, only when the administrator has one of their own. Only one run at a time.
+
+A migration changes the database for every company on the server, so leave `MCP_MIGRATIONS` off on a server shared by companies of different owners.
 
 ### Configuration of companies made before an update
 

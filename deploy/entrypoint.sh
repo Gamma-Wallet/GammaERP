@@ -12,11 +12,16 @@ fi
 # Schema check: anything the code needs and the database lacks stops the start here, with the list, instead of failing on the first screen.
 # SCHEMA_REPAIR=true: back the database up to /data/backups (pg_dump), add only what is missing (never change or drop), check again.
 # Then the statistics are refreshed (ANALYZE).
+# A server that leaves the migrations to the ERP (MIGRATE_ON_START=false, MCP_MIGRATIONS=true) starts even when the check fails: the API then answers
+# only the administrator's database tools until apply_migrations has run.
+if [ "${MIGRATE_ON_START:-true}" != "true" ] && [ "${MCP_MIGRATIONS:-false}" = "true" ]; then
+  LIMITED_START=true
+fi
 if [ "${SCHEMA_CHECK_ON_START:-true}" = "true" ]; then
   if [ "${SCHEMA_REPAIR:-false}" = "true" ]; then
-    dotnet /app/Gamma.Erp.Api.dll schema-check --repair --backup-dir /data/backups
+    dotnet /app/Gamma.Erp.Api.dll schema-check --repair --backup-dir /data/backups || [ "${LIMITED_START:-false}" = "true" ] || exit 1
   else
-    dotnet /app/Gamma.Erp.Api.dll schema-check
+    dotnet /app/Gamma.Erp.Api.dll schema-check || [ "${LIMITED_START:-false}" = "true" ] || exit 1
   fi
 fi
 exec dotnet /app/Gamma.Erp.Api.dll

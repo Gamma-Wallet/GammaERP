@@ -104,11 +104,11 @@ public static class SchemaCheckCommand
     }
 
     // pg_dump of the whole database before anything is added; the password goes through the environment, never the command line.
-    private static async Task<string?> BackupAsync(ErpDbContext db, string folder, TextWriter output, CancellationToken ct)
+    internal static async Task<string?> BackupAsync(ErpDbContext db, string folder, TextWriter output, CancellationToken ct, string prefix = "schema-repair")
     {
         var connection = new NpgsqlConnectionStringBuilder(db.Database.GetConnectionString());
         Directory.CreateDirectory(folder);
-        var file = Path.Combine(folder, string.Create(CultureInfo.InvariantCulture, $"schema-repair-{DateTime.UtcNow:yyyyMMdd-HHmmss}.dump"));
+        var file = Path.Combine(folder, string.Create(CultureInfo.InvariantCulture, $"{prefix}-{DateTime.UtcNow:yyyyMMdd-HHmmss}.dump"));
         var start = new ProcessStartInfo("pg_dump")
         {
             ArgumentList = { "--format=custom", "--file", file, "--host", connection.Host ?? "localhost", "--port", connection.Port.ToString(CultureInfo.InvariantCulture),
