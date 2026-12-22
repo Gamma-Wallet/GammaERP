@@ -275,6 +275,12 @@ public static class Endpoints
         // Posting configuration: the company's scenarios that cannot balance.
         // A further company of a group, from its country's pack or copied from another company of the group.
         // A group's own books (the founder, 2026-10-31: a group behaves as a company): whether it still needs them, and setting them up once.
+        // Favourites (the 2026-12-22 redesign): the screens a user pins to the top of the side menu, their own, per company.
+        api.MapGet("/account/favourites", (Gamma.Erp.Services.Users.FavouriteService s, CancellationToken ct) => s.MineAsync(ct)).AnyUser("the signed-in user's own favourites").WithTags("account");
+        api.MapPost("/account/favourites", (Gamma.Erp.Services.Users.FavouriteService s, Gamma.Erp.Services.Users.NewFavourite made, CancellationToken ct) => s.AddAsync(made, ct)).AnyUser("the signed-in user's own favourites").WithTags("account");
+        api.MapPut("/account/favourites/order", (Gamma.Erp.Services.Users.FavouriteService s, Guid[] ids, CancellationToken ct) => s.OrderAsync(ids, ct)).AnyUser("the signed-in user's own favourites").WithTags("account");
+        api.MapDelete("/account/favourites/{id:guid}", async (Gamma.Erp.Services.Users.FavouriteService s, Guid id, CancellationToken ct) => { await s.RemoveAsync(id, ct); return Results.NoContent(); })
+            .AnyUser("the signed-in user's own favourites").WithTags("account");
         // Personal tokens (the founder, 2026-11-04): Claude or a script signs in with one as its user. Each user handles their own; an administrator anyone's.
         api.MapGet("/account/tokens", (Gamma.Erp.Api.Auth.TokenService s, CancellationToken ct) => s.MineAsync(ct)).AnyUser("the signed-in user's own tokens").WithTags("account");
         api.MapPost("/account/tokens", (Gamma.Erp.Api.Auth.TokenService s, Gamma.Erp.Api.Auth.NewUserToken made, CancellationToken ct) => s.MakeAsync(made, ct)).ServiceChecks("TokenService: administrators only").WithTags("account");
@@ -650,6 +656,10 @@ public static class Endpoints
             CancellationToken ct) => Pdf(await s.ItemTrackingAsync(product, from, to, language ?? "en", ct))).RequireReport("item-tracking");
         reports.MapGet("/lines/pdf", async (Gamma.Erp.Services.Printing.PrintService s, Guid[] category, DateOnly from, DateOnly to, Guid? costCenter, Guid? partner,
             string? language, CancellationToken ct) => Pdf(await s.LinesAsync(category, from, to, costCenter, partner, language ?? "en", ct))).RequireReport("lines", "lines-by-partner", "lines-by-cost-center", "lines-by-user", "transfers");
+        documents.MapGet("/find", (DocumentService s, string? categories, string? search, bool? mine, int? limit, CancellationToken ct) =>
+            s.FindAsync([.. (categories ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(c => Guid.TryParse(c, out var g) ? g : throw ValidationException.For("categories", "Categories are ids, separated by commas."))],
+                search, mine ?? false, limit ?? 8, ct))
+            .ServiceChecks("DocumentService: each category is read as its own list, with the same visibility and rights");
         documents.MapGet("/xlsx", async (DocumentService s, [AsParameters] DocumentListParameters p, CancellationToken ct) =>
         {
             // The whole list, page by page (500 a page), up to 50 000 rows.

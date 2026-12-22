@@ -21,6 +21,7 @@ export const routes: Routes = [
     children: [
       { path: '', component: Home },
       // The component kit's reference page (not in the menu): every building block with made-up data.
+      { path: 'menus', loadComponent: () => import('./pages/navigation/all-menus').then(m => m.AllMenus) },
       { path: 'kit', loadComponent: () => import('./pages/kit').then(m => m.Kit) },
       { path: 'documents/:category', loadComponent: () => import('./pages/documents/document-list').then(m => m.DocumentList) },
       { path: 'documents/:category/new/:type', loadComponent: () => import('./pages/documents/document-editor').then(m => m.DocumentEditor), canDeactivate: [unsavedGuard] },

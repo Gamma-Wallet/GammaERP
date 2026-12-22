@@ -223,3 +223,9 @@ textarea.control {
   white-space: nowrap;
   border: 0;
 }
+
+// The search palette sits near the top of the screen, as search boxes do.
+.cdk-global-overlay-wrapper:has(.palette-panel) {
+  align-items: flex-start !important;
+  padding-top: 12vh;
+}

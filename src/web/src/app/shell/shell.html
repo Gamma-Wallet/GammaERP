@@ -1,26 +1,61 @@
 <a class="skip" href="#main" (click)="skip($event)">{{ 'Skip to content' | t }}</a>
 <header class="topbar">
-  <a class="product" routerLink="/">
+  <button class="tb-btn drawer-toggle" type="button" (click)="drawer.set(!drawer())" [attr.aria-expanded]="drawer()" aria-controls="side-menu"
+    [attr.aria-label]="'Open the menu' | t" [title]="'Open the menu' | t"><ui-icon name="menu" [size]="18" /></button>
+  <button class="tb-btn" type="button" (click)="launcher()" [attr.aria-label]="'Modules' | t" [title]="'Modules' | t"><ui-icon name="apps" [size]="18" /></button>
+  <a class="product" routerLink="/" [attr.aria-label]="'Home' | t">
     <img class="mark" src="gamma-logo-white.png" alt="Gamma" />
   </a>
-  <div class="company">{{ session.place()?.companyName ?? session.place()?.name }}</div>
+  @if (module(); as mod) {
+    <button class="tb-btn module" type="button" (click)="launcher()" [title]="'Change module' | t">
+      <span class="sub hide-md">{{ 'Module' | t }}</span><span class="module-name">{{ mod.name }}</span><ui-icon name="chevron-down" [size]="14" />
+    </button>
+  }
+  <button class="search" type="button" (click)="search()" [attr.aria-label]="'Search or jump to (Ctrl+K)' | t">
+    <ui-icon name="search" [size]="16" /><span>{{ 'Search or jump to…' | t }}</span><kbd>Ctrl K</kbd>
+  </button>
+  @if (newChoices().length) {
+    <button class="tb-btn" type="button" [cdkMenuTriggerFor]="newMenu" [attr.aria-label]="'New' | t">
+      <ui-icon name="plus" [size]="18" /><span class="tb-hide-sm">{{ 'New' | t }}</span><ui-icon name="chevron-down" [size]="14" />
+    </button>
+  }
   <nav class="tools" [attr.aria-label]="'Tools' | t">
+    @if (approvals(); as route) {
+      <a class="tb-btn bell" [routerLink]="route" [attr.aria-label]="waiting() ? t('Approvals: {0} waiting', waiting()) : ('Approvals: nothing waiting' | t)"
+        [title]="waiting() ? t('Approvals: {0} waiting', waiting()) : ('Approvals: nothing waiting' | t)">
+        <ui-icon name="bell" [size]="18" />@if (waiting()) {<i>{{ waiting() > 99 ? '99+' : waiting() }}</i>}
+      </a>
+    }
+    <a class="tb-btn company tb-hide-sm" routerLink="/choose" [title]="text.shell.changePlace">
+      <ui-icon name="building" [size]="16" /><span class="hide-md">{{ session.place()?.companyName ?? session.place()?.name }}</span><ui-icon name="chevron-down" [size]="14" />
+    </a>
     @if (session.languages().length > 1) {
-      <select class="language" [attr.aria-label]="text.shell.language" [title]="text.shell.language" (change)="chooseLanguage($any($event.target).value)">
+      <select class="language tb-hide-sm" [attr.aria-label]="text.shell.language" [title]="text.shell.language" (change)="chooseLanguage($any($event.target).value)">
         @for (code of session.languages(); track code) {
           <option class="language-option" [value]="code" [selected]="code === language()">{{ languageName(code) }}</option>
         }
       </select>
     }
     @if (filesRoute(); as files) {
-      <a class="tool" [routerLink]="files" [attr.aria-label]="text.shell.files" [title]="text.shell.files"><ui-icon name="files" [size]="18" /></a>
+      <a class="tb-btn tb-hide-sm" [routerLink]="files" [attr.aria-label]="text.shell.files" [title]="text.shell.files"><ui-icon name="files" [size]="18" /></a>
     }
-    <a class="tool" [href]="helpUrl" target="_blank" rel="noopener" [attr.aria-label]="text.shell.help" [title]="text.shell.help"><ui-icon name="help" [size]="18" /></a>
-    <button class="tool" type="button" [cdkMenuTriggerFor]="account" [attr.aria-label]="text.shell.account" [title]="text.shell.account">
-      <ui-icon name="account" [size]="18" />
+    <a class="tb-btn tb-hide-sm" [href]="helpUrl" target="_blank" rel="noopener" [attr.aria-label]="text.shell.help" [title]="text.shell.help"><ui-icon name="help" [size]="18" /></a>
+    <button class="tb-btn" type="button" [cdkMenuTriggerFor]="account" [attr.aria-label]="t('Account: {0}', session.me()?.name ?? '')" [title]="text.shell.account">
+      <span class="avatar">{{ initials() }}</span>
     </button>
   </nav>
 </header>
+
+<ng-template #newMenu>
+  <div class="menu-panel new-panel" cdkMenu>
+    @for (group of newChoices(); track group.node.id) {
+      <div class="menu-group">{{ group.node.name }}</div>
+      @for (type of group.types; track type.id) {
+        <a class="menu-item" cdkMenuItem [routerLink]="type.route"><ui-icon name="file-text" />{{ type.label }}@if (type.code) {<span class="menu-code">{{ type.code }}</span>}</a>
+      }
+    }
+  </div>
+</ng-template>
 
 <ng-template #account>
   <div class="menu-panel" cdkMenu>
@@ -36,40 +71,63 @@
 </ng-template>
 
 <div class="frame">
-  <aside class="sidebar">
-    <div class="context">
-      <button class="context-row" type="button" [cdkMenuTriggerFor]="account">
-        <ui-icon name="user" />
-        <span class="label">{{ session.me()?.name }}</span>
-        <ui-icon name="chevron-right" [size]="14" />
-      </button>
-      <a class="context-row" routerLink="/choose" [title]="text.shell.changePlace">
-        <ui-icon name="building" />
-        <span class="label">{{ session.place()?.name }}</span>
-        <ui-icon name="chevron-right" [size]="14" />
-      </a>
-    </div>
-
-    <nav class="menu" [attr.aria-label]="'Menu' | t">
-      @for (top of menu(); track top.id) {
-        @if (top.isElement) {
-          <a class="item" [routerLink]="routeOf(top)" routerLinkActive="active"><ui-icon [name]="top.icon" />{{ top.name }}</a>
-        } @else {
-          <section class="group">
-            <button class="group-head" type="button" (click)="toggle(top)" [attr.aria-expanded]="open().has(top.id)">
-              <ui-icon [name]="top.icon" />
-              <span class="label">{{ top.name }}</span>
-              <ui-icon [name]="open().has(top.id) ? 'chevron-down' : 'chevron-right'" [size]="14" />
+  @if (drawer()) {
+    <div class="scrim" (click)="drawer.set(false)" aria-hidden="true"></div>
+  }
+  <aside class="sidebar" id="side-menu" [class.open]="drawer()">
+    <nav class="sb-scroll" [attr.aria-label]="'Menu' | t">
+      @if (favourites.list().length) {
+        <div class="sb-head" [title]="'Favourites' | t"><ui-icon name="star" [size]="14" /><span>{{ 'Favourites' | t }}</span></div>
+        @for (fav of favourites.list(); track fav.id) {
+          <a class="sb-item fav" [routerLink]="favouriteLink(fav.route).path" [queryParams]="favouriteLink(fav.route).queryParams" routerLinkActive="on"
+            [routerLinkActiveOptions]="exactLink" [title]="fav.title">
+            <span class="ini" aria-hidden="true">{{ fav.title.slice(0, 1) }}</span><span class="lbl">{{ fav.title }}</span>
+          </a>
+        }
+      }
+      @if (module(); as mod) {
+        <div class="sb-module" [title]="mod.name ?? ''"><ui-icon [name]="mod.icon ?? 'folder'" [size]="16" /><span>{{ mod.name }}</span></div>
+      }
+      @for (row of rows(); track row.key) {
+        @switch (row.kind) {
+          @case ('head') {
+            <div class="sb-head" [class.sub]="row.depth > 0" [style.--depth]="row.depth" [title]="row.label">
+              <ui-icon [name]="row.icon ?? 'folder'" [size]="14" /><span>{{ row.label }}</span>
+            </div>
+          }
+          @case ('more') {
+            <button class="sb-item sb-more" type="button" [style.--depth]="row.depth" (click)="toggleMore(row)">
+              <span class="lbl">{{ row.hidden ? t('More types ({0})', row.hidden) : ('Fewer types' | t) }}</span>
+              <ui-icon [name]="row.hidden ? 'chevron-down' : 'chevron-up'" [size]="14" />
             </button>
-            @if (open().has(top.id)) {
-              <ng-container *ngTemplateOutlet="items; context: { $implicit: top.children }" />
-            }
-          </section>
+          }
+          @default {
+            <div class="sb-row">
+              <a class="sb-item" [class.type]="row.kind === 'type'" [style.--depth]="row.depth" [routerLink]="row.route" [queryParams]="row.queryParams ?? null"
+              routerLinkActive="on" [routerLinkActiveOptions]="exactLink" [title]="row.code ? row.label + ' · ' + row.code : row.label">
+              @if (row.kind === 'item') { <ui-icon [name]="row.icon ?? 'circle'" [size]="16" /> }
+              <span class="lbl">{{ row.label === 'All' && row.kind === 'type' ? ('All' | t) : row.label }}@if (row.code) { <span class="code">{{ row.code }}</span> }</span>
+              </a>
+                <button type="button" class="star" [class.on]="favourites.routes().has(address(row))" (click)="star(row, $event)"
+                [attr.aria-pressed]="favourites.routes().has(address(row))"
+                [attr.aria-label]="t(favourites.routes().has(address(row)) ? 'Remove {0} from favourites' : 'Add {0} to favourites', favouriteTitle(row))">
+                  <ui-icon name="star" [size]="13" />
+                </button>
+            </div>
+          }
         }
       } @empty {
         <p class="empty">{{ text.shell.emptyMenu }}</p>
       }
     </nav>
+    <div class="sb-foot">
+      <a class="chip-wp" routerLink="/choose" [title]="text.shell.changePlace">
+        <ui-icon name="home" [size]="16" />
+        <span class="wp"><small>{{ 'Workplace' | t }}</small><span class="wp-name">{{ session.place()?.name }}</span></span>
+        <ui-icon name="chevron-down" [size]="14" />
+      </a>
+      <a class="sb-item" routerLink="/menus" routerLinkActive="on" [title]="'All menus' | t"><ui-icon name="menu" [size]="16" /><span class="lbl">{{ 'All menus' | t }}</span></a>
+    </div>
   </aside>
 
   <main class="page" id="main" tabindex="-1">
@@ -77,50 +135,3 @@
     <app-footer />
   </main>
 </div>
-
-<ng-template #items let-nodes>
-  <ul class="items">
-    @for (node of nodes; track node.id) {
-      <li>
-        @if (node.documentTypes.length > 1) {
-          <!-- A document category with several types: a folder of them, its documents all together first. -->
-          <button class="group-head nested" type="button" (click)="toggle(node)" [attr.aria-expanded]="open().has(node.id)">
-            <ui-icon [name]="node.icon" />
-            <span class="label">{{ node.name }}</span>
-            <ui-icon [name]="open().has(node.id) ? 'chevron-down' : 'chevron-right'" [size]="14" />
-          </button>
-          @if (open().has(node.id)) {
-            <ul class="items">
-              <li>
-                <a class="item" [routerLink]="routeOf(node)" routerLinkActive="active" [routerLinkActiveOptions]="exactLink">
-                  <span class="label">{{ 'All' | t }}</span>
-                </a>
-              </li>
-              @for (type of node.documentTypes; track type.id) {
-                <li>
-                  <a class="item" [routerLink]="routeOf(node)" [queryParams]="{ type: type.id }" routerLinkActive="active" [routerLinkActiveOptions]="exactLink" [attr.title]="type.code">
-                    <span class="label">{{ type.name ?? type.code }}</span>
-                  </a>
-                </li>
-              }
-            </ul>
-          }
-        } @else if (node.isElement) {
-          <a class="item" [routerLink]="routeOf(node)" routerLinkActive="active">
-            <ui-icon [name]="node.icon" />
-            <span class="label">{{ node.name }}</span>
-          </a>
-        } @else {
-          <button class="group-head nested" type="button" (click)="toggle(node)" [attr.aria-expanded]="open().has(node.id)">
-            <ui-icon [name]="node.icon" />
-            <span class="label">{{ node.name }}</span>
-            <ui-icon [name]="open().has(node.id) ? 'chevron-down' : 'chevron-right'" [size]="14" />
-          </button>
-          @if (open().has(node.id)) {
-            <ng-container *ngTemplateOutlet="items; context: { $implicit: node.children }" />
-          }
-        }
-      </li>
-    }
-  </ul>
-</ng-template>

@@ -200,6 +200,41 @@ The web routes and the tools apply the same rule object: a route filter for the 
 - **Skip link**: the first thing a keyboard reaches is "Skip to content", which moves the focus to the page.
 - **Texts check** (by hand): `python tools/i18n/check_web_keys.py` lists every `t('…')` / `'…' | t` text that a web language file lacks.
 
+## Screens: navigation
+
+The frame of every screen (`shell/`, 2026-12-22 redesign) has three parts.
+
+**Top bar.** From left to right:
+- the module launcher (`shell/launcher.ts`): the menu's top folders as tiles;
+- the product logo;
+- the module shown, which also opens the launcher;
+- the search (`shell/palette.ts`);
+- **New ▾**: the document types of the module shown, or of every category when the module has none;
+- the bell, a link to Approvals with the number waiting. It is read when a page opens, at most once a minute, and only for users who have the Approvals screen. It never polls;
+- the company, which links to choosing a place;
+- language, files and help;
+- the account menu, behind the user's initials.
+
+**Side menu.** It shows one module, never the whole tree:
+- the favourites at the top;
+- then the module's items, with folders as headings and two-line labels;
+- a document category's types listed under it: the first 7, then **More types**;
+- at the foot, the workplace, which links to choosing a place, and **All menus** (`/menus`).
+
+All menus is the whole tree, filtered by a word, with a star on every item.
+
+**Small screens.** Below 1024 px the side menu becomes a rail of icons. Below 720 px it becomes a drawer, opened from the top bar.
+
+**Search.** Ctrl+K opens it, and so does `/` outside a field. It searches every screen and document type of the user's menu, offers a **New …** action per type, and finds documents by number, partner or external number. With an empty query it shows the pages opened last and the user's last documents. A query starting with `/` searches only the menu; one starting with `#` searches only documents.
+
+Documents are found by `GET /api/v1/documents/find?categories=…&search=…&mine=…&limit=…`, which is also the MCP tool `find_documents`. It reads each category as its own list, with the same visibility and rights as that list, and returns the newest results first.
+
+**Favourites** are kept on the server, so they follow the user to every device: `users.tbl_user_favourite`, per user and per company (the row's owner, because a screen's address holds the company's ids). The endpoints are `GET/POST /api/v1/account/favourites`, `PUT /api/v1/account/favourites/order` and `DELETE /api/v1/account/favourites/{id}`. A user keeps up to 50, and removing one switches it off.
+
+**Recent pages** are kept only in the browser (`localStorage`), per user and company, so opening a page never writes data. Recent documents need no store: they are the user's own documents, newest `created_on` first.
+
+Favourites have no MCP tool, because they are a screen preference only.
+
 ## Screens: the newest load wins
 
 A screen that loads again when a filter, row or date changes keeps only the answer of its newest call (`core/latest.ts`): `const current = this.loads.start()` before the call, and nothing is set once `current()` is false. A slow earlier answer never overwrites a newer one, so a list, a form or a payment QR always shows what was asked last. The document editor also gives back a hold taken by a call that was overtaken, and the record panel fills its form only from the row clicked last.

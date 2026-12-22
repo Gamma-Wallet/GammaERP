@@ -51,6 +51,7 @@ builder.Services.AddScoped<Gamma.Erp.Services.Stock.LotService>();
 builder.Services.AddScoped<Gamma.Erp.Services.Opportunities.OpportunityService>();
 builder.Services.AddScoped<Gamma.Erp.Services.Platform.SkinService>();
 builder.Services.AddScoped<Gamma.Erp.Api.Auth.TokenService>();
+builder.Services.AddScoped<Gamma.Erp.Services.Users.FavouriteService>();
 builder.Services.AddScoped<ContractBillingService>();
 builder.Services.AddScoped<Gamma.Erp.Services.Reports.YearClosing>();
 builder.Services.AddScoped(Gamma.Erp.Api.MigrationSetup.Entities);

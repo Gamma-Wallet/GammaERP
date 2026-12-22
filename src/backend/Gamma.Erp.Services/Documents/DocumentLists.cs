@@ -31,6 +31,9 @@ public sealed record DocumentListItemDto(Guid Id, string? Code, Guid TypeId, str
     bool Posted, DateOnly? PostingDate, DateOnly? DocumentDate, Guid? CurrencyId, decimal? ExchangeRate, decimal Discount, decimal Value, decimal Vat, decimal Total,
     Guid? CreatedBy, DateTimeOffset CreatedOn, string? ReversedDocumentCode, string? CurrencyCode = null);
 
+/// <summary>A document a search across categories found, with its category (for its address).</summary>
+public sealed record DocumentFoundDto(Guid CategoryId, DocumentListItemDto Document);
+
 /// <summary>The documents before and after one, of its type, in the order they were made.</summary>
 public sealed record DocumentNeighboursDto(Guid? Previous, Guid? Next);
 
@@ -40,6 +43,30 @@ public sealed record PostingPreviewRowDto(string? Line, Guid ChartId, string? Ac
 
 public sealed partial class DocumentService
 {
+    /// <summary>
+    /// The newest documents across the categories given (the screens' search and their recent documents, 2026-12-22): each category is read as its
+    /// own list, with the same visibility and rights, optionally only those the user wrote last, the newest first.
+    /// </summary>
+    public async Task<IReadOnlyList<DocumentFoundDto>> FindAsync(IReadOnlyList<Guid> categories, string? search, bool mine, int limit, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(categories);
+        if (categories.Count > 100)
+        {
+            throw ValidationException.For("categories", "Search up to 100 categories at a time.");
+        }
+
+        var size = Math.Clamp(limit, 1, 20);
+        var found = new List<DocumentFoundDto>();
+        foreach (var category in categories.Distinct())
+        {
+            var page = await ListAsync(new DocumentQuery(category, Search: string.IsNullOrWhiteSpace(search) ? null : search.Trim(),
+                CreatedBy: mine ? request.UserId : null, Sort: "createdOn", Descending: true, PageSize: size), ct).ConfigureAwait(false);
+            found.AddRange(page.Items.Select(d => new DocumentFoundDto(category, d)));
+        }
+
+        return [.. found.OrderByDescending(f => f.Document.CreatedOn).Take(size)];
+    }
+
     /// <summary>A page of the documents of a category the request sees, filtered per column and sorted (by default the newest first).</summary>
     public async Task<PageDto<DocumentListItemDto>> ListAsync(DocumentQuery query, CancellationToken ct)
     {

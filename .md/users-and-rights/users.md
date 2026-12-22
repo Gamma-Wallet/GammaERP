@@ -123,3 +123,14 @@ API: `DELETE /users/{id}`
 
 The Sign-in tab shows the user's current user name and e-mail (`GET /api/v1/users/{id}/sign-in`). A user who lost every role (for example, its roles were switched off) is listed to administrators under **Without a role** below the roles; open it, give it a role and save (`GET /api/v1/users/without-category`; any register has this route, administrators only).
 
+## Favourites
+
+Each user stars screens in **All menus**, or with the star beside a side-menu item, to pin them to the top of the side menu. They are the user's own, per company, and are kept in `users.tbl_user_favourite`. That table has these columns:
+- `user_id`;
+- `route`: the screen's address;
+- `title`: the name shown;
+- `sort_order`;
+- the standard row columns.
+
+A user keeps up to 50 favourites. See [architecture: navigation](../architecture.md#screens-navigation).
+

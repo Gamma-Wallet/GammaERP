@@ -5,7 +5,7 @@ import {
   FileText, Files, Folder, GitBranch, Grid3x3, Handshake, IdCard, Image, Info, Key, Landmark, List, LogOut, MapPin, Menu, Minus, OctagonAlert,
   Package, Percent, Plus, Printer, Receipt, Repeat, Route, Rows3, Ruler, Scale, Search, Settings, Shield, ShoppingCart, Store, Table, Tag,
   Trash2, TrendingDown, TrendingUp, TriangleAlert, Truck, Undo2, Upload, User, Users, Wallet, X, Zap, Palette,
-  type IconNode, Download, FileSpreadsheet, Star, Bell } from 'lucide';
+  type IconNode, Download, FileSpreadsheet, Star, Bell, Clock, LayoutGrid, House } from 'lucide';
 
 /** The icons by the names the menu (tbl_menu.icon) and the screens use; lucide's drawings (ISC licence). */
 const ICONS: Record<string, IconNode> = {
@@ -20,7 +20,7 @@ const ICONS: Record<string, IconNode> = {
   // The component kit's own
   check: Check, close: X, plus: Plus, minus: Minus, search: Search, 'chevron-up': ChevronUp, 'chevron-left': ChevronLeft,
   'arrow-up': ArrowUp, 'arrow-down': ArrowDown, sort: ArrowUpDown, good: CircleCheck, warning: TriangleAlert, serious: CircleAlert,
-  critical: OctagonAlert, info: Info, circle: Circle, trash: Trash2, calendar: Calendar, 'map-pin': MapPin, image: Image, more: Ellipsis, upload: Upload, download: Download, sheet: FileSpreadsheet, star: Star, bell: Bell, palette: Palette,
+  critical: OctagonAlert, info: Info, circle: Circle, trash: Trash2, calendar: Calendar, 'map-pin': MapPin, image: Image, more: Ellipsis, upload: Upload, download: Download, sheet: FileSpreadsheet, star: Star, bell: Bell, palette: Palette, clock: Clock, apps: LayoutGrid, home: House,
 };
 
 /** An icon drawn inline, in the current text colour; an unknown name draws nothing. Decorative unless given a label. */

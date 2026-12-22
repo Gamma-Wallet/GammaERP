@@ -86,6 +86,26 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
             };
         });
 
+    [ServiceChecks("DocumentService: each category is read as its own list, with the same visibility and rights")]
+    [McpServerTool(Name = "find_documents", Title = "Find documents in every category", ReadOnly = true)]
+    [Description("Finds documents by part of the number, a partner's name or the external number across every category the user may see, newest first (at most 20). With mine=true and no search: the documents the user changed last. Use list_documents for one category with more filters.")]
+    public Task<object> FindDocumentsAsync(
+        [Description("Optional: part of the number, a partner's name or the external number.")] string? search = null,
+        [Description("Optional: true only the documents the user wrote or changed last.")] bool? mine = null,
+        [Description("How many: 8 if not given, at most 20.")] int? limit = null, CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsPlace(request);
+            var categories = await documents.Entities.CategoriesAsync(ct).ConfigureAwait(false);
+            var names = categories.Where(c => c.Id is not null).ToDictionary(c => c.Id!.Value, c => Registers.Name(c.Name));
+            var found = await documents.FindAsync([.. names.Keys], search, mine ?? false, limit ?? 8, ct).ConfigureAwait(false);
+            return found.Select(f => new
+            {
+                f.Document.Id, category = names.GetValueOrDefault(f.CategoryId), number = f.Document.Code, from = f.Document.FromName, to = f.Document.ToName,
+                state = f.Document.Posted ? "posted" : "draft", f.Document.PostingDate, totalLcu = f.Document.Total, changedOn = f.Document.CreatedOn,
+            });
+        });
+
     [ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights")]
     [McpServerTool(Name = "get_document", Title = "Read a document", ReadOnly = true)]
     [Description("Reads one document: header (type, number, dates, from, to, payment method, state), its lines (kind, product or account, unit, quantity, price, VAT, amounts), totals per currency with LCU, the documents it was made from and those made from it. For a posted document also the quantities still reversible per line.")]
