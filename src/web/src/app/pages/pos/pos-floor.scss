@@ -1,0 +1,181 @@
+// Point of sale › Tables: the halls and the floor plan with each table's open bills; administrators arrange it. Split from pos.scss: only what this view uses.
+:host {
+  // The view's own boxes sit straight in the screen's grid.
+  display: contents;
+}
+
+
+.spacer {
+  flex: 1;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 560px;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+
+  h1 {
+    margin: 0;
+    font: 600 var(--title-m) / var(--line-title) var(--font-text);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.center {
+  justify-self: center;
+  margin-top: 8vh;
+  text-align: center;
+}
+
+// ---------- Floor plan ----------
+
+.floor-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+
+  h1 {
+    margin: 0;
+    font: 600 var(--title-m) / var(--line-title) var(--font-text);
+  }
+}
+
+.halls,
+.categories,
+.methods,
+.parties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.halls button,
+.categories button,
+.methods button,
+.parties button,
+.toggle {
+  min-height: var(--control-h);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 var(--text-m) / var(--line-body) var(--font-text);
+  cursor: pointer;
+
+  &.current,
+  &.on {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-ink);
+  }
+}
+
+.plan {
+  position: relative;
+  min-height: 480px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface-2);
+  touch-action: pan-y;
+
+  &.arranging {
+    touch-action: none;
+    background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+    background-size: 24px 24px;
+
+    .table {
+      cursor: grab;
+      outline: 2px dashed var(--line-strong);
+    }
+  }
+}
+
+.table {
+  position: absolute;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-hair);
+  width: calc(var(--touch-h) * 2);
+  height: calc(var(--touch-h) * 2);
+  padding: var(--space-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-text);
+  cursor: pointer;
+
+  .name {
+    font-weight: 600;
+    font-size: var(--text-l);
+  }
+
+  .free,
+  .waiters {
+    color: var(--muted);
+    font-size: var(--text-s);
+    text-align: center;
+  }
+
+  .amount {
+    font: 600 var(--title-s) / var(--line-title) var(--font-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &.busy {
+    border-color: var(--warning);
+    background: var(--warning-bg);
+  }
+
+  &.mine {
+    border-width: 3px;
+  }
+}
+
+.shift, .card {
+  dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-1) var(--space-4);
+    margin: var(--space-3) 0;
+    text-align: left;
+  }
+
+  dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  label {
+    display: grid;
+    gap: var(--space-1);
+    margin-bottom: var(--space-3);
+    text-align: left;
+  }
+}
+
+@media (max-width: 900px) {
+  main.wide,
+  .pay {
+    grid-template-columns: 1fr;
+  }
+
+  .views button span {
+    display: none;
+  }
+}

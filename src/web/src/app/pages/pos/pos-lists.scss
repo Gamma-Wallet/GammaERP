@@ -1,0 +1,141 @@
+// Point of sale › Unpaid bills and Contracts: the bills waiting to be paid, and taking a running contract's payment. Split from pos.scss: only what this view uses.
+:host {
+  // The view's own boxes sit straight in the screen's grid.
+  display: contents;
+}
+
+
+.spacer {
+  flex: 1;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+// ---------- Floor plan ----------
+
+.floor-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+
+  h1 {
+    margin: 0;
+    font: 600 var(--title-m) / var(--line-title) var(--font-text);
+  }
+}
+
+.halls button,
+.categories button,
+.methods button,
+.parties button,
+.toggle {
+  min-height: var(--control-h);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 var(--text-m) / var(--line-body) var(--font-text);
+  cursor: pointer;
+
+  &.current,
+  &.on {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-ink);
+  }
+}
+
+.actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.bills,
+.cash,
+.unpaid {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+
+  h1,
+  h2 {
+    margin: 0;
+    font: 600 var(--title-m) / var(--line-title) var(--font-text);
+  }
+
+  h2 {
+    font-size: var(--title-s);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  label {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--control-h);
+    padding: 0 var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  input[type='checkbox'] {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.contract-search {
+  width: min(22rem, 100%);
+}
+
+.unpaid table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    height: var(--control-h);
+    padding: 0 var(--space-3);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+
+  th {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: var(--text-s);
+  }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (max-width: 900px) {
+  main.wide,
+  .pay {
+    grid-template-columns: 1fr;
+  }
+
+  .views button span {
+    display: none;
+  }
+}

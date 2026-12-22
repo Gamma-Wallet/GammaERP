@@ -1,0 +1,17 @@
+// Point of sale: open a shift (after the last one closed, with its count). Split from pos.scss: only what this view uses.
+:host {
+  // The view's own boxes sit straight in the screen's grid.
+  display: contents;
+}
+
+
+@media (max-width: 900px) {
+  main.wide,
+  .pay {
+    grid-template-columns: 1fr;
+  }
+
+  .views button span {
+    display: none;
+  }
+}

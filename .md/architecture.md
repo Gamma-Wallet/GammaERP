@@ -269,6 +269,10 @@ One policy (`core/async.ts`):
 - **A part of a screen that can do without its data** (choices, a side panel, a badge): `.catch(orElse(fallback))`, or `.catch(reportPartFailed)` for a call started without waiting. The part stays empty quietly only when the API says the data is not open to this user (403) or does not exist (404); any other failure still gives the fallback but shows a warning toast ("Part of this screen could not be loaded: …"), so a broken call never looks like an empty list. The same warning is not shown twice at once.
 - Silent on purpose: renewing or releasing a document's hold (it lapses by itself), full screen, and switching off a refused POS draft (the refusal itself is shown).
 
+## Screens: big screens are split
+
+A screen too big for one file keeps its state and actions in a store and shows them through view components. The point of sale: `pos-store.ts` (`PosStore`, provided by the `Pos` component, so each opening has its own) holds everything; `pos.ts` is the bar, the receipts and the gates, and each view is its own component reading the store (`pos-open-shift`, `pos-shift`, `pos-floor`, `pos-sale` for a shop's sale and a table's order, `pos-pay`, `pos-lists` for unpaid bills and contracts, `pos-cash`), each with only the styles it uses; a view's host is `display: contents`, so its boxes sit in the screen's grid. Fiskalizimi: `fiskalizimi.ts` keeps the tabs and the load; Settings, Fiscal register and Supplier invoices are their own components sharing `fiskalizimi-shared.css`.
+
 ## Screens: the newest load wins
 
 A screen that loads again when a filter, row or date changes keeps only the answer of its newest call (`core/latest.ts`): `const current = this.loads.start()` before the call, and nothing is set once `current()` is false. A slow earlier answer never overwrites a newer one, so a list, a form or a payment QR always shows what was asked last. The document editor also gives back a hold taken by a call that was overtaken, and the record panel fills its form only from the row clicked last.

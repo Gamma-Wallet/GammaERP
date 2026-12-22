@@ -1,0 +1,221 @@
+// Point of sale › Sale (a shop: scan or tap, then pay) and a table's order (send it as a bill, or pay the table). Split from pos.scss: only what this view uses.
+:host {
+  // The view's own boxes sit straight in the screen's grid.
+  display: contents;
+}
+
+
+.muted {
+  color: var(--muted);
+}
+
+.halls,
+.categories,
+.methods,
+.parties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.halls button,
+.categories button,
+.methods button,
+.parties button,
+.toggle {
+  min-height: var(--control-h);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 var(--text-m) / var(--line-body) var(--font-text);
+  cursor: pointer;
+
+  &.current,
+  &.on {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-ink);
+  }
+}
+
+// ---------- Order ----------
+
+.menu {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.scan {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+
+  input {
+    flex: 1;
+    min-height: var(--control-h);
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: var(--text-l);
+  }
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
+.product {
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-2);
+  min-height: calc(var(--touch-h) * 1.625);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  font-family: var(--font-text);
+  cursor: pointer;
+
+  .name {
+    font-weight: 600;
+    font-size: var(--text-m);
+  }
+
+  .price {
+    color: var(--ink-2);
+    font-size: var(--text-l);
+  }
+
+  &:active {
+    background: var(--chosen);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.ticket {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: var(--space-3);
+  min-height: calc(100vh - 92px);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  h1 {
+    margin: 0;
+    font: 600 var(--title-m) / var(--line-title) var(--font-text);
+  }
+}
+
+.back,
+.qty button {
+  display: grid;
+  place-items: center;
+  width: var(--control-h);
+  height: var(--control-h);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.earlier {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--warning-bg);
+}
+
+.lines {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto 72px;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .empty {
+    display: block;
+    padding: var(--space-4) 0;
+    text-align: center;
+  }
+
+  .value {
+    text-align: right;
+  }
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  strong {
+    min-width: 24px;
+    text-align: center;
+  }
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+
+  strong {
+    font: 600 var(--title-m) / var(--line-title) var(--font-text);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (max-width: 900px) {
+  main.wide,
+  .pay {
+    grid-template-columns: 1fr;
+  }
+
+  .views button span {
+    display: none;
+  }
+}

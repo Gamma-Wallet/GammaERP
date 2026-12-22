@@ -1,0 +1,62 @@
+// Point of sale › Shift: the open shift, its takings, and closing it with the counted cash. Split from pos.scss: only what this view uses.
+:host {
+  // The view's own boxes sit straight in the screen's grid.
+  display: contents;
+}
+
+
+.muted {
+  color: var(--muted);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 560px;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+
+  h1 {
+    margin: 0;
+    font: 600 var(--title-m) / var(--line-title) var(--font-text);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.shift, .card {
+  dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-1) var(--space-4);
+    margin: var(--space-3) 0;
+    text-align: left;
+  }
+
+  dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  label {
+    display: grid;
+    gap: var(--space-1);
+    margin-bottom: var(--space-3);
+    text-align: left;
+  }
+}
+
+@media (max-width: 900px) {
+  main.wide,
+  .pay {
+    grid-template-columns: 1fr;
+  }
+
+  .views button span {
+    display: none;
+  }
+}
