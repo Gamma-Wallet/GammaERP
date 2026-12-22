@@ -51,7 +51,7 @@
     @for (group of newChoices(); track group.node.id) {
       <div class="menu-group">{{ group.node.name }}</div>
       @for (type of group.types; track type.id) {
-        <a class="menu-item" cdkMenuItem [routerLink]="type.route"><ui-icon name="file-text" />{{ type.label }}@if (type.code) {<span class="menu-code">{{ type.code }}</span>}</a>
+        <a class="menu-item" cdkMenuItem [routerLink]="type.route"><ui-icon name="file-text" />{{ type.label }}</a>
       }
     }
   </div>
@@ -104,9 +104,9 @@
           @default {
             <div class="sb-row">
               <a class="sb-item" [class.type]="row.kind === 'type'" [style.--depth]="row.depth" [routerLink]="row.route" [queryParams]="row.queryParams ?? null"
-              routerLinkActive="on" [routerLinkActiveOptions]="exactLink" [title]="row.code ? row.label + ' · ' + row.code : row.label">
+              routerLinkActive="on" [routerLinkActiveOptions]="exactLink" [title]="row.label">
               @if (row.kind === 'item') { <ui-icon [name]="row.icon ?? 'circle'" [size]="16" /> }
-              <span class="lbl">{{ row.label === 'All' && row.kind === 'type' ? ('All' | t) : row.label }}@if (row.code) { <span class="code">{{ row.code }}</span> }</span>
+              <span class="lbl">{{ row.label === 'All' && row.kind === 'type' ? ('All' | t) : row.label }}</span>
               </a>
                 <button type="button" class="star" [class.on]="favourites.routes().has(address(row))" (click)="star(row, $event)"
                 [attr.aria-pressed]="favourites.routes().has(address(row))"
