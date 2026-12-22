@@ -16,7 +16,7 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261222144033_UserFavourites";
+    public override string LastMigrationId => "20261222151953_UserViews";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -18875,6 +18875,90 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("tbl_user_type_info_ch", "users");
             });
 
+        modelBuilder.Entity("Gamma.Erp.Models.Users.UserView", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<bool>("Active")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("boolean")
+                    .HasDefaultValue(true)
+                    .HasColumnName("active");
+
+                b.Property<Guid?>("CreatedBy")
+                    .HasColumnType("uuid")
+                    .HasColumnName("created_by");
+
+                b.Property<DateTimeOffset>("CreatedOn")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("created_on");
+
+                b.Property<Guid?>("IdChange")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uuid")
+                    .HasColumnName("id_change");
+
+                b.Property<Guid?>("IdSup")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id_sup");
+
+                b.Property<string>("List")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("list");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("name");
+
+                b.Property<Guid?>("OwnerId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("owner_id");
+
+                b.Property<string>("Query")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("query");
+
+                b.Property<bool>("Shared")
+                    .HasColumnType("boolean")
+                    .HasColumnName("shared");
+
+                b.Property<Guid>("TenantId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("tenant_id");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("user_id");
+
+                b.HasKey("Id")
+                    .HasName("pk_tbl_user_view");
+
+                b.HasIndex("CreatedBy")
+                    .HasDatabaseName("ix_tbl_user_view_created_by");
+
+                b.HasIndex("IdChange")
+                    .HasDatabaseName("ix_tbl_user_view_id_change");
+
+                b.HasIndex("IdSup")
+                    .HasDatabaseName("ix_tbl_user_view_id_sup");
+
+                b.HasIndex("OwnerId")
+                    .HasDatabaseName("ix_tbl_user_view_owner_id");
+
+                b.HasIndex("TenantId")
+                    .HasDatabaseName("ix_tbl_user_view_tenant_id");
+
+                b.HasIndex("UserId")
+                    .HasDatabaseName("ix_tbl_user_view_user_id");
+
+                b.ToTable("tbl_user_view", "users");
+            });
+
         modelBuilder.Entity("Gamma.Erp.Models.Users.UserWorkplace", b =>
             {
                 b.Property<Guid>("Id")
@@ -27291,6 +27375,40 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired()
                     .HasConstraintName("fk_tbl_user_type_info_ch_type_info_id");
+            });
+
+        modelBuilder.Entity("Gamma.Erp.Models.Users.UserView", b =>
+            {
+                b.HasOne("Gamma.Erp.Models.Users.User", null)
+                    .WithMany()
+                    .HasForeignKey("CreatedBy")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_user_view_created_by");
+
+                b.HasOne("Gamma.Erp.Models.Users.UserView", null)
+                    .WithMany()
+                    .HasForeignKey("IdChange")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_user_view_id_change");
+
+                b.HasOne("Gamma.Erp.Models.Users.UserView", null)
+                    .WithMany()
+                    .HasForeignKey("IdSup")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_user_view_id_sup");
+
+                b.HasOne("Gamma.Erp.Models.CostCenters.CostCenter", null)
+                    .WithMany()
+                    .HasForeignKey("OwnerId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_user_view_owner_id");
+
+                b.HasOne("Gamma.Erp.Models.Users.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired()
+                    .HasConstraintName("fk_tbl_user_view_user_id");
             });
 
         modelBuilder.Entity("Gamma.Erp.Models.Users.UserWorkplace", b =>

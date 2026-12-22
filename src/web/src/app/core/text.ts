@@ -40,6 +40,7 @@ export const text = translated({
     search: 'Search',
     noMatch: 'Nothing matches.',
     noRows: 'Nothing to show.',
+    noValue: '(empty)',
     loading: 'Loading…',
     selectAll: 'Select all',
     selectRow: 'Select row',

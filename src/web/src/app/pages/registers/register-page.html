@@ -22,7 +22,8 @@
 } @else if (setup()) {
   <app-register-setup [register]="register()!" [categories]="categories()" [types]="types()" [scopes]="scopes()" (changed)="reloadSetup()" />
 } @else {
-  <div class="frame" [class.with-panel]="open()">
+  <div class="frame" [class.with-panel]="open()" [class.no-tree]="!treeOpen()" [class.panel-wide]="panelWide() && open()" [style.--tree-w.px]="treeWidth()">
+    @if (treeOpen()) {
     <nav class="categories" [attr.aria-label]="'Categories' | t">
       <ng-template #branch let-nodes>
         <ul>
@@ -50,10 +51,16 @@
           }
         </ul>
       }
+      <div class="grip" role="separator" aria-orientation="vertical" tabindex="0" [attr.aria-label]="'Width of the categories' | t"
+        [attr.aria-valuenow]="treeWidth()" aria-valuemin="160" aria-valuemax="420" (pointerdown)="dragTree($event)" (keydown)="keyTree($event)"></div>
     </nav>
+    }
 
     <section class="list">
       <div class="filters">
+        <button uiButton variant="quiet" size="small" [iconOnly]="true" [attr.aria-pressed]="treeOpen()"
+          [attr.aria-label]="(treeOpen() ? 'Fold the categories' : 'Show the categories') | t" [title]="(treeOpen() ? 'Fold the categories' : 'Show the categories') | t"
+          (click)="toggleTree()"><ui-icon [name]="treeOpen() ? 'panel-close' : 'panel-open'" /></button>
         <div class="search">
           <ui-icon name="search" />
           <input uiInput type="search" [placeholder]="'Search by code or name' | t" [attr.aria-label]="'Search' | t" [value]="search()" (input)="onSearch($any($event.target).value)" />
@@ -77,7 +84,10 @@
     </section>
 
     @if (open() && categoryId()) {
-      <app-element-panel class="panel" [register]="register()!" [elementId]="open() === 'new' ? null : open()" [categoryId]="categoryId()!"
+      <button uiButton variant="quiet" size="small" [iconOnly]="true" class="widen" [attr.aria-pressed]="panelWide()"
+        [attr.aria-label]="(panelWide() ? 'Back beside the list' : 'Open wide') | t" [title]="(panelWide() ? 'Back beside the list' : 'Open wide') | t"
+        (click)="panelWide.set(!panelWide())"><ui-icon [name]="panelWide() ? 'minimize' : 'maximize'" /></button>
+      <app-element-panel class="panel" [preset]="preset()" [register]="register()!" [elementId]="open() === 'new' ? null : open()" [categoryId]="categoryId()!"
         [defaultTypeId]="firstType()" [categories]="categories()" [types]="types()" [scopes]="scopes()"
         (closed)="open.set(null)" (saved)="onSaved($event)" />
     }

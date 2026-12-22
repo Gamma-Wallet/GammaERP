@@ -38,14 +38,62 @@
 }
 
 .frame {
+  position: relative;
   display: grid;
   flex: 1;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: var(--tree-w, 220px) minmax(0, 1fr);
   min-height: 0;
   border-top: 1px solid var(--line);
 
   &.with-panel {
-    grid-template-columns: 220px minmax(0, 1fr) minmax(380px, 460px);
+    grid-template-columns: var(--tree-w, 220px) minmax(0, 1fr) minmax(380px, 460px);
+  }
+
+  &.no-tree {
+    grid-template-columns: minmax(0, 1fr);
+
+    &.with-panel {
+      grid-template-columns: minmax(0, 1fr) minmax(380px, 460px);
+    }
+  }
+
+  // The open row wide: the list steps aside, the row takes its place.
+  &.panel-wide {
+    grid-template-columns: var(--tree-w, 220px) minmax(0, 1fr);
+
+    &.no-tree {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .list {
+      display: none;
+    }
+  }
+}
+
+// The button that opens the row wide sits on the panel's top edge, left of its own close button.
+.widen {
+  position: absolute;
+  top: var(--space-2);
+  right: calc(var(--space-2) + 40px);
+  z-index: 2;
+}
+
+// The categories' right edge: dragged (or the arrows) to make them wider or narrower.
+.grip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--tree-w, 220px) - 3px);
+  width: 6px;
+  cursor: col-resize;
+  z-index: 2;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--link);
+    opacity: 0.4;
+    outline: none;
   }
 }
 

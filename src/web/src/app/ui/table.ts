@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
-  ChangeDetectionStrategy, Component, Directive, TemplateRef, computed, contentChildren, effect, inject, input, model, output,
+  ChangeDetectionStrategy, Component, Directive, ElementRef, TemplateRef, afterRenderEffect, computed, contentChildren, effect, inject, input, model, output, signal,
 } from '@angular/core';
 import { text } from '../core/text';
 import { RouterLink } from '@angular/router';
@@ -93,6 +93,36 @@ export class CellTemplate {
 
 const DEFAULT_ROW_ID = (row: unknown) => String((row as { id?: unknown }).id ?? '');
 
+/** Rows under one value of the grouping column, with the sums of its number columns. */
+export interface RowGroup<T> {
+  key: string;
+  label: string;
+  rows: T[];
+  sums: Record<string, string>;
+}
+
+/** The rows grouped by a column's shown text, in the order the groups first appear; number columns are summed per group. */
+export function groupRows<T>(rows: readonly T[], columns: readonly Column<T>[], key: string, emptyLabel: string): RowGroup<T>[] {
+  const column = columns.find(c => c.key === key);
+  if (!column) {
+    return [];
+  }
+  const groups = new Map<string, T[]>();
+  for (const row of rows) {
+    const text = cellText(row, column);
+    const list = groups.get(text) ?? [];
+    list.push(row);
+    groups.set(text, list);
+  }
+  const numbers = columns.filter(c => c.format === 'number' && c.key !== key);
+  return [...groups.entries()].map(([text, list]) => ({
+    key: text,
+    label: text || emptyLabel,
+    rows: list,
+    sums: Object.fromEntries(numbers.map(c => [c.key, formatNumber(list.reduce((sum, row) => sum + (Number(cellValue(row, c)) || 0), 0), c.decimals ?? 2)])),
+  }));
+}
+
 /**
  * A dense data table. Sorting by a heading click ([(sort)]): the table sorts the rows itself, or with [sortLocally]="false" only reports the
  * sort so the API can. Paging: with [total] the rows are one page from the API and [(page)] tells it which; without, the table pages them.
@@ -134,9 +164,32 @@ export class Table<T> {
   readonly emptyAction = input<string | null>(null);
   readonly emptyActionVariant = input<'default' | 'primary'>('default');
   readonly emptyActionClick = output<void>();
+  /** Columns the user hid with the column chooser (their keys). */
+  readonly hidden = input<readonly string[]>([]);
+  /** A column whose values group the rows shown (the page shown, when the API pages), with a heading and sums per group. */
+  readonly groupBy = input<string | null>(null);
 
   private readonly cells = contentChildren(CellTemplate);
   protected readonly templates = computed(() => new Map(this.cells().map(c => [c.key(), c.template])));
+  protected readonly visible = computed(() => this.columns().filter(c => !this.hidden().includes(c.key)));
+  protected readonly groups = computed(() => {
+    const key = this.groupBy();
+    return key ? groupRows(this.shownRows(), this.columns(), key, text.ui.noValue) : null;
+  });
+
+  /** Whether the table scrolls sideways and has more to the left or right: the edges fade there. */
+  private readonly host = inject(ElementRef<HTMLElement>);
+  protected readonly moreLeft = signal(false);
+  protected readonly moreRight = signal(false);
+
+  protected edges(): void {
+    const wrap = (this.host.nativeElement as HTMLElement).querySelector('.wrap') as HTMLElement | null;
+    if (!wrap) {
+      return;
+    }
+    this.moreLeft.set(wrap.scrollLeft > 1);
+    this.moreRight.set(wrap.scrollLeft + wrap.clientWidth < wrap.scrollWidth - 1);
+  }
 
   /** Enter opens the focused row; the arrow keys move to the row above or below. */
   protected rowKey(event: KeyboardEvent, row: T): void {
@@ -175,6 +228,12 @@ export class Table<T> {
   protected readonly someChosen = computed(() => !this.allChosen() && this.shownRows().some(r => this.selected().includes(this.rowId()(r))));
 
   constructor() {
+    // The fades follow the rows and the columns shown.
+    afterRenderEffect(() => {
+      this.shownRows();
+      this.visible();
+      this.edges();
+    });
     // Rows that shrink (a new filter) never leave the table on a page past the end.
     effect(() => {
       if (this.page() > this.pages()) {

@@ -7,6 +7,7 @@ import { inSentence, t } from '../core/i18n';
 import { itemsOf } from '../core/menu';
 import { Destination, RecentPages, destinations, score } from '../core/navigation';
 import { SessionService } from '../core/session';
+import { EntityApi } from '../core/entities';
 import { TranslatePipe } from '../core/t.pipe';
 import { formatNumber } from '../ui/format';
 import { Icon } from '../ui/icon';
@@ -38,7 +39,7 @@ interface DocumentFound {
       <div class="pin">
         <ui-icon name="search" [size]="18" />
         <input #box type="text" role="combobox" aria-expanded="true" aria-controls="palette-results" [attr.aria-activedescendant]="'palette-row-' + active()"
-          [attr.aria-label]="'Search' | t" [placeholder]="'Search menus, actions and documents… (/ menus · # documents)' | t"
+          [attr.aria-label]="'Search' | t" [placeholder]="'Search menus, actions and documents… (/ menus · # documents · @ partners)' | t"
           [value]="query()" (input)="type($any($event.target).value)" (keydown)="key($event)" autocomplete="off" spellcheck="false" />
         <kbd>Esc</kbd>
       </div>
@@ -90,6 +91,8 @@ export class Palette {
   protected readonly searching = signal(false);
   private readonly documents = signal<Found[]>([]);
   private readonly mine = signal<Found[]>([]);
+  private readonly partners = signal<Found[]>([]);
+  private readonly entities = inject(EntityApi);
   private timer: ReturnType<typeof setTimeout> | undefined;
   private asked = 0;
 
@@ -98,14 +101,16 @@ export class Palette {
 
   protected readonly groups = computed(() => {
     const raw = this.query();
-    const mode = /^[/#]/.test(raw) ? raw[0] : '';
+    const mode = /^[/#@]/.test(raw) ? raw[0] : '';
     const q = (mode ? raw.slice(1) : raw).trim();
     const groups: { name: string; rows: Found[] }[] = [];
     if (!q && !mode) {
       groups.push({ name: t('Recent'), rows: this.recent.list().map(p => this.page(p.route, p.title)) });
       groups.push({ name: t('Your last documents'), rows: this.mine() });
     } else {
-      if (mode !== '#') {
+      if (mode === '@') {
+        groups.push({ name: t('Clients and suppliers'), rows: this.partners() });
+      } else if (mode !== '#') {
         const ranked = this.all().map(d => ({ d, s: score(d, q) })).filter(x => x.s >= 0)
           .sort((a, b) => b.s - a.s || Number(a.d.action ?? false) - Number(b.d.action ?? false));
         groups.push({ name: t('Menus'), rows: ranked.filter(x => !x.d.action).slice(0, mode ? 40 : 8).map(x => this.destination(x.d)) });
@@ -113,7 +118,7 @@ export class Palette {
           groups.push({ name: t('Actions'), rows: ranked.filter(x => x.d.action).slice(0, 5).map(x => this.destination(x.d)) });
         }
       }
-      if (mode !== '/') {
+      if (mode !== '/' && mode !== '@') {
         groups.push({ name: t('Documents'), rows: this.documents() });
       }
     }
@@ -130,8 +135,17 @@ export class Palette {
     this.query.set(value);
     this.active.set(0);
     clearTimeout(this.timer);
-    const q = value.replace(/^[/#]/, '').trim();
+    const q = value.replace(/^[/#@]/, '').trim();
     this.documents.set([]);
+    this.partners.set([]);
+    if (value.startsWith('@')) {
+      // "@" finds clients and suppliers by code or name, as their register's lookup does (with its rights); a row opens it in its register.
+      this.searching.set(q.length >= 1);
+      if (q.length >= 1) {
+        this.timer = setTimeout(() => void this.findPartners(q), 250);
+      }
+      return;
+    }
     if (value.startsWith('/') || q.length < 2) {
       this.searching.set(false);
       return;
@@ -186,6 +200,22 @@ export class Palette {
       else if (asked === this.asked) this.documents.set(rows);
     } catch {
       // The menu results stay; documents simply do not show.
+    } finally {
+      if (asked === this.asked) this.searching.set(false);
+    }
+  }
+
+  private async findPartners(search: string): Promise<void> {
+    const asked = ++this.asked;
+    try {
+      const scope = (await this.entities.lookupScopes()).find(s => s.table === 'tbl_partner' && !s.categoryId && !s.typeId);
+      const found = scope ? (await this.entities.lookup(scope.id, search, 10)).items : [];
+      if (asked === this.asked) {
+        this.partners.set(found.map(o => ({ label: o.code ? `${o.name || o.code}  ·  ${o.code}` : o.name || '', path: t('Clients and suppliers'), icon: 'users',
+          route: '/entities/partners', queryParams: { element: o.id } })));
+      }
+    } catch {
+      // Nothing found shows as nothing found.
     } finally {
       if (asked === this.asked) this.searching.set(false);
     }

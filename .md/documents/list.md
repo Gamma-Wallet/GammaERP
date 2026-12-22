@@ -27,6 +27,33 @@ Steps:
 
 Result: the list reloads from page 1. Text filters match anywhere in the text, case aside. Totals compare with the document's total in Lcu. Written by is the user who last changed the document.
 
+Every filter, the sort, the page, the grouping and the hidden columns are kept in the list's address (`type`, `search`, `code`, `from`, `to`, `ext`, `pf`, `pt`, `df`, `dt`, `tf`, `tt`, `by`, `posted`, `sort`, `desc`, `page`, `group`, `hide`). Back and Forward step through them, and the address can be shared or bookmarked.
+
+### Group, choose columns, density
+
+Steps:
+1. **Group ▾**: group by Posting date, From, To, Currency or State. Each group shows a heading with its count and the sums of Net, VAT and Total. Grouping works on the page shown.
+2. **Columns ▾**: tick the columns shown. The first column always shows.
+3. **Comfortable / Compact**: the density of every screen, kept in the browser.
+
+### Save a view
+
+Steps:
+1. Set the filters, grouping and columns.
+2. **View ▾** › **Save the current view…**, give a name, and tick **Share it with the company's users** if they should see it too.
+
+Result: the view shows in **View ▾** on this list, for you and, when shared, for every user of the company. Choosing it opens the list with its query. Saving under a name you already used replaces that view. Only its author removes a view (the × beside it).
+
+API: `GET /api/v1/account/views?list=/documents/{category}`, `POST /api/v1/account/views` with `list`, `name`, `query`, `shared`, `DELETE /api/v1/account/views/{id}`. Stored in `users.tbl_user_view`, per user and company. A view is a screen preference: it has no MCP tool, and it opens only lists the user may already see.
+
+### Work on several documents
+
+Steps:
+1. Tick documents (or all on the page from the heading).
+2. In the bar that shows: **Print** downloads each PDF; **Post N drafts** posts the drafts among them; **Clear the selection**.
+
+Result: each draft is posted on its own. One that is refused stays a draft, and the message lists it with the reason.
+
 API: the same call with `type`, `search`, `code`, `from`, `to`, `externalNumber`, `posted`, `postedFrom`, `postedTo`, `datedFrom`, `datedTo`, `createdBy`, `createdFrom`, `createdTo`, `totalFrom`, `totalTo`.
 
 ### Sort

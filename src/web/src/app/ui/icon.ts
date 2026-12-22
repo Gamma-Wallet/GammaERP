@@ -5,7 +5,8 @@ import {
   FileText, Files, Folder, GitBranch, Grid3x3, Handshake, IdCard, Image, Info, Key, Landmark, List, LogOut, MapPin, Menu, Minus, OctagonAlert,
   Package, Percent, Plus, Printer, Receipt, Repeat, Route, Rows3, Ruler, Scale, Search, Settings, Shield, ShoppingCart, Store, Table, Tag,
   Trash2, TrendingDown, TrendingUp, TriangleAlert, Truck, Undo2, Upload, User, Users, Wallet, X, Zap, Palette,
-  type IconNode, Download, FileSpreadsheet, Star, Bell, Clock, LayoutGrid, House, Activity } from 'lucide';
+  type IconNode, Download, FileSpreadsheet, Star, Bell, Clock, LayoutGrid, House, Activity,
+  Columns3, ListFilter, PanelLeftClose, PanelLeftOpen, Maximize2, Minimize2, Bookmark, AlignJustify } from 'lucide';
 
 /** The icons by the names the menu (tbl_menu.icon) and the screens use; lucide's drawings (ISC licence). */
 const ICONS: Record<string, IconNode> = {
@@ -17,6 +18,8 @@ const ICONS: Record<string, IconNode> = {
   'git-branch': GitBranch, menu: Menu, 'chef-hat': ChefHat, grid: Grid3x3, printer: Printer, shield: Shield, user: User, key: Key,
   eye: Eye, folder: Folder, files: Files, help: CircleHelp, account: CircleUser, 'chevron-down': ChevronDown,
   'chevron-right': ChevronRight, 'log-out': LogOut,
+  columns: Columns3, filter: ListFilter, 'panel-close': PanelLeftClose, 'panel-open': PanelLeftOpen, maximize: Maximize2, minimize: Minimize2,
+  bookmark: Bookmark, density: AlignJustify,
   // The component kit's own
   check: Check, close: X, plus: Plus, minus: Minus, search: Search, 'chevron-up': ChevronUp, 'chevron-left': ChevronLeft,
   'arrow-up': ArrowUp, 'arrow-down': ArrowDown, sort: ArrowUpDown, good: CircleCheck, warning: TriangleAlert, serious: CircleAlert,

@@ -192,6 +192,36 @@ textarea.control {
   }
 }
 
+// A menu's group heading, a code at the end of an item, a separator, a checked item and a danger item (More, Columns, Views).
+.menu-group {
+  padding: var(--space-2) var(--space-3) var(--space-1);
+  color: var(--muted);
+  font: 600 var(--text-xs) / 1 var(--font-text);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.menu-code {
+  margin-left: auto;
+  padding-left: var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.menu-panel hr {
+  margin: var(--space-1) 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.menu-item.danger {
+  color: var(--critical);
+}
+
+.menu-item[aria-checked='true'] {
+  font-weight: 600;
+}
+
 // The dialog's backdrop and panel (CDK dialog).
 .dialog-backdrop {
   background: var(--backdrop);

@@ -53,6 +53,7 @@ export const CODED: Record<string, Record<string, SelectOption<number | null>[]>
   'transaction-type-scopes': { stockDirection: [{ value: 0, label: t('No stock') }, { value: 1, label: t('Moves stock (from down, to up)') },
     { value: 2, label: t('Out of the from side only (used, taken apart)') }, { value: 3, label: t('Into the to side only (made, recovered)') },
     { value: 4, label: t('Waste: out of the from side, an expense') }, { value: 5, label: t('Value only: no stock, its cost share to an expense') }] },
+  'opportunity-stages': { outcome: [{ value: 0, label: t('Open') }, { value: 1, label: t('Won') }, { value: 2, label: t('Lost') }] },
   'vat-return-boxes': { amount: [{ value: 1, label: t('Taxable value') }, { value: 2, label: t('VAT') }] },
 };
 

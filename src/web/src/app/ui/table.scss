@@ -210,3 +210,28 @@ tfoot td {
     cursor: default;
   }
 }
+
+// Rows under one value of the grouping column: a quiet heading row with the count and the sums.
+tr.group td {
+  background: var(--surface-2);
+  font-weight: 600;
+  border-top: 1px solid var(--line);
+}
+
+.group-label {
+  margin-right: var(--space-2);
+  color: var(--ink);
+}
+
+// A table wider than its frame fades at the side with more to scroll to (finding 21).
+.wrap.fade-right {
+  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+}
+
+.wrap.fade-left {
+  mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent);
+}
+
+.wrap.fade-left.fade-right {
+  mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+}

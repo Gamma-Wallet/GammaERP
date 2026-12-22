@@ -235,6 +235,14 @@ Documents are found by `GET /api/v1/documents/find?categories=…&search=…&min
 
 Favourites have no MCP tool, because they are a screen preference only.
 
+## Screens: lists and registers
+
+Lists keep their state in the address, so Back returns to the same list and a list can be shared or saved as a view (`ui/saved-views.ts`, `users.tbl_user_view`). The shared table (`ui/table.ts`) groups the rows shown by a column with sums per group, hides columns, and fades the side that has more to scroll to. `ui/list-tools.ts` gives Group, Columns and the density (`core/density.ts`: `data-density` on `<html>`, kept in the browser).
+
+Registers keep their three panes. The categories fold away and can be dragged wider or narrower, and the open row can take the list's place (**Open wide**). The last category, the width and the folded state are kept per register in the browser. A register also opens with `?search=`, `?element=` and `?new=1` (with `?stage=` for an opportunity).
+
+In the search box, `@` finds clients and suppliers by code or name and opens them in their register.
+
 ## Screens: the record page
 
 A document (`pages/documents/document-editor.*`, 2026-12-22 redesign) keeps a sticky header: back to the list, the number and type, the state as steps, previous and next, **Save** (Ctrl+S) and **Post** with an arrow for **Post and print** and **Preview posting**, and **More** grouped as Send (print, e-mail, SEPA, the e-invoice network), Create (repeat, reverse, the configured flows) and Admin (switch off). Under it, a row of key facts.

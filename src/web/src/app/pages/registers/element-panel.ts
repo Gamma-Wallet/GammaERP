@@ -114,6 +114,8 @@ export class ElementPanel {
   readonly elementId = input<string | null>(null);
   readonly categoryId = input.required<string>();
   readonly defaultTypeId = input<string | null>(null);
+  /** What a new row starts with, e.g. the stage the pipeline's "+" was pressed in. */
+  readonly preset = input<Partial<Element> | null>(null);
   readonly categories = input<Category[]>([]);
   readonly types = input<ElementType[]>([]);
   readonly scopes = input<LookupScope[]>([]);
@@ -242,7 +244,7 @@ export class ElementPanel {
     if (!id) {
       const types = typesFor(this.types(), [this.categoryId()]);
       const type = types.find(t => t.id === this.defaultTypeId()) ?? types[0];
-      this.element.set(newElement(this.categoryId(), type?.id ?? null));
+      this.element.set({ ...newElement(this.categoryId(), type?.id ?? null), ...(this.preset() ?? {}) });
       void this.loadLookups();
       void this.findParents('');
       return;

@@ -42,7 +42,8 @@ export function cellOf(model: string, schema: ConfigSchema, column: string, valu
     case 'translated':
       return textIn(value as Record<string, string>);
     case 'number':
-      return formatNumber(value as number);
+      // An order, a count of days or a percent shows as typed: 10, not 10.00; amounts keep their two decimals.
+      return /(order|days|chance|percent|level)$/i.test(column) ? formatNumber(value as number, Number.isInteger(Number(value)) ? 0 : 2) : formatNumber(value as number);
     case 'boolean':
       return value ? t('Yes') : t('No');
     case 'date':

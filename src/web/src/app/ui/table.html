@@ -1,4 +1,4 @@
-<div class="wrap" [attr.aria-busy]="loading() || null">
+<div class="wrap" [class.fade-left]="moreLeft()" [class.fade-right]="moreRight()" [attr.aria-busy]="loading() || null" (scroll)="edges()">
   <table [attr.aria-label]="ariaLabel()">
     <thead>
       <tr>
@@ -7,7 +7,7 @@
             <ui-checkbox [checked]="allChosen()" [indeterminate]="someChosen()" [ariaLabel]="text.ui.selectAll" (checkedChange)="chooseAll($event)" />
           </th>
         }
-        @for (column of columns(); track column.key) {
+        @for (column of visible(); track column.key) {
           <th scope="col" [style.width]="column.width" [class]="alignOf(column)" [attr.aria-sort]="ariaSort(column)">
             @if (column.sortable) {
               <button type="button" class="sort" [class.sorted]="sort()?.key === column.key" (click)="sortBy(column)">
@@ -22,7 +22,52 @@
       </tr>
     </thead>
     <tbody>
-      @for (row of shownRows(); track rowId()(row)) {
+      @if (groups(); as groups) {
+        @for (group of groups; track group.key) {
+          <tr class="group">
+            @if (selectable()) { <td class="pick"></td> }
+            @for (column of visible(); track column.key; let first = $first) {
+              <td [class]="alignOf(column)">
+                @if (first) { <span class="group-label">{{ group.label }}</span> <span class="muted figures">{{ group.rows.length }}</span> }
+                @else if (group.sums[column.key] !== undefined) { <span class="figures">{{ group.sums[column.key] }}</span> }
+              </td>
+            }
+          </tr>
+          @for (row of group.rows; track rowId()(row)) {
+            <ng-container *ngTemplateOutlet="rowTemplate; context: { $implicit: row }" />
+          }
+        }
+      } @else {
+        @for (row of shownRows(); track rowId()(row)) {
+          <ng-container *ngTemplateOutlet="rowTemplate; context: { $implicit: row }" />
+        }
+      }
+      @if (!shownRows().length) {
+        <tr>
+          <td class="empty" [attr.colspan]="visible().length + (selectable() ? 1 : 0)">
+            @if (loading()) {
+              {{ text.ui.loading }}
+            } @else {
+              <p class="empty-text">{{ emptyText() ?? text.ui.noRows }}</p>
+              @if (emptyAction(); as action) {
+                <button uiButton [variant]="emptyActionVariant()" size="small" (click)="emptyActionClick.emit()">{{ action }}</button>
+              }
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+    @if (footer(); as footer) {
+      <tfoot>
+        <tr>
+          @if (selectable()) { <td></td> }
+          @for (column of visible(); track column.key) { <td [class]="alignOf(column)">{{ footer[column.key] ?? '' }}</td> }
+        </tr>
+      </tfoot>
+    }
+  </table>
+</div>
+<ng-template #rowTemplate let-row>
         <tr tabindex="0" [class.active]="rowId()(row) === activeId()" [class.chosen]="isChosen(row)" (click)="rowClick.emit(row)"
           (keydown)="rowKey($event, row)">
           @if (selectable()) {
@@ -30,7 +75,7 @@
               <ui-checkbox [checked]="isChosen(row)" [ariaLabel]="text.ui.selectRow" (checkedChange)="choose(row, $event)" />
             </td>
           }
-          @for (column of columns(); track column.key; let first = $first) {
+          @for (column of visible(); track column.key; let first = $first) {
             <td [class]="alignOf(column)">
               @if (first && rowLink(); as link) {
                 <!-- A real link, so Ctrl+click and the middle button open the record in a new tab; a plain click opens it as the row does. -->
@@ -49,31 +94,7 @@
             </td>
           }
         </tr>
-      } @empty {
-        <tr>
-          <td class="empty" [attr.colspan]="columns().length + (selectable() ? 1 : 0)">
-            @if (loading()) {
-              {{ text.ui.loading }}
-            } @else {
-              <p class="empty-text">{{ emptyText() ?? text.ui.noRows }}</p>
-              @if (emptyAction(); as action) {
-                <button uiButton [variant]="emptyActionVariant()" size="small" (click)="emptyActionClick.emit()">{{ action }}</button>
-              }
-            }
-          </td>
-        </tr>
-      }
-    </tbody>
-    @if (footer(); as footer) {
-      <tfoot>
-        <tr>
-          @if (selectable()) { <td></td> }
-          @for (column of columns(); track column.key) { <td [class]="alignOf(column)">{{ footer[column.key] ?? '' }}</td> }
-        </tr>
-      </tfoot>
-    }
-  </table>
-</div>
+</ng-template>
 @if (pages() > 1) {
   <nav class="pager" [attr.aria-label]="text.ui.pageOf(page(), pages())">
     <span class="muted figures">{{ range() }}</span>

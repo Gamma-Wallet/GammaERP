@@ -302,6 +302,10 @@ public static class Endpoints
         api.MapPut("/account/favourites/order", (Gamma.Erp.Services.Users.FavouriteService s, Guid[] ids, CancellationToken ct) => s.OrderAsync(ids, ct)).AnyUser("the signed-in user's own favourites").WithTags("account");
         api.MapDelete("/account/favourites/{id:guid}", async (Gamma.Erp.Services.Users.FavouriteService s, Guid id, CancellationToken ct) => { await s.RemoveAsync(id, ct); return Results.NoContent(); })
             .AnyUser("the signed-in user's own favourites").WithTags("account");
+        api.MapGet("/account/views", (Gamma.Erp.Services.Users.ViewService s, string? list, CancellationToken ct) => s.OfListAsync(list, ct)).AnyUser("the user's own views and those the company shared").WithTags("account");
+        api.MapPost("/account/views", (Gamma.Erp.Services.Users.ViewService s, Gamma.Erp.Services.Users.NewView made, CancellationToken ct) => s.SaveAsync(made, ct)).AnyUser("the signed-in user's own views").WithTags("account");
+        api.MapDelete("/account/views/{id:guid}", async (Gamma.Erp.Services.Users.ViewService s, Guid id, CancellationToken ct) => { await s.RemoveAsync(id, ct); return Results.NoContent(); })
+            .AnyUser("the signed-in user's own views").WithTags("account");
         // Personal tokens (the founder, 2026-11-04): Claude or a script signs in with one as its user. Each user handles their own; an administrator anyone's.
         api.MapGet("/account/tokens", (Gamma.Erp.Api.Auth.TokenService s, CancellationToken ct) => s.MineAsync(ct)).AnyUser("the signed-in user's own tokens").WithTags("account");
         api.MapPost("/account/tokens", (Gamma.Erp.Api.Auth.TokenService s, Gamma.Erp.Api.Auth.NewUserToken made, CancellationToken ct) => s.MakeAsync(made, ct)).ServiceChecks("TokenService: administrators only").WithTags("account");
