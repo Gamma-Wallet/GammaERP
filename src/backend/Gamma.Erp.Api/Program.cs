@@ -100,7 +100,9 @@ builder.Services.AddScoped<Gamma.Erp.Services.Files.FileService>();
 // container does not sign everyone out.
 if (builder.Configuration["DataProtection:KeysFolder"] is { Length: > 0 } keysFolder)
 {
-    builder.Services.AddDataProtection().PersistKeysToFileSystem(new DirectoryInfo(keysFolder)).SetApplicationName("gamma-erp");
+    var keyRing = builder.Services.AddDataProtection().PersistKeysToFileSystem(new DirectoryInfo(keysFolder)).SetApplicationName("gamma-erp");
+    // Encrypted on disk with the host's certificate (DataProtection:Certificate), the keys written before it included.
+    Gamma.Erp.Api.Auth.KeyRingProtection.Configure(keyRing, builder.Configuration, keysFolder);
 }
 
 // Open banking: the same keys seal each company's provider key and bank sessions (lost keys: the key is entered again).

@@ -52,6 +52,11 @@ services:
       Auth__SigningCertificate: ${AUTH_SIGNING_CERTIFICATE:-}
       Auth__EncryptionCertificate: ${AUTH_ENCRYPTION_CERTIFICATE:-}
       Auth__CertificatePassword: ${AUTH_CERTIFICATE_PASSWORD:-}
+      # The certificate that encrypts the key ring in /data/keys (which seals the companies' bank, card and e-invoicing secrets).
+      DataProtection__Certificate: ${DATA_PROTECTION_CERTIFICATE:-}
+      DataProtection__CertificatePassword: ${DATA_PROTECTION_CERTIFICATE_PASSWORD:-}
+      DataProtection__PreviousCertificate: ${DATA_PROTECTION_PREVIOUS_CERTIFICATE:-}
+      DataProtection__PreviousCertificatePassword: ${DATA_PROTECTION_PREVIOUS_CERTIFICATE_PASSWORD:-}
       Files__MaxBytes: ${FILES_MAX_BYTES:-10485760}
       Mail__Host: ${MAIL_HOST:-}
       Mail__Port: ${MAIL_PORT:-587}
