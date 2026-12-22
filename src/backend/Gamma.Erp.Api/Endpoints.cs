@@ -270,6 +270,27 @@ public static class Endpoints
             await s.DocumentAsync(id, language ?? "en", ct) is { } pdf ? Results.File(pdf.Content, "application/pdf", pdf.FileName) : Results.NotFound()).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
         documents.MapPost("/{id:guid}/email", async (Gamma.Erp.Services.Mail.MailService s, Guid id, Gamma.Erp.Services.Mail.SendDocumentRequest body, CancellationToken ct) =>
             await s.SendDocumentAsync(id, body, ct) is { } sent ? Results.Ok(new { messageId = sent }) : Results.NotFound()).ServiceChecks("MailService: only a document the user may see (DocumentService)");
+        // What is still open on an invoice (the record page's "Paid" step): its open item, read for the document's own partner; null when it holds none.
+        documents.MapGet("/{id:guid}/open", async (DocumentService s, OpenItems items, Guid id, CancellationToken ct) =>
+        {
+            if (await s.DocumentAsync(id, ct) is not { } d)
+            {
+                return Results.NotFound();
+            }
+
+            var today = DateOnly.FromDateTime(TimeProvider.System.GetLocalNow().Date);
+            foreach (var partner in new[] { d.ToId, d.FromId }.OfType<Guid>().Distinct())
+            {
+                if ((await items.ListAsync(today, partner, ct)).FirstOrDefault(i => i.Id == id) is { } item)
+                {
+                    return Results.Ok(new { item.Total, item.Open, item.DueDate, item.DaysOverdue });
+                }
+            }
+
+            return Results.Ok((object?)null);
+        }).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
+        documents.MapGet("/{id:guid}/changes", async (DocumentService s, Guid id, CancellationToken ct) => await s.DocumentHistoryAsync(id, ct) is { } h ? Results.Ok(h) : Results.NotFound())
+            .ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
         documents.MapGet("/{id:guid}/history", (DocumentService s, Guid id, CancellationToken ct) => s.Entities.HistoryAsync(id, ct)).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
 
         // Posting configuration: the company's scenarios that cannot balance.

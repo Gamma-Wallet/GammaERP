@@ -72,9 +72,9 @@ API: `transactions[].fromId` or `transactions[].toId`. Empty takes the document'
 
 Steps:
 1. Pick another **Kind**: the item and unit are cleared.
-2. Or press the bin at the end of the line.
+2. Or press the bin at the end of the line, or Ctrl+Delete in one of its cells.
 
-Result: the change is stored on Save.
+Result: the change is stored on Save. A removed line can be put back with **Undo** on the message until then.
 
 ### Give serial numbers
 

@@ -9,10 +9,12 @@ Looking at the entries a document would write, and writing them. Posting is fina
 ### See the posting preview
 
 Steps:
-1. Save the document.
-2. Open the **Posting** tab.
+1. Open the **Posting** tab, or choose **Preview posting** from the arrow next to **Post**.
+2. On a new or changed draft, press **Save and preview** (Preview posting does this by itself). The draft is saved and stays a draft: nothing is posted.
 
-Result: a table of Line, Account, Name, Cost centre, Debit, Credit, with totals. Nothing is written. A sheet shows its journals' entries. The preview reads the saved document, so unsaved changes do not show.
+Result: one table per chart of accounts the posting reaches (the company's state chart, its IFRS chart, the parent company's chart, as the posting groups say), each with Line, Account, Name, Cost centre, Debit, Credit, its totals and **Balanced** or **Not balanced**. Nothing is written. A sheet shows its journals' entries. The preview reads the saved document.
+
+Each entry carries the root category of its account's chart (`chartCategoryId`, `chartName`), found through the account's chart category, so the screen groups by chart without knowing any chart by name.
 
 For a posted document the tab shows "The entries this document wrote": the entries posting wrote (`charts.tbl_chart_value`), with those of the journals under a sheet. They are read as written, not worked out again.
 

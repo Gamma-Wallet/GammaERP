@@ -9,16 +9,31 @@ History, moving between documents, printing, e-mail, and opening a side's ledger
 ### See the history
 
 Steps:
-1. Open the **History** tab.
+1. Open the **History** tab, or look at the **Activity** panel beside the document (wide screens; **Activity** / **Hide the activity** at the top shows or hides it, and the choice is kept in the browser).
 
-Result: the date and time of each earlier version, newest first. Each save and each post keeps one. "No earlier versions" when the document is as first saved. The screen shows the dates only.
+Result: a timeline, newest first, of who did what and when: created the draft, changed the header (each field with its old and new value), added, changed or removed a line (item, quantity, unit, price, discount), posted it. The Activity panel shows the latest 12. "No changes recorded yet." on a new document.
 
-API: `GET documents/{id}/history` gives each version with its content. These are the document's header values; earlier lines are kept as switched-off rows.
+API: `GET documents/{id}/changes` gives the header's versions and each line's versions with the user's name, built from the history copies (`IdChange`). History copies are always stored switched off, so only a line's current row says whether it was removed. MCP: `document_history`. The older `GET documents/{id}/history` (header values only) stays.
+
+### Read the key facts
+
+The top of a document shows its state as steps (Draft, Posted, Sent to the e-invoice network when it is used, Paid when the document holds an open item), and a row of facts: the partner, the total with its currency, the due date, what is still open, the partner's balance and the workplace.
+
+API: `GET documents/{id}/open` gives the open item of a posted document: total, still open, due date and days overdue, or nothing.
+
+### Keyboard
+
+- Ctrl+S saves.
+- Ctrl+Enter adds a line (on the Lines tab).
+- Alt+← and Alt+→ open the previous and next document.
+- In the lines: Enter goes to the next cell, then the next line, and adds a line after the last one; ↑ and ↓ go to the same cell on the line above or below; Ctrl+Delete removes the line.
+
+Removing a line shows "Line N removed." with **Undo**, which puts it back. Undo is only for a draft's lines before saving: a posted document is final and is corrected by its reversal (More › Reverse…).
 
 ### Go to the previous or next document
 
 Steps:
-1. Press the left or right arrow at the top.
+1. Press the left or right arrow at the top, or Alt+← / Alt+→.
 
 Result: the document of the same type made just before or after, of those you can see. An arrow is off at the end of the list.
 

@@ -4,10 +4,17 @@ import { Icon } from './icon';
 
 export type ToastKind = 'good' | 'info' | 'warning' | 'critical';
 
+/** A button on a toast, such as Undo: pressing it runs the action and closes the toast. */
+export interface ToastAction {
+  label: string;
+  run: () => void;
+}
+
 export interface Toast {
   id: number;
   kind: ToastKind;
   message: string;
+  action?: ToastAction;
 }
 
 /** How long a toast stays; an error stays until closed, so it is never missed. */
@@ -19,8 +26,8 @@ export class Toasts {
   private nextId = 0;
   readonly shown = signal<Toast[]>([]);
 
-  show(kind: ToastKind, message: string): number {
-    const toast = { id: ++this.nextId, kind, message };
+  show(kind: ToastKind, message: string, action?: ToastAction): number {
+    const toast: Toast = { id: ++this.nextId, kind, message, action };
     // At most 4 at a time: the oldest goes first.
     this.shown.update(list => [...list, toast].slice(-4));
     const stays = STAYS_MS[kind];
@@ -34,8 +41,8 @@ export class Toasts {
     return this.show('good', message);
   }
 
-  info(message: string): number {
-    return this.show('info', message);
+  info(message: string, action?: ToastAction): number {
+    return this.show('info', message, action);
   }
 
   warning(message: string): number {
@@ -62,6 +69,9 @@ export class Toasts {
           <div class="toast" [class]="toast.kind">
             <ui-icon [name]="toast.kind" [label]="text.ui.status[toast.kind]" />
             <p>{{ toast.message }}</p>
+            @if (toast.action; as action) {
+              <button type="button" class="action" (click)="action.run(); toasts.close(toast.id)">{{ action.label }}</button>
+            }
             <button type="button" [attr.aria-label]="text.ui.close" (click)="toasts.close(toast.id)"><ui-icon name="close" [size]="14" /></button>
           </div>
         }
@@ -95,6 +105,7 @@ export class Toasts {
     button { display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: var(--radius-xs); background: none;
       color: var(--topbar-muted); cursor: pointer; }
     button:hover { background: var(--topbar-hover); color: var(--topbar-ink); }
+    button.action { width: auto; padding: 0 var(--space-2); font: 600 var(--text-s) / 1 var(--font-text); color: var(--topbar-ink); text-decoration: underline; }
   `,
 })
 export class ToastOutlet {

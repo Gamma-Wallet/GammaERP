@@ -235,6 +235,12 @@ Documents are found by `GET /api/v1/documents/find?categories=…&search=…&min
 
 Favourites have no MCP tool, because they are a screen preference only.
 
+## Screens: the record page
+
+A document (`pages/documents/document-editor.*`, 2026-12-22 redesign) keeps a sticky header: back to the list, the number and type, the state as steps, previous and next, **Save** (Ctrl+S) and **Post** with an arrow for **Post and print** and **Preview posting**, and **More** grouped as Send (print, e-mail, SEPA, the e-invoice network), Create (repeat, reverse, the configured flows) and Admin (switch off). Under it, a row of key facts.
+
+The body holds the header card (the partner first, then payment, currency, dates, their number, the other side), the properties, and tabs: Lines, Posting (always: the per-chart preview of a draft or the entries of a posted document), History and Linked documents. Beside it, on wide screens, the Activity panel. The timeline is built in the browser (`document-timeline.ts`) from `GET documents/{id}/changes`.
+
 ## Screens: the newest load wins
 
 A screen that loads again when a filter, row or date changes keeps only the answer of its newest call (`core/latest.ts`): `const current = this.loads.start()` before the call, and nothing is set once `current()` is false. A slow earlier answer never overwrites a newer one, so a list, a form or a payment QR always shows what was asked last. The document editor also gives back a hold taken by a call that was overtaken, and the record panel fills its form only from the row clicked last.

@@ -2,7 +2,7 @@ import { DateInput } from '../../ui/date-input';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
-import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, computed, inject, input, output, signal, Injector } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { DocumentApi, DocumentForm, HeldLot, Line, LineFill, LineKind, LineSerial } from '../../core/documents';
 import { EntityApi } from '../../core/entities';
@@ -12,6 +12,7 @@ import { formatNumber } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
 import { SerialDialog, SerialDialogData } from './serial-dialog';
+import { Toasts } from '../../ui/toast';
 
 /** A line on the screen: the API's line, a key to track it, and the names its pickers show. */
 export interface LineDraft extends Line {
@@ -82,7 +83,7 @@ export function draftOf(line: Line): LineDraft {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="wrap">
-      <table [attr.aria-label]="'Lines' | t">
+      <table [attr.aria-label]="'Lines' | t" [attr.aria-describedby]="readOnly() ? null : 'line-keys'" (keydown)="key($event)">
         <thead>
           <tr>
             <th class="no">#</th>
@@ -103,7 +104,7 @@ export function draftOf(line: Line): LineDraft {
         </thead>
         <tbody>
           @for (line of lines(); track line.key; let i = $index; let last = $last) {
-            <tr [class.invalid]="rowError(i)">
+            <tr [class.invalid]="rowError(i)" [attr.data-row]="i">
               <td class="no figures">{{ i + 1 }}</td>
               @if (form().lineKinds.length > 1) {
                 <td><ui-select [options]="kindOptions()" [value]="line.typeId" [disabled]="readOnly()" [ariaLabel]="'Kind' | t" (valueChange)="changeKind(i, $event)" /></td>
@@ -132,7 +133,7 @@ export function draftOf(line: Line): LineDraft {
               }
               @if (form().paysOpenItems) {
                 <td><input class="control" [attr.aria-label]="'Invoice number' | t" [value]="line.referenceNumber ?? ''" [disabled]="readOnly()"
-                  (input)="set(i, { referenceNumber: $any($event.target).value.trim() || null })" (keydown.enter)="enter(last)" />
+                  (input)="set(i, { referenceNumber: $any($event.target).value.trim() || null })" />
                   @if (line.exchangeGainLcu) { <small class="exchange">{{ 'Exchange gain' | t }} {{ line.exchangeGainLcu.toFixed(2) }}</small> }
                   @if (line.exchangeLossLcu) { <small class="exchange">{{ 'Exchange loss' | t }} {{ line.exchangeLossLcu.toFixed(2) }}</small> }
                 </td>
@@ -151,19 +152,19 @@ export function draftOf(line: Line): LineDraft {
               @if (cols().has('quantity')) {
                 <td>@if (uses(kindOf(line)?.fill ?? null, 'quantity')) {
                   <input class="control number" inputmode="decimal" [attr.aria-label]="'Quantity' | t" [value]="line.quantity ?? ''" [disabled]="readOnly()"
-                    [attr.aria-invalid]="cellError(i, 'quantity') ? 'true' : null" (input)="setNumber(i, 'quantity', $any($event.target).value)" (keydown.enter)="enter(last)" />
+                    [attr.aria-invalid]="cellError(i, 'quantity') ? 'true' : null" (input)="setNumber(i, 'quantity', $any($event.target).value)" />
                 }</td>
               }
               @if (cols().has('unitPrice')) {
                 <td>@if (uses(kindOf(line)?.fill ?? null, 'unitPrice')) {
                   <input class="control number" inputmode="decimal" [attr.aria-label]="'Price' | t" [value]="line.price ?? ''" [disabled]="readOnly()"
-                    [attr.aria-invalid]="cellError(i, 'price') ? 'true' : null" (input)="setNumber(i, 'price', $any($event.target).value)" (keydown.enter)="enter(last)" />
+                    [attr.aria-invalid]="cellError(i, 'price') ? 'true' : null" (input)="setNumber(i, 'price', $any($event.target).value)" />
                 }</td>
               }
               @if (cols().has('discount')) {
                 <td>@if (uses(kindOf(line)?.fill ?? null, 'discount')) {
                   <input class="control number" inputmode="decimal" [attr.aria-label]="'Discount per unit' | t" [value]="line.discount ?? ''" [disabled]="readOnly()"
-                    (input)="setNumber(i, 'discount', $any($event.target).value)" (keydown.enter)="enter(last)" />
+                    (input)="setNumber(i, 'discount', $any($event.target).value)" />
                 }</td>
               }
               @if (cols().has('vatGroup')) {
@@ -189,6 +190,9 @@ export function draftOf(line: Line): LineDraft {
         </tbody>
       </table>
     </div>
+    @if (!readOnly()) {
+      <p class="keys" id="line-keys">{{ 'Enter: next cell · ↑ ↓: line above or below · Ctrl+Enter: new line · Ctrl+Delete: remove the line' | t }}</p>
+    }
     @if (!readOnly() && form().lineKinds.length) {
       <div class="add">
         <!-- One kind of line: it is added straight away; several: chosen from a dropdown. -->
@@ -229,6 +233,7 @@ export function draftOf(line: Line): LineDraft {
     .lot { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); padding-top: var(--space-hair); }
     .serials { padding: var(--space-hair) 0 0; border: 0; background: none; color: var(--muted); font-size: var(--text-xs); text-decoration: underline; cursor: pointer; }
     .serials.short { color: var(--critical); }
+    .keys { margin: var(--space-1) 0 var(--space-2); color: var(--muted); font-size: var(--text-xs); }
     .exchange { display: block; padding: var(--space-hair) 0 0; color: var(--muted); font-size: var(--text-xs); }
   `,
 })
@@ -236,6 +241,9 @@ export class LineGrid {
   private readonly api = inject(DocumentApi);
   private readonly entities = inject(EntityApi);
   private readonly dialogs = inject(Dialogs);
+  private readonly toasts = inject(Toasts);
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly injector = inject(Injector);
   protected readonly uses = uses;
 
   readonly form = input.required<DocumentForm>();
@@ -322,17 +330,100 @@ export class LineGrid {
 
   protected add(kind: LineKind): void {
     this.emit([...this.lines(), newLine(kind, this.form(), this.currencyId())]);
+    this.focusCell(this.lines().length, 0);
   }
 
-  protected enter(last: boolean): void {
+  /** A new line of the type's first kind (Ctrl+Enter), its first cell focused. */
+  addDefault(): void {
     const kind = this.form().lineKinds[0];
-    if (last && kind && !this.readOnly()) {
+    if (kind && !this.readOnly()) {
       this.add(kind);
     }
   }
 
+  /** Removes a line; the toast's Undo puts it back where it was. */
   protected remove(i: number): void {
+    const line = this.lines()[i];
+    if (!line) {
+      return;
+    }
     this.emit(this.lines().filter((_, n) => n !== i));
+    this.toasts.info(t('Line {0} removed.', i + 1), {
+      label: t('Undo'),
+      run: () => {
+        const lines = [...this.lines()];
+        lines.splice(Math.min(i, lines.length), 0, line);
+        this.emit(lines);
+        this.focusCell(i, 0);
+      },
+    });
+    this.focusCell(Math.max(0, Math.min(i, this.lines().length - 2)), 0);
+  }
+
+  /**
+   * The grid's keys, like a spreadsheet: Enter moves to the next cell (on the last cell of the last line it adds a line), the arrows up and down
+   * move to the same cell of the line above or below, Ctrl+Delete removes the line. A picker keeps its own keys while it is open.
+   */
+  protected key(event: KeyboardEvent): void {
+    if (this.readOnly()) {
+      return;
+    }
+    const target = event.target as HTMLElement;
+    const row = target.closest<HTMLElement>('tr[data-row]');
+    if (!row) {
+      return;
+    }
+    const i = Number(row.dataset['row']);
+    const cells = this.cellsOf(row);
+    const at = cells.findIndex(c => c.contains(target));
+    const plainInput = target.tagName === 'INPUT' && !target.closest('ui-date');
+    if ((event.ctrlKey || event.metaKey) && event.key === 'Delete') {
+      event.preventDefault();
+      this.remove(i);
+    } else if (event.key === 'Enter' && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && plainInput) {
+      event.preventDefault();
+      if (at < cells.length - 1) {
+        this.focusControl(cells[at + 1]);
+      } else if (i < this.lines().length - 1) {
+        this.focusCell(i + 1, 0);
+      } else {
+        this.addDefault();
+      }
+    } else if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && plainInput && !event.altKey) {
+      const next = i + (event.key === 'ArrowDown' ? 1 : -1);
+      if (next >= 0 && next < this.lines().length) {
+        event.preventDefault();
+        this.focusCell(next, at);
+      }
+    }
+  }
+
+  /** The cells of a line that hold something to type in or choose, left to right. */
+  private cellsOf(row: HTMLElement): HTMLElement[] {
+    return [...row.querySelectorAll<HTMLElement>(':scope > td:not(.act):not(.no)')].filter(td => this.controlOf(td));
+  }
+
+  private controlOf(cell: HTMLElement): HTMLElement | null {
+    return cell.querySelector<HTMLElement>('input:not([disabled]), button:not([disabled]), [tabindex="0"]');
+  }
+
+  private focusControl(cell: HTMLElement | undefined): void {
+    const control = cell ? this.controlOf(cell) : null;
+    control?.focus();
+    if (control instanceof HTMLInputElement) {
+      control.select();
+    }
+  }
+
+  /** Focuses a cell of a line once the screen shows it (a line just added or put back). */
+  private focusCell(row: number, cell: number): void {
+    afterNextRender(() => {
+      const tr = (this.host.nativeElement as HTMLElement).querySelector<HTMLElement>(`tr[data-row="${row}"]`);
+      if (tr) {
+        const cells = this.cellsOf(tr);
+        this.focusControl(cells[Math.min(cell, cells.length - 1)]);
+      }
+    }, { injector: this.injector });
   }
 
   protected changeKind(i: number, typeId: string | null): void {

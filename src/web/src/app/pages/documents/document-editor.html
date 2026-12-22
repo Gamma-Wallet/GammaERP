@@ -1,193 +1,289 @@
 @if (document(); as d) {
-  <div class="head">
-    <div class="title">
-      <button uiButton variant="quiet" size="small" (click)="back()"><ui-icon name="chevron-left" [size]="14" />{{ 'List' | t }}</button>
-      <h1>{{ title() }}</h1>
-      @switch (state()) {
-        @case ('posted') { <ui-status kind="good">{{ 'Posted' | t }}</ui-status> }
-        @case ('reversal') { <ui-status kind="good">{{ 'Posted' | t }}</ui-status><span class="muted">{{ 'Reversal of {0}' | t: (d.reversedDocumentCode) }}</span> }
-        @case ('draft') { <ui-status kind="info">{{ 'Draft' | t }}</ui-status> }
-        @default { <ui-status kind="info">{{ 'New' | t }}</ui-status> }
+  <!-- The record's header stays on top while the page scrolls: back to the list, the title, the steps, the actions and the key facts. -->
+  <header class="rec-head">
+    <div class="rec-top">
+      <button uiButton variant="quiet" size="small" (click)="back()"><ui-icon name="chevron-left" [size]="14" />{{ listName() }}</button>
+      <h1>
+        @if (d.code) { {{ d.code }} <span class="kind">· {{ form()?.name }}</span> } @else { {{ title() }} }
+      </h1>
+      @if (state() === 'reversal') {
+        <ui-status kind="good">{{ 'Reversal of {0}' | t: (d.reversedDocumentCode) }}</ui-status>
+      } @else {
+        <ol class="stepper" [attr.aria-label]="t('State: {0}', stateLabel())">
+          @for (step of steps(); track step.key; let first = $first) {
+            @if (!first) { <li class="step-line" aria-hidden="true"></li> }
+            <li class="step" [class.done]="step.done" [class.cur]="step.current" [attr.aria-current]="step.current ? 'step' : null">
+              <i aria-hidden="true"></i>{{ step.label }}
+            </li>
+          }
+        </ol>
       }
       @if (einvoiceLabel(); as e) { <ui-status [kind]="e.kind">{{ e.text }}</ui-status> }
-      @if (dirty() && !readOnly()) { <span class="muted unsaved">{{ 'Not saved' | t }}</span> }
-    </div>
-    <div class="actions">
+      @if (dirty() && !readOnly()) { <span class="dirty" role="status">{{ 'Not saved' | t }}</span> }
+      <span class="spacer"></span>
+
       @if (!isNew()) {
-        <button uiButton variant="quiet" [iconOnly]="true" [attr.aria-label]="'Previous document' | t" [disabled]="!neighbours().previous" (click)="go(neighbours().previous)">
-          <ui-icon name="chevron-left" />
-        </button>
-        <button uiButton variant="quiet" [iconOnly]="true" [attr.aria-label]="'Next document' | t" [disabled]="!neighbours().next" (click)="go(neighbours().next)">
-          <ui-icon name="chevron-right" />
-        </button>
-        <button uiButton (click)="print()"><ui-icon name="printer" />{{ 'Print' | t }}</button>
-        <button uiButton (click)="email()">{{ 'E-mail' | t }}</button>
-        <button uiButton (click)="repeat()"><ui-icon name="repeat" />{{ 'Repeat' | t }}</button>
-        @if (d.posted && form()?.paysOpenItems) { <button uiButton [disabled]="busy()" (click)="sepa()">{{ 'SEPA file' | t }}</button> }
+        <button uiButton variant="quiet" size="small" [iconOnly]="true" [attr.aria-label]="'Previous document (Alt+←)' | t" [title]="'Previous document (Alt+←)' | t"
+          [disabled]="!neighbours().previous" (click)="go(neighbours().previous)"><ui-icon name="chevron-left" /></button>
+        <button uiButton variant="quiet" size="small" [iconOnly]="true" [attr.aria-label]="'Next document (Alt+→)' | t" [title]="'Next document (Alt+→)' | t"
+          [disabled]="!neighbours().next" (click)="go(neighbours().next)"><ui-icon name="chevron-right" /></button>
       }
-      <!-- E-invoicing (Jinius): a posted invoice of a type the company's connection allows is sent, then checked; paid there books the payment. -->
+
+      <!-- Promoted: Save and Post (with Post & print and Preview posting). Everything else is under More, grouped Send / Create / Admin. -->
+      @if (!readOnly()) {
+        <button uiButton [disabled]="busy()" (click)="save()">{{ 'Save' | t }} <kbd>Ctrl S</kbd></button>
+        <span class="split">
+          <button uiButton variant="primary" [disabled]="busy()" [attr.title]="form()?.neverPosted ? bookNothing : null" (click)="post()"><ui-icon name="check" />{{ 'Post' | t }}</button>
+          <button uiButton variant="primary" [iconOnly]="true" [disabled]="busy()" [attr.aria-label]="'More post options' | t" [cdkMenuTriggerFor]="postMenu"><ui-icon name="chevron-down" /></button>
+        </span>
+        <ng-template #postMenu>
+          <div class="menu-panel" cdkMenu>
+            <button class="menu-item" cdkMenuItem (cdkMenuItemTriggered)="postAndPrint()"><ui-icon name="printer" />{{ 'Post and print' | t }}</button>
+            @if (!form()?.neverPosted) {
+              <button class="menu-item" cdkMenuItem (cdkMenuItemTriggered)="previewPosting()"><ui-icon name="eye" />{{ 'Preview posting' | t }}</button>
+            }
+          </div>
+        </ng-template>
+      } @else if (d.posted && !form()?.neverPosted) {
+        <button uiButton (click)="previewPosting()"><ui-icon name="eye" />{{ 'Posting' | t }}</button>
+      }
       @if (d.posted && einvoice(); as e) {
-        @if (e.sent?.externalId) {
-          <button uiButton [disabled]="busy()" (click)="checkEInvoice()">{{ 'Check {0}' | t: (e.network ?? 'Jinius') }}</button>
-        } @else if (e.enabled) {
+        @if (!e.sent?.externalId && e.enabled) {
           <button uiButton variant="primary" [disabled]="busy()" (click)="sendEInvoice()">{{ 'Send to {0}' | t: (e.network ?? 'Jinius') }}</button>
         }
       }
-      <!-- What this document generates: its reversal when it is a posted bill, and what the configuration lets it make. -->
-      @if (flows().length || canReverse()) {
-        <button uiButton [cdkMenuTriggerFor]="generateMenu"><ui-icon name="plus" />{{ 'Generate' | t }}<ui-icon name="chevron-down" [size]="14" /></button>
-        <ng-template #generateMenu>
-          <div class="menu-panel" cdkMenu>
+      @if (!isNew()) {
+        <button uiButton [cdkMenuTriggerFor]="moreMenu"><ui-icon name="more" />{{ 'More' | t }}</button>
+        <ng-template #moreMenu>
+          <div class="menu-panel more-panel" cdkMenu>
+            <div class="menu-group">{{ 'Send' | t }}</div>
+            <button class="menu-item" cdkMenuItem (cdkMenuItemTriggered)="print()"><ui-icon name="printer" />{{ 'Print' | t }}</button>
+            <button class="menu-item" cdkMenuItem (cdkMenuItemTriggered)="email()"><ui-icon name="file-text" />{{ 'E-mail' | t }}</button>
+            @if (d.posted && form()?.paysOpenItems) {
+              <button class="menu-item" cdkMenuItem [disabled]="busy()" (cdkMenuItemTriggered)="sepa()"><ui-icon name="download" />{{ 'SEPA file' | t }}</button>
+            }
+            @if (d.posted && einvoice(); as e) {
+              @if (e.sent?.externalId) {
+                <button class="menu-item" cdkMenuItem [disabled]="busy()" (cdkMenuItemTriggered)="checkEInvoice()"><ui-icon name="repeat" />{{ 'Check {0}' | t: (e.network ?? 'Jinius') }}</button>
+              } @else if (e.enabled) {
+                <button class="menu-item" cdkMenuItem [disabled]="busy()" (cdkMenuItemTriggered)="sendEInvoice()"><ui-icon name="upload" />{{ 'Send to {0}' | t: (e.network ?? 'Jinius') }}</button>
+              }
+            }
+            <hr />
+            <div class="menu-group">{{ 'Create' | t }}</div>
+            <button class="menu-item" cdkMenuItem (cdkMenuItemTriggered)="repeat()"><ui-icon name="repeat" />{{ 'Repeat' | t }}</button>
+            <!-- A posted document is never undone: it is corrected by its reversal, generated here. -->
             @if (canReverse()) {
-              <button class="menu-item" cdkMenuItem (cdkMenuItemTriggered)="reverse()">{{ 'Reverse…' | t }}</button>
+              <button class="menu-item" cdkMenuItem (cdkMenuItemTriggered)="reverse()"><ui-icon name="undo" />{{ 'Reverse…' | t }}</button>
             }
             @for (f of flows(); track f.typeId) {
-              <button class="menu-item" cdkMenuItem [attr.title]="f.refused" [class.muted]="f.refused" (cdkMenuItemTriggered)="makeDocument(f)">{{ f.code }} {{ f.name }}</button>
+              <button class="menu-item" cdkMenuItem [attr.title]="f.refused" [class.muted]="f.refused" (cdkMenuItemTriggered)="makeDocument(f)">
+                <ui-icon name="plus" />{{ f.name }}@if (f.code) {<span class="menu-code">{{ f.code }}</span>}
+              </button>
+            }
+            @if (!readOnly()) {
+              <hr />
+              <div class="menu-group">{{ 'Admin' | t }}</div>
+              <button class="menu-item danger" cdkMenuItem (cdkMenuItemTriggered)="switchOff()"><ui-icon name="trash" />{{ 'Switch off…' | t }}</button>
             }
           </div>
         </ng-template>
       }
-      @if (!readOnly()) {
-        @if (!isNew()) { <button uiButton variant="danger" (click)="switchOff()">{{ 'Switch off…' | t }}</button> }
-        <button uiButton [disabled]="busy()" (click)="save()">{{ 'Save' | t }}</button>
-        <button uiButton variant="primary" [disabled]="busy()" [attr.title]="form()?.neverPosted ? bookNothing : null" (click)="post()">{{ 'Post' | t }}</button>
+    </div>
+    <div class="rec-sub">
+      @if (facts().length) {
+        <dl class="facts">
+          @for (f of facts(); track f.label) { <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div> }
+        </dl>
+      }
+      @if (d.id) {
+        <button uiButton variant="quiet" size="small" class="activity-toggle" [attr.aria-pressed]="activity()" (click)="toggleActivity()">
+          <ui-icon name="activity" />{{ (activity() ? 'Hide the activity' : 'Activity') | t }}</button>
       }
     </div>
-  </div>
+  </header>
 
-  @if (heldByOther()) {
-    <p class="notice" role="status"><ui-icon name="warning" [size]="16" />{{ 'Another user is editing this document. It is open read only until they close it.' | t }}</p>
-  }
-  @if (message()) { <p class="message" role="alert"><ui-icon name="critical" [size]="16" />{{ message() }}</p> }
-  @if (einvoice()?.sent?.errors; as problem) {
-    <p class="notice" role="status"><ui-icon name="warning" [size]="16" />{{ (einvoice()?.network ?? 'Jinius') + ': ' + problem }}</p>
-  }
-
-  <section class="header">
-    <ui-field [label]="'Number' | t" [hint]="'Given on saving' | t">
-      <input uiInput [value]="d.code ?? ''" disabled />
-    </ui-field>
-    <ui-field [label]="'Posting date' | t" [required]="true" [error]="errors()['postingDate'] ?? null">
-      <ui-date [value]="d.postingDate ?? ''" [disabled]="readOnly()" (valueChange)="update({ postingDate: $event || null })" />
-    </ui-field>
-    <ui-field [label]="'Document date' | t" [error]="errors()['documentDate'] ?? null">
-      <ui-date [value]="d.documentDate ?? ''" [disabled]="readOnly()" (valueChange)="update({ documentDate: $event || null })" />
-    </ui-field>
-    <ui-field [label]="'Their number' | t" [error]="errors()['externalNumber'] ?? null">
-      <input uiInput [value]="d.externalNumber ?? ''" [disabled]="readOnly()" (input)="update({ externalNumber: $any($event.target).value || null })" />
-    </ui-field>
-    @if (form()?.holdsOpenItem) {
-      <ui-field [label]="'Due date' | t" [hint]="'Empty: the date plus the partner\'s payment days' | t" [error]="errors()['dueDate'] ?? null">
-        <ui-date [value]="d.dueDate ?? ''" [disabled]="readOnly()" (valueChange)="update({ dueDate: $event || null })" />
-      </ui-field>
-    }
-    @if (form()?.from; as side) {
-      <ui-field class="side" [label]="'From · ' + side.name" [error]="errors()['fromId'] ?? null">
-        <ui-select [options]="sideOptions().from" [searchable]="true" [value]="d.fromId" [disabled]="readOnly()" (search)="searchSide('from', $event)"
-          (valueChange)="pickSide('from', $event)" />
-        @if (balances().from !== null) { <button type="button" class="balance" (click)="openLedger('from')">{{ 'Balance {0}' | t: (balance(balances().from)) }}</button> }
-      </ui-field>
-    }
-    @if (form()?.to; as side) {
-      <ui-field class="side" [label]="'To · ' + side.name" [error]="errors()['toId'] ?? null">
-        <ui-select [options]="sideOptions().to" [searchable]="true" [value]="d.toId" [disabled]="readOnly()" (search)="searchSide('to', $event)"
-          (valueChange)="pickSide('to', $event)" />
-        @if (balances().to !== null) { <button type="button" class="balance" (click)="openLedger('to')">{{ 'Balance {0}' | t: (balance(balances().to)) }}</button> }
-      </ui-field>
-    }
-    @if (form()?.paymentMethods?.length) {
-      <ui-field [label]="'Payment method' | t" [error]="errors()['paymentMethodId'] ?? null">
-        <ui-select [options]="paymentOptions()" [value]="d.paymentMethodId" [disabled]="readOnly()" (valueChange)="update({ paymentMethodId: $event })" />
-      </ui-field>
-    }
-    <ui-field [label]="'Currency' | t">
-      <ui-select [options]="currencyOptions()" [value]="currencyId()" [disabled]="readOnly()" (valueChange)="setCurrency($event)" />
-    </ui-field>
-    @if (foreign()) {
-      <ui-field [label]="'Rate' | t" [hint]="noRate() ? 'No rate for this day: type one, or set it under Currencies' : '1 unit in the own currency'">
-        <input uiInput [numeric]="true" inputmode="decimal" [value]="rate()" [disabled]="readOnly()" (input)="typeRate($any($event.target).value)" />
-      </ui-field>
-    }
-  </section>
-
-  @if (form()?.neverPosted) {
-    <ui-field class="side" [label]="'Opportunity' | t">
-      <ui-select [options]="opportunities()" [searchable]="true" [value]="d.opportunityId ?? null" [disabled]="readOnly()" (valueChange)="update({ opportunityId: $event })" />
-    </ui-field>
-  }
-  @if (form()?.billsByPlan && d.id) {
-    <app-contract-billing [contractId]="d.id" />
-  }
-  @if (properties().length) {
-    <section class="properties" [attr.aria-label]="'Properties' | t">
-      <ui-property-form [properties]="properties()" [values]="d.values" [lookupOptions]="lookups()" [disabled]="readOnly()" (valuesChange)="update({ values: $event })"
-        (lookupSearch)="onLookupSearch($event)" (fileChosen)="onFile($event)" />
-    </section>
-  }
-
-  @if (isNew() && bankLine()) { <p class="muted">{{ 'Bank statement line: {0}' | t : bankLine() }}</p> }
-  <ui-tabs [tabs]="tabs()" [active]="tab()" (activeChange)="showTab($event)" [ariaLabel]="'Document' | t" />
-
-  <!-- Kept alive on the other tabs: its rows are not saved yet. -->
-  @if (isSheet()) {
-    <div [hidden]="tab() !== 'lines'">
-      <app-sheet-grid [types]="journalTypes()" [journals]="journals()" [categoryId]="category()" [readOnly]="readOnly()" (changed)="rowCount.set($event); dirty.set(true)" />
-    </div>
-  }
-
-  @switch (tab()) {
-    @case ('lines') {
-      @if (!isSheet() && form(); as f) {
-        <app-line-grid [form]="f" [lines]="lines()" [readOnly]="readOnly()" [errors]="errors()" [partnerId]="partnerId()" [currencyId]="currencyId()" [date]="d.documentDate ?? d.postingDate ?? null" [fromId]="d.fromId"
-          (linesChange)="setLines($event)" />
+  <div class="rec-body" [class.noact]="!activity() || isNew()">
+    <div class="rec-main">
+      @if (heldByOther()) {
+        <p class="notice" role="status"><ui-icon name="warning" [size]="16" />{{ 'Another user is editing this document. It is open read only until they close it.' | t }}</p>
       }
-      @if (!isSheet()) {
-      <section class="totals" [attr.aria-label]="'Totals' | t">
-        <div><span>{{ 'Discount' | t }}</span><strong class="figures">{{ money(totals().discount) }}</strong></div>
-        <div><span>{{ 'Net' | t }}</span><strong class="figures">{{ money(totals().value) }}</strong></div>
-        <div><span>{{ 'VAT' | t }}</span><strong class="figures">{{ money(totals().vat) }}</strong></div>
-        <div class="grand"><span>{{ 'Total' | t }}</span><strong class="figures">{{ money(totals().total) }}</strong></div>
+      @if (d.posted) {
+        <p class="info-note" role="note"><ui-icon name="info" [size]="16" />{{ 'Posted: this document is final. To correct it, generate its reversal (More › Reverse…).' | t }}</p>
+      }
+      @if (message()) { <p class="message" role="alert"><ui-icon name="critical" [size]="16" />{{ message() }}</p> }
+      @if (einvoice()?.sent?.errors; as problem) {
+        <p class="notice" role="status"><ui-icon name="warning" [size]="16" />{{ (einvoice()?.network ?? 'Jinius') + ': ' + problem }}</p>
+      }
+
+      <section class="card">
+        <div class="card-h"><h2>{{ 'Header' | t }}</h2>@if (!d.code) { <span class="hint">{{ 'The number is given on saving' | t }}</span> }</div>
+        <div class="header">
+          <ng-container *ngTemplateOutlet="sideField; context: { $implicit: firstSide() }" />
+          @if (form()?.paymentMethods?.length) {
+            <ui-field [label]="'Payment method' | t" [error]="errors()['paymentMethodId'] ?? null">
+              <ui-select [options]="paymentOptions()" [value]="d.paymentMethodId" [disabled]="readOnly()" (valueChange)="update({ paymentMethodId: $event })" />
+            </ui-field>
+          }
+          <ui-field [label]="'Currency' | t" [hint]="foreign() ? null : ('The company\'s currency' | t)">
+            <ui-select [options]="currencyOptions()" [value]="currencyId()" [disabled]="readOnly()" (valueChange)="setCurrency($event)" />
+          </ui-field>
+          @if (foreign()) {
+            <ui-field [label]="'Rate' | t" [hint]="noRate() ? ('No rate for this day: type one, or set it under Currencies' | t) : ('1 unit in the own currency' | t)">
+              <input uiInput [numeric]="true" inputmode="decimal" [value]="rate()" [disabled]="readOnly()" (input)="typeRate($any($event.target).value)" />
+            </ui-field>
+          }
+          <ui-field [label]="'Posting date' | t" [required]="true" [error]="errors()['postingDate'] ?? null">
+            <ui-date [value]="d.postingDate ?? ''" [disabled]="readOnly()" (valueChange)="update({ postingDate: $event || null })" />
+          </ui-field>
+          <ui-field [label]="'Document date' | t" [error]="errors()['documentDate'] ?? null">
+            <ui-date [value]="d.documentDate ?? ''" [disabled]="readOnly()" (valueChange)="update({ documentDate: $event || null })" />
+          </ui-field>
+          @if (form()?.holdsOpenItem) {
+            <ui-field [label]="'Due date' | t" [hint]="'Empty: the date plus the partner\'s payment days' | t" [error]="errors()['dueDate'] ?? null">
+              <ui-date [value]="d.dueDate ?? ''" [disabled]="readOnly()" (valueChange)="update({ dueDate: $event || null })" />
+            </ui-field>
+          }
+          <ui-field [label]="'Their number' | t" [error]="errors()['externalNumber'] ?? null">
+            <input uiInput [value]="d.externalNumber ?? ''" [placeholder]="readOnly() ? '' : ('Optional' | t)" [disabled]="readOnly()" (input)="update({ externalNumber: $any($event.target).value || null })" />
+          </ui-field>
+          <ng-container *ngTemplateOutlet="sideField; context: { $implicit: secondSide() }" />
+          @if (form()?.neverPosted) {
+            <ui-field class="side" [label]="'Opportunity' | t">
+              <ui-select [options]="opportunities()" [searchable]="true" [value]="d.opportunityId ?? null" [disabled]="readOnly()" (valueChange)="update({ opportunityId: $event })" />
+            </ui-field>
+          }
+        </div>
       </section>
-      }
-    }
-    @case ('posting') {
-      @if (preview() === null) {
-        <p class="muted">{{ 'Loading…' | t }}</p>
-      } @else {
-        <p class="muted">{{ d.posted ? ('The entries this document wrote.' | t) : ('The entries posting would write, from the saved document.' | t) }}</p>
-        <ui-table class="preview" [columns]="previewColumns" [rows]="previewRows()" [pageSize]="1000" [footer]="previewFooter()" [ariaLabel]="'Posting' | t"
-          [emptyText]="'Posting writes no entries for this document.' | t" />
-      }
-    }
-    @case ('history') {
-      @if (history() === null) {
-        <p class="muted">{{ 'Loading…' | t }}</p>
-      } @else if (!history()!.length) {
-        <p class="muted">{{ 'No earlier versions: the document is as it was first saved.' | t }}</p>
-      } @else {
-        <ol class="versions">
-          @for (h of history(); track h.id) { <li><span class="figures">{{ date(h.createdOn) }}</span> {{ '— an earlier version was kept.' | t }}</li> }
-        </ol>
-      }
-    }
-    @case ('links') {
-      <ul class="links">
-        @if (d.reversedDocumentId) {
-          <li><button uiButton variant="quiet" (click)="go(d.reversedDocumentId)">{{ 'Reverses {0}' | t: (d.reversedDocumentCode) }}</button></li>
+
+      <ng-template #sideField let-raw>
+        @let which = asSide(raw);
+        @if (form()?.[which]; as side) {
+          <ui-field class="side" [label]="side.name" [error]="errors()[which === 'from' ? 'fromId' : 'toId'] ?? null">
+            <ui-select [options]="sideOptions()[which]" [searchable]="true" [value]="which === 'from' ? d.fromId : d.toId" [disabled]="readOnly()"
+              (search)="searchSide(which, $event)" (valueChange)="pickSide(which, $event)" />
+            @if (balances()[which] !== null) { <button type="button" class="balance" (click)="openLedger(which)">{{ 'Balance {0}' | t: (balance(balances()[which])) }}</button> }
+          </ui-field>
         }
-        @for (source of sources(); track source.id) {
-          <li><button uiButton variant="quiet" (click)="openMade(source)">{{ 'Created from {0}' | t: (source.type + ' ' + (source.code ?? '')) }}{{ source.posted ? '' : ' (draft)' }}</button></li>
-        } @empty {
-          @for (source of d.createdFromIds; track source) {
-            <li><button uiButton variant="quiet" (click)="go(source)">{{ 'Created from a document' | t }}</button></li>
+      </ng-template>
+
+      @if (form()?.billsByPlan && d.id) {
+        <app-contract-billing [contractId]="d.id" />
+      }
+      @if (properties().length) {
+        <section class="card properties" [attr.aria-label]="'Properties' | t">
+          <div class="card-h"><h2>{{ 'Properties' | t }}</h2></div>
+          <ui-property-form [properties]="properties()" [values]="d.values" [lookupOptions]="lookups()" [disabled]="readOnly()" (valuesChange)="update({ values: $event })"
+            (lookupSearch)="onLookupSearch($event)" (fileChosen)="onFile($event)" />
+        </section>
+      }
+
+      @if (isNew() && bankLine()) { <p class="muted">{{ 'Bank statement line: {0}' | t : bankLine() }}</p> }
+      <ui-tabs [tabs]="tabs()" [active]="tab()" (activeChange)="showTab($event)" [ariaLabel]="'Document' | t" />
+
+      <!-- Kept alive on the other tabs: its rows are not saved yet. -->
+      @if (isSheet()) {
+        <div [hidden]="tab() !== 'lines'">
+          <app-sheet-grid [types]="journalTypes()" [journals]="journals()" [categoryId]="category()" [readOnly]="readOnly()" (changed)="rowCount.set($event); dirty.set(true)" />
+        </div>
+      }
+
+      @switch (tab()) {
+        @case ('lines') {
+          @if (!isSheet() && form(); as f) {
+            <app-line-grid [form]="f" [lines]="lines()" [readOnly]="readOnly()" [errors]="errors()" [partnerId]="partnerId()" [currencyId]="currencyId()" [date]="d.documentDate ?? d.postingDate ?? null" [fromId]="d.fromId"
+              (linesChange)="setLines($event)" />
+          }
+          @if (!isSheet()) {
+            <section class="totals" [attr.aria-label]="'Totals' | t">
+              <div><span>{{ 'Discount' | t }}</span><strong class="figures">{{ money(totals().discount) }}</strong></div>
+              <div><span>{{ 'Net' | t }}</span><strong class="figures">{{ money(totals().value) }}</strong></div>
+              <div><span>{{ 'VAT' | t }}</span><strong class="figures">{{ money(totals().vat) }}</strong></div>
+              <div class="grand"><span>{{ 'Total' | t }} {{ currencyCode() }}</span><strong class="figures">{{ money(totals().total) }}</strong></div>
+            </section>
           }
         }
-        @for (m of made(); track m.id) {
-          <li><button uiButton variant="quiet" (click)="openMade(m)">{{ m.type }} {{ m.code }}{{ m.posted ? '' : ' (draft)' }}</button></li>
+        @case ('posting') {
+          @if (form()?.neverPosted) {
+            <p class="muted">{{ bookNothing }}</p>
+          } @else if (isNew() || (dirty() && !readOnly())) {
+            <div class="empty-step">
+              <p>{{ 'The preview is worked out from the saved draft. Save it first: it stays a draft, nothing is posted.' | t }}</p>
+              <button uiButton variant="primary" [disabled]="busy()" (click)="previewPosting()"><ui-icon name="eye" />{{ 'Save and preview' | t }}</button>
+            </div>
+          } @else if (preview() === null) {
+            <p class="muted">{{ 'Loading…' | t }}</p>
+          } @else {
+            <p class="muted">{{ d.posted ? ('The entries this document wrote, per chart.' | t) : ('What posting would write, per chart: nothing is booked until you post.' | t) }}</p>
+            @for (group of previewGroups(); track group.key) {
+              <section class="chart-group">
+                <div class="chart-h">
+                  <h3>{{ group.name }}</h3>
+                  @if (group.balanced) { <ui-status kind="good">{{ 'Balanced' | t }}</ui-status> } @else { <ui-status kind="serious">{{ 'Not balanced' | t }}</ui-status> }
+                </div>
+                <ui-table class="preview" [columns]="previewColumns" [rows]="group.rows" [pageSize]="1000" [footer]="group.footer" [ariaLabel]="group.name" />
+              </section>
+            } @empty {
+              <p class="muted">{{ 'Posting writes no entries for this document.' | t }}</p>
+            }
+          }
         }
-      </ul>
+        @case ('history') {
+          @if (changes() === null) {
+            <p class="muted">{{ 'Loading…' | t }}</p>
+          } @else {
+            <ng-container *ngTemplateOutlet="timelineList; context: { $implicit: timeline() }" />
+          }
+        }
+        @case ('links') {
+          <ul class="links">
+            @if (d.reversedDocumentId) {
+              <li><button uiButton variant="quiet" (click)="go(d.reversedDocumentId)"><ui-icon name="undo" />{{ 'Reverses {0}' | t: (d.reversedDocumentCode) }}</button></li>
+            }
+            @for (source of sources(); track source.id) {
+              <li><button uiButton variant="quiet" (click)="openMade(source)"><ui-icon name="file-text" />{{ 'Created from {0}' | t: (source.type + ' ' + (source.code ?? '')) }}{{ source.posted ? '' : ' (' + ('draft' | t) + ')' }}</button></li>
+            } @empty {
+              @for (source of d.createdFromIds; track source) {
+                <li><button uiButton variant="quiet" (click)="go(source)"><ui-icon name="file-text" />{{ 'Created from a document' | t }}</button></li>
+              }
+            }
+            @for (m of made(); track m.id) {
+              <li><button uiButton variant="quiet" (click)="openMade(m)"><ui-icon name="file-text" />{{ m.type }} {{ m.code }}{{ m.posted ? '' : ' (' + ('draft' | t) + ')' }}<span class="muted">{{ 'made from this one' | t }}</span></button></li>
+            }
+          </ul>
+        }
+      }
+    </div>
+
+    @if (activity() && !isNew()) {
+      <aside class="card activity" [attr.aria-label]="'Activity' | t">
+        <div class="card-h"><h2>{{ 'Activity' | t }}</h2>
+          <button uiButton variant="quiet" size="small" [iconOnly]="true" [attr.aria-label]="'Hide the activity' | t" (click)="toggleActivity()"><ui-icon name="close" /></button>
+        </div>
+        @if (changes() === null) {
+          <p class="muted">{{ 'Loading…' | t }}</p>
+        } @else {
+          <ng-container *ngTemplateOutlet="timelineList; context: { $implicit: timeline().slice(0, 12) }" />
+        }
+      </aside>
     }
-  }
+  </div>
+
+  <ng-template #timelineList let-events>
+    <ul class="timeline">
+      @for (e of events; track e.key) {
+        <li>
+          <span class="who">{{ e.by ?? ('Someone' | t) }}</span> {{ e.text }}
+          @for (c of e.changes; track c.field) {
+            <div class="diff">{{ c.field }}: <s>{{ c.before }}</s> → <ins>{{ c.after }}</ins></div>
+          }
+          <div class="when">{{ date(e.on) }}</div>
+        </li>
+      } @empty {
+        <li class="none">{{ 'No changes recorded yet.' | t }}</li>
+      }
+    </ul>
+  </ng-template>
 } @else if (message()) {
   <p class="message" role="alert"><ui-icon name="critical" [size]="16" />{{ message() }}</p>
 } @else {

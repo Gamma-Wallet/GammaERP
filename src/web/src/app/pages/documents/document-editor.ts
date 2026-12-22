@@ -9,11 +9,14 @@ import { TranslatePipe } from '../../core/t.pipe';
 import { ContractBillingPlan } from './contract-billing';
 import { inSentence, t } from '../../core/i18n';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
+import { NgTemplateOutlet } from '@angular/common';
+import { itemsOf } from '../../core/menu';
+import { TimelineEvent, timelineOf } from './document-timeline';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { balanceLcu, blankDocument, dayOf, ledgerOf, localToday, DocumentApi, DocumentData, DocumentFlow, DocumentForm, EInvoiceState, MadeDocument, PostingRow, Side } from '../../core/documents';
-import { ElementType, EntityApi, HistoryEntry, errorsOf } from '../../core/entities';
+import { balanceLcu, blankDocument, dayOf, ledgerOf, localToday, DocumentApi, DocumentChanges, DocumentData, DocumentFlow, DocumentForm, EInvoiceState, MadeDocument, OpenAmount, PostingRow, Side } from '../../core/documents';
+import { ElementType, EntityApi, errorsOf } from '../../core/entities';
 import { SessionService } from '../../core/session';
 import { Button, Field, Input } from '../../ui/controls';
 import { Dialogs } from '../../ui/dialog';
@@ -42,13 +45,15 @@ export function documentToSave(document: DocumentData, lines: readonly LineDraft
  */
 @Component({
   selector: 'app-document-editor',
-  imports: [DateInput, TranslatePipe, ContractBillingPlan, Button, CdkMenu, CdkMenuItem, CdkMenuTrigger, Field, Icon, Input, LineGrid, PropertyForm, Select, SheetGrid, Status, Table, Tabs],
+  imports: [NgTemplateOutlet, DateInput, TranslatePipe, ContractBillingPlan, Button, CdkMenu, CdkMenuItem, CdkMenuTrigger, Field, Icon, Input, LineGrid, PropertyForm, Select, SheetGrid, Status, Table, Tabs],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './document-editor.html',
   styleUrl: './document-editor.scss',
-  host: { '[class.read-only]': 'readOnly()', '(window:beforeunload)': 'beforeUnload($event)' },
+  host: { '[class.read-only]': 'readOnly()', '(window:beforeunload)': 'beforeUnload($event)', '(document:keydown)': 'shortcut($event)' },
 })
 export class DocumentEditor {
+  protected readonly t = t;
+  protected asSide(value: unknown): 'from' | 'to' { return value === 'to' ? 'to' : 'from'; }
   private readonly api = inject(DocumentApi);
   private readonly http = inject(HttpClient);
   private readonly entities = inject(EntityApi);
@@ -99,7 +104,6 @@ export class DocumentEditor {
   protected readonly preview = signal<PostingRow[] | null>(null);
   /** E-invoicing (Jinius): null when the document can't go to a network. */
   protected readonly einvoice = signal<EInvoiceState | null>(null);
-  protected readonly history = signal<HistoryEntry[] | null>(null);
   protected readonly sideOptions = signal<{ from: SelectOption[]; to: SelectOption[] }>({ from: [], to: [] });
   protected readonly balances = signal<{ from: number | null; to: number | null }>({ from: null, to: null });
   protected readonly currencyId = signal<string | null>(null);
@@ -183,10 +187,12 @@ export class DocumentEditor {
   private readonly sheetGrid = viewChild(SheetGrid);
   protected readonly tabs = computed<Tab[]>(() => {
     const tabs: Tab[] = [{ id: 'lines', label: t('Lines'), count: this.isSheet() ? this.rowCount() : this.lines().length }];
+    tabs.push({ id: 'posting', label: t('Posting') });
     if (!this.isNew()) {
-      tabs.push({ id: 'posting', label: t('Posting') }, { id: 'history', label: t('History') });
-      if (this.document()?.createdFromIds.length || this.document()?.reversedDocumentId || this.made().length) {
-        tabs.push({ id: 'links', label: t('Linked documents') });
+      tabs.push({ id: 'history', label: t('History') });
+      const links = this.linkCount();
+      if (links) {
+        tabs.push({ id: 'links', label: t('Linked documents'), count: links });
       }
     }
     return tabs;
@@ -205,6 +211,96 @@ export class DocumentEditor {
     return { accountName: t('Total'), debit: formatNumber(rows.reduce((s, r) => s + r.debit, 0)), credit: formatNumber(rows.reduce((s, r) => s + r.credit, 0)) };
   });
 
+  /** The entries posting would write, one group per chart (the state chart, IFRS, the group's), each with its totals and whether it balances. */
+  protected readonly previewGroups = computed(() => {
+    const groups = new Map<string, { key: string; name: string; rows: (PostingRow & { id: string })[]; debit: number; credit: number }>();
+    for (const row of this.previewRows()) {
+      const key = row.chartCategoryId ?? '-';
+      const group = groups.get(key) ?? { key, name: row.chartName ?? t('Chart of accounts'), rows: [], debit: 0, credit: 0 };
+      group.rows.push(row);
+      group.debit += row.debit;
+      group.credit += row.credit;
+      groups.set(key, group);
+    }
+    return [...groups.values()].map(g => ({
+      ...g,
+      balanced: Math.abs(g.debit - g.credit) < 0.005,
+      footer: { accountName: t('Total'), debit: formatNumber(g.debit), credit: formatNumber(g.credit) },
+    }));
+  });
+  protected readonly linkCount = computed(() => {
+    const d = this.document();
+    return (d?.reversedDocumentId ? 1 : 0) + Math.max(this.sources().length, d?.createdFromIds.length ?? 0) + this.made().length;
+  });
+
+  /** Who changed what: loaded with a saved document, shown in History and in the Activity panel. */
+  protected readonly changes = signal<DocumentChanges | null>(null);
+  protected readonly timeline = computed<TimelineEvent[]>(() => {
+    const changes = this.changes();
+    const methods = new Map((this.form()?.paymentMethods ?? []).map(m => [m.id, m.name ?? m.code ?? m.id]));
+    return changes ? timelineOf(changes, id => methods.get(id) ?? id) : [];
+  });
+  /** What is still open on the invoice: undefined until read, null when it holds no open item. */
+  protected readonly open = signal<OpenAmount | null | undefined>(undefined);
+  protected readonly activity = signal(this.restoreActivity());
+
+  /** The record's steps: Draft, Posted, then sent to the e-invoice network when the company has one, then Paid when it holds an open item. */
+  protected readonly steps = computed(() => {
+    const document = this.document();
+    const form = this.form();
+    if (!document || !form) {
+      return [];
+    }
+    const e = this.einvoice();
+    const steps: { key: string; label: string; done: boolean }[] = [
+      { key: 'draft', label: t('Draft'), done: true },
+      { key: 'posted', label: t('Posted'), done: document.posted },
+    ];
+    if (e?.enabled || e?.sent) {
+      steps.push({ key: 'sent', label: t('Sent to {0}', e.network ?? 'Jinius'), done: !!e.sent?.externalId });
+    }
+    if (form.holdsOpenItem && !form.isReversal) {
+      const open = this.open();
+      steps.push({ key: 'paid', label: t('Paid'), done: document.posted && (!!e?.sent?.paymentId || (open !== undefined && (open === null || open.open === 0))) });
+    }
+    // The current step is the last one reached: Draft, then Posted, then Sent / Paid.
+    const current = steps.map(s => s.done).lastIndexOf(true);
+    return steps.map((s, i) => ({ ...s, current: i === current }));
+  });
+  protected readonly stateLabel = computed(() => this.steps().find(s => s.current)?.label ?? this.steps().at(-1)?.label ?? '');
+
+  /** The side a person picks first (the partner), and the other one (usually the cost centre, the workplace). */
+  protected readonly firstSide = computed<'from' | 'to'>(() => (this.form()?.from?.table === 'tbl_partner' && this.form()?.to?.table !== 'tbl_partner' ? 'from' : 'to'));
+  protected readonly secondSide = computed<'from' | 'to'>(() => (this.firstSide() === 'to' ? 'from' : 'to'));
+
+  /** The list this document belongs to, named as in the menu. */
+  protected readonly listName = computed(() =>
+    itemsOf(this.session.menu()).find(n => n.documentCategoryId === this.category())?.name ?? t('List'));
+
+  /** The key facts under the title: the partner, the total, when it is due, the partner's balance, the workplace. */
+  protected readonly facts = computed(() => {
+    const document = this.document();
+    const form = this.form();
+    if (!document || !form) {
+      return [];
+    }
+    const first = this.firstSide();
+    const side = form[first];
+    const facts: { label: string; value: string }[] = [];
+    const name = first === 'to' ? document.toName : document.fromName;
+    if (side && name) facts.push({ label: side.name ?? (first === 'to' ? t('To') : t('From')), value: name });
+    facts.push({ label: t('Total'), value: `${formatNumber(this.totals().total)} ${this.currencyCode()}`.trim() });
+    const due = document.dueDate ?? this.open()?.dueDate ?? null;
+    if (form.holdsOpenItem && due) facts.push({ label: t('Due'), value: formatDate(due) });
+    const open = this.open();
+    if (document.posted && open) facts.push({ label: t('Still open'), value: formatNumber(open.open) });
+    const balance = this.balances()[first];
+    if (balance !== null) facts.push({ label: t('Balance'), value: formatNumber(balance) });
+    facts.push({ label: t('Workplace'), value: this.session.place()?.name ?? '' });
+    return facts;
+  });
+  protected readonly currencyCode = computed(() => this.form()?.currencies.find(c => c.id === this.currencyId())?.code ?? '');
+
   constructor() {
     void this.entities.lookupScopes().then(scopes => registerOptions(this.entities, scopes, 'tbl_opportunity')).then(options => this.opportunities.set(options)).catch(() => undefined);
     effect(() => {
@@ -221,7 +317,8 @@ export class DocumentEditor {
     this.message.set(null);
     this.errors.set({});
     this.preview.set(null);
-    this.history.set(null);
+    this.changes.set(null);
+    this.open.set(undefined);
     this.tab.set('lines');
     this.heldByOther.set(false);
     this.dirty.set(false);
@@ -242,6 +339,7 @@ export class DocumentEditor {
           return;
         }
         this.neighbours.set(neighbours);
+        void this.loadRecord(id, current);
         await this.holdIfDraft(document, current);
       } else if (type) {
         const form = await this.api.form(type);
@@ -271,6 +369,73 @@ export class DocumentEditor {
       if (current()) {
         this.message.set(errorsOf(error).message);
       }
+    }
+  }
+
+  /** The document's history and what is still open on it (read only: neither changes anything). */
+  private async loadRecord(id: string, current: () => boolean = () => true): Promise<void> {
+    const [changes, open] = await Promise.all([
+      this.api.changes(id).catch(() => null),
+      this.form()?.holdsOpenItem && this.document()?.posted ? this.api.openAmount(id).catch(() => undefined) : Promise.resolve(null),
+    ]);
+    if (current()) {
+      this.changes.set(changes);
+      this.open.set(open);
+    }
+  }
+
+  protected toggleActivity(): void {
+    this.activity.set(!this.activity());
+    try {
+      localStorage.setItem('gamma-erp.activity', this.activity() ? '1' : '0');
+    } catch {
+      // Remembering is a convenience only.
+    }
+  }
+
+  private restoreActivity(): boolean {
+    try {
+      return localStorage.getItem('gamma-erp.activity') !== '0';
+    } catch {
+      return true;
+    }
+  }
+
+  /**
+   * The record's keys: Ctrl+S saves, Ctrl+Enter adds a line, Alt+← and Alt+→ open the previous and next document. A posted document is
+   * read only: only the arrows work on it.
+   */
+  protected shortcut(event: KeyboardEvent): void {
+    if (document.querySelector('.cdk-overlay-container .dialog-panel')) {
+      return;
+    }
+    const ctrl = event.ctrlKey || event.metaKey;
+    if (ctrl && (event.key === 's' || event.key === 'S')) {
+      event.preventDefault();
+      if (!this.readOnly() && !this.busy()) void this.save();
+    } else if (ctrl && event.key === 'Enter' && !this.readOnly() && this.tab() === 'lines') {
+      event.preventDefault();
+      this.grid()?.addDefault();
+    } else if (event.altKey && !ctrl && (event.key === 'ArrowLeft' || event.key === 'ArrowRight') && !this.isNew()) {
+      event.preventDefault();
+      this.go(event.key === 'ArrowLeft' ? this.neighbours().previous : this.neighbours().next);
+    }
+  }
+
+  /** Preview posting: the entries posting would write, per chart. A draft with changes is saved first; it stays a draft. */
+  protected async previewPosting(): Promise<void> {
+    if (!this.readOnly() && (this.dirty() || this.isNew()) && !(await this.save())) {
+      return;
+    }
+    this.preview.set(null);
+    await this.showTab('posting');
+  }
+
+  /** Post, then open the printout. */
+  protected async postAndPrint(): Promise<void> {
+    await this.post();
+    if (this.document()?.posted) {
+      await this.print();
     }
   }
 
@@ -638,7 +803,7 @@ export class DocumentEditor {
       this.setDocument(saved);
       this.dirty.set(false);
       this.preview.set(null);
-      this.history.set(null);
+        if (saved.id) void this.loadRecord(saved.id);
       this.toasts.good(t('{0} {1} saved.', this.form()?.name ?? 'Document', saved.code));
       if (!document.id && saved.id) {
         await this.router.navigate(['/documents', this.category(), saved.id], { replaceUrl: true });
@@ -663,7 +828,7 @@ export class DocumentEditor {
       return;
     }
     const yes = await this.dialogs.confirm({
-      title: `Post ${document.code}?`,
+      title: t('Post {0}?', document.code ?? ''),
       message: t('A posted document is final: its entries are written to the books. Mistakes are corrected by reversing it.'),
       confirmLabel: t('Post'),
     });
@@ -674,6 +839,7 @@ export class DocumentEditor {
       this.release();
       this.setDocument(await this.api.post(document.id!));
       this.preview.set(null);
+      void this.loadRecord(document.id!);
       this.toasts.good(t('{0} posted.', document.code));
       const line = this.bankLineId();
       if (line) {
@@ -765,7 +931,7 @@ export class DocumentEditor {
     if (!document?.id) {
       return;
     }
-    const yes = await this.dialogs.confirm({ title: `Switch off ${document.code}?`, message: t('The draft leaves the list. Nothing is deleted: its history stays.'),
+    const yes = await this.dialogs.confirm({ title: t('Switch off {0}?', document.code ?? ''), message: t('The draft leaves the list. Nothing is deleted: its history stays.'),
       confirmLabel: t('Switch off'), danger: true });
     if (yes) {
       await this.act(async () => {
@@ -803,8 +969,8 @@ export class DocumentEditor {
         }
       });
     }
-    if (tab === 'history' && this.history() === null) {
-      await this.act(async () => this.history.set(await this.api.history(id)));
+    if (tab === 'history' && this.changes() === null) {
+      await this.loadRecord(id);
     }
   }
 

@@ -86,6 +86,16 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
             };
         });
 
+    [ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights")]
+    [McpServerTool(Name = "document_history", Title = "Who changed a document, and what", ReadOnly = true)]
+    [Description("A document's history from the copies every change keeps: each version of its header (dates, their number, from, to, posted) with who wrote it and when, newest first, and each line's versions (item, quantity, unit, price, discount; active false: the line was removed).")]
+    public Task<object> DocumentHistoryAsync([Description("The document's id.")] Guid id, CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsPlace(request);
+            return await documents.DocumentHistoryAsync(id, ct).ConfigureAwait(false) ?? throw ValidationException.For("id", "There is no such document, or it is not one you may see.");
+        });
+
     [ServiceChecks("DocumentService: each category is read as its own list, with the same visibility and rights")]
     [McpServerTool(Name = "find_documents", Title = "Find documents in every category", ReadOnly = true)]
     [Description("Finds documents by part of the number, a partner's name or the external number across every category the user may see, newest first (at most 20). With mine=true and no search: the documents the user changed last. Use list_documents for one category with more filters.")]

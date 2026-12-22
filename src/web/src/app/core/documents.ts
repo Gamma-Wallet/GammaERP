@@ -203,12 +203,55 @@ export interface HeldLot {
 export interface PostingRow {
   line: string | null;
   chartId: string;
+  /** The chart the account belongs to (its chart category's root: the state chart, IFRS, the group's chart). */
+  chartCategoryId?: string | null;
+  chartName?: string | null;
   account: string | null;
   accountName: string | null;
   costCenterId: string | null;
   costCenter: string | null;
   debit: number;
   credit: number;
+}
+
+/** A version of a document's header (DocumentHistoryDto). */
+export interface HeaderVersion {
+  on: string;
+  byId: string | null;
+  by: string | null;
+  posted: boolean;
+  postingDate: string | null;
+  documentDate: string | null;
+  dueDate: string | null;
+  externalNumber: string | null;
+  fromName: string | null;
+  toName: string | null;
+  paymentMethodId: string | null;
+}
+
+/** A version of one line; active false: the line was removed. */
+export interface LineVersion {
+  on: string;
+  byId: string | null;
+  by: string | null;
+  active: boolean;
+  element: string | null;
+  quantity: number | null;
+  unit: string | null;
+  price: number | null;
+  discount: number | null;
+}
+
+export interface DocumentChanges {
+  header: HeaderVersion[];
+  lines: { id: string; versions: LineVersion[] }[];
+}
+
+export interface OpenAmount {
+  total: number;
+  open: number;
+  dueDate: string | null;
+  daysOverdue: number;
 }
 
 /** A side's balance in one currency, and in the company's (SideBalanceDto, PartnerCurrencyBalanceDto). */
@@ -499,6 +542,16 @@ export class DocumentApi {
 
   postingPreview(id: string): Promise<PostingRow[]> {
     return firstValueFrom(this.http.get<PostingRow[]>(`${this.base}/${id}/posting-preview`));
+  }
+
+  /** Who changed what: every version of the header and of each line (newest first). */
+  changes(id: string): Promise<DocumentChanges> {
+    return firstValueFrom(this.http.get<DocumentChanges>(`${this.base}/${id}/changes`));
+  }
+
+  /** What is still open on an invoice; null when it holds no open item. */
+  openAmount(id: string): Promise<OpenAmount | null> {
+    return firstValueFrom(this.http.get<OpenAmount | null>(`${this.base}/${id}/open`));
   }
 
   history(id: string): Promise<HistoryEntry[]> {

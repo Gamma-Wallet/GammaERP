@@ -39,7 +39,7 @@ public sealed record DocumentNeighboursDto(Guid? Previous, Guid? Next);
 
 /// <summary>An entry posting would write: the line it comes from, the account, the cost centre, debit and credit.</summary>
 public sealed record PostingPreviewRowDto(string? Line, Guid ChartId, string? Account, string? AccountName, Guid? CostCenterId, string? CostCenter, decimal Debit,
-    decimal Credit);
+    decimal Credit, Guid? ChartCategoryId = null, string? ChartName = null);
 
 public sealed partial class DocumentService
 {
@@ -216,9 +216,27 @@ public sealed partial class DocumentService
         var centreIds = entries.Where(e => e.CostCenterId != null).Select(e => e.CostCenterId!.Value).Distinct().ToList();
         var centres = await db.Set<CostCenter>().AsNoTracking().Where(c => centreIds.Contains(c.Id)).ToDictionaryAsync(c => c.Id, ct).ConfigureAwait(false);
         var codes = lines.ToDictionary(l => l.Id, l => l.Code);
+        // The chart each account belongs to (the root of its chart category: the state chart, IFRS, the group's chart), so the screens show each chart apart.
+        var links = await db.Set<InterChartCategory>().AsNoTracking().Where(l => l.Active && chartIds.Contains(l.ElementId)).ToListAsync(ct).ConfigureAwait(false);
+        var categoryIds = links.Select(l => l.CategoryId).Distinct().ToList();
+        var categories = await db.Set<ChartCategory>().AsNoTracking().Where(c => c.Active).ToDictionaryAsync(c => c.Id, ct).ConfigureAwait(false);
+        ChartCategory? Root(Guid id)
+        {
+            var seen = new HashSet<Guid>();
+            var category = categories.GetValueOrDefault(id);
+            while (category?.IdSup is { } up && seen.Add(category.Id) && categories.TryGetValue(up, out var parent))
+            {
+                category = parent;
+            }
+
+            return category;
+        }
+
+        var roots = links.GroupBy(l => l.ElementId).ToDictionary(g => g.Key, g => g.Select(l => Root(l.CategoryId)).FirstOrDefault(r => r is not null));
         return [.. entries.Select(e => new PostingPreviewRowDto(codes.GetValueOrDefault(e.TransactionId), e.ChartId, accounts.GetValueOrDefault(e.ChartId)?.Code,
             accounts.GetValueOrDefault(e.ChartId)?.Name.In(Models.Base.TranslatedText.DefaultLanguage), e.CostCenterId,
-            e.CostCenterId is { } c ? centres.GetValueOrDefault(c)?.Name.In(Models.Base.TranslatedText.DefaultLanguage) : null, e.Debit, e.Credit))];
+            e.CostCenterId is { } c ? centres.GetValueOrDefault(c)?.Name.In(Models.Base.TranslatedText.DefaultLanguage) : null, e.Debit, e.Credit,
+            roots.GetValueOrDefault(e.ChartId)?.Id, roots.GetValueOrDefault(e.ChartId)?.Name.In(Models.Base.TranslatedText.DefaultLanguage)))];
     }
 
     /// <summary>

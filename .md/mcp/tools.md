@@ -37,6 +37,7 @@ Lists come in pages of 25 by default, 100 at most.
 | Tool | Does | Changes |
 |---|---|---|
 | `list_documents` | One category's documents, newest first: type, posting period, posted or draft, search; totals in LCU | no |
+| `document_history` | Who changed what on a document, version by version: the header's dates, number, sides and payment method, and each line's item, quantity, unit, price, discount and whether it is still on | no |
 | `find_documents` | Documents by number, partner or external number across every category the user may see, newest first (at most 20); `mine` gives the user's last documents | no |
 | `get_document` | Header, lines, totals, the documents it came from and those made from it; on a posted one, what is left to reverse per line; on a sheet, its rows (account, place, debit, credit, description) with the sheet's debit and credit totals | no |
 | `next_documents` | What the document can make (its flows), with the refusal reasons, and what was already made | no |
