@@ -87,7 +87,7 @@ public abstract class MigrationList
 /// The elements of an entity: columns of their own, then one column per property the entity's types configure. On the chart (<c>chart</c> given) names stand in the
 /// country's language, English is optional, and an account can take a new code: the delegate checks and carries out what that touches.
 /// </summary>
-public sealed class ElementList(IEntityRows entity, ErpDbContext db, Visibility visibility, string language, Func<Guid?>? defaultParent = null, ProductUnitService? units = null, IEntityRows? unitRows = null,
+public sealed class ElementList(IEntityRows entity, ErpDbContext db, Visibility visibility, string language, Func<CancellationToken, Task<Guid?>>? defaultParent = null, ProductUnitService? units = null, IEntityRows? unitRows = null,
     Func<string, string, CancellationToken, Task>? chart = null) : MigrationList
 {
     private const string Code = nameof(Code), Name = nameof(Name), Type = nameof(Type), Category = nameof(Category), Parent = nameof(Parent), Description = nameof(Description), Units = nameof(Units), NewCode = "New code", Vat = "VAT group";
@@ -180,6 +180,9 @@ public sealed class ElementList(IEntityRows entity, ErpDbContext db, Visibility 
 
     private List<ElementDto> Uncoded { get; set; } = [];
 
+    // The parent of a new row given without one, found once for the whole file.
+    private Guid? _defaultParent;
+
     public override async Task PrepareAsync(CancellationToken ct)
     {
         _types = [.. await entity.TypesAsync(ct).ConfigureAwait(false)];
@@ -187,6 +190,7 @@ public sealed class ElementList(IEntityRows entity, ErpDbContext db, Visibility 
         var all = await entity.AllElementsAsync(ct).ConfigureAwait(false);
         _byCode = new(all.Where(e => e.Code is not null).GroupBy(e => e.Code!, StringComparer.OrdinalIgnoreCase).Select(g => KeyValuePair.Create(g.Key, g.First())), StringComparer.OrdinalIgnoreCase);
         Uncoded = [.. all.Where(e => e.Code is null)];
+        _defaultParent = defaultParent is null ? null : await defaultParent(ct).ConfigureAwait(false);
         _codes = all.ToDictionary(e => e.Id!.Value, e => e.Code);
         if (unitRows is not null)
         {
@@ -218,7 +222,7 @@ public sealed class ElementList(IEntityRows entity, ErpDbContext db, Visibility 
 
         Guid? parent = Cell(row, Parent) is { } parentCode
             ? _byCode.GetValueOrDefault(parentCode)?.Id ?? throw ValidationException.For(Parent, $"There is no row with the code {parentCode} above this one in the system or the file.")
-            : existing is null ? defaultParent?.Invoke() : existing.IdSup;
+            : existing is null ? _defaultParent : existing.IdSup;
         var values = existing is null ? [] : new Dictionary<Guid, JsonNode?>(existing.Values);
         foreach (var column in row.Keys.Except(Own, StringComparer.Ordinal).Where(c => c != LocalHeader(language) && Cell(row, c) is not null))
         {

@@ -209,7 +209,7 @@ public sealed class MigrationService(ErpDbContext db, RequestContext request, Vi
     {
         ElementsKind when item.Entity == "products" => new ElementList(Entity(item), db, visibility, language, null, units, entities.Rows["units"]),
         ElementsKind when item.Entity == "charts" => new ElementList(Entity(item), db, visibility, language, null, null, null, AccountRenamedAsync),
-        ElementsKind when item.Entity == "cost-centers" => new ElementList(Entity(item), db, visibility, language, () => CompanyNode),
+        ElementsKind when item.Entity == "cost-centers" => new ElementList(Entity(item), db, visibility, language, CompanyNodeAsync),
         ElementsKind => new ElementList(Entity(item), db, visibility, language),
         CategoriesKind => new CategoryList(Entity(item), language),
         OpeningKind => new OpeningList(db, request, visibility, documents, currencies, item),
@@ -261,7 +261,7 @@ public sealed class MigrationService(ErpDbContext db, RequestContext request, Vi
     }
 
     // A cost centre with no parent sits under the company: a warehouse is never a root.
-    private Guid CompanyNode => visibility.CompanyAsync(default).GetAwaiter().GetResult() ?? request.NodeId;
+    private async Task<Guid?> CompanyNodeAsync(CancellationToken ct) => await visibility.CompanyAsync(ct).ConfigureAwait(false) ?? request.NodeId;
 
     private IEntityRows Entity(MigrationItem item) => item.Entity is { } name && entities.Rows.TryGetValue(name, out var rows)
         ? rows : throw ValidationException.For("entity", $"{ErrorCodes.NotConfiguredError}: the step {item.Code} names the entity {item.Entity}.");

@@ -45,7 +45,7 @@ Steps:
 
 1. Press **Download** on the row.
 
-Result: the browser saves the file under its own name. It is sent so that the browser never runs it or shows it in the page. Its bytes are checked against the saved hash.
+Result: the browser saves the file under its own name. It is sent so that the browser never runs it or shows it in the page. Its bytes are checked against the saved hash first, then sent as they are read from the store, so a large file is never held whole in the server's memory.
 
 Refused when:
 
@@ -65,7 +65,7 @@ Result: the file is switched off and leaves the list. It is never deleted: its r
 
 Refused when:
 
-- "A property still uses this file: take it off there first.": an active property value points at it.
+- "A property still uses this file: take it off there first.": an active value of a Photo or File property points at it.
 - "The file does not exist.": it is not one you see, or it is already removed.
 
 API: `DELETE /files/{id}`

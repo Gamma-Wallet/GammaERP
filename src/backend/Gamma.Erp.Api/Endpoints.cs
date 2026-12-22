@@ -887,7 +887,7 @@ public static class Endpoints
             await s.FileAsync(id, ct) is { } f ? Results.Ok(f) : Results.NotFound());
         files.MapGet("/{id:guid}", async (HttpContext http, Gamma.Erp.Services.Files.FileService s, Guid id, CancellationToken ct) =>
         {
-            if (await s.ReadAsync(id, ct) is not { } f)
+            if (await s.OpenAsync(id, ct) is not { } f)
             {
                 return Results.NotFound();
             }

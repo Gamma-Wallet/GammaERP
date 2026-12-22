@@ -79,6 +79,32 @@ public sealed class FileService(ErpDbContext db, RequestContext request, Visibil
             : throw new InvalidOperationException($"File {row.Id} no longer matches what was stored.");
     }
 
+    /// <summary>
+    /// The file to send as it is read from the store, never held whole in memory: it is first read once to check the
+    /// hash, then opened again for sending. Null when the request does not see it.
+    /// </summary>
+    public async Task<(StoredFileDto File, Stream Content)?> OpenAsync(Guid id, CancellationToken ct)
+    {
+        if (await VisibleAsync(id, ct).ConfigureAwait(false) is not { } row)
+        {
+            return null;
+        }
+
+        await using (var check = await StreamOfAsync(row, ct).ConfigureAwait(false))
+        {
+            var hash = Convert.ToHexStringLower(await SHA256.HashDataAsync(check, ct).ConfigureAwait(false));
+            if (hash != row.Sha256)
+            {
+                throw new InvalidOperationException($"File {row.Id} no longer matches what was stored.");
+            }
+        }
+
+        return (ToDto(row), await StreamOfAsync(row, ct).ConfigureAwait(false));
+    }
+
+    private async Task<Stream> StreamOfAsync(StoredFile row, CancellationToken ct) =>
+        await store.OpenAsync(row.StorageKey, ct).ConfigureAwait(false) ?? throw new InvalidOperationException($"The store has lost file {row.Id}.");
+
     // Read whole, within the limit, before anything is stored: nothing is kept unless all of it arrived and fits.
     private async Task<byte[]> ReadWithinAsync(Stream content, CancellationToken ct)
     {
@@ -104,8 +130,15 @@ public sealed class FileService(ErpDbContext db, RequestContext request, Visibil
         var pattern = $"%{id}%";
         foreach (var info in db.Model.GetEntityTypes().Where(e => typeof(Gamma.Erp.Models.Base.ElementInfo).IsAssignableFrom(e.ClrType) && !e.ClrType.IsAbstract))
         {
-            var sql = $"SELECT EXISTS (SELECT 1 FROM \"{info.GetSchema()}\".\"{info.GetTableName()}\" WHERE active AND value::text LIKE {{0}}) AS \"Value\"";
-            if (await db.Database.SqlQueryRaw<bool>(sql, pattern).SingleAsync(ct).ConfigureAwait(false))
+            // Only the values of File and Photo properties can point at a file, so only those are read; an entity whose
+            // properties are not known by a link to its type table is read whole, as before.
+            var table = $"\"{info.GetSchema()}\".\"{info.GetTableName()}\"";
+            var types = info.GetForeignKeys().FirstOrDefault(fk => fk.Properties.Any(p => p.Name == nameof(Gamma.Erp.Models.Base.ElementInfo.TypeInfoId)))?.PrincipalEntityType;
+            var sql = types is null
+                ? $"SELECT EXISTS (SELECT 1 FROM {table} WHERE active AND value::text LIKE {{0}}) AS \"Value\""
+                : $"SELECT EXISTS (SELECT 1 FROM {table} i JOIN \"{types.GetSchema()}\".\"{types.GetTableName()}\" t ON t.id = i.\"{Column(info, nameof(Gamma.Erp.Models.Base.ElementInfo.TypeInfoId))}\""
+                  + $" WHERE i.active AND (t.\"{Column(types, nameof(Gamma.Erp.Models.Base.TypeInfo.Kind))}\" = {{1}} OR t.\"{Column(types, nameof(Gamma.Erp.Models.Base.TypeInfo.IsFile))}\") AND i.value::text LIKE {{0}}) AS \"Value\"";
+            if (await db.Database.SqlQueryRaw<bool>(sql, pattern, (int)Gamma.Erp.Models.Base.PropertyKind.Photo).SingleAsync(ct).ConfigureAwait(false))
             {
                 throw ValidationException.For("id", "A property still uses this file: take it off there first.");
             }
@@ -122,6 +155,9 @@ public sealed class FileService(ErpDbContext db, RequestContext request, Visibil
         return await db.Set<StoredFile>().AsNoTracking().FirstOrDefaultAsync(f => f.Id == id && f.Active && f.OwnerId != null && nodes.Contains(f.OwnerId.Value), ct)
             .ConfigureAwait(false);
     }
+
+    private static string Column(Microsoft.EntityFrameworkCore.Metadata.IEntityType entity, string property) =>
+        entity.FindProperty(property)?.GetColumnName() ?? throw new InvalidOperationException($"{entity.ClrType.Name} has no {property}.");
 
     private static StoredFileDto ToDto(StoredFile f) => new(f.Id, f.FileName, f.ContentType, f.Size, f.Sha256, $"/api/v1/files/{f.Id}", f.CreatedOn);
 }
