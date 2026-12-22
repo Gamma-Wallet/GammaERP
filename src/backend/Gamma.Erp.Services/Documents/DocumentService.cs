@@ -926,6 +926,13 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
         var unitIds = input.Where(t => t.UnitId is not null && t.UnitName is null).Select(t => t.UnitId!.Value).ToList();
         var units = await db.Set<Unit>().AsNoTracking().Where(u => unitIds.Contains(u.Id)).ToDictionaryAsync(u => u.Id, u => u.Name, ct).ConfigureAwait(false);
 
+        // Whether each line's element is one its kind holds: the elements' types and categories read at once, not two queries per line.
+        var holds = new Posting.PostingService.Lookups();
+        await posting.PrimeAsync(holds, input
+            .Select(dto => (dto.ElementId, Conf: dto.TypeConfId ?? (confs[dto.TypeId].Count() == 1 ? confs[dto.TypeId].First() : (Guid?)null)))
+            .Where(x => x.ElementId is not null && x.Conf is { } c && scopes.TryGetValue(c, out var sc) && sc.Table is not null)
+            .Select(x => (scopes[x.Conf!.Value].Table!, x.ElementId!.Value)), ct).ConfigureAwait(false);
+
         var errors = new Dictionary<string, string>();
         var lines = new List<Transaction>();
         foreach (var (dto, i) in input.Select((t, i) => (t, i)))
@@ -947,7 +954,7 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
             conf ??= confs[dto.TypeId].Cast<Guid?>().SingleOrDefault();
             // The founder (2026-10-31): a line whose element its kind does not hold (goods on a services line) refuses the whole document.
             if (conf is { } held && dto.ElementId is { } lineElement && scopes.TryGetValue(held, out var scope)
-                && !await posting.HoldsAsync(scope, lineElement, ct).ConfigureAwait(false))
+                && !await posting.HoldsAsync(scope, lineElement, ct, holds).ConfigureAwait(false))
             {
                 errors[$"{at}.elementId"] = $"{ErrorCodes.NotConfiguredError}: {dto.ElementName ?? lineElement.ToString()} is not one of the line's "
                     + $"{scope.Name?.In(TranslatedText.DefaultLanguage) ?? "elements"}.";

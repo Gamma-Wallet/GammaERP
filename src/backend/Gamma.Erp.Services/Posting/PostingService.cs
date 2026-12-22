@@ -56,10 +56,22 @@ public sealed class PostingService(ErpDbContext db)
         var entries = new List<PostingEntry>();
         var chartOf = new List<Guid?>(); // the chart (category) each entry's line writes, empty for the statutory one
         var (fromSide, toSide) = await SidesAsync(document.TypeId, ct).ConfigureAwait(false);
+        // What every line asks again (its scenario, the element's type and categories, the scenario's lines) is read once for the document.
+        var lookups = new Lookups();
+        var lineElements = new List<(string Table, Guid Element)>();
+        foreach (var t in transactions)
+        {
+            if (t.ElementId is { } element && await ConfAsync(t.TypeConfId, lookups, ct).ConfigureAwait(false) is { Table: { } table })
+            {
+                lineElements.Add((table, element));
+            }
+        }
+
+        await PrimeAsync(lookups, lineElements, ct).ConfigureAwait(false);
         foreach (var (t, i) in transactions.Select((t, i) => (t, i)))
         {
             var at = $"transactions[{i}]";
-            var scenario = await ScenarioForAsync(document.TypeId, document.CompanyId, document.OwnerId, t, ct).ConfigureAwait(false);
+            var scenario = await ScenarioForAsync(document.TypeId, document.CompanyId, document.OwnerId, t, ct, lookups).ConfigureAwait(false);
             if (scenario is null)
             {
                 errors[at] = $"{ErrorCodes.NoScenarioError}: no scenario fits the transaction {t.Code} ({t.ElementName}).";
@@ -68,7 +80,8 @@ public sealed class PostingService(ErpDbContext db)
 
             var from = t.FromId ?? document.FromId;
             var to = t.ToId ?? document.ToId;
-            var lines = await db.Set<ScenarioConf>().AsNoTracking().Where(l => l.ScenarioId == scenario.Id).ToListAsync(ct).ConfigureAwait(false);
+            var lines = await lookups.GetAsync($"lines:{scenario.Id}",
+                () => db.Set<ScenarioConf>().AsNoTracking().Where(l => l.ScenarioId == scenario.Id).ToListAsync(ct)).ConfigureAwait(false);
             if (lines.Count == 0)
             {
                 // Nothing is dropped silently.
@@ -76,7 +89,7 @@ public sealed class PostingService(ErpDbContext db)
                 continue;
             }
 
-            var amounts = await AmountsAsync(lines, ct).ConfigureAwait(false);
+            var amounts = await lookups.GetAsync($"amounts:{scenario.Id}", () => AmountsAsync(lines, ct)).ConfigureAwait(false);
             // A payment's exchange difference is never dropped silently: the scenario must have a line reading each one the transaction carries.
             if (((t.ExchangeGainLcu ?? 0) != 0 && !lines.Any(l => l.ValueElementsId is { } v && amounts.TryGetValue(v, out var r) && r(t) == t.ExchangeGainLcu))
                 || ((t.ExchangeLossLcu ?? 0) != 0 && !lines.Any(l => l.ValueElementsId is { } v && amounts.TryGetValue(v, out var r) && r(t) == t.ExchangeLossLcu)))
@@ -96,9 +109,10 @@ public sealed class PostingService(ErpDbContext db)
                 var chart = line.Place switch
                 {
                     OnElement => t.ElementId,
-                    FromSideAccount => await SideAccountAsync(fromSide, from, ct).ConfigureAwait(false),
-                    ToSideAccount => await SideAccountAsync(toSide, to, ct).ConfigureAwait(false),
-                    ElementAccount => await SideAccountAsync(await ScopeAsync(scenario.ElementsId, ct).ConfigureAwait(false), t.ElementId, ct).ConfigureAwait(false),
+                    FromSideAccount => await SideAccountAsync(fromSide, from, lookups, ct).ConfigureAwait(false),
+                    ToSideAccount => await SideAccountAsync(toSide, to, lookups, ct).ConfigureAwait(false),
+                    ElementAccount => await SideAccountAsync(await ScopeAsync(scenario.ElementsId, lookups, ct).ConfigureAwait(false), t.ElementId, lookups, ct)
+                        .ConfigureAwait(false),
                     _ => line.ChartId,
                 };
                 if (chart is null || line.ValueElementsId is not { } value || !amounts.TryGetValue(value, out var read))
@@ -425,28 +439,29 @@ public sealed class PostingService(ErpDbContext db)
     /// the most specific first (element, then type, then category). Only the scenarios of the document's company (a document written at one of
     /// its cost centres, a bar or a warehouse, posts with the company's configuration), of its owner, or with none.
     /// </summary>
-    public async Task<Scenario?> ScenarioForAsync(Guid documentTypeId, Guid company, Guid? owner, Transaction transaction, CancellationToken ct)
+    public async Task<Scenario?> ScenarioForAsync(Guid documentTypeId, Guid company, Guid? owner, Transaction transaction, CancellationToken ct, Lookups? lookups = null)
     {
         ArgumentNullException.ThrowIfNull(transaction);
-        var links = await db.Set<InterDocumentTypeTransactionType>().AsNoTracking()
-            .Where(l => l.DocumentTypeId == documentTypeId && l.TransactionTypeId == transaction.TypeId).Select(l => (Guid?)l.Id).ToListAsync(ct).ConfigureAwait(false);
-        var conf = transaction.TypeConfId is { } c
-            ? await (from k in db.Set<TransactionTypeConf>().AsNoTracking() join e in db.Set<Elements>().AsNoTracking() on k.ElementsId equals e.Id where k.Id == c select e)
-                .FirstOrDefaultAsync(ct).ConfigureAwait(false)
-            : null;
-        var candidates = await (from s in db.Set<Scenario>().AsNoTracking()
-                                join e in db.Set<Elements>().AsNoTracking() on s.ElementsId equals e.Id
-                                where links.Contains(s.DocumentTypeTransactionTypeId) && (s.OwnerId == null || s.OwnerId == company || s.OwnerId == owner)
-                                select new { Scenario = s, Scope = e }).ToListAsync(ct).ConfigureAwait(false);
+        lookups ??= new Lookups();
+        var conf = await ConfAsync(transaction.TypeConfId, lookups, ct).ConfigureAwait(false);
+        var candidates = await lookups.GetAsync($"scenarios:{documentTypeId}:{transaction.TypeId}:{company}:{owner}", async () =>
+        {
+            var links = await db.Set<InterDocumentTypeTransactionType>().AsNoTracking()
+                .Where(l => l.DocumentTypeId == documentTypeId && l.TransactionTypeId == transaction.TypeId).Select(l => (Guid?)l.Id).ToListAsync(ct).ConfigureAwait(false);
+            return await (from s in db.Set<Scenario>().AsNoTracking()
+                          join e in db.Set<Elements>().AsNoTracking() on s.ElementsId equals e.Id
+                          where links.Contains(s.DocumentTypeTransactionTypeId) && (s.OwnerId == null || s.OwnerId == company || s.OwnerId == owner)
+                          select new ScenarioScope(s, e)).ToListAsync(ct).ConfigureAwait(false);
+        }).ConfigureAwait(false);
         // The element's type as its own row says (an account's class), not as the line was sent: a scope on a type cannot be met by a
         // line claiming another one.
         var elementType = conf?.Table is { } table && transaction.ElementId is { } element
-            ? await ElementTypeAsync(table, element, ct).ConfigureAwait(false) ?? transaction.ElementTypeId
+            ? await ElementTypeAsync(table, element, lookups, ct).ConfigureAwait(false) ?? transaction.ElementTypeId
             : transaction.ElementTypeId;
         // A scope on a category is met by the line type's own category, and by every category the element is in or under (a building, in
         // Buildings under Assets): the element's own category first, then the ones above it, then the line type's.
         var categories = conf?.Table is { } t && transaction.ElementId is { } e2
-            ? await ElementCategoriesAsync(t, e2, ct).ConfigureAwait(false)
+            ? await ElementCategoriesAsync(t, e2, lookups, ct).ConfigureAwait(false)
             : [];
         int Rank(Guid? category) => category is not { } c ? 0 : categories.TryGetValue(c, out var depth) ? 100 - depth : c == conf?.CategoryId ? 1 : -1;
         return candidates
@@ -462,7 +477,7 @@ public sealed class PostingService(ErpDbContext db)
     /// The categories an element of an entity table is in (its links) and those above them, each with how far up it is
     /// (0 its own); found through the model, empty when the table has no category links.
     /// </summary>
-    private async Task<Dictionary<Guid, int>> ElementCategoriesAsync(string table, Guid element, CancellationToken ct)
+    private async Task<Dictionary<Guid, int>> ElementCategoriesAsync(string table, Guid element, Lookups lookups, CancellationToken ct)
     {
         var entity = db.Model.GetEntityTypes().FirstOrDefault(e => e.GetTableName() == table && typeof(Gamma.Erp.Models.Base.Element).IsAssignableFrom(e.ClrType));
         var link = entity is null ? null : db.Model.GetEntityTypes().FirstOrDefault(e => typeof(Gamma.Erp.Models.Base.InterElementCategory).IsAssignableFrom(e.ClrType)
@@ -475,13 +490,18 @@ public sealed class PostingService(ErpDbContext db)
             return found;
         }
 
-        string Q(Microsoft.EntityFrameworkCore.Metadata.IEntityType e) => $"\"{e.GetSchema()}\".\"{e.GetTableName()}\"";
         // Names from the model, never from a request; the element is a parameter.
-        var ownSql = "SELECT category_id AS \"Value\" FROM " + Q(link) + " WHERE element_id = {0} AND active";
-        var own = await db.Database.SqlQueryRaw<Guid>(ownSql, element).ToListAsync(ct).ConfigureAwait(false);
-        var parentSql = "SELECT id, id_sup FROM " + Q(category) + " WHERE active";
-        var parents = await db.Database.SqlQueryRaw<CategoryParent>(parentSql).ToListAsync(ct).ConfigureAwait(false);
-        var up = parents.ToDictionary(p => p.Id, p => p.IdSup);
+        var own = await lookups.GetAsync($"own:{table}:{element}", async () =>
+        {
+            var ownSql = "SELECT category_id AS \"Value\" FROM " + Quoted(link) + " WHERE element_id = {0} AND active";
+            return await db.Database.SqlQueryRaw<Guid>(ownSql, element).ToListAsync(ct).ConfigureAwait(false);
+        }).ConfigureAwait(false);
+        // The category tree of the table, read once for the call.
+        var up = await lookups.GetAsync($"parents:{table}", async () =>
+        {
+            var parentSql = "SELECT id, id_sup FROM " + Quoted(category) + " WHERE active";
+            return (await db.Database.SqlQueryRaw<CategoryParent>(parentSql).ToListAsync(ct).ConfigureAwait(false)).ToDictionary(p => p.Id, p => p.IdSup);
+        }).ConfigureAwait(false);
         foreach (var start in own)
         {
             var depth = 0;
@@ -499,29 +519,119 @@ public sealed class PostingService(ErpDbContext db)
 
     private sealed record CategoryParent(Guid Id, Guid? IdSup);
 
+    private sealed record ElementTypeRow(Guid Id, Guid? TypeId);
+
+    private sealed record ElementCategoryRow(Guid ElementId, Guid CategoryId);
+
+    private sealed record ScenarioScope(Scenario Scenario, Elements Scope);
+
+    private static string Quoted(Microsoft.EntityFrameworkCore.Metadata.IEntityType e) => $"\"{e.GetSchema()}\".\"{e.GetTableName()}\"";
+
+    /// <summary>
+    /// What one posting, or one check of a document's lines, reads again and again: a line type's configuration, the scenarios of a document type, an
+    /// element's type and categories, a category tree, a scenario's lines. Kept for that one call only, so a change made earlier in the same request
+    /// (a migration making products, then their documents) is always read afresh by the next call.
+    /// </summary>
+    public sealed class Lookups
+    {
+        private readonly Dictionary<string, object?> values = new(StringComparer.Ordinal);
+
+        internal async Task<T> GetAsync<T>(string key, Func<Task<T>> load)
+        {
+            if (values.TryGetValue(key, out var held))
+            {
+                return (T)held!;
+            }
+
+            var read = await load().ConfigureAwait(false);
+            values[key] = read;
+            return read;
+        }
+
+        internal bool Has(string key) => values.ContainsKey(key);
+
+        internal void Set(string key, object? value) => values[key] = value;
+    }
+
+    /// <summary>A line type configuration's scope (its elements row), once per call.</summary>
+    private async Task<Elements?> ConfAsync(Guid? typeConfId, Lookups lookups, CancellationToken ct) =>
+        typeConfId is { } c
+            ? await lookups.GetAsync($"conf:{c}", () => (from k in db.Set<TransactionTypeConf>().AsNoTracking() join e in db.Set<Elements>().AsNoTracking() on k.ElementsId equals e.Id
+                                                        where k.Id == c select e).FirstOrDefaultAsync(ct)).ConfigureAwait(false)
+            : null;
+
+    /// <summary>
+    /// The types and own categories of many elements at once, one query per table each, instead of two per line (a 200-line invoice of 200 products).
+    /// </summary>
+    public async Task PrimeAsync(Lookups lookups, IEnumerable<(string Table, Guid Element)> elements, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(lookups);
+        ArgumentNullException.ThrowIfNull(elements);
+        foreach (var group in elements.GroupBy(e => e.Table, StringComparer.Ordinal))
+        {
+            var table = group.Key;
+            var ids = group.Select(e => e.Element).Where(id => !lookups.Has($"type:{table}:{id}")).Distinct().ToArray();
+            var entity = db.Model.GetEntityTypes().FirstOrDefault(e => e.GetTableName() == table && typeof(Gamma.Erp.Models.Base.Element).IsAssignableFrom(e.ClrType));
+            if (ids.Length == 0 || entity is null)
+            {
+                continue;
+            }
+
+            // Names from the model, never from a request; the ids are a parameter.
+            var column = entity.FindProperty(nameof(Gamma.Erp.Models.Base.Element.TypeId))!.GetColumnName();
+            var typeSql = "SELECT id, \"" + column + "\" AS type_id FROM " + Quoted(entity) + " WHERE id = ANY({0})";
+            var types = await db.Database.SqlQueryRaw<ElementTypeRow>(typeSql, ids)
+                .ToListAsync(ct).ConfigureAwait(false);
+            var typeOf = types.ToDictionary(r => r.Id, r => r.TypeId);
+            foreach (var id in ids)
+            {
+                lookups.Set($"type:{table}:{id}", typeOf.GetValueOrDefault(id));
+            }
+
+            var link = db.Model.GetEntityTypes().FirstOrDefault(e => typeof(Gamma.Erp.Models.Base.InterElementCategory).IsAssignableFrom(e.ClrType)
+                && e.ClrType.Namespace == entity.ClrType.Namespace && e.ClrType.Name == $"Inter{entity.ClrType.Name}Category");
+            if (link is null)
+            {
+                continue;
+            }
+
+            var ownSql = "SELECT element_id, category_id FROM " + Quoted(link) + " WHERE active AND element_id = ANY({0})";
+            var own = (await db.Database.SqlQueryRaw<ElementCategoryRow>(ownSql, ids)
+                .ToListAsync(ct).ConfigureAwait(false)).ToLookup(r => r.ElementId, r => r.CategoryId);
+            foreach (var id in ids)
+            {
+                lookups.Set($"own:{table}:{id}", own[id].ToList());
+            }
+        }
+    }
+
     /// <summary>The type of an element of an entity table (its type_id), found through the model; null when the table holds no elements.</summary>
     /// <summary>
     /// Whether a scope (an elements row: a table, a category, a type, a record; an empty part fits all) holds an element: it exists in the
     /// scope's table and is in the category or one under it, of the type, the record itself. The same reading as a scenario's scope.
     /// </summary>
-    internal async Task<bool> HoldsAsync(Gamma.Erp.Models.Platform.Elements scope, Guid element, CancellationToken ct)
+    internal async Task<bool> HoldsAsync(Gamma.Erp.Models.Platform.Elements scope, Guid element, CancellationToken ct, Lookups? lookups = null)
     {
         ArgumentNullException.ThrowIfNull(scope);
+        lookups ??= new Lookups();
         if (scope.Table is not { } table)
         {
             return true;
         }
 
-        if (await ElementTypeAsync(table, element, ct).ConfigureAwait(false) is not { } type)
+        if (await ElementTypeAsync(table, element, lookups, ct).ConfigureAwait(false) is not { } type)
         {
             return false;
         }
 
         return (scope.TypeId is null || scope.TypeId == type) && (scope.RecordId is null || scope.RecordId == element)
-            && (scope.CategoryId is not { } category || (await ElementCategoriesAsync(table, element, ct).ConfigureAwait(false)).ContainsKey(category));
+            && (scope.CategoryId is not { } category || (await ElementCategoriesAsync(table, element, lookups, ct).ConfigureAwait(false)).ContainsKey(category));
     }
 
-    private async Task<Guid?> ElementTypeAsync(string table, Guid element, CancellationToken ct)
+    private Task<Guid?> ElementTypeAsync(string table, Guid element, Lookups lookups, CancellationToken ct) =>
+        lookups.GetAsync($"type:{table}:{element}", () => ReadElementTypeAsync(table, element, ct));
+
+    private async Task<Guid?> ReadElementTypeAsync(string table, Guid element, CancellationToken ct)
     {
         var entity = db.Model.GetEntityTypes().FirstOrDefault(e => e.GetTableName() == table && typeof(Gamma.Erp.Models.Base.Element).IsAssignableFrom(e.ClrType));
         if (entity is null)
@@ -653,16 +763,23 @@ public sealed class PostingService(ErpDbContext db)
     /// The account a side's element holds (place 4 / 5), e.g. a cash desk's or a bank's: the value of its property that looks up the chart
     /// (kind lookup, pointing at an elements row of the chart's table). Found by the configuration, not by a name. Null when it has none.
     /// </summary>
-    private async Task<Elements?> ScopeAsync(Guid? id, CancellationToken ct) =>
-        id is { } scope ? await db.Set<Elements>().AsNoTracking().FirstOrDefaultAsync(e => e.Id == scope, ct).ConfigureAwait(false) : null;
+    private async Task<Elements?> ScopeAsync(Guid? id, Lookups lookups, CancellationToken ct) =>
+        id is { } scope
+            ? await lookups.GetAsync($"scope:{scope}", () => db.Set<Elements>().AsNoTracking().FirstOrDefaultAsync(e => e.Id == scope, ct)).ConfigureAwait(false)
+            : null;
 
-    private async Task<Guid?> SideAccountAsync(Elements? side, Guid? elementId, CancellationToken ct)
+    private async Task<Guid?> SideAccountAsync(Elements? side, Guid? elementId, Lookups lookups, CancellationToken ct)
     {
         if (side?.Table is not { } table || elementId is not { } id)
         {
             return null;
         }
 
+        return await lookups.GetAsync($"side:{table}:{id}", () => ReadSideAccountAsync(table, id, ct)).ConfigureAwait(false);
+    }
+
+    private async Task<Guid?> ReadSideAccountAsync(string table, Guid id, CancellationToken ct)
+    {
         var element = db.Model.GetEntityTypes().FirstOrDefault(e => e.GetTableName() == table && typeof(Models.Base.Element).IsAssignableFrom(e.ClrType));
         var info = element is null ? null : db.Model.FindEntityType($"{element.ClrType.FullName}Info");
         var typeInfo = element is null ? null : db.Model.FindEntityType($"{element.ClrType.FullName}TypeInfo");

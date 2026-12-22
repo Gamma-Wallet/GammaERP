@@ -33,9 +33,22 @@ public sealed class AssetSale(ErpDbContext db)
             return;
         }
 
+        // The asset values of every product on the document, read at once (a sale of goods with many lines reads none per line).
+        var products = lines.Where(l => l.ElementId is not null).Select(l => (Guid?)l.ElementId).Distinct().ToList();
+        var posting = db.Set<DepreciationBook>().Where(b => b.Posts).Select(b => (Guid?)b.Id);
+        var held = await (from v in db.Set<AssetValue>().AsNoTracking()
+                          join u in db.Set<InterProductSpecificUnit>().AsNoTracking() on v.ProductSpecificUnitId equals (Guid?)u.Id
+                          where v.CompanyId == document.CompanyId && products.Contains(u.ProductId) && posting.Contains(v.BookId)
+                          select new { Value = v, u.ProductId, u.UnitId }).ToListAsync(ct).ConfigureAwait(false);
+        if (held.Count == 0)
+        {
+            return;
+        }
+
         foreach (var line in lines.Where(l => l.ElementId is not null))
         {
-            var values = (await ValuesAsync(document.CompanyId, line.ElementId!.Value, line.UnitId, ct).ConfigureAwait(false)).Where(v => reversal == v.SoldOn is not null).ToList();
+            var values = held.Where(h => h.ProductId == line.ElementId && (line.UnitId == null || h.UnitId == line.UnitId)).Select(h => h.Value)
+                .Where(v => reversal == v.SoldOn is not null).ToList();
             if (values.Count > 0)
             {
                 line.AssetCostLcu = values.Sum(v => v.InitialValue ?? 0);
