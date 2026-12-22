@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { OWNER, addLine, addRow, api, choose, newDocument, openRegister, signIn, stamp, toast } from './support';
+import { OWNER, addLine, addRow, api, choose, newDocument, openRegister, post, reverse, saveButton, signIn, stamp, toast } from './support';
 
 /** A sale on an account line: saved, posted, printed and reversed, the reversal pointing back at it. */
 test('a sale is posted, printed and reversed', async ({ page }) => {
@@ -7,28 +7,26 @@ test('a sale is posted, printed and reversed', async ({ page }) => {
   await signIn(page);
   await addRow(page, 'partners', 'Clients', 'SME', client);
 
-  await newDocument(page, 'Documents', 'Sales', 'FSHM');
+  await newDocument(page, 'Sales', 'FSHM');
   const editor = page.locator('app-document-editor');
   await choose(page, editor.locator('ui-field.side').nth(0), '');
   await choose(page, editor.locator('ui-field.side').nth(1), client, client);
   await addLine(page, 'Account', '705', '100');
-  await editor.getByRole('button', { name: 'Save', exact: true }).click();
+  await saveButton(editor).click();
   await expect(editor.locator('h1')).toContainText('FSHM');
   await expect(editor.locator('.totals')).toContainText('120.00');
 
-  await editor.getByRole('button', { name: 'Post', exact: true }).click();
-  await page.locator('ui-confirm').getByRole('button', { name: 'Post' }).click();
-  await toast(page, 'posted');
-  await expect(editor.getByRole('button', { name: /Reverse/ })).toBeVisible();
+  await post(page);
+  // A posted document is no longer edited: Reverse is in its More menu.
+  await expect(editor.getByRole('button', { name: 'More' })).toBeVisible();
+  await expect(editor.getByRole('button', { name: 'Post', exact: true })).toHaveCount(0);
 
   const id = page.url().split('/').pop()!;
   expect(await api(page, `/api/v1/documents/${id}/pdf`)).toEqual({ status: 200, head: '%PDF' });
 
-  await editor.getByRole('button', { name: /Reverse/ }).click();
-  await page.locator('app-reverse-dialog').getByRole('button', { name: 'Reverse' }).click();
-  await toast(page, 'reversed by');
+  await reverse(page);
   await expect(editor.locator('h1')).not.toContainText(/FSHM\d/);
-  await expect(editor.locator('.head, header').first()).toContainText(/Reversal of FSHM\d/);
+  await expect(editor.locator('header.rec-head ui-status')).toContainText(/Reversal of FSHM\d/);
   await expect(editor.locator('.totals')).toContainText('120.00');
 });
 
@@ -50,21 +48,20 @@ test('goods bought into the company are sold from it, its stock going in and out
   await toast(page, 'Units saved.');
 
   const editor = page.locator('app-document-editor');
-  async function goods(group: string, list: string, code: string, from: string, to: string, quantity: string, price: string): Promise<void> {
-    await newDocument(page, group, list, code);
+  async function goods(list: string, code: string, from: string, to: string, quantity: string, price: string): Promise<void> {
+    await newDocument(page, list, code);
     await choose(page, editor.locator('ui-field.side').nth(0), from, from);
     await choose(page, editor.locator('ui-field.side').nth(1), to, to);
     await addLine(page, 'Item', product, price);
     const row = editor.locator('app-line-grid tbody tr').last();
-    await expect(row.locator('ui-select[aria-label="Unit"], td').nth(3)).toContainText('Piece');
+    // The line's unit (its own select, after the line's place on documents with a cost-centre side).
+    await expect(row.getByRole('combobox', { name: 'Unit' })).toContainText('Piece');
     await row.locator('input[aria-label=Quantity]').fill(quantity);
-    await editor.getByRole('button', { name: 'Post', exact: true }).click();
-    await page.locator('ui-confirm').getByRole('button', { name: 'Post' }).click();
-    await toast(page, 'posted');
+    await post(page);
   }
 
-  await goods('Documents', 'Purchases', 'FBM', supplier, OWNER.company, '10', '50');
-  await goods('Documents', 'Sales', 'FSHM', OWNER.company, client, '4', '80');
+  await goods('Purchases', 'FBM', supplier, OWNER.company, '10', '50');
+  await goods('Sales', 'FSHM', OWNER.company, client, '4', '80');
 
   // The stock left: 10 in, 4 out.
   await page.goto('/reports/stock');

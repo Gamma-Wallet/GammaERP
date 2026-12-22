@@ -1,11 +1,18 @@
 import { Browser, Page, expect, test } from '@playwright/test';
-import { OWNER, addRow, choose, field, newRow, openMenu, openRegister, saveRow, signIn, stamp, toast } from './support';
+import { OWNER, addRow, choose, field, firstSignIn, input, newRow, openMenu, openRegister, saveRow, signIn, stamp, toast } from './support';
 
-const seller = { username: `e2e.seller.${stamp.toLowerCase()}`, password: 'e2e-seller-password-1', name: `Shitësi E2E ${stamp}` };
+const seller = { username: `e2e.seller.${stamp.toLowerCase()}`, password: 'e2e-seller-password-1', own: 'e2e-seller-own-password-1', name: `Shitësi E2E ${stamp}` };
+let changed = false;
 
+/** Signs the seller in; the first time, the password the owner set must be changed. */
 async function asSeller(browser: Browser): Promise<Page> {
   const page = await (await browser.newContext()).newPage();
-  await signIn(page, seller.username, seller.password);
+  if (changed) {
+    await signIn(page, seller.username, seller.own);
+  } else {
+    await firstSignIn(page, seller.username, seller.password, seller.own);
+    changed = true;
+  }
   return page;
 }
 
@@ -18,12 +25,12 @@ test('the owner adds a VAT group, makes a user and gives the user the right to r
   await signIn(page);
 
   // A configuration row.
-  await openMenu(page, 'Accounting setup', 'VAT groups');
+  await openMenu(page, 'VAT groups');
   const table = page.locator('app-config-table').first();
-  await table.getByRole('button', { name: 'Add' }).click();
+  await table.getByRole('button', { name: 'New', exact: true }).click();
   const dialog = page.locator('app-config-row-dialog');
-  await field(dialog, 'Name').locator('input').first().fill(`TVSH E2E ${stamp}`);
-  await field(dialog, 'Rate').locator('input').fill('6');
+  await input(dialog, 'Name').fill(`TVSH E2E ${stamp}`);
+  await input(dialog, 'Rate').fill('6');
   await dialog.getByRole('button', { name: 'Save' }).click();
   await expect(dialog).toHaveCount(0);
   await expect(table.locator('tbody tr', { hasText: `TVSH E2E ${stamp}` })).toHaveCount(1);
@@ -55,7 +62,7 @@ test('the owner adds a VAT group, makes a user and gives the user the right to r
   await user.context().close();
 
   // The owner gives the user "read all" on Clients.
-  await openMenu(page, 'Users and rights', 'Rights');
+  await openMenu(page, 'Rights');
   const rights = page.locator('app-rights');
   await rights.locator('ui-chips button', { hasText: 'Users' }).click();
   await choose(page, field(rights, 'User'), seller.name, seller.name);

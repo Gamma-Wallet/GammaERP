@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { OWNER, choose, field, newRow, openRegister, saveRow as save, signIn, stamp } from './support';
+import { OWNER, choose, field, input, newRow, openRegister, saveRow as save, signIn, stamp } from './support';
 
-/** The registers: a client, a product (changed, with its history) and a cost centre whose type has required properties. */
+/** The registers: a client, a product (changed, with its history) and a cost centre whose type has required properties. The cash desk
+ * "Arka" is made by the global setup through the MCP server. */
 test.describe('registers', () => {
   test.beforeEach(async ({ page }) => signIn(page));
 
@@ -15,7 +16,7 @@ test.describe('registers', () => {
     await expect(list.locator('tr', { hasText: name })).toHaveCount(1);
 
     const panel = page.locator('app-element-panel');
-    await field(panel, 'Name').locator('input').first().fill(`${name} sh.p.k.`);
+    await input(panel, 'Name').fill(`${name} sh.p.k.`);
     await save(page);
     await expect(panel.locator('.message')).toHaveCount(0);
     await panel.getByRole('tab', { name: 'History' }).click();
@@ -72,9 +73,10 @@ test.describe('registers', () => {
     await save(page);
     const panel = page.locator('app-element-panel');
     await expect(field(panel, 'Address').locator('.error')).toBeVisible();
-    await field(panel, 'Address').locator('input').fill('Rruga e Kavajës 1, Tiranë');
-    await field(panel, 'Phone').locator('input').fill('+355 4 000 0000');
-    await field(panel, 'E-mail').locator('input').fill('bar@example.com');
+    // Texts kept in the company's two languages: the first input is its default language.
+    await input(panel, 'Address').fill('Rruga e Kavajës 1, Tiranë');
+    await input(panel, 'Phone').fill('+355 4 000 0000');
+    await input(panel, 'E-mail').fill('bar@example.com');
     await save(page);
     await page.locator('app-register-page .search input').fill(name);
     // The cost centres nest: the new place shows in the tree grid under its company.

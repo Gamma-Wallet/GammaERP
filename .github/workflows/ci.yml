@@ -96,5 +96,7 @@ jobs:
         if: failure()
         with:
           name: e2e-report
-          path: tests/e2e/report
+          path: |
+            tests/e2e/report
+            tests/e2e/test-results
           retention-days: 7
