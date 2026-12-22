@@ -1,3 +1,4 @@
+import { Icon } from '../../ui/icon';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
 import { HttpClient } from '@angular/common/http';
@@ -24,14 +25,14 @@ export function hasScreen(nodes: readonly MenuTree[], screen: string): boolean {
  */
 @Component({
   selector: 'app-migration-file',
-  imports: [TranslatePipe, Button],
+  imports: [TranslatePipe, Button, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (allowed()) {
       <div class="buttons">
-        <button uiButton variant="quiet" (click)="download('export')">{{ 'Export' | t }}</button>
-        <button uiButton variant="quiet" (click)="download('template')">{{ 'Template' | t }}</button>
-        <button uiButton variant="quiet" [disabled]="busy()" (click)="picker.value = ''; picker.click()">{{ 'Import' | t }}</button>
+        <button uiButton (click)="download('export')"><ui-icon name="download" />{{ 'Export' | t }}</button>
+        <button uiButton (click)="download('template')"><ui-icon name="sheet" />{{ 'Template' | t }}</button>
+        <button uiButton [disabled]="busy()" (click)="picker.value = ''; picker.click()"><ui-icon name="upload" />{{ 'Import' | t }}</button>
         <input #picker type="file" hidden accept=".xlsx" (change)="chosen(picker)" />
       </div>
       @if (message() || result()) {

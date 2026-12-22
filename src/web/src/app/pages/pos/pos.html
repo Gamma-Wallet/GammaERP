@@ -21,7 +21,7 @@
   </nav>
   <span class="spacer"></span>
   <span class="who"><ui-icon name="user" [size]="18" />{{ me()?.name ?? me()?.username }}</span>
-  <button type="button" class="exit" (click)="leave()" [attr.aria-label]="'Leave the point of sale' | t"><ui-icon name="log-out" [size]="20" /></button>
+  <button type="button" class="exit" (click)="leave()" [title]="'Leave the point of sale' | t"><ui-icon name="log-out" [size]="20" /><span>{{ 'Back to Gamma' | t }}</span></button>
 </header>
 
 <main [class.wide]="view() === 'order' || view() === 'shop'">

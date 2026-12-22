@@ -88,11 +88,16 @@ tbody tr {
   cursor: pointer;
 
   &:hover td {
-    background: var(--hover);
+    background: var(--row-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
   }
 
   &.chosen td {
-    background: var(--chosen);
+    background: var(--row-selected);
   }
 
   &.active td {
@@ -124,9 +129,24 @@ tfoot td {
 
 .empty {
   height: 96px;
-  color: var(--muted);
+  padding: var(--space-6) var(--space-4);
+  color: var(--ink-2);
   text-align: center;
   cursor: default;
+}
+
+.empty-text {
+  max-width: 52ch;
+  margin: 0 auto var(--space-3);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.row-link {
+  color: var(--link);
+  font-weight: 500;
 }
 
 .tree-cell {

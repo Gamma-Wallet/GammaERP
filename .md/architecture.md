@@ -193,6 +193,13 @@ The menu is the rule on the server too: a route that needs a screen answers 403 
 
 The web routes and the tools apply the same rule object: a route filter for the web, a call filter for MCP (`Mcp/McpRights.cs`, which also asks Claude to choose a workplace first). A screen or report tool answers `rights: …` with `IsError` when refused. The nearest rule wins, so a route's own rule overrides its group's.
 
+## Screens: tables, keyboard and leaving
+
+- **Tables** (`ui/table.ts`): every row can be focused; Enter opens it and the arrow keys move between rows (in a tree, right and left open and close a branch). A list whose rows have a page of their own passes `rowLink`, so the first cell is a real link (Ctrl+click or the middle button opens a new tab). An empty table says why and offers the next step (`emptyAction`): "Clear filters" when filters are on, else "New …".
+- **Leaving with unsaved changes**: the document editor's routes carry `unsavedGuard` (`core/unsaved.ts`), which asks before leaving; closing or reloading the tab asks through `beforeunload`.
+- **Skip link**: the first thing a keyboard reaches is "Skip to content", which moves the focus to the page.
+- **Texts check** (by hand): `python tools/i18n/check_web_keys.py` lists every `t('…')` / `'…' | t` text that a web language file lacks.
+
 ## Screens: the newest load wins
 
 A screen that loads again when a filter, row or date changes keeps only the answer of its newest call (`core/latest.ts`): `const current = this.loads.start()` before the call, and nothing is set once `current()` is false. A slow earlier answer never overwrites a newer one, so a list, a form or a payment QR always shows what was asked last. The document editor also gives back a hold taken by a call that was overtaken, and the record panel fills its form only from the row clicked last.

@@ -1441,5 +1441,20 @@
 "dd": "dd",
 "mm": "mm",
 "yyyy": "åååå",
-"Write the date as {0}.": "Skriv datoen som {0}."
+"Write the date as {0}.": "Skriv datoen som {0}.",
+"Back to Gamma": "Tilbage til Gamma",
+"Choose a category.": "Vælg en kategori.",
+"Clear filters": "Ryd filtre",
+"From (party)": "Fra (part)",
+"Leave": "Forlad",
+"Leave without saving?": "Forlad uden at gemme?",
+"No documents yet.": "Ingen dokumenter endnu.",
+"Nothing in {0} yet.": "Intet i {0} endnu.",
+"Nothing matches these filters.": "Intet matcher disse filtre.",
+"Posting date from": "Bogføringsdato fra",
+"Posting date to": "Bogføringsdato til",
+"Skip to content": "Gå til indhold",
+"The changes on this page are not saved. They are lost if you leave.": "Ændringerne på denne side er ikke gemt. De går tabt, hvis du forlader den.",
+"To (party)": "Til (part)",
+"document": "dokument"
 }

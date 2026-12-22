@@ -1441,5 +1441,20 @@
 "dd": "dd",
 "mm": "mm",
 "yyyy": "aaaa",
-"Write the date as {0}.": "Escriba la fecha como {0}."
+"Write the date as {0}.": "Escriba la fecha como {0}.",
+"Back to Gamma": "Volver a Gamma",
+"Choose a category.": "Elija una categoría.",
+"Clear filters": "Borrar filtros",
+"From (party)": "De (parte)",
+"Leave": "Salir",
+"Leave without saving?": "¿Salir sin guardar?",
+"No documents yet.": "Aún no hay documentos.",
+"Nothing in {0} yet.": "Aún no hay nada en {0}.",
+"Nothing matches these filters.": "Nada coincide con estos filtros.",
+"Posting date from": "Fecha contable desde",
+"Posting date to": "Fecha contable hasta",
+"Skip to content": "Ir al contenido",
+"The changes on this page are not saved. They are lost if you leave.": "Los cambios de esta página no están guardados. Se perderán si sale.",
+"To (party)": "A (parte)",
+"document": "documento"
 }

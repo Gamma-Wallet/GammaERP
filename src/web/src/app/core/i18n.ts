@@ -22,6 +22,11 @@ export function setCompanyLanguage(code: string): void {
   company = code;
 }
 
+/** A name used inside a sentence ("New sales invoice"): in English its first letter is lower case unless the next is a capital too (VAT). */
+export function inSentence(name: string): string {
+  return current === ENGLISH && name.length > 1 && name[1] === name[1].toLowerCase() ? name[0].toLowerCase() + name.slice(1) : name;
+}
+
 /** The text in the screens' language, its {0}, {1}… filled with the values. */
 export function t(english: string, ...values: readonly unknown[]): string {
   const text = words[english] ?? english;

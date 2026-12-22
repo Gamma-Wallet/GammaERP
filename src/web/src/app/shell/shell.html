@@ -1,3 +1,4 @@
+<a class="skip" href="#main" (click)="skip($event)">{{ 'Skip to content' | t }}</a>
 <header class="topbar">
   <a class="product" routerLink="/">
     <img class="mark" src="gamma-logo-white.png" alt="Gamma" />
@@ -71,7 +72,7 @@
     </nav>
   </aside>
 
-  <main class="page">
+  <main class="page" id="main" tabindex="-1">
     <router-outlet />
     <app-footer />
   </main>

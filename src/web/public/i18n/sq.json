@@ -1441,5 +1441,20 @@
 "dd": "dd",
 "mm": "mm",
 "yyyy": "vvvv",
-"Write the date as {0}.": "Shkruani datën si {0}."
+"Write the date as {0}.": "Shkruani datën si {0}.",
+"Back to Gamma": "Kthehu te Gamma",
+"Choose a category.": "Zgjidhni një kategori.",
+"Clear filters": "Pastro filtrat",
+"From (party)": "Nga (pala)",
+"Leave": "Dil",
+"Leave without saving?": "Të dilet pa ruajtur?",
+"No documents yet.": "Ende nuk ka dokumente.",
+"Nothing in {0} yet.": "Ende asgjë te {0}.",
+"Nothing matches these filters.": "Asgjë nuk përputhet me këto filtra.",
+"Posting date from": "Data e kontabilizimit nga",
+"Posting date to": "Data e kontabilizimit deri",
+"Skip to content": "Kalo te përmbajtja",
+"The changes on this page are not saved. They are lost if you leave.": "Ndryshimet në këtë faqe nuk janë ruajtur. Humbasin nëse dilni.",
+"To (party)": "Te (pala)",
+"document": "dokument"
 }

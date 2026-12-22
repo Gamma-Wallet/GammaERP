@@ -71,7 +71,7 @@ export function cellOf(model: string, schema: ConfigSchema, column: string, valu
       <span class="muted figures">{{ '{0} rows' | t: (shown().length) }}</span>
       <span class="spacer"></span>
       @if (canEdit() && schema()) {
-        <button uiButton variant="primary" size="small" (click)="open(null)"><ui-icon name="plus" [size]="14" />{{ 'Add' | t }}</button>
+        <button uiButton variant="primary" size="small" (click)="open(null)"><ui-icon name="plus" [size]="14" />{{ 'New' | t }}</button>
       }
     </div>
     @if (message()) { <p class="message" role="alert">{{ message() }}</p> }

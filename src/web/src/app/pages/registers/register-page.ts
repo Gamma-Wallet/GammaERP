@@ -314,6 +314,26 @@ export class RegisterPage {
     this.types.set(types);
   }
 
+  /** What the empty list says, and the step it offers: clear the filters, or a new row. */
+  protected readonly emptyText = computed(() => {
+    if (this.search() || this.typeIds().length) {
+      return t('Nothing matches these filters.');
+    }
+    const category = this.category();
+    return category ? t('Nothing in {0} yet.', this.nameOf(category)) : t('Choose a category.');
+  });
+  protected readonly emptyAction = computed(() =>
+    this.search() || this.typeIds().length ? t('Clear filters') : this.category() && this.canWrite() && !this.setup() ? t('New') : null);
+
+  protected emptyStep(): void {
+    if (this.search() || this.typeIds().length) {
+      this.search.set('');
+      this.chooseTypes([]);
+      return;
+    }
+    this.open.set('new');
+  }
+
   protected nameOf(category: Category): string {
     return textIn(category.name) || category.code || '';
   }

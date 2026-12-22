@@ -3,7 +3,8 @@ import {
   ChangeDetectionStrategy, Component, Directive, TemplateRef, computed, contentChildren, effect, inject, input, model, output,
 } from '@angular/core';
 import { text } from '../core/text';
-import { Checkbox } from './controls';
+import { RouterLink } from '@angular/router';
+import { Button, Checkbox } from './controls';
 import { formatDate, formatNumber } from './format';
 import { Icon } from './icon';
 
@@ -99,7 +100,7 @@ const DEFAULT_ROW_ID = (row: unknown) => String((row as { id?: unknown }).id ?? 
  */
 @Component({
   selector: 'ui-table',
-  imports: [NgTemplateOutlet, Checkbox, Icon],
+  imports: [NgTemplateOutlet, RouterLink, Button, Checkbox, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './table.html',
   styleUrl: './table.scss',
@@ -127,9 +128,31 @@ export class Table<T> {
   readonly activeId = input<string | null>(null);
   readonly ariaLabel = input<string | null>(null);
   readonly rowClick = output<T>();
+  /** Where a row's record lives, for lists whose rows open a page of their own: the first cell becomes a real link (new tab with Ctrl+click). */
+  readonly rowLink = input<((row: T) => string | unknown[]) | null>(null);
+  /** The next step offered when the table is empty, e.g. "New sales invoice" or "Clear filters". */
+  readonly emptyAction = input<string | null>(null);
+  readonly emptyActionVariant = input<'default' | 'primary'>('default');
+  readonly emptyActionClick = output<void>();
 
   private readonly cells = contentChildren(CellTemplate);
   protected readonly templates = computed(() => new Map(this.cells().map(c => [c.key(), c.template])));
+
+  /** Enter opens the focused row; the arrow keys move to the row above or below. */
+  protected rowKey(event: KeyboardEvent, row: T): void {
+    if (event.target !== event.currentTarget) {
+      return;
+    }
+    const tr = event.currentTarget as HTMLElement;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      this.rowClick.emit(row);
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const next = (event.key === 'ArrowDown' ? tr.nextElementSibling : tr.previousElementSibling) as HTMLElement | null;
+      next?.focus();
+    }
+  }
 
   private readonly sorted = computed(() => (this.sortLocally() ? sortRows(this.rows(), this.columns(), this.sort()) : [...this.rows()]));
   protected readonly count = computed(() => this.total() ?? this.rows().length);
@@ -240,7 +263,7 @@ const DEFAULT_CHILDREN = (row: unknown) => (row as { children?: unknown[] }).chi
  */
 @Component({
   selector: 'ui-tree-table',
-  imports: [NgTemplateOutlet, Icon],
+  imports: [NgTemplateOutlet, Button, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="wrap">
@@ -255,7 +278,8 @@ const DEFAULT_CHILDREN = (row: unknown) => (row as { children?: unknown[] }).chi
         <tbody>
           @for (line of lines(); track line.id) {
             <tr [attr.aria-level]="line.depth + 1" [attr.aria-expanded]="line.hasChildren ? line.expanded : null"
-              [class.active]="line.id === activeId()" [class.parent]="line.hasChildren" (click)="rowClick.emit(line.row)">
+              tabindex="0" [class.active]="line.id === activeId()" [class.parent]="line.hasChildren" (click)="rowClick.emit(line.row)"
+              (keydown)="rowKey($event, line)">
               @for (column of columns(); track column.key; let first = $first) {
                 <td [class]="alignOf(column)">
                   @if (first) {
@@ -277,7 +301,18 @@ const DEFAULT_CHILDREN = (row: unknown) => (row as { children?: unknown[] }).chi
               }
             </tr>
           } @empty {
-            <tr><td class="empty" [attr.colspan]="columns().length">{{ loading() ? text.ui.loading : (emptyText() ?? text.ui.noRows) }}</td></tr>
+            <tr>
+              <td class="empty" [attr.colspan]="columns().length">
+                @if (loading()) {
+                  {{ text.ui.loading }}
+                } @else {
+                  <p class="empty-text">{{ emptyText() ?? text.ui.noRows }}</p>
+                  @if (emptyAction(); as action) {
+                    <button uiButton size="small" (click)="emptyActionClick.emit()">{{ action }}</button>
+                  }
+                }
+              </td>
+            </tr>
           }
         </tbody>
         @if (footer(); as footer) {
@@ -300,6 +335,24 @@ const DEFAULT_CHILDREN = (row: unknown) => (row as { children?: unknown[] }).chi
   styleUrl: './table.scss',
 })
 export class TreeTable<T> {
+  /** Enter opens the focused row, the arrows move up and down; right and left open and close a branch. */
+  protected rowKey(event: KeyboardEvent, line: { row: T; id: string; hasChildren: boolean; expanded: boolean }): void {
+    if (event.target !== event.currentTarget) {
+      return;
+    }
+    const tr = event.currentTarget as HTMLElement;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      this.rowClick.emit(line.row);
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      ((event.key === 'ArrowDown' ? tr.nextElementSibling : tr.previousElementSibling) as HTMLElement | null)?.focus();
+    } else if ((event.key === 'ArrowRight' && line.hasChildren && !line.expanded) || (event.key === 'ArrowLeft' && line.expanded)) {
+      event.preventDefault();
+      this.toggle(line.id);
+    }
+  }
+
   protected readonly text = text;
   protected readonly cellText = cellText;
   protected readonly alignOf = alignOf;
@@ -311,6 +364,8 @@ export class TreeTable<T> {
   readonly expanded = model<string[]>([]);
   readonly loading = input(false);
   readonly emptyText = input<string | null>(null);
+  readonly emptyAction = input<string | null>(null);
+  readonly emptyActionClick = output<void>();
   readonly footer = input<Record<string, string | undefined> | null>(null);
   readonly activeId = input<string | null>(null);
   readonly ariaLabel = input<string | null>(null);

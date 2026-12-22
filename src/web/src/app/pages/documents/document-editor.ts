@@ -7,7 +7,7 @@ import { PropertyFile } from '../../ui/property-form';
 import { registerOptions } from '../operations/register-options';
 import { TranslatePipe } from '../../core/t.pipe';
 import { ContractBillingPlan } from './contract-billing';
-import { t } from '../../core/i18n';
+import { inSentence, t } from '../../core/i18n';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
@@ -46,7 +46,7 @@ export function documentToSave(document: DocumentData, lines: readonly LineDraft
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './document-editor.html',
   styleUrl: './document-editor.scss',
-  host: { '[class.read-only]': 'readOnly()' },
+  host: { '[class.read-only]': 'readOnly()', '(window:beforeunload)': 'beforeUnload($event)' },
 })
 export class DocumentEditor {
   private readonly api = inject(DocumentApi);
@@ -80,6 +80,18 @@ export class DocumentEditor {
   protected readonly message = signal<string | null>(null);
   protected readonly busy = signal(false);
   protected readonly dirty = signal(false);
+
+  /** For the route's guard: changes not saved yet. */
+  hasUnsavedChanges(): boolean {
+    return this.dirty() && !this.readOnly();
+  }
+
+  /** Closing or reloading the tab with unsaved changes: the browser asks. */
+  protected beforeUnload(event: BeforeUnloadEvent): void {
+    if (this.hasUnsavedChanges()) {
+      event.preventDefault();
+    }
+  }
   protected readonly heldByOther = signal(false);
   private readonly holding = signal<string | null>(null);
   protected readonly neighbours = signal<{ previous: string | null; next: string | null }>({ previous: null, next: null });
@@ -107,7 +119,8 @@ export class DocumentEditor {
   protected readonly title = computed(() => {
     const document = this.document();
     const form = this.form();
-    return document?.code ? `${form?.name ?? ''} ${document.code}` : `New ${form?.name ?? 'document'}`;
+    // "FSHM-0007 · Sales invoice, goods"; before saving "New sales invoice, goods".
+    return document?.code ? `${document.code} · ${form?.name ?? ''}` : t('New {0}', inSentence(form?.name ?? t('document')));
   });
   protected readonly state = computed(() => {
     const document = this.document();

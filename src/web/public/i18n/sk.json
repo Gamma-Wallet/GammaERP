@@ -1441,5 +1441,20 @@
 "dd": "dd",
 "mm": "mm",
 "yyyy": "rrrr",
-"Write the date as {0}.": "Zadajte dátum v tvare {0}."
+"Write the date as {0}.": "Zadajte dátum v tvare {0}.",
+"Back to Gamma": "Späť do Gamma",
+"Choose a category.": "Vyberte kategóriu.",
+"Clear filters": "Zrušiť filtre",
+"From (party)": "Od (strana)",
+"Leave": "Odísť",
+"Leave without saving?": "Odísť bez uloženia?",
+"No documents yet.": "Zatiaľ žiadne doklady.",
+"Nothing in {0} yet.": "V {0} zatiaľ nič nie je.",
+"Nothing matches these filters.": "Týmto filtrom nič nezodpovedá.",
+"Posting date from": "Dátum zaúčtovania od",
+"Posting date to": "Dátum zaúčtovania do",
+"Skip to content": "Prejsť na obsah",
+"The changes on this page are not saved. They are lost if you leave.": "Zmeny na tejto stránke nie sú uložené. Ak odídete, stratia sa.",
+"To (party)": "Komu (strana)",
+"document": "doklad"
 }

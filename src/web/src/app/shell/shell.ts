@@ -34,6 +34,12 @@ import { TokensDialog } from './tokens-dialog';
 })
 export class Shell {
   protected readonly text = text;
+
+  /** The skip link moves the focus to the page without changing the address. */
+  protected skip(event: Event): void {
+    event.preventDefault();
+    document.getElementById('main')?.focus();
+  }
   protected readonly helpUrl = HELP_URL;
   protected readonly session = inject(SessionService);
   protected readonly language = language;

@@ -1441,5 +1441,20 @@
 "dd": "pp",
 "mm": "kk",
 "yyyy": "vvvv",
-"Write the date as {0}.": "Kirjoita päivämäärä muodossa {0}."
+"Write the date as {0}.": "Kirjoita päivämäärä muodossa {0}.",
+"Back to Gamma": "Takaisin Gammaan",
+"Choose a category.": "Valitse luokka.",
+"Clear filters": "Tyhjennä suodattimet",
+"From (party)": "Keneltä (osapuoli)",
+"Leave": "Poistu",
+"Leave without saving?": "Poistutaanko tallentamatta?",
+"No documents yet.": "Ei vielä asiakirjoja.",
+"Nothing in {0} yet.": "{0} on vielä tyhjä.",
+"Nothing matches these filters.": "Mikään ei vastaa näitä suodattimia.",
+"Posting date from": "Kirjauspäivä alkaen",
+"Posting date to": "Kirjauspäivä asti",
+"Skip to content": "Siirry sisältöön",
+"The changes on this page are not saved. They are lost if you leave.": "Tämän sivun muutoksia ei ole tallennettu. Ne menetetään, jos poistut.",
+"To (party)": "Kenelle (osapuoli)",
+"document": "asiakirja"
 }

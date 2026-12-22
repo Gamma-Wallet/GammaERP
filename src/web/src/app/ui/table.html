@@ -23,15 +23,25 @@
     </thead>
     <tbody>
       @for (row of shownRows(); track rowId()(row)) {
-        <tr [class.active]="rowId()(row) === activeId()" [class.chosen]="isChosen(row)" (click)="rowClick.emit(row)">
+        <tr tabindex="0" [class.active]="rowId()(row) === activeId()" [class.chosen]="isChosen(row)" (click)="rowClick.emit(row)"
+          (keydown)="rowKey($event, row)">
           @if (selectable()) {
             <td class="pick" (click)="$event.stopPropagation()">
               <ui-checkbox [checked]="isChosen(row)" [ariaLabel]="text.ui.selectRow" (checkedChange)="choose(row, $event)" />
             </td>
           }
-          @for (column of columns(); track column.key) {
+          @for (column of columns(); track column.key; let first = $first) {
             <td [class]="alignOf(column)">
-              @if (templates().get(column.key); as template) {
+              @if (first && rowLink(); as link) {
+                <!-- A real link, so Ctrl+click and the middle button open the record in a new tab; a plain click opens it as the row does. -->
+                <a class="row-link" [routerLink]="link(row)" tabindex="-1" (click)="$event.stopPropagation()">
+                  @if (templates().get(column.key); as template) {
+                    <ng-container *ngTemplateOutlet="template; context: { $implicit: row, value: cellText(row, column) }" />
+                  } @else {
+                    {{ cellText(row, column) }}
+                  }
+                </a>
+              } @else if (templates().get(column.key); as template) {
                 <ng-container *ngTemplateOutlet="template; context: { $implicit: row, value: cellText(row, column) }" />
               } @else {
                 {{ cellText(row, column) }}
@@ -42,7 +52,14 @@
       } @empty {
         <tr>
           <td class="empty" [attr.colspan]="columns().length + (selectable() ? 1 : 0)">
-            {{ loading() ? text.ui.loading : (emptyText() ?? text.ui.noRows) }}
+            @if (loading()) {
+              {{ text.ui.loading }}
+            } @else {
+              <p class="empty-text">{{ emptyText() ?? text.ui.noRows }}</p>
+              @if (emptyAction(); as action) {
+                <button uiButton [variant]="emptyActionVariant()" size="small" (click)="emptyActionClick.emit()">{{ action }}</button>
+              }
+            }
           </td>
         </tr>
       }

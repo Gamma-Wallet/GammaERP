@@ -1441,5 +1441,20 @@
 "dd": "jj",
 "mm": "mm",
 "yyyy": "aaaa",
-"Write the date as {0}.": "Saisissez la date sous la forme {0}."
+"Write the date as {0}.": "Saisissez la date sous la forme {0}.",
+"Back to Gamma": "Retour à Gamma",
+"Choose a category.": "Choisissez une catégorie.",
+"Clear filters": "Effacer les filtres",
+"From (party)": "De (partie)",
+"Leave": "Quitter",
+"Leave without saving?": "Quitter sans enregistrer ?",
+"No documents yet.": "Aucun document pour l’instant.",
+"Nothing in {0} yet.": "Rien dans {0} pour l’instant.",
+"Nothing matches these filters.": "Rien ne correspond à ces filtres.",
+"Posting date from": "Date de comptabilisation du",
+"Posting date to": "Date de comptabilisation au",
+"Skip to content": "Aller au contenu",
+"The changes on this page are not saved. They are lost if you leave.": "Les modifications de cette page ne sont pas enregistrées. Elles seront perdues si vous quittez.",
+"To (party)": "À (partie)",
+"document": "document"
 }

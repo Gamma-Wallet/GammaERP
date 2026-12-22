@@ -1441,5 +1441,20 @@
 "dd": "dd",
 "mm": "mm",
 "yyyy": "gggg",
-"Write the date as {0}.": "Ierakstiet datumu formātā {0}."
+"Write the date as {0}.": "Ierakstiet datumu formātā {0}.",
+"Back to Gamma": "Atpakaļ uz Gamma",
+"Choose a category.": "Izvēlieties kategoriju.",
+"Clear filters": "Notīrīt filtrus",
+"From (party)": "No (puse)",
+"Leave": "Iziet",
+"Leave without saving?": "Iziet bez saglabāšanas?",
+"No documents yet.": "Dokumentu vēl nav.",
+"Nothing in {0} yet.": "{0} vēl nav nekā.",
+"Nothing matches these filters.": "Šiem filtriem nekas neatbilst.",
+"Posting date from": "Grāmatošanas datums no",
+"Posting date to": "Grāmatošanas datums līdz",
+"Skip to content": "Pāriet uz saturu",
+"The changes on this page are not saved. They are lost if you leave.": "Šīs lapas izmaiņas nav saglabātas. Ja iziesiet, tās pazudīs.",
+"To (party)": "Kam (puse)",
+"document": "dokuments"
 }

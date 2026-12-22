@@ -8,6 +8,10 @@ export interface Chip<T = string> {
   label: string;
   /** How many rows it holds, shown beside the label. */
   count?: number;
+  /** A short code shown muted after the label (a document type's code). */
+  code?: string;
+  /** The full text when the label is shortened. */
+  title?: string;
 }
 
 /** The chips picked after a tap: one (or none) when single, else the chip added or taken away. */
@@ -32,9 +36,10 @@ export function toggleChip<T>(chosen: readonly T[], value: T, multiple: boolean)
         <button type="button" class="chip" [attr.aria-pressed]="!chosen().length" (click)="chosen.set([])">{{ text.ui.all }}</button>
       }
       @for (chip of chips(); track $index) {
-        <button type="button" class="chip" [attr.aria-pressed]="chosen().includes(chip.value)" (click)="tap(chip.value)">
+        <button type="button" class="chip" [attr.aria-pressed]="chosen().includes(chip.value)" [attr.title]="chip.title ?? null" (click)="tap(chip.value)">
           @if (chosen().includes(chip.value)) { <ui-icon name="check" [size]="14" /> }
           {{ chip.label }}
+          @if (chip.code) { <span class="code">{{ chip.code }}</span> }
           @if (chip.count !== undefined) { <span class="count figures">{{ format(chip.count) }}</span> }
         </button>
       }
@@ -52,7 +57,9 @@ export function toggleChip<T>(chosen: readonly T[], value: T, multiple: boolean)
     }
     .chip:hover { background: var(--hover); }
     .chip[aria-pressed='true'] { border-color: var(--ink-2); background: var(--selected); color: var(--ink); font-weight: 500; }
-    .count { color: var(--muted); }
+    .count, .code { color: var(--muted); }
+    .code { font-size: var(--text-xs); }
+    .chip[aria-pressed='true'] .code { color: var(--ink-2); }
     .chip[aria-pressed='true'] .count { color: var(--ink-2); }
     .clear { border: 0; background: none; color: var(--link); font-size: var(--text-s); cursor: pointer; }
   `,

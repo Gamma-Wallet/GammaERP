@@ -1441,5 +1441,20 @@
 "dd": "dd",
 "mm": "mm",
 "yyyy": "åååå",
-"Write the date as {0}.": "Skriv datumet som {0}."
+"Write the date as {0}.": "Skriv datumet som {0}.",
+"Back to Gamma": "Tillbaka till Gamma",
+"Choose a category.": "Välj en kategori.",
+"Clear filters": "Rensa filter",
+"From (party)": "Från (part)",
+"Leave": "Lämna",
+"Leave without saving?": "Lämna utan att spara?",
+"No documents yet.": "Inga dokument ännu.",
+"Nothing in {0} yet.": "Inget i {0} ännu.",
+"Nothing matches these filters.": "Inget matchar dessa filter.",
+"Posting date from": "Bokföringsdatum från",
+"Posting date to": "Bokföringsdatum till",
+"Skip to content": "Hoppa till innehållet",
+"The changes on this page are not saved. They are lost if you leave.": "Ändringarna på den här sidan är inte sparade. De går förlorade om du lämnar.",
+"To (party)": "Till (part)",
+"document": "dokument"
 }

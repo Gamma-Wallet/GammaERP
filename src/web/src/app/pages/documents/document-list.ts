@@ -1,7 +1,7 @@
 import { DateInput } from '../../ui/date-input';
 import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
-import { t } from '../../core/i18n';
+import { inSentence, t } from '../../core/i18n';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -59,7 +59,12 @@ type Posted = 'draft' | 'posted';
     @if (message()) { <p class="message" role="alert"><ui-icon name="critical" [size]="16" />{{ message() }}</p> }
 
     <div class="filters">
-      @if (typeChips().length > 1) {
+      @if (typeChips().length > 6) {
+        <!-- Many types: one choice instead of a row of chips that wraps. -->
+        <ui-field class="type-pick" [label]="'Type' | t">
+          <ui-select [options]="typeOptions()" [searchable]="true" [value]="typeFilter()[0] ?? null" (valueChange)="chooseType($event ? [$event] : [])" />
+        </ui-field>
+      } @else if (typeChips().length > 1) {
         <ui-chips [chips]="typeChips()" [multiple]="false" [showAll]="true" [chosen]="typeFilter()" (chosenChange)="chooseType($event)" [ariaLabel]="'Type' | t" />
       }
       <ui-chips [chips]="postedChips" [multiple]="false" [showAll]="true" [chosen]="postedFilter()" (chosenChange)="choosePosted($event)" [ariaLabel]="'State' | t" />
@@ -67,10 +72,10 @@ type Posted = 'draft' | 'posted';
     </div>
     <div class="filters fields">
       <ui-field [label]="'Search' | t"><input uiInput type="search" [placeholder]="'Number or name' | t" [value]="query().search ?? ''" (input)="typed({ search: $any($event.target).value })" /></ui-field>
-      <ui-field [label]="'From' | t"><input uiInput [value]="query().from ?? ''" (input)="typed({ from: $any($event.target).value })" /></ui-field>
-      <ui-field [label]="'To' | t"><input uiInput [value]="query().to ?? ''" (input)="typed({ to: $any($event.target).value })" /></ui-field>
-      <ui-field [label]="'Posted from' | t"><ui-date [value]="query().postedFrom ?? ''" (valueChange)="set({ postedFrom: $event })" /></ui-field>
-      <ui-field [label]="'Posted to' | t"><ui-date [value]="query().postedTo ?? ''" (valueChange)="set({ postedTo: $event })" /></ui-field>
+      <ui-field [label]="'From (party)' | t"><input uiInput [value]="query().from ?? ''" (input)="typed({ from: $any($event.target).value })" /></ui-field>
+      <ui-field [label]="'To (party)' | t"><input uiInput [value]="query().to ?? ''" (input)="typed({ to: $any($event.target).value })" /></ui-field>
+      <ui-field [label]="'Posting date from' | t"><ui-date [value]="query().postedFrom ?? ''" (valueChange)="set({ postedFrom: $event })" /></ui-field>
+      <ui-field [label]="'Posting date to' | t"><ui-date [value]="query().postedTo ?? ''" (valueChange)="set({ postedTo: $event })" /></ui-field>
     </div>
     <div class="filters fields" [style.display]="more() ? null : 'none'">
       <ui-field [label]="'Number' | t"><input uiInput [value]="query().code ?? ''" (input)="typed({ code: $any($event.target).value })" /></ui-field>
@@ -84,7 +89,8 @@ type Posted = 'draft' | 'posted';
 
     <ui-table class="table" [columns]="columns" [rows]="rows()" [total]="total()" [page]="query().page" (pageChange)="set({ page: $event }, false)"
       [pageSize]="query().pageSize" [sortLocally]="false" [sort]="sort()" (sortChange)="sortBy($event)" [loading]="loading()" [ariaLabel]="title()"
-      [emptyText]="'No documents match.' | t" (rowClick)="open($event)">
+      [emptyText]="emptyText()" [emptyAction]="emptyAction()" [emptyActionVariant]="filtered() ? 'default' : 'primary'" (emptyActionClick)="emptyStep()"
+      [rowLink]="linkOf" (rowClick)="open($event)">
       <ng-template uiCell="state" let-row>
         @if ($any(row).reversedDocumentCode) {
           <ui-status kind="good">{{ 'Reversal of {0}' | t: ($any(row).reversedDocumentCode) }}</ui-status>
@@ -105,6 +111,7 @@ type Posted = 'draft' | 'posted';
     .filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); }
     ui-chips + ui-chips { margin-left: var(--space-3); }
     .fields ui-field { width: 180px; }
+    .type-pick { width: 280px; }
     .table { flex: 1; }
     .code { min-width: 48px; color: var(--muted); font-size: var(--text-s); }
   `,
@@ -143,7 +150,26 @@ export class DocumentList {
   protected readonly typeFilter = signal<string[]>([]);
   protected readonly postedFilter = signal<Posted[]>([]);
   protected readonly postedChips: Chip<Posted>[] = [{ value: 'draft', label: t('Drafts') }, { value: 'posted', label: t('Posted') }];
-  protected readonly typeChips = computed<Chip[]>(() => this.types().map(t => ({ value: t.id!, label: t.code ?? textIn(t.name) })));
+  // The type's name, with its code muted beside it and the full name on hover.
+  protected readonly typeChips = computed<Chip[]>(() =>
+    this.types().map(t => ({ value: t.id!, label: textIn(t.name) || (t.code ?? ''), code: t.code ?? undefined, title: textIn(t.name) || undefined })));
+  protected readonly typeOptions = computed<SelectOption[]>(() => this.types().map(t => ({ value: t.id!, label: t.code ? `${t.code} · ${textIn(t.name)}` : textIn(t.name) })));
+  /** Any filter beyond the menu's own type. */
+  protected readonly filtered = computed(() => {
+    const q = this.query();
+    return [q.search, q.from, q.to, q.postedFrom, q.postedTo, q.code, q.externalNumber, q.datedFrom, q.datedTo, q.totalFrom, q.totalTo, q.createdBy]
+      .some(v => v !== null && v !== undefined && v !== '') || q.posted !== undefined && q.posted !== null || (!this.type() && !!q.type);
+  });
+  protected readonly emptyText = computed(() => (this.filtered() ? t('Nothing matches these filters.') : t('No documents yet.')));
+  protected readonly emptyAction = computed(() => {
+    if (this.filtered()) {
+      return t('Clear filters');
+    }
+    const types = this.types();
+    const only = types.length === 1 ? types[0] : types.find(x => x.id === this.type());
+    return only ? t('New {0}', inSentence(this.nameOf(only))) : null;
+  });
+  protected readonly linkOf = (row: DocumentListItem) => ['/documents', this.category(), row.id];
   protected readonly columns: Column<DocumentListItem>[] = [
     { key: 'code', label: t('Number'), width: '120px', sortable: true },
     { key: 'postingDate', label: t('Posting date'), format: 'date', width: '120px', sortable: true },
@@ -285,6 +311,22 @@ export class DocumentList {
 
   protected create(type: ElementType): void {
     void this.router.navigate(['/documents', this.category(), 'new', type.id]);
+  }
+
+  /** The empty list's step: clear the filters, or start the only type. */
+  protected emptyStep(): void {
+    if (this.filtered()) {
+      const type = this.type();
+      this.typeFilter.set(type ? [type] : []);
+      this.postedFilter.set([]);
+      this.query.set({ page: 1, pageSize: this.query().pageSize, ...(type ? { type } : {}) });
+      return;
+    }
+    const types = this.types();
+    const only = types.length === 1 ? types[0] : types.find(x => x.id === this.type());
+    if (only) {
+      this.create(only);
+    }
   }
 
   protected open(row: DocumentListItem): void {

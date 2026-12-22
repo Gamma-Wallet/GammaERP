@@ -56,7 +56,7 @@
       <div class="filters">
         <div class="search">
           <ui-icon name="search" />
-          <input uiInput type="search" [placeholder]="'Search by code or name' | t" [attr.aria-label]="'Search' | t" (input)="onSearch($any($event.target).value)" />
+          <input uiInput type="search" [placeholder]="'Search by code or name' | t" [attr.aria-label]="'Search' | t" [value]="search()" (input)="onSearch($any($event.target).value)" />
         </div>
         @if (typeChips().length > 1) {
           <ui-chips [chips]="typeChips()" [chosen]="typeIds()" (chosenChange)="chooseTypes($event)" [showAll]="true" [ariaLabel]="'Types' | t" />
@@ -68,11 +68,11 @@
           <button uiButton variant="quiet" size="small" (click)="expandAll(false)">{{ 'Collapse all' | t }}</button>
         </div>
         <ui-tree-table class="table" [columns]="columns" [rows]="t.roots" [(expanded)]="expanded" [loading]="loadingRows()" [activeId]="open()"
-          [ariaLabel]="title()" (rowClick)="open.set($event.id)" [emptyText]="search() || typeIds().length ? 'Nothing matches.' : 'Nothing here yet.'" />
+          [ariaLabel]="title()" (rowClick)="open.set($event.id)" [emptyText]="emptyText()" [emptyAction]="emptyAction()" (emptyActionClick)="emptyStep()" />
       } @else {
         <ui-table class="table" [columns]="columns" [rows]="rows()" [total]="total()" [(page)]="page" [pageSize]="50" [(sort)]="sort"
           [loading]="loadingRows()" [activeId]="open()" [ariaLabel]="title()" (rowClick)="open.set($event.id)"
-          [emptyText]="category() ? 'Nothing in ' + nameOf(category()!) + ' yet.' : 'Choose a category.'" />
+          [emptyText]="emptyText()" [emptyAction]="emptyAction()" (emptyActionClick)="emptyStep()" />
       }
     </section>
 

@@ -1441,5 +1441,20 @@
 "dd": "dd",
 "mm": "mm",
 "yyyy": "gggg",
-"Write the date as {0}.": "Upišite datum kao {0}."
+"Write the date as {0}.": "Upišite datum kao {0}.",
+"Back to Gamma": "Natrag u Gamma",
+"Choose a category.": "Odaberite kategoriju.",
+"Clear filters": "Očisti filtre",
+"From (party)": "Od (strana)",
+"Leave": "Napusti",
+"Leave without saving?": "Napustiti bez spremanja?",
+"No documents yet.": "Još nema dokumenata.",
+"Nothing in {0} yet.": "U {0} još nema ničega.",
+"Nothing matches these filters.": "Ništa ne odgovara ovim filtrima.",
+"Posting date from": "Datum knjiženja od",
+"Posting date to": "Datum knjiženja do",
+"Skip to content": "Prijeđi na sadržaj",
+"The changes on this page are not saved. They are lost if you leave.": "Promjene na ovoj stranici nisu spremljene. Izgubit će se ako je napustite.",
+"To (party)": "Za (strana)",
+"document": "dokument"
 }

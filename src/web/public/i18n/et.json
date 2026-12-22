@@ -1441,5 +1441,20 @@
 "dd": "pp",
 "mm": "kk",
 "yyyy": "aaaa",
-"Write the date as {0}.": "Kirjuta kuupäev kujul {0}."
+"Write the date as {0}.": "Kirjuta kuupäev kujul {0}.",
+"Back to Gamma": "Tagasi Gammasse",
+"Choose a category.": "Vali kategooria.",
+"Clear filters": "Tühjenda filtrid",
+"From (party)": "Kellelt (osapool)",
+"Leave": "Lahku",
+"Leave without saving?": "Lahkuda salvestamata?",
+"No documents yet.": "Dokumente veel pole.",
+"Nothing in {0} yet.": "{0} on veel tühi.",
+"Nothing matches these filters.": "Nende filtritega ei leitud midagi.",
+"Posting date from": "Kirjendamise kuupäev alates",
+"Posting date to": "Kirjendamise kuupäev kuni",
+"Skip to content": "Mine sisu juurde",
+"The changes on this page are not saved. They are lost if you leave.": "Selle lehe muudatused pole salvestatud. Lahkudes need kaovad.",
+"To (party)": "Kellele (osapool)",
+"document": "dokument"
 }

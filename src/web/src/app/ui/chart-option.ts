@@ -108,7 +108,13 @@ export function chartOption(spec: ChartSpec, theme: ChartTheme): Record<string, 
   const many = series.length >= 2;
   const line = spec.kind === 'line';
   const stacked = spec.kind === 'stacked-bar';
+  // Nothing but zeros: a 0 to 1 axis with whole steps (not 0, 0, 0, 1, 1, 1) and a line saying so over the plot.
+  const empty = series.every(s => s.values.every(v => !v));
   return {
+    ...(empty ? {
+      graphic: [{ type: 'text', left: 'center', top: 'middle', silent: true,
+        style: { text: t('Nothing in this period.'), fill: theme.muted, fontFamily: theme.font, fontSize: small + 1 } }],
+    } : {}),
     color: theme.series,
     textStyle: { fontFamily: theme.font, fontSize: small },
     grid: { left: 8, right: line && many && series.length <= 4 ? 88 : 16, top: many ? 40 : 16, bottom: 8, containLabel: true },
@@ -130,6 +136,8 @@ export function chartOption(spec: ChartSpec, theme: ChartTheme): Record<string, 
     // One value axis, always: two measures of a different scale are two charts.
     yAxis: {
       type: 'value',
+      minInterval: 1,
+      ...(empty ? { min: 0, max: 1, interval: 1 } : {}),
       axisLabel: { ...text, formatter: (v: number) => formatNumber(v, 0) },
       splitLine: { lineStyle: { color: theme.line, width: 1 } },
     },

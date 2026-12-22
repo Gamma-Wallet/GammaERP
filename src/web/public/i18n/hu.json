@@ -1441,5 +1441,20 @@
 "dd": "nn",
 "mm": "hh",
 "yyyy": "éééé",
-"Write the date as {0}.": "Írja be a dátumot így: {0}."
+"Write the date as {0}.": "Írja be a dátumot így: {0}.",
+"Back to Gamma": "Vissza a Gammába",
+"Choose a category.": "Válasszon kategóriát.",
+"Clear filters": "Szűrők törlése",
+"From (party)": "Kitől (fél)",
+"Leave": "Kilépés",
+"Leave without saving?": "Kilép mentés nélkül?",
+"No documents yet.": "Még nincs bizonylat.",
+"Nothing in {0} yet.": "{0}: még üres.",
+"Nothing matches these filters.": "Semmi sem felel meg ezeknek a szűrőknek.",
+"Posting date from": "Könyvelési dátum ettől",
+"Posting date to": "Könyvelési dátum eddig",
+"Skip to content": "Ugrás a tartalomhoz",
+"The changes on this page are not saved. They are lost if you leave.": "Az oldalon végzett módosítások nincsenek mentve. Ha kilép, elvesznek.",
+"To (party)": "Kinek (fél)",
+"document": "bizonylat"
 }

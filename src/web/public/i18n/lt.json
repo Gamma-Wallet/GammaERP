@@ -1441,5 +1441,20 @@
 "dd": "dd",
 "mm": "mm",
 "yyyy": "mmmm",
-"Write the date as {0}.": "Įveskite datą taip: {0}."
+"Write the date as {0}.": "Įveskite datą taip: {0}.",
+"Back to Gamma": "Atgal į Gamma",
+"Choose a category.": "Pasirinkite kategoriją.",
+"Clear filters": "Išvalyti filtrus",
+"From (party)": "Iš (šalis)",
+"Leave": "Išeiti",
+"Leave without saving?": "Išeiti neišsaugojus?",
+"No documents yet.": "Dokumentų dar nėra.",
+"Nothing in {0} yet.": "{0} dar tuščia.",
+"Nothing matches these filters.": "Pagal šiuos filtrus nieko nerasta.",
+"Posting date from": "Registravimo data nuo",
+"Posting date to": "Registravimo data iki",
+"Skip to content": "Pereiti prie turinio",
+"The changes on this page are not saved. They are lost if you leave.": "Šio puslapio pakeitimai neišsaugoti. Išėjus jie bus prarasti.",
+"To (party)": "Kam (šalis)",
+"document": "dokumentas"
 }

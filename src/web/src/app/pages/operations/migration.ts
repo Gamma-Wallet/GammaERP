@@ -76,9 +76,9 @@ export function lastText(run: MigrationRun | null): string {
       </ng-template>
       <ng-template uiCell="actions" let-row>
         <div class="actions">
-          <button uiButton size="small" (click)="download(row, 'export')">{{ 'Export' | t }}</button>
-          <button uiButton size="small" (click)="download(row, 'template')">{{ 'Template' | t }}</button>
-          <button uiButton size="small" [disabled]="row.waits.length > 0 || busy()" (click)="pick(row, picker)">{{ 'Import' | t }}</button>
+          <button uiButton size="small" (click)="download(row, 'export')"><ui-icon name="download" [size]="14" />{{ 'Export' | t }}</button>
+          <button uiButton size="small" (click)="download(row, 'template')"><ui-icon name="sheet" [size]="14" />{{ 'Template' | t }}</button>
+          <button uiButton size="small" [disabled]="row.waits.length > 0 || busy()" (click)="pick(row, picker)"><ui-icon name="upload" [size]="14" />{{ 'Import' | t }}</button>
         </div>
       </ng-template>
     </ui-tree-table>

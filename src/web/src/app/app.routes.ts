@@ -1,3 +1,4 @@
+import { unsavedGuard } from './core/unsaved';
 import { Routes } from '@angular/router';
 import { menuScreenGuard, shellGuard, signedInGuard } from './core/guards';
 import { ChooseNode } from './pages/choose-node';
@@ -22,8 +23,8 @@ export const routes: Routes = [
       // The component kit's reference page (not in the menu): every building block with made-up data.
       { path: 'kit', loadComponent: () => import('./pages/kit').then(m => m.Kit) },
       { path: 'documents/:category', loadComponent: () => import('./pages/documents/document-list').then(m => m.DocumentList) },
-      { path: 'documents/:category/new/:type', loadComponent: () => import('./pages/documents/document-editor').then(m => m.DocumentEditor) },
-      { path: 'documents/:category/:id', loadComponent: () => import('./pages/documents/document-editor').then(m => m.DocumentEditor) },
+      { path: 'documents/:category/new/:type', loadComponent: () => import('./pages/documents/document-editor').then(m => m.DocumentEditor), canDeactivate: [unsavedGuard] },
+      { path: 'documents/:category/:id', loadComponent: () => import('./pages/documents/document-editor').then(m => m.DocumentEditor), canDeactivate: [unsavedGuard] },
       // A register opened on its categories and types, from System settings › Types and categories.
       { path: 'setup/:entity', loadComponent: () => import('./pages/registers/register-page').then(m => m.RegisterPage), data: { setupFirst: true } },
       { path: 'entities/:entity', loadComponent: () => import('./pages/registers/register-page').then(m => m.RegisterPage) },
