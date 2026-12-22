@@ -1,3 +1,4 @@
+import { Latest } from '../../core/latest';
 import { OperationsApi } from '../../core/operations';
 import { PropertyFile } from '../../ui/property-form';
 import { TranslatePipe } from '../../core/t.pipe';
@@ -217,7 +218,12 @@ export class ElementPanel {
     this.posKinds.set(new Set(rows.map(r => r['pointOfSaleTypeId']).filter(Boolean)));
   }
 
+  private readonly opens = new Latest();
+
   private async open(register: Register, id: string | null): Promise<void> {
+    // Rows clicked quickly one after another: only the last one may fill the form, or a save would write
+    // the fields of one row onto another.
+    const current = this.opens.start();
     if (register.key === 'cost-centers' && !this.posKinds().size) {
       void this.loadPosKinds();
     }
@@ -243,17 +249,25 @@ export class ElementPanel {
     }
     this.loading.set(true);
     try {
-      this.element.set(await this.api.element(register, id));
+      const element = await this.api.element(register, id);
+      if (!current()) {
+        return;
+      }
+      this.element.set(element);
       this.isTill.set(false);
       if (register.key === 'cost-centers' && !this.isPointOfSale()) {
-        void this.pos.pointOfSaleOf(id).then(at => this.isTill.set(!!at && at !== id)).catch(() => undefined);
+        void this.pos.pointOfSaleOf(id).then(at => current() && this.isTill.set(!!at && at !== id)).catch(() => undefined);
       }
       void this.loadLookups();
       void this.findParents('');
     } catch (error) {
-      this.message.set(errorsOf(error).message);
+      if (current()) {
+        this.message.set(errorsOf(error).message);
+      }
     } finally {
-      this.loading.set(false);
+      if (current()) {
+        this.loading.set(false);
+      }
     }
   }
 

@@ -1,3 +1,4 @@
+import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
 import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList } from '@angular/cdk/drag-drop';
@@ -136,23 +137,38 @@ export class ProductUnits {
     });
   }
 
+  private readonly loads = new Latest();
+
   private async load(mode: 'product' | 'type', id: string): Promise<void> {
+    // Another product chosen meanwhile: its units are not shown under it (Save would write them there).
+    const current = this.loads.start();
     this.loading.set(true);
     this.message.set(null);
     try {
       if (mode === 'product') {
         const units = await this.api.productUnits(id);
+        if (!current()) {
+          return;
+        }
         this.show(units.units);
         this.typeUnits.set(units.typeUnits);
         this.writable.set(units.canWrite);
       } else {
-        this.show(await this.api.typeUnits(id));
+        const units = await this.api.typeUnits(id);
+        if (!current()) {
+          return;
+        }
+        this.show(units);
       }
       await this.find('');
     } catch (error) {
-      this.message.set(errorsOf(error).message);
+      if (current()) {
+        this.message.set(errorsOf(error).message);
+      }
     } finally {
-      this.loading.set(false);
+      if (current()) {
+        this.loading.set(false);
+      }
     }
   }
 

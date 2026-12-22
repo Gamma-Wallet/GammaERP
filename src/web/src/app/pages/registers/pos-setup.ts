@@ -1,3 +1,4 @@
+import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { language, t } from '../../core/i18n';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
@@ -204,17 +205,26 @@ export class PosSetup {
     this.under.set(id);
   }
 
+  private readonly loads = new Latest();
+
   private async load(id: string): Promise<void> {
+    // Another point of sale chosen meanwhile: this one's settings are not shown under it (Save would write them there).
+    const current = this.loads.start();
     this.under.set(id);
     try {
       const [rows, settings, places, ...choices] = await Promise.all([this.config.list(MODEL), this.pos.settings(id), this.pos.places(id),
         ...COLUMNS.map(c => this.config.choices(MODEL, c.key))]);
+      if (!current()) {
+        return;
+      }
       this.own.set(rows.find(r => r['pointOfSaleId'] === id) ?? {});
       this.settings.set(settings);
       this.places.set(places);
       this.options.set(Object.fromEntries(COLUMNS.map((c, i) => [c.key, choices[i].map(o => ({ value: o.id, label: o.name, hint: o.code ?? undefined }))])));
     } catch (error) {
-      this.message.set(errorsOf(error).message);
+      if (current()) {
+        this.message.set(errorsOf(error).message);
+      }
     }
   }
 

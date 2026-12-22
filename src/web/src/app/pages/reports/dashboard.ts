@@ -1,3 +1,4 @@
+import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
 import { HttpClient } from '@angular/common/http';
@@ -182,13 +183,19 @@ export class Dashboard {
     });
   }
 
+  private readonly loads = new Latest();
+
   private async load(from: string, to: string, costCenter: string | null): Promise<void> {
     if (!from || !to) {
       return;
     }
+    const current = this.loads.start();
     await this.act(async () => {
       const params = { from, to, ...(costCenter ? { costCenter } : {}) };
-      this.answer.set(await firstValueFrom(this.http.get<DashboardAnswer>('/api/v1/dashboard', { params })));
+      const answer = await firstValueFrom(this.http.get<DashboardAnswer>('/api/v1/dashboard', { params }));
+      if (current()) {
+        this.answer.set(answer);
+      }
     });
   }
 

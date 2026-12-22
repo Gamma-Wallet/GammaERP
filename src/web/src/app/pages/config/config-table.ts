@@ -1,3 +1,4 @@
+import { Latest } from '../../core/latest';
 import { t } from '../../core/i18n';
 import { TranslatePipe } from '../../core/t.pipe';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
@@ -147,24 +148,34 @@ export class ConfigTable {
     });
   }
 
+  private readonly loads = new Latest();
+
   private async load(model: string, fixed: Record<string, string>): Promise<void> {
+    const current = this.loads.start();
     this.loading.set(true);
     this.message.set(null);
     try {
       await this.rights.load();
       const [schema, rows] = await Promise.all([this.api.schema(model), this.api.list(model, fixed)]);
+      if (!current()) {
+        return;
+      }
       this.schema.set(schema);
       this.rows.set(rows);
-      await this.loadNames(model, schema, rows);
+      await this.loadNames(model, schema, rows, current);
     } catch (error) {
-      this.message.set(errorsOf(error).message);
+      if (current()) {
+        this.message.set(errorsOf(error).message);
+      }
     } finally {
-      this.loading.set(false);
+      if (current()) {
+        this.loading.set(false);
+      }
     }
   }
 
   /** The names of what the shown link columns point at, so a cell shows a name rather than an id. */
-  private async loadNames(model: string, schema: ConfigSchema, rows: ConfigRow[]): Promise<void> {
+  private async loadNames(model: string, schema: ConfigSchema, rows: ConfigRow[], current: () => boolean = () => true): Promise<void> {
     const shown = new Set(shownColumns(schema, this.fixed()));
     const links = schema.columns.filter(c => c.isLink && shown.has(c.name) && rows.some(r => r[c.name]));
     const names: Record<string, Map<string, string>> = {};
@@ -172,7 +183,9 @@ export class ConfigTable {
       const choices = await this.api.choices(model, c.name, '', { all: true }).catch(() => []);
       names[c.name] = new Map(choices.map(x => [x.id, x.code ? `${x.code} · ${x.name}` : x.name]));
     }));
-    this.names.set(names);
+    if (current()) {
+      this.names.set(names);
+    }
   }
 
   protected async open(shown: ShownRow | null): Promise<void> {

@@ -1,3 +1,4 @@
+import { Latest } from '../../core/latest';
 import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
@@ -44,8 +45,14 @@ export class ContractBillingPlan {
     effect(() => void this.load(this.contractId()));
   }
 
+  private readonly loads = new Latest();
+
   private async load(id: string): Promise<void> {
+    const current = this.loads.start();
     const plan = await firstValueFrom(this.http.get<{ everyMonths: number; nextDate: string } | null>(`/api/v1/contract-billing/${id}`)).catch(() => null);
+    if (!current()) {
+      return;
+    }
     this.every.set(plan?.everyMonths ?? null);
     this.next.set(plan?.nextDate ?? null);
   }

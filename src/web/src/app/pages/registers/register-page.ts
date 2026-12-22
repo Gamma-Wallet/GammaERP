@@ -1,3 +1,4 @@
+import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
 import { MigrationFile } from '../operations/migration-file';
@@ -148,7 +149,11 @@ export class RegisterPage {
     });
   }
 
+  private readonly loads = new Latest();
+  private readonly rowLoads = new Latest();
+
   private async load(register: Register | null): Promise<void> {
+    const current = this.loads.start();
     void this.loadOrphans(register);
     this.ready.set(false);
     this.open.set(null);
@@ -164,6 +169,9 @@ export class RegisterPage {
       await this.rights.load();
       const [categories, types, scopes] = await Promise.all([this.api.categories(register), this.api.types(register),
         this.api.lookupScopes().catch(() => [] as LookupScope[])]);
+      if (!current()) {
+        return;
+      }
       this.categories.set(categories);
       this.types.set(types);
       this.scopes.set(scopes);
@@ -172,21 +180,28 @@ export class RegisterPage {
       const asked = this.element();
       if (asked) {
         const row = await this.api.element(register, asked).catch(() => null);
-        if (row?.id) {
+        if (row?.id && current()) {
           this.categoryId.set(row.categoryIds[0] ?? this.categoryId());
           this.open.set(row.id);
         }
       }
     } catch (error) {
-      this.message.set(errorsOf(error).message);
+      if (current()) {
+        this.message.set(errorsOf(error).message);
+      }
     }
   }
 
   private async loadRows(register: Register, category: string, types: string[], search: string, page: number): Promise<void> {
+    const current = this.rowLoads.start();
     this.loadingRows.set(true);
     try {
       if (this.treeCategory !== category) {
-        this.treeRows.set(await this.wholeTree(register, category));
+        const tree = await this.wholeTree(register, category);
+        if (!current()) {
+          return;
+        }
+        this.treeRows.set(tree);
         this.treeCategory = category;
       }
       if (this.treeRows()) {
@@ -196,15 +211,22 @@ export class RegisterPage {
       const pages = types.length > 1
         ? await Promise.all(types.map(t => this.api.elements(register, category, t, search, page, PAGE_SIZE)))
         : [await this.api.elements(register, category, types[0] ?? null, search, page, PAGE_SIZE)];
+      if (!current()) {
+        return;
+      }
       const typeName = new Map(this.types().map(t => [t.id, textIn(t.name)]));
       this.rows.set(pages.flatMap(p => p.items).map(e => ({ id: e.id!, code: e.code ?? '', name: textIn(e.name), type: typeName.get(e.typeId) ?? '' })));
       this.total.set(pages.reduce((sum, p) => sum + p.total, 0));
     } catch (error) {
-      this.message.set(errorsOf(error).message);
-      this.rows.set([]);
-      this.total.set(0);
+      if (current()) {
+        this.message.set(errorsOf(error).message);
+        this.rows.set([]);
+        this.total.set(0);
+      }
     } finally {
-      this.loadingRows.set(false);
+      if (current()) {
+        this.loadingRows.set(false);
+      }
     }
   }
 

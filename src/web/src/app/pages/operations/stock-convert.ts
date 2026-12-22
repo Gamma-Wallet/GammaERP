@@ -1,3 +1,4 @@
+import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
@@ -77,10 +78,14 @@ export class StockConvert {
     untracked(() => {
       this.productUnits.set(null);
       if (product) {
-        void this.entities.productUnits(product).then(u => this.productUnits.set(new Set((u.units.length ? u.units : u.typeUnits).map(x => x.unitId)))).catch(() => undefined);
+        const current = this.unitLoads.start();
+        void this.entities.productUnits(product).then(u => current() && this.productUnits.set(new Set((u.units.length ? u.units : u.typeUnits).map(x => x.unitId))))
+          .catch(() => undefined);
       }
     });
   });
+  private readonly unitLoads = new Latest();
+  private readonly factorLoads = new Latest();
   /** The company's unit split types: a choice shows only when there are several. */
   protected readonly splitTypes = signal<SelectOption[]>([]);
   protected readonly splitType = signal<string | null>(null);
@@ -113,7 +118,13 @@ export class StockConvert {
   }
 
   private async loadFactor(from: string | null, to: string | null, product: string | null): Promise<void> {
-    this.factor.set(from && to ? await this.api.factor(from, to, product) : null);
+    // The factor of the units chosen now, never of ones chosen before: a late answer would convert with the wrong factor.
+    const current = this.factorLoads.start();
+    this.factor.set(null);
+    const factor = from && to ? await this.api.factor(from, to, product) : null;
+    if (current()) {
+      this.factor.set(factor);
+    }
   }
 
   protected unitName(id: string | null): string {

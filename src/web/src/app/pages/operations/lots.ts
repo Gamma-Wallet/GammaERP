@@ -1,3 +1,4 @@
+import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
@@ -89,17 +90,28 @@ export class Lots {
     this.timer = setTimeout(() => this.search.set(value), 300);
   }
 
+  private readonly loads = new Latest();
+
   private async load(search: string, days: string, tab: string | null): Promise<void> {
+    const current = this.loads.start();
     this.message.set(null);
     try {
       if (tab === 'find') {
         // 0 asks for lots already expired: those whose day is before today.
-        this.lots.set(await this.api.lots(search, days === '' ? null : daysFrom(today(), Number(days) === 0 ? -1 : Number(days))));
+        const lots = await this.api.lots(search, days === '' ? null : daysFrom(today(), Number(days) === 0 ? -1 : Number(days)));
+        if (current()) {
+          this.lots.set(lots);
+        }
       } else {
-        this.stock.set(await this.api.lotStock());
+        const stock = await this.api.lotStock();
+        if (current()) {
+          this.stock.set(stock);
+        }
       }
     } catch (error) {
-      this.message.set(errorsOf(error).message);
+      if (current()) {
+        this.message.set(errorsOf(error).message);
+      }
     }
   }
 

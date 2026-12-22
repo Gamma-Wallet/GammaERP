@@ -1,3 +1,4 @@
+import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { language, t } from '../../core/i18n';
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
@@ -146,7 +147,11 @@ export class ReportPage {
     });
   }
 
+  private readonly optionLoads = new Latest();
+  private readonly runs = new Latest();
+
   private async loadOptions(filters: FilterKind[]): Promise<void> {
+    const current = this.optionLoads.start();
     this.scopes = this.scopes.length ? this.scopes : await this.entities.lookupScopes().catch(() => []);
     const scopeOf = (table: string) => this.scopes.find(s => s.table === table && !s.categoryId && !s.typeId);
     const lookup = async (table: string): Promise<SelectOption[]> => {
@@ -176,7 +181,9 @@ export class ReportPage {
           .stages.map(s => ({ value: s.id, label: s.name ?? '' })); break;
       }
     }));
-    this.options.set(options);
+    if (current()) {
+      this.options.set(options);
+    }
   }
 
   protected set(kind: FilterKind | 'from' | 'to', value: string | string[] | null): void {
@@ -208,6 +215,8 @@ export class ReportPage {
     if (!def || !this.canRun()) {
       return;
     }
+    // Another report, or another run, started meanwhile: this answer is not shown under it.
+    const current = this.runs.start();
     this.loading.set(true);
     this.message.set(null);
     this.partner.set(null);
@@ -221,12 +230,19 @@ export class ReportPage {
           }
         }
       }
-      this.view.set(def.view(await firstValueFrom(this.http.get(`/api/v1/${path}`, { params: http }))));
+      const answer = await firstValueFrom(this.http.get(`/api/v1/${path}`, { params: http }));
+      if (current()) {
+        this.view.set(def.view(answer));
+      }
     } catch (error) {
-      this.message.set(errorsOf(error).message);
-      this.view.set(null);
+      if (current()) {
+        this.message.set(errorsOf(error).message);
+        this.view.set(null);
+      }
     } finally {
-      this.loading.set(false);
+      if (current()) {
+        this.loading.set(false);
+      }
     }
   }
 

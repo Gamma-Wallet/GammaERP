@@ -1,3 +1,4 @@
+import { Latest } from '../../core/latest';
 import { HttpClient } from '@angular/common/http';
 import { OperationsApi } from '../../core/operations';
 import { downloadSepa } from '../../core/sepa';
@@ -135,10 +136,13 @@ export class DocumentEditor {
     untracked(() => {
       this.allowedMethods.set(null);
       if (place && this.form()?.paymentMethods?.length) {
-        void this.api.methodsAt(place).then(ids => this.allowedMethods.set(ids)).catch(() => undefined);
+        const current = this.methodLoads.start();
+        void this.api.methodsAt(place).then(ids => current() && this.allowedMethods.set(ids)).catch(() => undefined);
       }
     });
   });
+  private readonly methodLoads = new Latest();
+  private readonly loads = new Latest();
   protected readonly currencyOptions = computed<SelectOption[]>(() =>
     (this.form()?.currencies ?? []).map(c => ({ value: c.id, label: c.code ?? c.name, hint: c.isBase ? 'own currency' : undefined })));
   /** The document type's own properties (contract dates, carrier and so on). */
@@ -198,6 +202,7 @@ export class DocumentEditor {
   }
 
   private async load(id: string | null, type: string | null): Promise<void> {
+    const current = this.loads.start();
     this.release();
     this.message.set(null);
     this.errors.set({});
@@ -210,15 +215,25 @@ export class DocumentEditor {
       if (id) {
         const document = await this.api.get(id);
         const form = await this.api.form(document.typeId);
+        if (!current()) {
+          return;
+        }
         this.form.set(form);
         this.setDocument(document);
-        await this.loadSheet(document.typeId, id, document.categoryIds[0] ?? this.category());
-        await this.loadProperties(document.typeId);
-        await this.loadFlows(id);
-        this.neighbours.set(await this.api.neighbours(id));
-        await this.holdIfDraft(document);
+        await this.loadSheet(document.typeId, id, document.categoryIds[0] ?? this.category(), current);
+        await this.loadProperties(document.typeId, current);
+        await this.loadFlows(id, current);
+        const neighbours = await this.api.neighbours(id);
+        if (!current()) {
+          return;
+        }
+        this.neighbours.set(neighbours);
+        await this.holdIfDraft(document, current);
       } else if (type) {
         const form = await this.api.form(type);
+        if (!current()) {
+          return;
+        }
         this.form.set(form);
         const base = form.currencies.find(c => c.isBase)?.id ?? null;
         this.currencyId.set(base);
@@ -226,8 +241,11 @@ export class DocumentEditor {
         const date = this.bankDate();
         this.document.set({ ...blank, fromId: this.fromId(), fromName: this.fromName(), toId: this.toId(), toName: this.toName(), postingDate: date ?? blank.postingDate, documentDate: date ?? blank.documentDate });
         this.lines.set([]);
-        await this.loadSheet(type, null, this.category());
-        await this.loadProperties(type);
+        await this.loadSheet(type, null, this.category(), current);
+        await this.loadProperties(type, current);
+        if (!current()) {
+          return;
+        }
         this.flows.set([]);
         this.made.set([]);
         this.sources.set([]);
@@ -236,12 +254,17 @@ export class DocumentEditor {
       void this.loadSides();
       void this.grid()?.preload();
     } catch (error) {
-      this.message.set(errorsOf(error).message);
+      if (current()) {
+        this.message.set(errorsOf(error).message);
+      }
     }
   }
 
-  private async loadProperties(type: string): Promise<void> {
+  private async loadProperties(type: string, current: () => boolean = () => true): Promise<void> {
     const properties = ((await this.api.types()).find(t => t.id === type)?.properties ?? []).filter(p => p.active !== false) as Property[];
+    if (!current()) {
+      return;
+    }
     this.properties.set(properties);
     const scopes = [...new Set(properties.filter(p => p.kind === PropertyKind.Lookup && p.elementsId).map(p => p.elementsId!))];
     await Promise.all(scopes.map(scope => this.findLookup(scope, '')));
@@ -258,8 +281,11 @@ export class DocumentEditor {
     }
   }
 
-  private async loadFlows(id: string): Promise<void> {
+  private async loadFlows(id: string, current: () => boolean = () => true): Promise<void> {
     const [flows, made, sources] = await Promise.all([this.api.flows(id), this.api.made(id), this.api.sources(id)]);
+    if (!current()) {
+      return;
+    }
     // A once-only flow whose document is made is left out of Generate: Linked documents shows it.
     this.flows.set(flows.filter(f => !f.made));
     this.made.set(made);
@@ -288,13 +314,19 @@ export class DocumentEditor {
   }
 
   /** The document's own category, not the list's: a reversal sheet opened from the journals is filed with its journals in Reversals. */
-  private async loadSheet(type: string, id: string | null, category: string): Promise<void> {
+  private async loadSheet(type: string, id: string | null, category: string, current: () => boolean = () => true): Promise<void> {
     const types = (await this.api.allowedTypes(category)).filter(t => t.idSup === type);
+    if (!current()) {
+      return;
+    }
     this.journalTypes.set(types);
-    if (!types.length && (await this.api.types().catch(() => [] as ElementType[])).some(t => t.idSup === type)) {
+    if (!types.length && (await this.api.types().catch(() => [] as ElementType[])).some(t => t.idSup === type) && current()) {
       this.message.set(t('This sheet has row types, but none is given to you: ask an administrator for them.'));
     }
     const journals = types.length && id ? await this.api.journals(id) : [];
+    if (!current()) {
+      return;
+    }
     this.journals.set(journals);
     this.rowCount.set(journals.length);
   }
@@ -378,16 +410,25 @@ export class DocumentEditor {
   }
 
   /** A draft is held while open: if someone else holds it, it opens read only. */
-  private async holdIfDraft(document: DocumentData): Promise<void> {
+  private async holdIfDraft(document: DocumentData, current: () => boolean = () => true): Promise<void> {
     if (document.posted || !document.id || this.form()?.isReversal) {
       return;
     }
     const { holder } = await this.api.holder(document.id);
+    // Another document was opened meanwhile: this one is not held (its hold would outlive the screen).
+    if (!current()) {
+      return;
+    }
     if (holder && holder !== this.session.me()?.id) {
       this.heldByOther.set(true);
       return;
     }
     await this.api.hold(document.id);
+    if (!current()) {
+      // Opened something else while the hold was being taken: give it back at once.
+      void this.api.release(document.id).catch(() => undefined);
+      return;
+    }
     this.holding.set(document.id);
     // Renewed every minute while the document is open, so a hold timeout counts from when the editor was last open.
     const id = document.id;

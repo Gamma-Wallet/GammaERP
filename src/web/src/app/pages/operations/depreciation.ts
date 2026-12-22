@@ -1,3 +1,4 @@
+import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
@@ -191,17 +192,26 @@ export class Depreciation {
   }
 
   /** What the tab shows, fresh each time it opens: a run or an asset may have been added since. */
+  private readonly loads = new Latest();
+
   private async refresh(book: string | null, tab: string | null): Promise<void> {
     if (!book) {
       return;
     }
+    const current = this.loads.start();
     await this.act(async () => {
       this.chosenAsset.set(null);
       this.chosenRun.set(null);
       if (tab === 'assets') {
-        this.assets.set(await this.api.assets(book));
+        const assets = await this.api.assets(book);
+        if (current()) {
+          this.assets.set(assets);
+        }
       } else if (tab === 'runs') {
-        this.runs.set(await this.api.depreciationRuns(book));
+        const runs = await this.api.depreciationRuns(book);
+        if (current()) {
+          this.runs.set(runs);
+        }
       }
     });
   }

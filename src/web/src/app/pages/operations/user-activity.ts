@@ -1,3 +1,4 @@
+import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
 import { HttpClient } from '@angular/common/http';
@@ -127,14 +128,23 @@ export class UserActivity {
       return;
     }
 
+    const current = this.loads.start();
     await this.act(async () => {
       if (tab === 'activity') {
-        this.tables.set(await firstValueFrom(this.http.get<ActivityTable[]>(`${this.base}/activity`, { params })));
+        const tables = await firstValueFrom(this.http.get<ActivityTable[]>(`${this.base}/activity`, { params }));
+        if (current()) {
+          this.tables.set(tables);
+        }
       } else {
-        this.signIns.set(await firstValueFrom(this.http.get<SignInRow[]>(`${this.base}/sign-ins`, { params })));
+        const signIns = await firstValueFrom(this.http.get<SignInRow[]>(`${this.base}/sign-ins`, { params }));
+        if (current()) {
+          this.signIns.set(signIns);
+        }
       }
     });
   }
+
+  private readonly loads = new Latest();
 
   protected async openTable(table: ActivityTable): Promise<void> {
     await this.act(async () => {

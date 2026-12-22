@@ -1,3 +1,4 @@
+import { Latest } from '../../core/latest';
 import { SkinApi } from '../../core/skins';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
@@ -188,7 +189,10 @@ export class Pos {
       this.bankLines.set(null);
       // No QR for a bill not issued yet: the cashier issues it first (Issue the bill), then the QR asks for its code.
       if (view === 'pay' && !pending && method && place && due > 0 && reference) {
-        void this.api.bankQr(place, method, due, reference).then(qr => this.bankQr.set(qr)).catch(error => this.message.set(errorsOf(error).message));
+        // A QR asked for an earlier amount or bill is never shown for this one: the customer would pay the wrong amount.
+        const current = this.qrLoads.start();
+        void this.api.bankQr(place, method, due, reference).then(qr => current() && this.bankQr.set(qr))
+          .catch(error => current() && this.message.set(errorsOf(error).message));
       }
     });
   });
@@ -201,10 +205,11 @@ export class Pos {
     if (!qr?.canCheck || !method || !place) {
       return;
     }
-    const ask = () => void this.api.bankNotices(place, method, qr.amount, qr.reference).then(lines => this.bankNotices.set(lines)).catch(() => undefined);
+    let live = true;
+    const ask = () => void this.api.bankNotices(place, method, qr.amount, qr.reference).then(lines => live && this.bankNotices.set(lines)).catch(() => undefined);
     ask();
     const timer = setInterval(ask, 3000);
-    onCleanup(() => clearInterval(timer));
+    onCleanup(() => { live = false; clearInterval(timer); });
   });
 
   /**
@@ -249,10 +254,13 @@ export class Pos {
     untracked(() => {
       this.allowedMethods.set(null);
       if (place) {
-        void this.api.methodsAt(place).then(ids => this.allowedMethods.set(ids)).catch(() => undefined);
+        const current = this.methodLoads.start();
+        void this.api.methodsAt(place).then(ids => current() && this.allowedMethods.set(ids)).catch(() => undefined);
       }
     });
   });
+  private readonly qrLoads = new Latest();
+  private readonly methodLoads = new Latest();
 
   // Contracts: the shop's running contracts (a monthly plan, say), billed here and paid as usual. The tab shows when the shop has any.
   protected readonly contracts = signal<PosContract[]>([]);

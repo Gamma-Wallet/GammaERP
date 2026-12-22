@@ -1,3 +1,4 @@
+import { Latest } from '../../core/latest';
 import { Dialogs } from '../../ui/dialog';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
@@ -66,16 +67,26 @@ export class Files {
     });
   }
 
+  private readonly loads = new Latest();
+
   private async load(search: string, page: number): Promise<void> {
+    const current = this.loads.start();
     this.busy.set(true);
     try {
       const result = await this.api.files(search, page, 50);
+      if (!current()) {
+        return;
+      }
       this.rows.set(result.items.map(f => ({ ...f, sizeText: sizeText(f.size) })));
       this.total.set(result.total);
     } catch (error) {
-      this.message.set(errorsOf(error).message);
+      if (current()) {
+        this.message.set(errorsOf(error).message);
+      }
     } finally {
-      this.busy.set(false);
+      if (current()) {
+        this.busy.set(false);
+      }
     }
   }
 

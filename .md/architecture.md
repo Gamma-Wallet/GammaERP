@@ -191,6 +191,10 @@ The menu is the rule on the server too: a route that needs a screen answers 403 
 
 The web routes and the tools apply the same rule object: a route filter for the web, a call filter for MCP (`Mcp/McpRights.cs`, which also asks Claude to choose a workplace first). A screen or report tool answers `rights: …` with `IsError` when refused. The nearest rule wins, so a route's own rule overrides its group's.
 
+## Screens: the newest load wins
+
+A screen that loads again when a filter, row or date changes keeps only the answer of its newest call (`core/latest.ts`): `const current = this.loads.start()` before the call, and nothing is set once `current()` is false. A slow earlier answer never overwrites a newer one, so a list, a form or a payment QR always shows what was asked last. The document editor also gives back a hold taken by a call that was overtaken, and the record panel fills its form only from the row clicked last.
+
 ## Languages
 
 Each company has its own language plus English (`CostCenter.Language`, taken from the country's pack).

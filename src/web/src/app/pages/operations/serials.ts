@@ -1,3 +1,4 @@
+import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
@@ -98,12 +99,21 @@ export class Serials {
     });
   }
 
+  private readonly loads = new Latest();
+
   private async load(tab: string | null, search: string): Promise<void> {
+    const current = this.loads.start();
     await this.act(async () => {
       if (tab === 'find') {
-        this.serials.set(await this.api.serials(null, null, search));
+        const serials = await this.api.serials(null, null, search);
+        if (current()) {
+          this.serials.set(serials);
+        }
       } else {
-        this.stock.set(await this.api.serialStock());
+        const stock = await this.api.serialStock();
+        if (current()) {
+          this.stock.set(stock);
+        }
       }
     });
   }

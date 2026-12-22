@@ -1,3 +1,4 @@
+import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
@@ -177,12 +178,21 @@ export class DocumentList {
     });
   }
 
+  private readonly typeLoads = new Latest();
+  private readonly loads = new Latest();
+
   private async loadTypes(category: string): Promise<void> {
+    const current = this.typeLoads.start();
     try {
       // The top-level types, as the menu offers them (document types do not use is_element).
-      this.types.set((await this.api.allowedTypes(category)).filter(t => !t.idSup));
+      const types = (await this.api.allowedTypes(category)).filter(t => !t.idSup);
+      if (current()) {
+        this.types.set(types);
+      }
     } catch (error) {
-      this.message.set(errorsOf(error).message);
+      if (current()) {
+        this.message.set(errorsOf(error).message);
+      }
     }
   }
 
@@ -202,17 +212,25 @@ export class DocumentList {
   }
 
   private async load(category: string, query: DocumentFilter): Promise<void> {
+    const current = this.loads.start();
     this.lastQuery.set({ category, query });
     this.loading.set(true);
     try {
       const page = await this.api.list(category, query);
+      if (!current()) {
+        return;
+      }
       this.rows.set(page.items);
       this.total.set(page.total);
       this.message.set(null);
     } catch (error) {
-      this.message.set(errorsOf(error).message);
+      if (current()) {
+        this.message.set(errorsOf(error).message);
+      }
     } finally {
-      this.loading.set(false);
+      if (current()) {
+        this.loading.set(false);
+      }
     }
   }
 
