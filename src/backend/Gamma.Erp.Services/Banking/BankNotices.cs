@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 using Gamma.Erp.Models.Payments;
 using Gamma.Erp.Persistence;
+using Gamma.Erp.Persistence.Tenancy;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gamma.Erp.Services.Banking;
@@ -21,7 +22,7 @@ public sealed record BankMessageResult(bool Kept, int Status, string Message, Gu
 /// Nobody is signed in, so every check is the message's own: the signature, its age, the account being one of that company's connected accounts, and its
 /// currency. It only writes a <see cref="BankNotice"/>; nothing is posted (nothing runs by itself: the cashier presses Paid).
 /// </summary>
-public sealed class BankNotices(ErpDbContext db, ISecretBox secrets, TimeProvider? clock = null)
+public sealed class BankNotices(ErpDbContext db, ISecretBox secrets, TimeProvider? clock = null, TenantContext? tenant = null)
 {
     /// <summary>How old (or how far ahead) a signed message may be.</summary>
     public static readonly TimeSpan MaxAge = TimeSpan.FromMinutes(10);
@@ -56,6 +57,9 @@ public sealed class BankNotices(ErpDbContext db, ISecretBox secrets, TimeProvide
         {
             return new(false, 401, "The signature is not the company's (X-Bank-Signature).");
         }
+
+        // Signed by the company: from here the message is read and kept inside that company (row-level security), as a signed-in request is.
+        tenant?.Enter(db, provider.TenantId);
 
         Message message;
         try

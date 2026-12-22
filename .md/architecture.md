@@ -77,6 +77,8 @@ A tenant is one corporate: a group or a single company with everything under it.
 2. `TenantConnectionInterceptor` runs on every connection: `set_config('app.tenant_id', ...)`, then `SET ROLE gamma_erp_tenant`.
 3. `Initial` turns on row-level security on 186 tables, with the policy `tenant_isolation` on `tenant_id`. The tenant role gets SELECT, INSERT and UPDATE, never DELETE.
 4. Without a tenant (start-up, set-up, the sign-in lookup) the connection keeps the owner role, which the policy does not restrict.
+5. A request without sign-in (the bank's signed message, the card company's callback, a payer's payment-link pages and returns) finds its provider or link by the secret it carries, and from then on works inside that company: `TenantSwitch.Enter` sets the tenant and closes the open connection, so the next one takes the tenant role (`BankNotices`, `PaymentLinks`).
+6. A row is never written without a company: `HistoryInterceptor` refuses a new row with no `tenant_id` when the request has no tenant, instead of writing an empty one.
 
 Inside a tenant, the **node** decides what is seen. The node is the cost centre in the `X-Gamma-Node` header. `Visibility` applies it:
 

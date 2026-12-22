@@ -2,6 +2,7 @@
 using Gamma.Erp.Models.CostCenters;
 using Gamma.Erp.Models.Payments;
 using Gamma.Erp.Persistence;
+using Gamma.Erp.Persistence.Tenancy;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gamma.Erp.Services.Banking;
@@ -25,7 +26,8 @@ public sealed record PaymentReturn(PaymentLinkView? Link, bool Paid, string Mess
 /// else the cashier presses Paid. Gamma Wallet opens <c>/pay/{payToken}/start?method=card|bank&amp;app=true</c> for the way the customer chose.
 /// <para>The page and the return have nobody signed in: they read the link by its token only, and write rows with the link's own corporate and company.</para>
 /// </summary>
-public sealed class PaymentLinks(ErpDbContext db, ISecretBox secrets, BankOfCyprusConnector boc, JccConnector jcc, TimeProvider? clock = null)
+public sealed class PaymentLinks(ErpDbContext db, ISecretBox secrets, BankOfCyprusConnector boc, JccConnector jcc, TimeProvider? clock = null,
+    TenantContext? tenant = null)
 {
     public const string BankOfCyprus = BankOfCyprusConnector.KindName;
 
@@ -143,6 +145,13 @@ public sealed class PaymentLinks(ErpDbContext db, ISecretBox secrets, BankOfCypr
     /// <summary>Gamma Wallet started this link's payment: its return pages send the payer back into the app.</summary>
     public async Task FromAppAsync(string payToken, CancellationToken ct)
     {
+        if (await db.Set<PaymentLink>().AsNoTracking().Where(l => l.Active && l.PayToken == payToken).Select(l => (Guid?)l.TenantId).FirstOrDefaultAsync(ct)
+                .ConfigureAwait(false) is not { } company)
+        {
+            return;
+        }
+
+        Enter(company);
         await db.Set<PaymentLink>().Where(l => l.Active && l.PayToken == payToken && l.Status == "Open").ExecuteUpdateAsync(u => u.SetProperty(l => l.FromApp, true), ct)
             .ConfigureAwait(false);
     }
@@ -152,6 +161,7 @@ public sealed class PaymentLinks(ErpDbContext db, ISecretBox secrets, BankOfCypr
     {
         var link = await db.Set<PaymentLink>().FirstOrDefaultAsync(l => l.Active && l.PayToken == payToken, ct).ConfigureAwait(false)
             ?? throw ValidationException.For("payToken", "There is no such payment link.");
+        Enter(link.TenantId);
         Expire(link);
         await ChooseAsync(link, BankOfCyprus, ct).ConfigureAwait(false);
         Payable(link, BankOfCyprus);
@@ -174,6 +184,8 @@ public sealed class PaymentLinks(ErpDbContext db, ISecretBox secrets, BankOfCypr
         {
             return new(null, false, "This payment is not known here.");
         }
+
+        Enter(link.TenantId);
 
         if (link.Status == "Paid")
         {
@@ -216,6 +228,7 @@ public sealed class PaymentLinks(ErpDbContext db, ISecretBox secrets, BankOfCypr
     {
         var link = await db.Set<PaymentLink>().FirstOrDefaultAsync(l => l.Active && l.PayToken == payToken, ct).ConfigureAwait(false)
             ?? throw ValidationException.For("payToken", "There is no such payment link.");
+        Enter(link.TenantId);
         Expire(link);
         await ChooseAsync(link, Jcc, ct).ConfigureAwait(false);
         Payable(link, Jcc);
@@ -239,6 +252,8 @@ public sealed class PaymentLinks(ErpDbContext db, ISecretBox secrets, BankOfCypr
         {
             return new(null, false, "This payment is not known here.");
         }
+
+        Enter(link.TenantId);
 
         if (link.Status != "Paid")
         {
@@ -282,6 +297,8 @@ public sealed class PaymentLinks(ErpDbContext db, ISecretBox secrets, BankOfCypr
         {
             return 401;
         }
+
+        Enter(card.TenantId);
 
         var orderId = parameters.GetValueOrDefault("mdOrder");
         var operation = parameters.GetValueOrDefault("operation");
@@ -567,6 +584,11 @@ public sealed class PaymentLinks(ErpDbContext db, ISecretBox secrets, BankOfCypr
         }
 
         var link = await db.Set<PaymentLink>().FirstOrDefaultAsync(l => l.Active && l.PayToken == payToken, ct).ConfigureAwait(false);
+        if (link is not null)
+        {
+            Enter(link.TenantId);
+        }
+
         if (link is not null && Expire(link))
         {
             await db.SaveChangesAsync(ct).ConfigureAwait(false);
@@ -574,6 +596,12 @@ public sealed class PaymentLinks(ErpDbContext db, ISecretBox secrets, BankOfCypr
 
         return link;
     }
+
+    /// <summary>
+    /// A payer's page, the bank's return or the card company's message found its link (or provider) by the secret it carries: the rest of the
+    /// request works inside that company, under row-level security (<see cref="TenantSwitch"/>).
+    /// </summary>
+    private void Enter(Guid company) => tenant?.Enter(db, company);
 
     /// <summary>An open link past its time becomes Expired; true when it changed.</summary>
     private bool Expire(PaymentLink link)

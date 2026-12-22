@@ -49,7 +49,9 @@ public sealed class HistoryInterceptor(ITenantContext tenant, TimeProvider clock
             {
                 case EntityState.Added:
                     row.Id = row.Id == Guid.Empty ? Guid.CreateVersion7() : row.Id;
-                    row.TenantId = row.TenantId == Guid.Empty ? tenant.TenantId ?? Guid.Empty : row.TenantId;
+                    // Every row belongs to a company: one added with none (a request that never chose its company) is refused, never written as empty.
+                    row.TenantId = row.TenantId != Guid.Empty ? row.TenantId
+                        : tenant.TenantId ?? throw new InvalidOperationException($"{entry.Metadata.GetTableName()}: a row is added with no company (tenant).");
                     (row.CreatedOn, row.CreatedBy) = (now, row.CreatedBy ?? tenant.UserId);
                     break;
 
