@@ -2,7 +2,17 @@ import { TranslatePipe } from '../core/t.pipe';
 import { t } from '../core/i18n';
 import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { DashboardItem, chartOf, changeOf, linkOf } from './reports/dashboard';
+import { thisMonth } from './reports/report-page';
+import { DocumentListItem } from '../core/documents';
+import { FavouriteStore } from '../core/navigation';
+import { itemsOf } from '../core/menu';
+import { Chart } from '../ui/chart';
+import { ChartSpec } from '../ui/chart-option';
+import { formatDate, formatNumber } from '../ui/format';
+import { Kpi, Status } from '../ui/status';
+import { CellTemplate, Column, Table } from '../ui/table';
+import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { errorsOf } from '../core/entities';
 import { routeOf } from '../core/menu';
@@ -13,15 +23,22 @@ import { Select, SelectOption } from '../ui/select';
 import { Toasts } from '../ui/toast';
 import { COUNTRY_NAMES, SetupApi, SetupCountry } from './setup/setup-parts';
 
-/** The first page: one card per top folder of the user's menu, with its items as links. */
+/** A document of the user's, as the home page lists it. */
+interface RecentRow extends DocumentListItem { categoryId: string }
+
+/**
+ * The first page, work first (the 2026-12-22 redesign): the approvals waiting and the company's dashboard cards (configured under Dashboard
+ * items, each opening its report or list), the user's last documents, their favourites and the first dashboard chart; then every module,
+ * folded. Nothing here is policy: the cards and the chart are the company's dashboard rows.
+ */
 @Component({
   selector: 'app-home',
-  imports: [TranslatePipe, RouterLink, Icon, Select],
+  imports: [TranslatePipe, RouterLink, CellTemplate, Chart, Icon, Kpi, Select, Status, Table],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head">
-      <h1>{{ text.home.title }}</h1>
-      <p>{{ text.home.subtitle }}</p>
+      <p class="crumb">{{ today }}@if (company()) { · {{ company() }} }</p>
+      <h1>{{ greeting() }}</h1>
     </div>
     @if (groupBooks()) {
       <section class="finish">
@@ -46,9 +63,55 @@ import { COUNTRY_NAMES, SetupApi, SetupCountry } from './setup/setup-parts';
         <button type="button" class="button quiet" (click)="dismiss()">{{ 'Later' | t }}</button>
       </section>
     }
-    <div class="cards">
-      @for (folder of session.menu(); track folder.id) {
-        @if (!folder.isElement) {
+    @if (approvalsRoute() || cards().length) {
+      <section class="kpis" [attr.aria-label]="'Your work' | t">
+        @if (approvalsRoute(); as route) {
+          <a class="kpi-link" [routerLink]="route"><ui-kpi [label]="'To approve' | t" [value]="waiting() === null ? '…' : n(waiting()!, 0)" [caption]="'Waiting for you' | t" /></a>
+        }
+        @for (item of cards(); track item.id) {
+          <a class="kpi-link" [routerLink]="link(item)?.path ?? null" [queryParams]="link(item)?.params ?? null">
+            @if (item.kind === 'Drafts') {
+              <ui-kpi [label]="item.name ?? ''" [value]="n(item.value, 0)" [caption]="'Not posted yet' | t" />
+            } @else if (item.kind === 'Balance' || item.kind === 'Overdue') {
+              <ui-kpi [label]="item.name ?? ''" [value]="n(item.value)" [unit]="currency()" [caption]="'Today' | t" />
+            } @else {
+              <ui-kpi [label]="item.name ?? ''" [value]="n(item.value)" [unit]="currency()" [change]="change(item)" [upIsGood]="!item.negate"
+                [comparedTo]="'the month before' | t" [caption]="'This month' | t" />
+            }
+          </a>
+        }
+      </section>
+    }
+    <div class="home-grid">
+      <div class="main">
+      <section class="card">
+        <header class="card-h"><h2>{{ 'Your last documents' | t }}</h2></header>
+        <ui-table [columns]="recentColumns" [rows]="recent()" [pageSize]="8" [loading]="recentLoading()" [rowLink]="recentLink" (rowClick)="openRecent($event)"
+          [ariaLabel]="'Your last documents' | t" [emptyText]="'Documents you write show here.' | t">
+          <ng-template uiCell="state" let-row>
+            @if ($any(row).posted) { <ui-status kind="good">{{ 'Posted' | t }}</ui-status> } @else { <ui-status kind="info">{{ 'Draft' | t }}</ui-status> }
+          </ng-template>
+        </ui-table>
+      </section>
+      @if (chart(); as c) { <ui-chart [title]="c.title" [spec]="c.spec" [height]="240" /> }
+      </div>
+      <div class="side">
+        <section class="card">
+          <header class="card-h"><h2>{{ 'Favourites' | t }}</h2><a routerLink="/menus">{{ 'All menus' | t }}</a></header>
+          @if (favourites.list().length) {
+            <ul class="favs">
+              @for (f of favourites.list(); track f.id) { <li><a [routerLink]="path(f.route)" [queryParams]="params(f.route)"><ui-icon name="star" [size]="14" />{{ f.title }}</a></li> }
+            </ul>
+          } @else {
+            <p class="muted">{{ 'Star a screen in the side menu or in All menus to keep it here.' | t }}</p>
+          }
+        </section>
+      </div>
+    </div>
+    <details class="fold">
+      <summary><ui-icon name="chevron-right" [size]="16" /><h2>{{ 'All modules' | t }}</h2><span class="muted">{{ folders().length }}</span></summary>
+      <div class="cards">
+        @for (folder of folders(); track folder.id) {
           <section class="card">
             <h2><ui-icon [name]="folder.icon" [size]="18" />{{ folder.name }}</h2>
             <ul>
@@ -64,14 +127,32 @@ import { COUNTRY_NAMES, SetupApi, SetupCountry } from './setup/setup-parts';
             </ul>
           </section>
         }
-      }
-    </div>
+      </div>
+    </details>
   `,
   styles: `
     :host { display: block; padding: var(--space-5) var(--space-6); }
-    .head { margin-bottom: var(--space-5); }
+    .head { margin-bottom: var(--space-4); }
     h1 { font-size: var(--title-l); }
-    .head p { margin: var(--space-2) 0 0; color: var(--muted); }
+    .crumb { margin: 0 0 var(--space-1); color: var(--muted); font-size: var(--text-s); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-4); }
+    .kpi-link { display: grid; color: inherit; text-decoration: none; }
+    .home-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: var(--space-4); align-items: start; }
+    .main, .side { display: grid; gap: var(--space-4); min-width: 0; }
+    .card-h { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
+    .card-h h2 { margin: 0; }
+    .favs { display: grid; gap: var(--space-1); }
+    .favs a { display: flex; align-items: center; gap: var(--space-2); color: var(--ink-2); }
+    .favs ui-icon { color: var(--warning, #e0a400); }
+    .muted { color: var(--muted); }
+    .fold { margin-top: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--surface); }
+    .fold summary { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-5); cursor: pointer; list-style: none; }
+    .fold summary::-webkit-details-marker { display: none; }
+    .fold summary h2 { flex: 1; margin: 0; }
+    .fold[open] summary ui-icon { transform: rotate(90deg); }
+    .fold .cards { padding: 0 var(--space-5) var(--space-5); }
+    .fold .card { background: var(--surface-2, var(--surface)); }
+    @media (max-width: 1023px) { .home-grid { grid-template-columns: minmax(0, 1fr); } }
     .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); }
     .card { padding: var(--space-4) var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--surface); }
     h2 { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); font-size: var(--title-s); }
@@ -91,6 +172,7 @@ export class Home {
   /** The "finish your company" card, put away per user on this browser. */
   protected readonly finished = signal(readFinished(this.session.me()?.id));
   private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
   private readonly setup = inject(SetupApi);
   private readonly toasts = inject(Toasts);
   /** At a group with no books of its own yet (the founder, 2026-10-31: a group behaves as a company): the card that sets them up once. */
@@ -99,6 +181,42 @@ export class Home {
   protected readonly countryOptions = computed<SelectOption[]>(() => this.countries().map(c => ({ value: c.code, label: COUNTRY_NAMES[c.code] ?? c.code }))
     .sort((a, b) => a.label.localeCompare(b.label)));
   protected readonly groupCountry = signal<string | null>(null);
+
+  protected readonly favourites = inject(FavouriteStore);
+  protected readonly n = (value: number | null, decimals = 2) => formatNumber(value, decimals);
+  protected readonly today = formatDate(new Date());
+  protected readonly company = computed(() => this.session.place()?.companyName ?? this.session.place()?.name ?? null);
+  protected readonly greeting = computed(() => {
+    const hour = new Date().getHours();
+    const name = this.session.me()?.name || this.session.me()?.username || '';
+    const text = hour < 12 ? 'Good morning, {0}' : hour < 18 ? 'Good afternoon, {0}' : 'Good evening, {0}';
+    return t(text, name);
+  });
+  protected readonly folders = computed(() => this.session.menu().filter(f => !f.isElement));
+  private readonly screenRoute = (screen: string) => {
+    const node = itemsOf(this.session.menu()).find(x => x.screen === screen);
+    return node ? routeOf(node) : null;
+  };
+  protected readonly approvalsRoute = computed(() => this.screenRoute('approvals'));
+  private readonly dashboardRoute = computed(() => this.screenRoute('dashboard'));
+  protected readonly waiting = signal<number | null>(null);
+  private readonly items = signal<DashboardItem[]>([]);
+  protected readonly currency = signal<string | null>(null);
+  private readonly period = thisMonth();
+  protected readonly cards = computed(() => this.items().filter(i => ['Total', 'Balance', 'Drafts', 'Overdue', 'GrossProfit'].includes(i.kind ?? '')).slice(0, 5));
+  protected readonly chart = computed<{ title: string; spec: ChartSpec } | null>(() => {
+    const item = this.items().find(i => i.kind === 'Monthly');
+    return item ? { title: item.name ?? '', spec: chartOf(item, this.currency()) } : null;
+  });
+  protected readonly recent = signal<RecentRow[]>([]);
+  protected readonly recentLoading = signal(true);
+  protected readonly recentColumns: Column<RecentRow>[] = [
+    { key: 'code', label: t('Number'), width: '120px', value: row => row.code ?? t('Draft') },
+    { key: 'party', label: t('Client or supplier'), value: row => row.toName ?? row.fromName ?? '' },
+    { key: 'total', label: t('Total'), format: 'number', width: '120px' },
+    { key: 'state', label: t('State'), width: '110px' },
+  ];
+  protected readonly recentLink = (row: RecentRow) => ['/documents', row.categoryId, row.id];
   protected readonly groupMessage = signal<string | null>(null);
   protected readonly settingUp = signal(false);
 
@@ -106,6 +224,50 @@ export class Home {
     if (this.session.me()?.isAdministrator) {
       void this.checkGroupBooks();
     }
+    void this.loadWork();
+  }
+
+  /** Everything the page shows, each part on its own: one the user may not see is simply left out. */
+  private async loadWork(): Promise<void> {
+    const categories = [...new Set(itemsOf(this.session.menu()).map(x => x.documentCategoryId).filter((c): c is string => !!c))];
+    const jobs: Promise<unknown>[] = [];
+    if (categories.length) {
+      jobs.push(firstValueFrom(this.http.get<{ categoryId: string; document: DocumentListItem }[]>('/api/v1/documents/find',
+        { params: { categories: categories.join(','), mine: 'true', limit: '8' } }))
+        .then(found => this.recent.set(found.map(f => ({ ...f.document, categoryId: f.categoryId }))))
+        .catch(() => this.recent.set([])).finally(() => this.recentLoading.set(false)));
+    } else {
+      this.recentLoading.set(false);
+    }
+    if (this.approvalsRoute()) {
+      jobs.push(firstValueFrom(this.http.get<unknown[]>('/api/v1/approvals')).then(list => this.waiting.set(list.length)).catch(() => this.waiting.set(null)));
+    }
+    if (this.dashboardRoute()) {
+      jobs.push(firstValueFrom(this.http.get<{ currency: string | null; items: DashboardItem[] }>('/api/v1/dashboard', { params: { from: this.period.from, to: this.period.to } }))
+        .then(answer => { this.items.set(answer.items); this.currency.set(answer.currency); }).catch(() => this.items.set([])));
+    }
+    await Promise.all(jobs);
+  }
+
+  protected link(item: DashboardItem) {
+    return linkOf(item, this.period.from, this.period.to, null);
+  }
+
+  protected change(item: DashboardItem): number | null {
+    return changeOf(item);
+  }
+
+  protected openRecent(row: RecentRow): void {
+    void this.router.navigate(['/documents', row.categoryId, row.id]);
+  }
+
+  protected path(route: string): string {
+    return route.split('?')[0];
+  }
+
+  protected params(route: string): Record<string, string> | null {
+    const query = route.split('?')[1];
+    return query ? Object.fromEntries(new URLSearchParams(query)) : null;
   }
 
   private async checkGroupBooks(): Promise<void> {

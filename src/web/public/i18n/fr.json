@@ -1571,5 +1571,22 @@
 "Show the categories": "Afficher les catégories",
 "Back beside the list": "Revenir à côté de la liste",
 "Open wide": "Ouvrir en grand",
-"(empty)": "(vide)"
+"(empty)": "(vide)",
+"Good morning, {0}": "Bonjour, {0}",
+"Good afternoon, {0}": "Bon après-midi, {0}",
+"Good evening, {0}": "Bonsoir, {0}",
+"All modules": "Tous les modules",
+"Board": "Tableau Kanban",
+"Documents you write show here.": "Les documents que vous créez s’affichent ici.",
+"New opportunity": "Nouvelle opportunité",
+"New opportunity in {0}": "Nouvelle opportunité dans {0}",
+"Star a screen in the side menu or in All menus to keep it here.": "Ajoutez une étoile à un écran dans le menu latéral ou dans Tous les menus pour le garder ici.",
+"This month": "Ce mois-ci",
+"To approve": "À approuver",
+"Today": "Aujourd’hui",
+"View": "Affichage",
+"Waiting for you": "En attente de votre part",
+"Your work": "Votre travail",
+"the month before": "le mois précédent",
+"weighted {0}": "pondéré {0}"
 }

@@ -1571,5 +1571,22 @@
 "Show the categories": "Εμφάνιση κατηγοριών",
 "Back beside the list": "Πίσω δίπλα στη λίστα",
 "Open wide": "Άνοιγμα σε πλάτος",
-"(empty)": "(κενό)"
+"(empty)": "(κενό)",
+"Good morning, {0}": "Καλημέρα, {0}",
+"Good afternoon, {0}": "Καλό απόγευμα, {0}",
+"Good evening, {0}": "Καλησπέρα, {0}",
+"All modules": "Όλες οι ενότητες",
+"Board": "Πίνακας καρτών",
+"Documents you write show here.": "Τα παραστατικά που δημιουργείτε εμφανίζονται εδώ.",
+"New opportunity": "Νέα ευκαιρία",
+"New opportunity in {0}": "Νέα ευκαιρία στο {0}",
+"Star a screen in the side menu or in All menus to keep it here.": "Σημειώστε μια οθόνη με αστέρι στο πλαϊνό μενού ή στα Όλα τα μενού για να τη βρίσκετε εδώ.",
+"This month": "Αυτόν τον μήνα",
+"To approve": "Προς έγκριση",
+"Today": "Σήμερα",
+"View": "Προβολή",
+"Waiting for you": "Σας περιμένουν",
+"Your work": "Η εργασία σας",
+"the month before": "τον προηγούμενο μήνα",
+"weighted {0}": "σταθμισμένη {0}"
 }

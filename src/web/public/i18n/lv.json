@@ -1571,5 +1571,22 @@
 "Show the categories": "Rādīt kategorijas",
 "Back beside the list": "Atpakaļ blakus sarakstam",
 "Open wide": "Atvērt plaši",
-"(empty)": "(tukšs)"
+"(empty)": "(tukšs)",
+"Good morning, {0}": "Labrīt, {0}",
+"Good afternoon, {0}": "Labdien, {0}",
+"Good evening, {0}": "Labvakar, {0}",
+"All modules": "Visi moduļi",
+"Board": "Dēlis",
+"Documents you write show here.": "Šeit redzami jūsu izveidotie dokumenti.",
+"New opportunity": "Jauna iespēja",
+"New opportunity in {0}": "Jauna iespēja posmā {0}",
+"Star a screen in the side menu or in All menus to keep it here.": "Atzīmējiet ekrānu ar zvaigznīti sānu izvēlnē vai sadaļā Visas izvēlnes, lai tas paliktu šeit.",
+"This month": "Šomēnes",
+"To approve": "Jāapstiprina",
+"Today": "Šodien",
+"View": "Skats",
+"Waiting for you": "Gaida jūs",
+"Your work": "Jūsu darbs",
+"the month before": "iepriekšējais mēnesis",
+"weighted {0}": "svērtā {0}"
 }

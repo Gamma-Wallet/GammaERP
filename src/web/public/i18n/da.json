@@ -1571,5 +1571,22 @@
 "Show the categories": "Vis kategorierne",
 "Back beside the list": "Tilbage ved siden af listen",
 "Open wide": "Åbn bredt",
-"(empty)": "(tom)"
+"(empty)": "(tom)",
+"Good morning, {0}": "Godmorgen, {0}",
+"Good afternoon, {0}": "God eftermiddag, {0}",
+"Good evening, {0}": "Godaften, {0}",
+"All modules": "Alle moduler",
+"Board": "Tavle",
+"Documents you write show here.": "Dokumenter, du opretter, vises her.",
+"New opportunity": "Ny salgsmulighed",
+"New opportunity in {0}": "Ny salgsmulighed i {0}",
+"Star a screen in the side menu or in All menus to keep it here.": "Marker en skærm med en stjerne i sidemenuen eller i Alle menuer for at have den her.",
+"This month": "Denne måned",
+"To approve": "Til godkendelse",
+"Today": "I dag",
+"View": "Visning",
+"Waiting for you": "Venter på dig",
+"Your work": "Dit arbejde",
+"the month before": "måneden før",
+"weighted {0}": "vægtet {0}"
 }

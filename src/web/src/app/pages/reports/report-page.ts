@@ -140,7 +140,8 @@ export class ReportPage {
         this.values.set(def ? linkedValues(query, def.filters, { ...thisMonth(), ...def.defaults }) : thisMonth());
         if (def) {
           void this.loadOptions(def.filters);
-          if (Object.keys(query).length) {
+          // A report with no filters (the forecast) has nothing to choose: it shows when opened, as a link with filters does.
+          if (Object.keys(query).length || !def.filters.length) {
             void this.run();
           }
         }

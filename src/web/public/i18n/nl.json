@@ -1571,5 +1571,22 @@
 "Show the categories": "Categorieën tonen",
 "Back beside the list": "Terug naast de lijst",
 "Open wide": "Breed openen",
-"(empty)": "(leeg)"
+"(empty)": "(leeg)",
+"Good morning, {0}": "Goedemorgen, {0}",
+"Good afternoon, {0}": "Goedemiddag, {0}",
+"Good evening, {0}": "Goedenavond, {0}",
+"All modules": "Alle modules",
+"Board": "Bord",
+"Documents you write show here.": "Documenten die u maakt, verschijnen hier.",
+"New opportunity": "Nieuwe verkoopkans",
+"New opportunity in {0}": "Nieuwe verkoopkans in {0}",
+"Star a screen in the side menu or in All menus to keep it here.": "Geef een scherm een ster in het zijmenu of in Alle menu's om het hier te bewaren.",
+"This month": "Deze maand",
+"To approve": "Goed te keuren",
+"Today": "Vandaag",
+"View": "Weergave",
+"Waiting for you": "Wachten op u",
+"Your work": "Uw werk",
+"the month before": "de maand ervoor",
+"weighted {0}": "gewogen {0}"
 }

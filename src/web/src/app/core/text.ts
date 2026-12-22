@@ -41,6 +41,7 @@ export const text = translated({
     noMatch: 'Nothing matches.',
     noRows: 'Nothing to show.',
     noValue: '(empty)',
+    nothingInPeriod: 'Nothing in this period.',
     loading: 'Loading…',
     selectAll: 'Select all',
     selectRow: 'Select row',

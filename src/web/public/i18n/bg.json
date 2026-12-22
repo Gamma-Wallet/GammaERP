@@ -1571,5 +1571,22 @@
 "Show the categories": "Показване на категориите",
 "Back beside the list": "Обратно до списъка",
 "Open wide": "Отваряне на цял екран",
-"(empty)": "(празно)"
+"(empty)": "(празно)",
+"Good morning, {0}": "Добро утро, {0}",
+"Good afternoon, {0}": "Добър ден, {0}",
+"Good evening, {0}": "Добър вечер, {0}",
+"All modules": "Всички модули",
+"Board": "Табло",
+"Documents you write show here.": "Документите, които създавате, се показват тук.",
+"New opportunity": "Нова възможност",
+"New opportunity in {0}": "Нова възможност в {0}",
+"Star a screen in the side menu or in All menus to keep it here.": "Отбележете екран със звезда в страничното меню или във „Всички менюта“, за да го държите тук.",
+"This month": "Този месец",
+"To approve": "За одобрение",
+"Today": "Днес",
+"View": "Изглед",
+"Waiting for you": "Чакат вас",
+"Your work": "Вашата работа",
+"the month before": "предходния месец",
+"weighted {0}": "претеглено {0}"
 }

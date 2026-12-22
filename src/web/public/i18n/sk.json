@@ -1571,5 +1571,22 @@
 "Show the categories": "Zobraziť kategórie",
 "Back beside the list": "Späť vedľa zoznamu",
 "Open wide": "Otvoriť široko",
-"(empty)": "(prázdne)"
+"(empty)": "(prázdne)",
+"Good morning, {0}": "Dobré ráno, {0}",
+"Good afternoon, {0}": "Dobrý deň, {0}",
+"Good evening, {0}": "Dobrý večer, {0}",
+"All modules": "Všetky moduly",
+"Board": "Nástenka",
+"Documents you write show here.": "Tu sa zobrazia doklady, ktoré vytvoríte.",
+"New opportunity": "Nová príležitosť",
+"New opportunity in {0}": "Nová príležitosť vo fáze {0}",
+"Star a screen in the side menu or in All menus to keep it here.": "Označte obrazovku hviezdičkou v bočnej ponuke alebo vo Všetkých ponukách a zostane tu.",
+"This month": "Tento mesiac",
+"To approve": "Na schválenie",
+"Today": "Dnes",
+"View": "Zobrazenie",
+"Waiting for you": "Čakajú na vás",
+"Your work": "Vaša práca",
+"the month before": "predchádzajúci mesiac",
+"weighted {0}": "vážená hodnota {0}"
 }

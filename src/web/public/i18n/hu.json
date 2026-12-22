@@ -1571,5 +1571,22 @@
 "Show the categories": "Kategóriák megjelenítése",
 "Back beside the list": "Vissza a lista mellé",
 "Open wide": "Megnyitás szélesen",
-"(empty)": "(üres)"
+"(empty)": "(üres)",
+"Good morning, {0}": "Jó reggelt, {0}",
+"Good afternoon, {0}": "Jó napot, {0}",
+"Good evening, {0}": "Jó estét, {0}",
+"All modules": "Minden modul",
+"Board": "Tábla",
+"Documents you write show here.": "Az Ön által létrehozott bizonylatok itt jelennek meg.",
+"New opportunity": "Új értékesítési lehetőség",
+"New opportunity in {0}": "Új értékesítési lehetőség ebben: {0}",
+"Star a screen in the side menu or in All menus to keep it here.": "Jelöljön meg egy képernyőt csillaggal az oldalsó menüben vagy a Minden menü oldalon, hogy itt maradjon.",
+"This month": "Ebben a hónapban",
+"To approve": "Jóváhagyásra vár",
+"Today": "Ma",
+"View": "Nézet",
+"Waiting for you": "Önre várnak",
+"Your work": "Az Ön munkája",
+"the month before": "az előző hónap",
+"weighted {0}": "súlyozott {0}"
 }

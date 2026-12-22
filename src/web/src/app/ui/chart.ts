@@ -21,6 +21,9 @@ function loadECharts(): Promise<ECharts> {
 function themeFromTokens(element: HTMLElement): ChartTheme {
   const css = getComputedStyle(element);
   const token = (name: string) => css.getPropertyValue(name).trim();
+  // Type tokens are in rem (0.75rem): the chart draws in pixels, so 0.75 would be a dot.
+  const root = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const pixels = (value: string) => (value.endsWith('rem') ? parseFloat(value) * root : parseFloat(value));
   return {
     series: Array.from({ length: 8 }, (_, i) => token(`--series-${i + 1}`)),
     surface: token('--surface'),
@@ -32,8 +35,8 @@ function themeFromTokens(element: HTMLElement): ChartTheme {
     shadow: token('--shadow-pop'),
     radius: token('--radius'),
     hover: token('--hover'),
-    textXs: parseFloat(token('--text-xs')),
-    textS: parseFloat(token('--text-s')),
+    textXs: pixels(token('--text-xs')),
+    textS: pixels(token('--text-s')),
   };
 }
 
@@ -61,7 +64,8 @@ interface TableRow {
         <ui-icon [name]="asTable() ? 'bar-chart' : 'table'" [size]="14" />{{ asTable() ? text.ui.asChart : text.ui.asTable }}
       </button>
     </header>
-    <div #canvas class="canvas" role="img" [attr.aria-label]="title()" [hidden]="asTable()" [style.height.px]="height()"></div>
+    @if (empty() && !asTable()) { <p class="empty" [style.min-height.px]="height() / 2">{{ emptyText() ?? text.ui.nothingInPeriod }}</p> }
+    <div #canvas class="canvas" role="img" [attr.aria-label]="title()" [hidden]="asTable() || empty()" [style.height.px]="height()"></div>
     @if (asTable()) {
       <ui-table class="table" [columns]="tableColumns()" [rows]="tableRows()" [pageSize]="1000" [ariaLabel]="title()" />
     }
@@ -74,6 +78,7 @@ interface TableRow {
     p { margin: var(--space-hair) 0 0; font-size: var(--text-s); }
     .canvas { width: 100%; min-width: 0; }
     .table { max-height: 360px; }
+    .empty { display: grid; place-items: center; margin: 0; color: var(--muted); }
   `,
 })
 export class Chart {
@@ -82,6 +87,9 @@ export class Chart {
   readonly title = input<string | null>(null);
   readonly subtitle = input<string | null>(null);
   readonly height = input(280);
+  /** What shows when every value is nothing (a period with no documents); default "Nothing in this period.". */
+  readonly emptyText = input<string | null>(null);
+  protected readonly empty = computed(() => this.spec().series.every(s => s.values.every(v => !v)));
   protected readonly asTable = signal(false);
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);

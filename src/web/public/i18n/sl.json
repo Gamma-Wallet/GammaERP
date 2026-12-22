@@ -1571,5 +1571,22 @@
 "Show the categories": "Prikaži kategorije",
 "Back beside the list": "Nazaj ob seznam",
 "Open wide": "Odpri na široko",
-"(empty)": "(prazno)"
+"(empty)": "(prazno)",
+"Good morning, {0}": "Dobro jutro, {0}",
+"Good afternoon, {0}": "Dober dan, {0}",
+"Good evening, {0}": "Dober večer, {0}",
+"All modules": "Vsi moduli",
+"Board": "Tabla",
+"Documents you write show here.": "Tukaj so prikazani dokumenti, ki jih ustvarite.",
+"New opportunity": "Nova priložnost",
+"New opportunity in {0}": "Nova priložnost v fazi {0}",
+"Star a screen in the side menu or in All menus to keep it here.": "Zaslon označite z zvezdico v stranskem meniju ali v Vseh menijih, da ostane tukaj.",
+"This month": "Ta mesec",
+"To approve": "Za odobritev",
+"Today": "Danes",
+"View": "Pogled",
+"Waiting for you": "Čakajo na vas",
+"Your work": "Vaše delo",
+"the month before": "prejšnji mesec",
+"weighted {0}": "uteženo {0}"
 }

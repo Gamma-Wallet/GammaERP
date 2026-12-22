@@ -8,7 +8,7 @@ What the pipeline may bring, per month and currency.
 
 ### Read the forecast
 
-Steps: open the report. It has no filters.
+Steps: open the report. It has no filters, so it reads by itself when it opens. **Refresh** reads it again.
 
 Result: one row per month of expected close and per currency, oldest month first:
 

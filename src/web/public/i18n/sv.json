@@ -1571,5 +1571,22 @@
 "Show the categories": "Visa kategorierna",
 "Back beside the list": "Tillbaka bredvid listan",
 "Open wide": "Öppna brett",
-"(empty)": "(tom)"
+"(empty)": "(tom)",
+"Good morning, {0}": "God morgon, {0}",
+"Good afternoon, {0}": "God eftermiddag, {0}",
+"Good evening, {0}": "God kväll, {0}",
+"All modules": "Alla moduler",
+"Board": "Tavla",
+"Documents you write show here.": "Dokument som du skapar visas här.",
+"New opportunity": "Ny affärsmöjlighet",
+"New opportunity in {0}": "Ny affärsmöjlighet i {0}",
+"Star a screen in the side menu or in All menus to keep it here.": "Stjärnmarkera en skärm i sidomenyn eller under Alla menyer för att ha den här.",
+"This month": "Denna månad",
+"To approve": "Att godkänna",
+"Today": "I dag",
+"View": "Vy",
+"Waiting for you": "Väntar på dig",
+"Your work": "Ditt arbete",
+"the month before": "månaden innan",
+"weighted {0}": "viktat {0}"
 }

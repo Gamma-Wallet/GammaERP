@@ -2,6 +2,9 @@
   <div class="head">
     <h1>{{ title() }}</h1>
     <div class="exports">
+      @if (!d.filters.length) {
+        <button uiButton [disabled]="loading()" (click)="run()"><ui-icon name="repeat" />{{ loading() ? ('Loading…' | t) : ('Refresh' | t) }}</button>
+      }
       @if (d.xlsx) { <button uiButton [disabled]="!view()" (click)="download('xlsx')"><ui-icon name="table" />{{ 'Excel' | t }}</button> }
       @if (d.pdf) {
         <div class="pdf">
@@ -11,6 +14,7 @@
     </div>
   </div>
 
+  @if (d.filters.length) {
   <section class="filters">
     @for (f of d.filters; track f) {
       @if (f === 'day') {
@@ -30,6 +34,7 @@
     }
     <div class="run"><button uiButton variant="primary" [disabled]="!canRun() || loading()" (click)="run()">{{ loading() ? ('Loading…' | t) : ('Show' | t) }}</button></div>
   </section>
+  }
 
   @if (message()) { <p class="message" role="alert"><ui-icon name="critical" [size]="16" />{{ message() }}</p> }
 

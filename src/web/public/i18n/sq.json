@@ -1571,5 +1571,22 @@
 "Show the categories": "Shfaq kategoritë",
 "Back beside the list": "Kthehu pranë listës",
 "Open wide": "Hape gjerë",
-"(empty)": "(bosh)"
+"(empty)": "(bosh)",
+"Good morning, {0}": "Mirëmëngjes, {0}",
+"Good afternoon, {0}": "Mirëdita, {0}",
+"Good evening, {0}": "Mirëmbrëma, {0}",
+"All modules": "Të gjitha modulet",
+"Board": "Tabela me kartela",
+"Documents you write show here.": "Dokumentet që krijoni shfaqen këtu.",
+"New opportunity": "Mundësi e re",
+"New opportunity in {0}": "Mundësi e re në {0}",
+"Star a screen in the side menu or in All menus to keep it here.": "Shënoni me yll një ekran në menynë anësore ose te Të gjitha menytë që ta mbani këtu.",
+"This month": "Këtë muaj",
+"To approve": "Për miratim",
+"Today": "Sot",
+"View": "Pamja",
+"Waiting for you": "Ju presin juve",
+"Your work": "Puna juaj",
+"the month before": "muajit të mëparshëm",
+"weighted {0}": "e ponderuar {0}"
 }

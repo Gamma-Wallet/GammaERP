@@ -1571,5 +1571,22 @@
 "Show the categories": "Mostrar las categorías",
 "Back beside the list": "Volver junto a la lista",
 "Open wide": "Abrir a lo ancho",
-"(empty)": "(vacío)"
+"(empty)": "(vacío)",
+"Good morning, {0}": "Buenos días, {0}",
+"Good afternoon, {0}": "Buenas tardes, {0}",
+"Good evening, {0}": "Buenas noches, {0}",
+"All modules": "Todos los módulos",
+"Board": "Tablero",
+"Documents you write show here.": "Aquí aparecen los documentos que crea.",
+"New opportunity": "Nueva oportunidad",
+"New opportunity in {0}": "Nueva oportunidad en {0}",
+"Star a screen in the side menu or in All menus to keep it here.": "Marque una pantalla con una estrella en el menú lateral o en Todos los menús para tenerla aquí.",
+"This month": "Este mes",
+"To approve": "Por aprobar",
+"Today": "Hoy",
+"View": "Vista",
+"Waiting for you": "Esperan su respuesta",
+"Your work": "Su trabajo",
+"the month before": "el mes anterior",
+"weighted {0}": "ponderado {0}"
 }

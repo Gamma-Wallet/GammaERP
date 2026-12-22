@@ -1571,5 +1571,22 @@
 "Show the categories": "Afișați categoriile",
 "Back beside the list": "Înapoi lângă listă",
 "Open wide": "Deschideți lat",
-"(empty)": "(gol)"
+"(empty)": "(gol)",
+"Good morning, {0}": "Bună dimineața, {0}",
+"Good afternoon, {0}": "Bună ziua, {0}",
+"Good evening, {0}": "Bună seara, {0}",
+"All modules": "Toate modulele",
+"Board": "Panou",
+"Documents you write show here.": "Documentele pe care le creați apar aici.",
+"New opportunity": "Oportunitate nouă",
+"New opportunity in {0}": "Oportunitate nouă în {0}",
+"Star a screen in the side menu or in All menus to keep it here.": "Marcați un ecran cu o stea în meniul lateral sau în Toate meniurile pentru a-l păstra aici.",
+"This month": "Luna aceasta",
+"To approve": "De aprobat",
+"Today": "Astăzi",
+"View": "Vizualizare",
+"Waiting for you": "Vă așteaptă",
+"Your work": "Munca dvs.",
+"the month before": "luna precedentă",
+"weighted {0}": "ponderat {0}"
 }

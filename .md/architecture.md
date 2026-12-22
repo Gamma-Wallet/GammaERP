@@ -243,6 +243,10 @@ Registers keep their three panes. The categories fold away and can be dragged wi
 
 In the search box, `@` finds clients and suppliers by code or name and opens them in their register.
 
+## Screens: home, board and charts
+
+Home (`pages/home.ts`) puts work first: a To approve card (`GET approvals`), the dashboard's first five cards for this month and its first Monthly chart (`GET dashboard`), the user's last documents (`GET documents/find?mine=true`) and their favourites. The module cards stay below, folded. Every card comes from `tbl_dashboard_item` rows; none is fixed in the page. The pipeline board (`pages/operations/opportunity-board.ts`) adds per-stage count, value and weighted value (per currency, never added together) and a **+** that opens the register with `?new=1&stage=`. A chart (`ui/chart.ts`) with only zeros shows "Nothing in this period." in place of the grid; type tokens are read from rem into pixels for ECharts. A report without filters (`pages/reports/report-page.ts`) reads when it opens.
+
 ## Screens: the record page
 
 A document (`pages/documents/document-editor.*`, 2026-12-22 redesign) keeps a sticky header: back to the list, the number and type, the state as steps, previous and next, **Save** (Ctrl+S) and **Post** with an arrow for **Post and print** and **Preview posting**, and **More** grouped as Send (print, e-mail, SEPA, the e-invoice network), Create (repeat, reverse, the configured flows) and Admin (switch off). Under it, a row of key facts.

@@ -1571,5 +1571,22 @@
 "Show the categories": "Näytä luokat",
 "Back beside the list": "Takaisin luettelon viereen",
 "Open wide": "Avaa leveänä",
-"(empty)": "(tyhjä)"
+"(empty)": "(tyhjä)",
+"Good morning, {0}": "Hyvää huomenta, {0}",
+"Good afternoon, {0}": "Hyvää iltapäivää, {0}",
+"Good evening, {0}": "Hyvää iltaa, {0}",
+"All modules": "Kaikki moduulit",
+"Board": "Taulu",
+"Documents you write show here.": "Luomasi asiakirjat näkyvät tässä.",
+"New opportunity": "Uusi myyntimahdollisuus",
+"New opportunity in {0}": "Uusi myyntimahdollisuus vaiheeseen {0}",
+"Star a screen in the side menu or in All menus to keep it here.": "Merkitse näkymä tähdellä sivuvalikossa tai Kaikissa valikoissa, niin se pysyy tässä.",
+"This month": "Tämä kuukausi",
+"To approve": "Hyväksyttävänä",
+"Today": "Tänään",
+"View": "Näkymä",
+"Waiting for you": "Odottavat sinua",
+"Your work": "Työsi",
+"the month before": "edellinen kuukausi",
+"weighted {0}": "painotettu {0}"
 }

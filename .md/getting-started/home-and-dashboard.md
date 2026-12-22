@@ -21,16 +21,25 @@ An address that the menu does not hold goes to Home, for the screens that check 
 Steps:
 
 1. Press the logo.
-2. Each top folder of your menu is a card with its items as links. Press one.
+2. Read what is waiting, or press a card, a document or a favourite.
 
-Result: the screen opens.
+Result: the page shows, from the top:
 
-Two cards can show on top, for administrators only:
+- The date, your company and a greeting with your name (good morning before 12, good afternoon before 18, good evening after).
+- Two cards can show here, for administrators only:
+  - **Finish your company:** "Add its tax number, trade name, address, phone and logo". **Open the company** goes to Company › Cost centres. **Later** puts the card away for this user in this browser.
+  - **Set up the group's books:** see [Add a company to a group](add-a-company-to-a-group.md).
+- **Your work**, a row of cards:
+  - **To approve:** how many documents wait for you. It shows when Approvals is in your menu, and opens it.
+  - The first five cards of the dashboard (Total, Balance, Drafts, Overdue, Gross profit), for this month against the month before. They show when the Dashboard is in your menu. Each opens its report.
+- **Your last documents:** the 8 documents you saved last, with number, client or supplier, total and state. A row opens the document.
+- The first Monthly chart of the dashboard, under them.
+- **Favourites:** the screens you starred in the side menu or in All menus. **All menus** opens the full list.
+- **All modules**, folded: each top folder of your menu as a card with its items as links.
 
-- **Finish your company:** "Add its tax number, trade name, address, phone and logo". **Open the company** goes to Company › Cost centres. **Later** puts the card away for this user in this browser.
-- **Set up the group's books:** see [Add a company to a group](add-a-company-to-a-group.md).
+Nothing on the page changes data. What the cards and the chart show is the dashboard configuration (see below); no card is fixed in code.
 
-API: `GET /menu`, `GET /group-books`
+API: `GET /menu`, `GET /group-books`, `GET /approvals`, `GET /dashboard?from=&to=`, `GET /documents/find?mine=true&limit=8`
 
 ### Read the dashboard
 
@@ -56,6 +65,8 @@ What shows is configuration: the rows of `tbl_dashboard_item`, in Reports › Da
 | MonthlyVat | Chart | Twelve months of VAT |
 | GrossProfitByCostCenter | Chart | Gross profit per cost centre |
 | TopPartners, TopProducts, TopCombined, ByCostCenter | List | The top 10 rows |
+
+A chart with nothing but zeros in the period shows "Nothing in this period." in place of an empty grid. **Show as table** lists the same numbers.
 
 The period before: from the first of a month, the same stretch of months earlier. Any other period, the same number of days just before it.
 

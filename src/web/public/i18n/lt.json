@@ -1571,5 +1571,22 @@
 "Show the categories": "Rodyti kategorijas",
 "Back beside the list": "Atgal šalia sąrašo",
 "Open wide": "Atidaryti plačiai",
-"(empty)": "(tuščia)"
+"(empty)": "(tuščia)",
+"Good morning, {0}": "Labas rytas, {0}",
+"Good afternoon, {0}": "Laba diena, {0}",
+"Good evening, {0}": "Labas vakaras, {0}",
+"All modules": "Visi moduliai",
+"Board": "Lenta",
+"Documents you write show here.": "Čia rodomi jūsų sukurti dokumentai.",
+"New opportunity": "Nauja galimybė",
+"New opportunity in {0}": "Nauja galimybė etape {0}",
+"Star a screen in the side menu or in All menus to keep it here.": "Pažymėkite ekraną žvaigždute šoniniame meniu arba skiltyje Visi meniu, kad jis liktų čia.",
+"This month": "Šis mėnuo",
+"To approve": "Laukia patvirtinimo",
+"Today": "Šiandien",
+"View": "Rodinys",
+"Waiting for you": "Laukia jūsų",
+"Your work": "Jūsų darbas",
+"the month before": "ankstesnis mėnuo",
+"weighted {0}": "svertinė {0}"
 }

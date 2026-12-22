@@ -1571,5 +1571,22 @@
 "Show the categories": "Näita kategooriaid",
 "Back beside the list": "Tagasi loendi kõrvale",
 "Open wide": "Ava laialt",
-"(empty)": "(tühi)"
+"(empty)": "(tühi)",
+"Good morning, {0}": "Tere hommikust, {0}",
+"Good afternoon, {0}": "Tere päevast, {0}",
+"Good evening, {0}": "Tere õhtust, {0}",
+"All modules": "Kõik moodulid",
+"Board": "Tahvel",
+"Documents you write show here.": "Siin kuvatakse teie loodud dokumendid.",
+"New opportunity": "Uus müügivõimalus",
+"New opportunity in {0}": "Uus müügivõimalus etapis {0}",
+"Star a screen in the side menu or in All menus to keep it here.": "Märkige ekraan külgmenüüs või jaotises Kõik menüüd tärniga, et see siia jääks.",
+"This month": "See kuu",
+"To approve": "Kinnitamiseks",
+"Today": "Täna",
+"View": "Vaade",
+"Waiting for you": "Ootavad teid",
+"Your work": "Teie töö",
+"the month before": "eelmine kuu",
+"weighted {0}": "kaalutud {0}"
 }
