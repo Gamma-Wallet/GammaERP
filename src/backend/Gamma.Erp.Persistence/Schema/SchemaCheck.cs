@@ -350,7 +350,7 @@ public static class SchemaCheck
             yield return issue.Kind switch
             {
                 "row security" => $"ALTER TABLE {issue.Schema}.{issue.Table} ENABLE ROW LEVEL SECURITY;",
-                "policy" => RowLevelSecurity.PolicySql(issue.Schema, issue.Table!),
+                "policy" => RowLevelSecurity.PolicySql(issue.Schema, issue.Table!) + RowLevelSecurity.FreePolicySql(issue.Schema, issue.Table!),
                 _ => $"GRANT {string.Join(", ", TenantPrivileges)} ON {issue.Schema}.{issue.Table} TO {role};",
             };
         }

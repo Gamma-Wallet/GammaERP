@@ -13,7 +13,8 @@ namespace Gamma.Erp.Api.Setup;
 /// It makes the login when it is missing, sets its password, and gives it what the API needs and nothing more: to read, add, change and delete rows,
 /// to use the sequences and functions, and to switch to the tenant role. It owns nothing, so it cannot change or drop a table, turn row-level security
 /// off or grant rights; the tables, migrations, schema repairs and ANALYZE stay with the owner. It reads without a company (sign-in, a bank's message
-/// before its company is known) as the owner did (BYPASSRLS); every request that has a company still works in the tenant role, under row-level security.
+/// before its company is known) through the <c>tenant_free</c> policy of <see cref="RowLevelSecurity.FreeRole"/>, only while no company is set on the
+/// connection; it does not bypass row-level security (audit item 11), so a request that has a company sees that company's rows only, even after RESET ROLE.
 /// Run at every start, so tables added by new migrations are granted too. The connection string for the API is written to the file, never printed.
 /// </summary>
 public static partial class RuntimeLoginCommand
@@ -52,6 +53,7 @@ public static partial class RuntimeLoginCommand
         }
 
         var tenantRole = TenantConnectionInterceptor.TenantRole;
+        var freeRole = RowLevelSecurity.FreeRole;
         var secret = password.Replace("'", "''", StringComparison.Ordinal);
         var sql = $$"""
             DO $$
@@ -60,9 +62,14 @@ public static partial class RuntimeLoginCommand
               IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '{{user}}') THEN
                 CREATE ROLE {{user}} LOGIN;
               END IF;
-              ALTER ROLE {{user}} WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION BYPASSRLS;
+              ALTER ROLE {{user}} WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION;
+              -- A login made before 2026-12-22 bypassed row-level security: take it away (changing it needs a superuser; a new login never had it).
+              IF (SELECT rolbypassrls FROM pg_roles WHERE rolname = '{{user}}') THEN
+                ALTER ROLE {{user}} WITH NOBYPASSRLS;
+              END IF;
               EXECUTE format('GRANT CONNECT ON DATABASE %I TO {{user}}', current_database());
               GRANT {{tenantRole}} TO {{user}};
+              GRANT {{freeRole}} TO {{user}};
               FOR s IN SELECT n.nspname FROM pg_namespace n
                        WHERE (n.nspowner = (SELECT oid FROM pg_roles WHERE rolname = current_user) OR n.nspname = 'public')
                          AND n.nspname NOT LIKE 'pg\_%' AND n.nspname <> 'information_schema' LOOP
@@ -86,8 +93,9 @@ public static partial class RuntimeLoginCommand
         catch (PostgresException e)
         {
             // Never the statement: it holds the password.
-            await output.WriteLineAsync($"The runtime login could not be set up ({e.SqlState}: {e.MessageText}). Making a login that reads without a company "
-                + "(BYPASSRLS) needs a superuser owner, as the database container's own user is.", ct).ConfigureAwait(false);
+            await output.WriteLineAsync($"The runtime login could not be set up ({e.SqlState}: {e.MessageText}). The owner must be able to create roles; "
+                + "taking BYPASSRLS away from a login made before 2026-12-22 needs a superuser owner, as the database container's own user is.", ct)
+                .ConfigureAwait(false);
             return 1;
         }
 
