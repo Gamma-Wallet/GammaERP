@@ -7,6 +7,10 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.Extensions.ApiDescription.Server">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
     <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" />
     <PackageReference Include="OpenTelemetry.Extensions.Hosting" />
     <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" />
@@ -29,4 +33,10 @@
     <ProjectReference Include="..\Gamma.Erp.Migrations\Gamma.Erp.Migrations.csproj" />
     <ProjectReference Include="..\Gamma.Erp.Seed\Gamma.Erp.Seed.csproj" />
   </ItemGroup>
+  <!-- The OpenAPI document is written at every build into the screens' folder (audit item 23): their API types are generated from it, and CI
+       fails when the committed copy differs from what the code describes. -->
+  <PropertyGroup>
+    <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)/../../web/src/app/core/api</OpenApiDocumentsDirectory>
+    <OpenApiGenerateDocumentsOptions>--file-name openapi</OpenApiGenerateDocumentsOptions>
+  </PropertyGroup>
 </Project>

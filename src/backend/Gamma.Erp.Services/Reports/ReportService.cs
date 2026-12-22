@@ -18,7 +18,7 @@ public sealed record TrialBalanceRowDto(Guid AccountId, string? Code, string? Na
 
 /// <summary>A trial balance; <c>YearDebit</c> / <c>YearCredit</c> are cumulative from <see cref="FiscalYearStart"/> to the period's end.</summary>
 public sealed record TrialBalanceDto(Guid ChartCategoryId, string? Chart, DateOnly From, DateOnly To, IReadOnlyList<TrialBalanceRowDto> Rows, decimal TotalDebit,
-    decimal TotalCredit, DateOnly FiscalYearStart = default);
+    decimal TotalCredit, DateOnly FiscalYearStart);
 
 public sealed record LedgerLineDto(DateOnly? PostingDate, Guid? DocumentId, string? Document, string? Account, string? From, string? To, decimal Debit, decimal Credit,
     decimal Balance);

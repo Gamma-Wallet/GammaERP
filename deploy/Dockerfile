@@ -18,7 +18,7 @@ RUN dotnet tool restore && dotnet restore src/backend/Gamma.Erp.Api && dotnet re
 COPY src/ src/
 # The user guide: the API embeds it, so Claude can read it through the MCP server.
 COPY .md/ .md/
-RUN dotnet publish src/backend/Gamma.Erp.Api -c Release -o /out/api -p:UseAppHost=false
+RUN dotnet publish src/backend/Gamma.Erp.Api -c Release -o /out/api -p:UseAppHost=false -p:OpenApiGenerateDocuments=false
 RUN case "$TARGETARCH" in arm64) RID=linux-arm64 ;; *) RID=linux-x64 ;; esac && \
     dotnet ef migrations bundle --project src/backend/Gamma.Erp.Migrations --startup-project src/backend/Gamma.Erp.Migrations \
       --context ErpDbContext --configuration Release --self-contained -r $RID -o /out/migrate

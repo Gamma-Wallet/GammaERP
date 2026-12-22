@@ -3,39 +3,16 @@ import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { toSaveJson } from '../ui/property-form.logic';
 import { Category, Element, ElementType, HistoryEntry, Page } from './entities';
+import type { Dto } from './api';
 
-/** A row of a document list (DocumentListItemDto): totals in the company's currency. */
 /** A serial number on a line. */
 export interface LineSerial {
   serial: string;
   partNumber?: string | null;
 }
 
-export interface DocumentListItem {
-  id: string;
-  code: string | null;
-  typeId: string;
-  externalNumber: string | null;
-  dueDate?: string | null;
-  opportunityId?: string | null;
-  fromId: string | null;
-  fromName: string | null;
-  toId: string | null;
-  toName: string | null;
-  posted: boolean;
-  postingDate: string | null;
-  documentDate: string | null;
-  currencyId: string | null;
-  exchangeRate: number | null;
-  currencyCode?: string | null;
-  discount: number;
-  value: number;
-  vat: number;
-  total: number;
-  createdBy: string | null;
-  createdOn: string;
-  reversedDocumentCode: string | null;
-}
+/** A row of a document list (DocumentListItemDto): totals in the company's currency. */
+export type DocumentListItem = Dto<'DocumentListItemDto'>;
 
 /** A document line (TransactionDto). Amounts the server works out come back filled in. */
 export interface Line {
@@ -264,15 +241,7 @@ export interface SideBalance {
 }
 
 /** A document type a document may make; refused says why not now. */
-export interface DocumentFlow {
-  typeId: string;
-  code: string | null;
-  name: string | null;
-  categoryId: string | null;
-  refused: string | null;
-  /** A flow that runs once and already made its document. */
-  made?: boolean;
-}
+export type DocumentFlow = Dto<'DocumentFlowDto'>;
 
 export interface MadeDocument {
   id: string;
@@ -335,31 +304,10 @@ export function blankDocument(typeId: string, categoryId: string): DocumentData 
 
 /** The document API (C3 phase 4): lists, the document and its actions, the type's form, line proposals, side balances. */
 /** An invoice on the e-invoicing network (Jinius) as the ERP last heard of it. */
-export interface EInvoice {
-  id: string;
-  direction: string;
-  documentId: string | null;
-  documentCode: string | null;
-  externalId: string | null;
-  externalNumber: string | null;
-  status: string;
-  paymentStatus: string | null;
-  amount: number | null;
-  partnerName: string | null;
-  partnerVatNumber: string | null;
-  paymentId: string | null;
-  errors: string | null;
-  sentOn: string | null;
-  checkedOn: string | null;
-  paidOn: string | null;
-}
+export type EInvoice = Dto<'EInvoiceDto'>;
 
 /** A document's e-invoicing: may it be sent (the company's connection allows its type), through which network, what was sent. */
-export interface EInvoiceState {
-  enabled: boolean;
-  network: string | null;
-  sent: EInvoice | null;
-}
+export type EInvoiceState = Dto<'EInvoiceStateDto'>;
 
 @Injectable({ providedIn: 'root' })
 export class DocumentApi {

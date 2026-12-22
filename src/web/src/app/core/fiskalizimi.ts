@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { FiscalReceipt } from './pos';
+import type { Dto } from './api';
 
 /** A company row the screen maps to an easyPos code. */
 export interface FiskalizimiItem {
@@ -92,27 +93,12 @@ export interface FiskalizimiInput {
   fiscaliseTypeIds: string[];
 }
 
-export interface FiskalizimiOperator {
-  name: string;
-  code: string;
-}
+export type FiskalizimiOperator = Dto<'FiskalizimiOperator'>;
 
 /** A posted document that should have gone to the tax system and has no receipt (the server stopped between posting and sending). */
-export interface NotSentDocument {
-  id: string;
-  categoryId: string | null;
-  code: string | null;
-  postingDate: string | null;
-  party: string | null;
-  total: number;
-}
+export type NotSentDocument = Dto<'NotSentDocument'>;
 
-export interface NotSentPage {
-  rows: NotSentDocument[];
-  total: number;
-  page: number;
-  pageSize: number;
-}
+export type NotSentPage = Dto<'NotSentPage'>;
 
 export interface FiskalizimiRegisterPage {
   rows: FiscalReceipt[];
@@ -121,44 +107,11 @@ export interface FiskalizimiRegisterPage {
   pageSize: number;
 }
 
-export interface SupplierInvoiceRow {
-  fic: string;
-  number: string | null;
-  issuedOn: string | null;
-  supplierNipt: string | null;
-  supplierName: string | null;
-  total: number;
-  vat: number;
-  typeOfInvoice: string | null;
-  isEinvoice: boolean;
-  eic: string | null;
-  isCorrective: boolean;
-  importedDocumentId: string | null;
-  importedCode: string | null;
-}
+export type SupplierInvoiceRow = Dto<'SupplierInvoiceRow'>;
 
-export interface SupplierInvoiceLine {
-  index: number;
-  code: string | null;
-  name: string;
-  unit: string | null;
-  quantity: number;
-  unitPriceNet: number;
-  vatRate: number;
-  totalNet: number;
-  totalGross: number;
-  productId: string | null;
-  productName: string | null;
-  vatGroupId: string | null;
-}
+export type SupplierInvoiceLine = Dto<'SupplierInvoiceLine'>;
 
-export interface SupplierInvoiceDetail {
-  invoice: SupplierInvoiceRow;
-  supplierId: string | null;
-  supplierFound: string | null;
-  lines: SupplierInvoiceLine[];
-  ready: boolean;
-}
+export type SupplierInvoiceDetail = Dto<'SupplierInvoiceDetail'>;
 
 /** Codes as saved, with every part present (empty maps for a first setup). */
 export function codesOf(saved: Partial<FiskalizimiCodes> | null | undefined): FiskalizimiCodes {

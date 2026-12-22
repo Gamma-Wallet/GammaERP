@@ -1,8 +1,8 @@
 # Gamma ERP checks (audit item 27): on every pull request, and by hand (Actions > Checks > Run workflow).
 #
-# - Backend: builds the solution (warnings are errors) and runs the .NET tests; the database tests start their own PostgreSQL (Testcontainers).
+# - Backend: builds the solution (warnings are errors), checks the committed OpenAPI document matches the code, and runs the .NET tests; the database tests start their own PostgreSQL (Testcontainers).
 #   The country-pack checks are left out for now (they wait for the packs' review).
-# - Screens: builds the production bundle, runs the unit tests and checks that every text of the screens is in all 23 language files.
+# - Screens: checks the generated API types match the OpenAPI document, builds the production bundle, runs the unit tests and checks that every text of the screens is in all 23 language files.
 # - Browser (e2e): the Playwright specs against the Docker stack. Long, so only when started by hand with "e2e" ticked.
 name: Checks
 
@@ -36,6 +36,9 @@ jobs:
         run: dotnet restore Gamma.Erp.slnx
       - name: Build
         run: dotnet build Gamma.Erp.slnx --no-restore -c Release
+      - name: API description up to date
+        # The build rewrites src/web/src/app/core/api/openapi.json from the code; a difference means it was not committed.
+        run: git diff --exit-code -- src/web/src/app/core/api/openapi.json || { echo "::error::Build the API and commit src/web/src/app/core/api/openapi.json (then npm run api:types in src/web)."; exit 1; }
       - name: Tests
         run: |
           for project in tests/Gamma.Erp.Persistence.Tests tests/Gamma.Erp.Services.Tests tests/Gamma.Erp.Api.Tests; do
@@ -59,6 +62,8 @@ jobs:
           cache: npm
           cache-dependency-path: src/web/package-lock.json
       - run: npm ci --no-audit --no-fund
+      - name: API types up to date
+        run: npm run api:types && git diff --exit-code -- src/app/core/api/schema.d.ts || { echo "::error::Run npm run api:types in src/web and commit src/app/core/api/schema.d.ts."; exit 1; }
       - name: Production build
         run: npx ng build --configuration production
       - name: Unit tests

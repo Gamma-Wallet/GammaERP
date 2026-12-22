@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "api:types": "openapi-typescript src/app/core/api/openapi.json -o src/app/core/api/schema.d.ts"
   },
   "private": true,
   "packageManager": "npm@11.2.0",
@@ -31,6 +32,7 @@
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.4",
     "jsdom": "^31.3.0",
+    "openapi-typescript": "^7.13.0",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"

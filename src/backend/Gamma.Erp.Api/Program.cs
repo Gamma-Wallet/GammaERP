@@ -17,7 +17,10 @@ using OpenIddict.Validation.AspNetCore;
 using static OpenIddict.Abstractions.OpenIddictConstants;
 
 var builder = WebApplication.CreateBuilder(args);
+// The build writes the OpenAPI document by starting the app without serving (audit item 23); it never opens the database, so a placeholder will do.
+var describingOnly = System.Reflection.Assembly.GetEntryAssembly()?.GetName().Name == "GetDocument.Insider";
 var connection = builder.Configuration.GetConnectionString("Erp")
+    ?? (describingOnly ? "Host=localhost;Database=openapi-document-only" : null)
     ?? throw new InvalidOperationException("Set ConnectionStrings:Erp (environment variable ConnectionStrings__Erp or user secrets); it is never kept in the repository.");
 
 builder.Services.AddErpPersistence(connection);
@@ -227,7 +230,21 @@ builder.Services.AddOpenIddict()
         options.UseLocalServer();
         options.UseAspNetCore();
     });
-builder.Services.AddOpenApi(options => options.AddDocumentTransformer((document, _, _) =>
+builder.Services.AddOpenApi(options =>
+{
+// The API writes numbers as numbers; it only also reads them from text. Describe what it writes, so generated clients get plain numbers.
+options.AddSchemaTransformer((schema, _, _) =>
+{
+    const Microsoft.OpenApi.JsonSchemaType numeric = Microsoft.OpenApi.JsonSchemaType.Integer | Microsoft.OpenApi.JsonSchemaType.Number;
+    if (schema.Type is { } type && (type & numeric) != 0 && (type & Microsoft.OpenApi.JsonSchemaType.String) != 0)
+    {
+        schema.Type = type & ~Microsoft.OpenApi.JsonSchemaType.String;
+        schema.Pattern = null;
+    }
+
+    return Task.CompletedTask;
+});
+options.AddDocumentTransformer((document, _, _) =>
 {
     // The sign-in, so the API reference (Scalar) and other tools can get a token: OpenID Connect, authorization code + PKCE.
     document.Components ??= new Microsoft.OpenApi.OpenApiComponents();
@@ -247,7 +264,8 @@ builder.Services.AddOpenApi(options => options.AddDocumentTransformer((document,
     };
     document.Security = [new Microsoft.OpenApi.OpenApiSecurityRequirement { [new Microsoft.OpenApi.OpenApiSecuritySchemeReference(ApiReference.Scheme, document)] = [] }];
     return Task.CompletedTask;
-}));
+});
+});
 // Tries from one network address (Auth:SignInLimitPerMinute): on top of the lock on a user, which one address trying many names never reaches.
 var signInLimit = builder.Configuration.GetValue("Auth:SignInLimitPerMinute", 10);
 builder.Services.AddRateLimiter(options =>
@@ -338,8 +356,10 @@ if (args.FirstOrDefault() == Gamma.Erp.Api.Setup.SchemaCheckCommand.Name)
 }
 
 // The sign-in tables are this host's own; the business schema is migrated by its own migrations (the dev seed or the deployment).
-await using (var scope = app.Services.CreateAsyncScope())
+// Writing the OpenAPI document starts the app without a database, so it skips this.
+if (!describingOnly)
 {
+await using var scope = app.Services.CreateAsyncScope();
     // Only when something is missing: the runtime login (ERP_APP_USER) reads the history but owns no table; the owner's start steps migrate first.
     var auth = scope.ServiceProvider.GetRequiredService<AuthDbContext>().Database;
     if ((await auth.GetPendingMigrationsAsync()).Any())
@@ -373,7 +393,7 @@ if (args.FirstOrDefault() == Gamma.Erp.Api.Setup.PackUpdateCommand.Name)
 }
 
 // Missing database migrations (a server that does not migrate when it starts): the ERP starts limited to the administrator's database tools.
-await using (var scope = app.Services.CreateAsyncScope())
+if (!describingOnly)
 {
     var missing = await app.Services.GetRequiredService<Gamma.Erp.Api.Setup.DatabaseMigrations>().CheckAtStartAsync(CancellationToken.None);
     if (missing.Count > 0)
