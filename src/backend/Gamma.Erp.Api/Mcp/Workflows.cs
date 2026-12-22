@@ -29,7 +29,10 @@ public static class Workflows
         4. Users: add_user for each person, with the places they work at and their roles; each changes the first password at their first sign-in.
         5. Payment methods per place and where their money goes; point-of-sale settings (read_configuration, then save_configuration_row).
         6. The skin (list_skins, use_skin) if I want another look.
-        7. Opening balances and stock come in through the Migration screen (system-settings/migration.md): tell me how, step by step.
+        7. Opening balances and stock: read system-settings/migration.md, then use the migration tool step by step: migration action=steps shows
+           each step in order and what it waits for; for each, get its template (action=template), fill it with me, check it (action=import
+           without confirm, which lists every error), and save it after my yes (confirm=true). The same steps are on the Migration screen.
+           Check at the end: migration action=opening must stand at 0, and trial_balance must balance (debit = credit).
         At the end, list what is still missing compared with the home page's "Finish your company" card and the guide.
         """;
 

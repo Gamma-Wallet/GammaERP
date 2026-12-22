@@ -1,4 +1,10 @@
 {
+"A rate needs its date.": "En kurs behöver sitt datum.",
+"{0} has no \"{1}\" among its {2}.": "{0} har ingen ”{1}” bland sina {2}.",
+"{0} has several {1} called \"{2}\": give the id.": "{0} har flera {1} som heter ”{2}”: ange id.",
+"{0} picks from no table, so give an id.": "{0} väljer inte från någon tabell, så ange ett id.",
+"Several rows answer to {0}: give the code of one of them ({1}).": "Flera rader motsvarar {0}: ange koden för en av dem ({1}).",
+"{0} is a stored file's link (/api/v1/files/…) or an http(s) address": "{0} är länken till en sparad fil (/api/v1/files/…) eller en http(s)-adress",
 "A token works for 1 to 3650 days, or until it is switched off.": "En token fungerar i 1 till 3650 dagar, eller tills den stängs av.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "någon annan ändrade detta i samma ögonblick. Inget sparades: öppna det igen och upprepa.",
  "\"{0}\" is not an e-mail address.": "\"{0}\" är inte en e-postadress.",

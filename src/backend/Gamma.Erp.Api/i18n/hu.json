@@ -1,4 +1,10 @@
 {
+"A rate needs its date.": "Egy árfolyamnak kell a dátuma.",
+"{0} has no \"{1}\" among its {2}.": "{0} {2} között nincs „{1}”.",
+"{0} has several {1} called \"{2}\": give the id.": "{0} több „{2}” nevű {1} elemmel rendelkezik: adja meg az azonosítót.",
+"{0} picks from no table, so give an id.": "{0} egyetlen táblából sem választ, ezért adjon meg azonosítót.",
+"Several rows answer to {0}: give the code of one of them ({1}).": "Több sor felel meg ennek: {0}: adja meg az egyik kódját ({1}).",
+"{0} is a stored file's link (/api/v1/files/…) or an http(s) address": "{0} egy tárolt fájl hivatkozása (/api/v1/files/…) vagy egy http(s) cím",
 "A token works for 1 to 3650 days, or until it is switched off.": "Egy token 1–3650 napig érvényes, vagy amíg ki nem kapcsolják.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "valaki más ugyanabban a pillanatban módosította. Semmi sem lett mentve: nyissa meg újra, és ismételje meg.",
 "\"{0}\" is not an e-mail address.": "\"{0}\" nem e-mail-cím.",

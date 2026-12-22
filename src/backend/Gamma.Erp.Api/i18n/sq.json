@@ -1,4 +1,10 @@
 {
+"A rate needs its date.": "Një kurs ka nevojë për datën e tij.",
+"{0} has no \"{1}\" among its {2}.": "{0} nuk ka „{1}” ndër {2} e tij.",
+"{0} has several {1} called \"{2}\": give the id.": "{0} ka disa {1} me emrin „{2}”: jepni id-në.",
+"{0} picks from no table, so give an id.": "{0} nuk zgjedh nga asnjë tabelë, ndaj jepni një id.",
+"Several rows answer to {0}: give the code of one of them ({1}).": "Disa rreshta i përgjigjen {0}: jepni kodin e njërit prej tyre ({1}).",
+"{0} is a stored file's link (/api/v1/files/…) or an http(s) address": "{0} është lidhja e një skedari të ruajtur (/api/v1/files/…) ose një adresë http(s)",
 "A token works for 1 to 3650 days, or until it is switched off.": "Një token vlen nga 1 deri në 3650 ditë, ose derisa të çaktivizohet.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "dikush tjetër e ndryshoi këtë në të njëjtin moment. Asgjë nuk u ruajt: hapeni përsëri dhe përsëriteni.",
 "\"{0}\" is not an e-mail address.": "\"{0}\" nuk është adresë e-maili.",

@@ -62,7 +62,7 @@ API: `GET /reports/stock?holder=partner`
 
 ### Set the opening balances
 
-Steps: use the Migration menu, step OPENING_PARTNERS.
+Steps: use the Migration menu, step OPENING_PARTNERS. Each row names the client or supplier by its code, or by its exact name when only one has it; a code or name that answers to several rows is refused with their codes.
 
 API: `POST /migration/OPENING_PARTNERS/import`
 

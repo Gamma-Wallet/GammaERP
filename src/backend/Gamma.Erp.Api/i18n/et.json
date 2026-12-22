@@ -1,4 +1,10 @@
 {
+"A rate needs its date.": "Kursil peab olema kuupäev.",
+"{0} has no \"{1}\" among its {2}.": "{0} ei sisalda „{1}“ oma {2} hulgas.",
+"{0} has several {1} called \"{2}\": give the id.": "{0} sisaldab mitut {1} nimega „{2}“: andke id.",
+"{0} picks from no table, so give an id.": "{0} ei vali ühestki tabelist, seega andke id.",
+"Several rows answer to {0}: give the code of one of them ({1}).": "Mitu rida vastab väärtusele {0}: andke ühe neist kood ({1}).",
+"{0} is a stored file's link (/api/v1/files/…) or an http(s) address": "{0} on salvestatud faili link (/api/v1/files/…) või http(s)-aadress",
 "A token works for 1 to 3650 days, or until it is switched off.": "Token kehtib 1 kuni 3650 päeva või kuni see välja lülitatakse.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "keegi teine muutis seda samal hetkel. Midagi ei salvestatud: avage uuesti ja korrake.",
 "\"{0}\" is not an e-mail address.": "„{0}” ei ole e-posti aadress.",

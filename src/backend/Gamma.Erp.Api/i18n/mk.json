@@ -1,4 +1,10 @@
 {
+"A rate needs its date.": "На курсот му треба неговиот датум.",
+"{0} has no \"{1}\" among its {2}.": "{0} нема „{1}“ меѓу своите {2}.",
+"{0} has several {1} called \"{2}\": give the id.": "{0} има неколку {1} со име „{2}“: дајте го id-то.",
+"{0} picks from no table, so give an id.": "{0} не избира од ниедна табела, па дајте id.",
+"Several rows answer to {0}: give the code of one of them ({1}).": "Неколку редови одговараат на {0}: дајте ја шифрата на еден од нив ({1}).",
+"{0} is a stored file's link (/api/v1/files/…) or an http(s) address": "{0} е врска до зачувана датотека (/api/v1/files/…) или адреса http(s)",
 "A token works for 1 to 3650 days, or until it is switched off.": "Токенот важи од 1 до 3650 дена или додека не се исклучи.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "некој друг го промени во истиот момент. Ништо не е зачувано: отворете го повторно и повторете.",
  "\"{0}\" is not an e-mail address.": "\"{0}\" не е адреса за е-пошта.",

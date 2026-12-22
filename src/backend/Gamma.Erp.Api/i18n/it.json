@@ -1,4 +1,10 @@
 {
+"A rate needs its date.": "Un cambio ha bisogno della sua data.",
+"{0} has no \"{1}\" among its {2}.": "{0} non ha \"{1}\" tra i suoi {2}.",
+"{0} has several {1} called \"{2}\": give the id.": "{0} ha diversi {1} chiamati \"{2}\": indica l'id.",
+"{0} picks from no table, so give an id.": "{0} non sceglie da nessuna tabella, quindi indica un id.",
+"Several rows answer to {0}: give the code of one of them ({1}).": "Diverse righe corrispondono a {0}: indica il codice di una di esse ({1}).",
+"{0} is a stored file's link (/api/v1/files/…) or an http(s) address": "{0} è il link di un file salvato (/api/v1/files/…) o un indirizzo http(s)",
 "A token works for 1 to 3650 days, or until it is switched off.": "Un token vale da 1 a 3650 giorni, oppure finché non viene disattivato.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "qualcun altro l'ha modificato nello stesso momento. Non è stato salvato nulla: riaprilo e ripeti.",
  "\"{0}\" is not an e-mail address.": "\"{0}\" non è un indirizzo e-mail.",

@@ -3,6 +3,7 @@ using System.Text;
 using Gamma.Erp.Api.Auth;
 using Gamma.Erp.Models.Base;
 using Gamma.Erp.Models.CostCenters;
+using Gamma.Erp.Models.Platform;
 using Gamma.Erp.Models.Users;
 using Gamma.Erp.Persistence;
 using Gamma.Erp.Seed;
@@ -221,6 +222,14 @@ public sealed class SetupService(ErpDbContext db, Gamma.Erp.Services.Banking.ISe
         var rows = request.CopyFrom is { } source
             ? await CompanyCopy.AddAsync(db, context.TenantId, source, company, request.Groups, ct).ConfigureAwait(false)
             : Organisation.SetUpCompany(db, withCompany, setup);
+        if (request.CopyFrom is { } copied)
+        {
+            // A copy holds what the source's applied pack updates brought, so it counts them as applied too (and only those).
+            foreach (var applied in await db.Set<PackUpdate>().AsNoTracking().Where(u => u.Active && u.OwnerId == copied).ToListAsync(ct).ConfigureAwait(false))
+            {
+                db.Add(new PackUpdate { TenantId = context.TenantId, OwnerId = company, Name = applied.Name, Country = applied.Country, Report = new System.Text.Json.Nodes.JsonArray() });
+            }
+        }
         rows += AddBankProvider(request.BankProvider, context.TenantId, company);
         await db.SaveChangesAsync(ct).ConfigureAwait(false);
 

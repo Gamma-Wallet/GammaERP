@@ -30,7 +30,7 @@ public static class PropertyValues
                 PropertyKind.Number => (JsonValue.Create(Number(value)), null),
                 PropertyKind.DateTime => (JsonValue.Create(DateTimeOffset.Parse(value.GetValue<string>(), CultureInfo.InvariantCulture).ToUniversalTime().ToString("O", CultureInfo.InvariantCulture)), null),
                 PropertyKind.Date => (JsonValue.Create(DateOnly.ParseExact(value.GetValue<string>(), "yyyy-MM-dd", CultureInfo.InvariantCulture).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)), null),
-                PropertyKind.Photo => (JsonValue.Create(value.GetValue<string>().Trim()), null),
+                PropertyKind.Photo => Photo(value.GetValue<string>().Trim()),
                 PropertyKind.List => Choice(value, choices),
                 PropertyKind.MultiList => Choices(value, choices),
                 PropertyKind.Location => Location(value),
@@ -45,6 +45,15 @@ public static class PropertyValues
             return (null, $"is not a valid {property.Kind}");
         }
     }
+
+    // A photo is a stored file's link (/api/v1/files/{id}, as the file upload answers) or a full http(s) address; any other text would show as a broken picture.
+    private static (JsonNode?, string?) Photo(string link) =>
+        (link.StartsWith(StoredLink, StringComparison.OrdinalIgnoreCase) && Guid.TryParse(link[StoredLink.Length..], out _))
+        || (Uri.TryCreate(link, UriKind.Absolute, out var address) && (address.Scheme == Uri.UriSchemeHttps || address.Scheme == Uri.UriSchemeHttp))
+            ? (JsonValue.Create(link), null)
+            : (null, "is a stored file's link (/api/v1/files/…) or an http(s) address");
+
+    private const string StoredLink = "/api/v1/files/";
 
     private static (JsonNode?, string?) Text(JsonNode value)
     {

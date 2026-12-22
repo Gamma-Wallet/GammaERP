@@ -149,6 +149,7 @@ public static class Organisation
         var (added, keys) = StarterPacks.Add(db, setup.Country.ToUpperInvariant(), organisation.TenantId, companyId,
             new Dictionary<string, Guid> { ["CompanyType"] = organisation.CompanyType, ["CompanyCategory"] = organisation.CompanyCategory }, setup.Groups,
             setup.FromCatalogue ? ActivityCatalogue.ProfileFor(setup.Country, setup.Activity) : null);
+        PackUpdates.RecordMadeFromPack(db, setup.Country, organisation.TenantId, companyId);
         foreach (var (typeKey, code, name) in setup.CostCenters ?? [])
         {
             Own(db, new CostCenter { IdSup = companyId, TypeId = keys[typeKey], Code = code, Name = TranslatedText.Both(name, StarterPacks.Language(setup.Country)) }, organisation.TenantId, companyId);
@@ -176,6 +177,7 @@ public static class Organisation
         // The pack's types sit under what owns them: here the Corporate type, so a warehouse goes directly under the group. And where the pack
         // says "the company" (a journal's place), the group is that here: of that type, and in that category.
         Own(db, new InterCostCenterCategory { ElementId = organisation.Corporate, CategoryId = organisation.CompanyCategory }, organisation.TenantId, organisation.Corporate);
+        PackUpdates.RecordMadeFromPack(db, country, organisation.TenantId, organisation.Corporate);
         return 1 + StarterPacks.Add(db, country.ToUpperInvariant(), organisation.TenantId, organisation.Corporate,
             new Dictionary<string, Guid> { ["CompanyType"] = organisation.CorporateType, ["CompanyCategory"] = organisation.CompanyCategory }, groups, null).Count;
     }

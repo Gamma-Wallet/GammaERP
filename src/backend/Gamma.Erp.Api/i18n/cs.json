@@ -1,4 +1,10 @@
 {
+"A rate needs its date.": "Kurz potřebuje své datum.",
+"{0} has no \"{1}\" among its {2}.": "{0} nemá „{1}“ mezi svými {2}.",
+"{0} has several {1} called \"{2}\": give the id.": "{0} má několik {1} s názvem „{2}“: zadejte id.",
+"{0} picks from no table, so give an id.": "{0} nevybírá z žádné tabulky, zadejte proto id.",
+"Several rows answer to {0}: give the code of one of them ({1}).": "Několik řádků odpovídá {0}: zadejte kód jednoho z nich ({1}).",
+"{0} is a stored file's link (/api/v1/files/…) or an http(s) address": "{0} je odkaz na uložený soubor (/api/v1/files/…) nebo adresa http(s)",
 "A token works for 1 to 3650 days, or until it is switched off.": "Token platí 1 až 3650 dní, nebo dokud není vypnut.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "někdo jiný to ve stejném okamžiku změnil. Nic nebylo uloženo: otevřete to znovu a opakujte.",
  "\"{0}\" is not an e-mail address.": "„{0}“ není e-mailová adresa.",

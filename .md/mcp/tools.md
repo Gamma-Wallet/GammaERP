@@ -10,6 +10,8 @@ The services check the rest: categories, document types, approval limits, places
 
 Every **changing** tool takes `confirm`. Without `confirm=true` it changes nothing and answers "Not done: show the user … and call again with confirm=true after their explicit yes." Posting and reversing are marked as final (destructive) to Claude.
 
+**Every call is checked against the tool's own arguments before it runs**, at the top and inside nested objects (`McpArgumentCheck.cs`). An argument the tool does not take is refused with the list of the ones it does ("Unknown argument 'query': this tool takes …"); a required one that is missing is named; a changing tool called without `confirm` gives the same answer as `confirm=false`. Nothing is dropped without a word: a wrong key used to be ignored (`query` for `search` listed everything, `day` for `date` saved a rate on 0001-01-01). An exchange rate without its date is refused by the service as well.
+
 Lists come in pages of 25 by default, 100 at most.
 
 ## Where you work and the guide
@@ -104,7 +106,7 @@ All five are changing tools. Opening balances and stock still come in on the Mig
 | `copy_type_properties` | Copies properties (with their choices) from another type of the register | yes |
 | `save_register_type` | Adds or changes a register's type: name, code, parent type, categories, folder, properties (given ones added or changed by code or name, the others kept), code range; product types also VAT group, lots, serials, fixed asset, units; cost-centre types bank statements, production point. Needs **Set up** (a product type's units: an administrator) | yes |
 
-The registers are `partners`, `products`, `accounts`, `units`, `cost-centres`, `employees` and `opportunities` (with their client, stage, amount, currency and close date). For categories and types only: `documents` (document types), `transactions` (line types) and `users` (roles are its categories). Rows go through the register's own service, so the user's write right on the category is checked. A Lookup property is added on the Set up screen.
+The registers are `partners`, `products`, `accounts`, `units`, `cost-centres`, `employees` and `opportunities` (with their client, stage, amount, currency and close date). For categories and types only: `documents` (document types), `transactions` (line types) and `users` (roles are its categories). Rows go through the register's own service, so the user's write right on the category is checked. A Lookup property is added on the Set up screen. A Lookup value may be given by the code (or the exact English name) of the row it picks; an id must be an active row of the property's scope (its table, type and category), for the screens too. A property code that several properties share (one per choice, e.g. NEGATIVE_STOCK) is refused with their ids and names: give the id.
 
 ## Production, stock and the till
 

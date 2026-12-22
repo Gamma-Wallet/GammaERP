@@ -858,6 +858,20 @@ public sealed class EntityService<TCategory, TType, TTypeCategory, TTypeInfo, TC
         var choiceRows = await db.Set<TChoice>().AsNoTracking().Where(c => ids.Contains(c.TypeInfoId)).ToListAsync(ct).ConfigureAwait(false);
         var choices = choiceRows.ToLookup(c => c.TypeInfoId, c => c.Id);
         var errors = input.Keys.Where(k => properties.All(p => p.Id != k)).ToDictionary(k => $"values.{k}", _ => "is not a property of the type");
+        // A lookup value may be given by the code (or the exact English name) of the row it picks; an id must be a row of the property's scope.
+        input = new Dictionary<Guid, JsonNode?>(input);
+        foreach (var property in properties.Where(p => p.Kind == PropertyKind.Lookup && input.GetValueOrDefault(p.Id) is JsonValue))
+        {
+            if (await LookupAsync(property, input[property.Id] is { } given && given.GetValueKind() == JsonValueKind.String ? given.GetValue<string>() : input[property.Id]?.ToJsonString(), ct).ConfigureAwait(false) is var (picked, error) && error is not null)
+            {
+                errors[Key(property)] = error;
+            }
+            else
+            {
+                input[property.Id] = picked is null ? null : JsonValue.Create(picked.Value.ToString());
+            }
+        }
+
         var checkedValues = properties.ToDictionary(p => p.Id, p => PropertyValues.Check(p, input.GetValueOrDefault(p.Id), choices[p.Id].ToHashSet()));
 
         // A property shown for a choice of an activating list counts only while that list (itself shown) has the choice picked; otherwise it is
@@ -872,15 +886,84 @@ public sealed class EntityService<TCategory, TType, TTypeCategory, TTypeInfo, TC
         foreach (var property in properties)
         {
             var (value, error) = Shown(property, 0) ? checkedValues[property.Id] : (null, null);
-            if (error is not null)
+            if (error is not null && !errors.ContainsKey(Key(property)))
             {
-                errors[$"values.{property.Id}"] = $"{property.Name.In(TranslatedText.DefaultLanguage)} {error}";
+                errors[Key(property)] = $"{property.Name.In(TranslatedText.DefaultLanguage)} {error}";
             }
 
             values[property.Id] = value;
         }
 
         return errors.Count == 0 ? values : throw new ValidationException(errors);
+    }
+
+    // A property's error is keyed by its code when it has one (values.TAX_NUMBER), which a caller reads more easily than an id.
+    private static string Key(TTypeInfo property) => $"values.{(string.IsNullOrWhiteSpace(property.Code) ? property.Id.ToString() : property.Code)}";
+
+    /// <summary>
+    /// A lookup value worked out: an id must be an active row of the property's scope (its table, and the scope's type, category or record);
+    /// any other text is the code, or else the exact English name, of exactly one such row the request may see. Null and an empty text clear it.
+    /// </summary>
+    private async Task<(Guid? Id, string? Error)> LookupAsync(TTypeInfo property, string? given, CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(given))
+        {
+            return (null, null);
+        }
+
+        var label = property.Name.In(TranslatedText.DefaultLanguage);
+        var scope = property.ElementsId is { } scopeId
+            ? await db.Set<Models.Platform.Elements>().AsNoTracking().FirstOrDefaultAsync(e => e.Id == scopeId, ct).ConfigureAwait(false) : null;
+        var entity = scope?.Table is { } table ? db.Model.GetEntityTypes().FirstOrDefault(e => e.GetTableName() == table && e.ClrType.IsAssignableTo(typeof(Row))) : null;
+        if (scope is null || entity is null)
+        {
+            return Guid.TryParse(given, out var id) ? (id, null) : (null, $"{ErrorCodes.NotConfiguredError}: {label} picks from no table, so give an id.");
+        }
+
+        // Names from the model, never from a request; the values are parameters.
+        string Column(string name) => entity.FindProperty(name) is { } p ? "\"" + p.GetColumnName() + "\"" : string.Empty;
+        var from = "\"" + entity.GetSchema() + "\".\"" + entity.GetTableName() + "\"";
+        var owned = Column(nameof(Row.OwnerId));
+        var nodes = (await visibility.ConfigurationNodesAsync(ct).ConfigureAwait(false)).ToArray();
+        var seen = owned.Length == 0 ? string.Empty : " AND (" + owned + " IS NULL OR " + owned + " = ANY({1}))";
+        object[] Parameters(object value) => owned.Length == 0 ? [value] : [value, nodes];
+        Task<List<Guid>> RowsAsync(string where, object value)
+        {
+            var sql = "SELECT id AS \"Value\" FROM " + from + " WHERE active AND " + where + seen;
+            return db.Database.SqlQueryRaw<Guid>(sql, Parameters(value)).ToListAsync(ct);
+        }
+
+        var code = Column("Code");
+        var name = entity.FindProperty("Name") is { } named && named.GetColumnType() == "jsonb" ? Column("Name") : string.Empty;
+        var candidates = Guid.TryParse(given, out var asId) ? await RowsAsync("id = {0}", asId).ConfigureAwait(false)
+            : code.Length > 0 ? await RowsAsync("lower(" + code + ") = lower({0})", given.Trim()).ConfigureAwait(false) : [];
+        if (candidates.Count == 0 && asId == Guid.Empty && name.Length > 0)
+        {
+            candidates = await RowsAsync(name + " ->> '" + TranslatedText.DefaultLanguage + "' = {0}", given.Trim()).ConfigureAwait(false);
+        }
+
+        if (entity.ClrType.IsAssignableTo(typeof(Element)))
+        {
+            var posting = new Posting.PostingService(db);
+            var held = new List<Guid>();
+            foreach (var candidate in candidates)
+            {
+                if (await posting.HoldsAsync(scope, candidate, ct).ConfigureAwait(false))
+                {
+                    held.Add(candidate);
+                }
+            }
+
+            candidates = held;
+        }
+
+        var what = scope.Name?.In(TranslatedText.DefaultLanguage) ?? "rows";
+        return candidates.Count switch
+        {
+            1 => (candidates[0], null),
+            0 => (null, $"{label} has no \"{given.Trim()}\" among its {what}."),
+            _ => (null, $"{label} has several {what} called \"{given.Trim()}\": give the id."),
+        };
     }
 
     private async Task ValuesAsync(TElement element, Dictionary<Guid, JsonNode?> values, CancellationToken ct)

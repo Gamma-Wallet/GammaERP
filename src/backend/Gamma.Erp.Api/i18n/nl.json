@@ -1,4 +1,10 @@
 {
+"A rate needs its date.": "Een koers heeft een datum nodig.",
+"{0} has no \"{1}\" among its {2}.": "{0} heeft geen ‘{1}’ onder zijn {2}.",
+"{0} has several {1} called \"{2}\": give the id.": "{0} heeft meerdere {1} met de naam ‘{2}’: geef de id.",
+"{0} picks from no table, so give an id.": "{0} kiest uit geen enkele tabel, geef dus een id.",
+"Several rows answer to {0}: give the code of one of them ({1}).": "Meerdere regels passen bij {0}: geef de code van een ervan ({1}).",
+"{0} is a stored file's link (/api/v1/files/…) or an http(s) address": "{0} is de link van een opgeslagen bestand (/api/v1/files/…) of een http(s)-adres",
 "A token works for 1 to 3650 days, or until it is switched off.": "Een token werkt 1 tot 3650 dagen, of tot het wordt uitgeschakeld.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "iemand anders heeft dit op hetzelfde moment gewijzigd. Er is niets opgeslagen: open het opnieuw en herhaal.",
  "\"{0}\" is not an e-mail address.": "\"{0}\" is geen e-mailadres.",

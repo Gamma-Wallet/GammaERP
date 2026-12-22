@@ -1,4 +1,10 @@
 {
+"A rate needs its date.": "Un curs are nevoie de data sa.",
+"{0} has no \"{1}\" among its {2}.": "{0} nu are „{1}” printre {2} sale.",
+"{0} has several {1} called \"{2}\": give the id.": "{0} are mai multe {1} numite „{2}”: indicați id-ul.",
+"{0} picks from no table, so give an id.": "{0} nu alege din niciun tabel, deci indicați un id.",
+"Several rows answer to {0}: give the code of one of them ({1}).": "Mai multe rânduri corespund lui {0}: indicați codul unuia dintre ele ({1}).",
+"{0} is a stored file's link (/api/v1/files/…) or an http(s) address": "{0} este linkul unui fișier salvat (/api/v1/files/…) sau o adresă http(s)",
 "A token works for 1 to 3650 days, or until it is switched off.": "Un token este valabil între 1 și 3650 de zile sau până când este dezactivat.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "altcineva a modificat acest lucru în același moment. Nu s-a salvat nimic: deschideți din nou și repetați.",
  "\"{0}\" is not an e-mail address.": "„{0}” nu este o adresă de e-mail.",

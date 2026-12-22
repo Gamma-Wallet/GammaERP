@@ -1,4 +1,10 @@
 {
+"A rate needs its date.": "Μια ισοτιμία χρειάζεται την ημερομηνία της.",
+"{0} has no \"{1}\" among its {2}.": "Το {0} δεν έχει «{1}» στα {2} του.",
+"{0} has several {1} called \"{2}\": give the id.": "Το {0} έχει πολλά {1} με όνομα «{2}»: δώστε το id.",
+"{0} picks from no table, so give an id.": "Το {0} δεν επιλέγει από κανέναν πίνακα, οπότε δώστε ένα id.",
+"Several rows answer to {0}: give the code of one of them ({1}).": "Πολλές γραμμές αντιστοιχούν στο {0}: δώστε τον κωδικό μίας από αυτές ({1}).",
+"{0} is a stored file's link (/api/v1/files/…) or an http(s) address": "Το {0} είναι σύνδεσμος αποθηκευμένου αρχείου (/api/v1/files/…) ή διεύθυνση http(s)",
 "A token works for 1 to 3650 days, or until it is switched off.": "Ένα token ισχύει από 1 έως 3650 ημέρες ή μέχρι να απενεργοποιηθεί.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "κάποιος άλλος το άλλαξε την ίδια στιγμή. Δεν αποθηκεύτηκε τίποτα: ανοίξτε το ξανά και επαναλάβετε.",
  "\"{0}\" is not an e-mail address.": "Το «{0}» δεν είναι διεύθυνση e-mail.",

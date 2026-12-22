@@ -27,7 +27,7 @@ public sealed class OpeningList(ErpDbContext db, RequestContext request, Visibil
 
     private sealed record Scope(TransactionType Type, Guid ConfId, string Table);
 
-    private sealed record Found(Guid Id, Guid TypeId, string? Code);
+    private sealed record Found(Guid Id, Guid TypeId, string? Code, string? Name = null);
 
     private sealed record Line(Scope Scope, Found Element, decimal Debit, decimal Credit, Guid? CurrencyId, decimal? Rate);
 
@@ -64,7 +64,7 @@ public sealed class OpeningList(ErpDbContext db, RequestContext request, Visibil
 
         columns.AddRange(
         [
-            new(Code, true, "The code of the client, supplier, bank, cash desk, staff member or account."), new(Debit, false, "The amount on the debit side, in the row's currency."),
+            new(Code, true, "The code of the client, supplier, bank, cash desk, staff member or account; or its exact name when that names only one."), new(Debit, false, "The amount on the debit side, in the row's currency."),
             new(Credit, false, "The amount on the credit side, in the row's currency."), new(Currency, false, "The currency's code. Empty: the company's."),
             new(Rate, false, "One unit of the currency in the company's. Empty: the rate of the day, from step Exchange rates."), new(Date, true, "The opening day, yyyy-mm-dd, the same on every row."),
         ]);
@@ -138,7 +138,7 @@ public sealed class OpeningList(ErpDbContext db, RequestContext request, Visibil
         var kind = _kinds.Length == 1 ? _kinds[0] : Needed(row, Kind);
         var scope = _scopes.GetValueOrDefault(kind) ?? throw ValidationException.For(Kind, $"Takes {Allowed(_kinds)}.");
         var code = Needed(row, Code);
-        var element = await ElementAsync(scope.Table, code, ct).ConfigureAwait(false) ?? throw ValidationException.For(Code, $"There is no {code}.");
+        var element = await ElementAsync(scope.Table, code, ct).ConfigureAwait(false);
         if (!DateOnly.TryParseExact(Needed(row, Date), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var day))
         {
             throw ValidationException.For(Date, "is not a date, yyyy-mm-dd.");
@@ -197,7 +197,7 @@ public sealed class OpeningList(ErpDbContext db, RequestContext request, Visibil
         DocumentDto Journal(Scope scope, Found element, decimal debit, decimal credit, Guid? currency, decimal? rate) => new()
         {
             TypeId = entry, FromId = company, ToId = company,
-            Transactions = [new TransactionDto { TypeId = scope.Type.Id, TypeConfId = scope.ConfId, ElementId = element.Id, ElementTypeId = element.TypeId, ElementName = element.Code, Price = debit + credit,
+            Transactions = [new TransactionDto { TypeId = scope.Type.Id, TypeConfId = scope.ConfId, ElementId = element.Id, ElementTypeId = element.TypeId, ElementName = element.Name ?? element.Code, Price = debit + credit,
                 Debit = debit, Credit = credit, VatGroupId = vat, CurrencyId = currency, ExchangeRate = rate }],
         };
 
@@ -207,7 +207,7 @@ public sealed class OpeningList(ErpDbContext db, RequestContext request, Visibil
         {
             var account = await ChartScopeAsync(ct).ConfigureAwait(false);
             var offset = await OffsetAsync(ct).ConfigureAwait(false);
-            journals.Add(Journal(account, new(offset.Id, offset.TypeId, offset.Code), net < 0 ? -net : 0, net > 0 ? net : 0, null, null));
+            journals.Add(Journal(account, new(offset.Id, offset.TypeId, offset.Code, offset.Name.In(TranslatedText)), net < 0 ? -net : 0, net > 0 ? net : 0, null, null));
         }
 
         var header = new DocumentDto { TypeId = sheetType, CategoryIds = [category], DocumentDate = _day, PostingDate = _day, FromId = company, ToId = company };
@@ -293,14 +293,29 @@ public sealed class OpeningList(ErpDbContext db, RequestContext request, Visibil
         return $"\"{entity.GetSchema()}\".\"{entity.GetTableName()}\"";
     }
 
-    private async Task<Found?> ElementAsync(string table, string code, CancellationToken ct)
+    // The row is found by its code, or else by its exact English name (a client is often known by name only); two rows answering to it refuse the row.
+    private async Task<Found> ElementAsync(string table, string code, CancellationToken ct)
     {
         var nodes = (await visibility.NodesAsync(ct).ConfigureAwait(false)).ToArray();
         var settings = (await visibility.ConfigurationNodesAsync(ct).ConfigureAwait(false)).ToArray();
-        var sql = $"SELECT id, code, type_id FROM {Table(table)} WHERE active AND lower(code) = lower({{0}}) AND (owner_id IS NULL OR owner_id = ANY({{1}}) OR owner_id = ANY({{2}}))";
+        var entity = db.Model.GetEntityTypes().First(e => e.GetTableName() == table);
+        var named = entity.FindProperty("Name") is { } name && name.GetColumnType() == "jsonb" ? "\"" + name.GetColumnName() + "\" ->> '" + TranslatedText + "'" : null;
+        var from = "SELECT id, code, type_id, " + (named ?? "NULL::text") + " AS name FROM " + Table(table) + " WHERE active AND (owner_id IS NULL OR owner_id = ANY({1}) OR owner_id = ANY({2})) AND ";
+        var sql = from + "lower(code) = lower({0})";
         var rows = await db.Database.SqlQueryRaw<Coded>(sql, code, nodes, settings).ToListAsync(ct).ConfigureAwait(false);
-        return rows.Count == 0 ? null : new(rows[0].Id, rows[0].TypeId, rows[0].Code);
+        if (rows.Count == 0 && named is not null)
+        {
+            sql = from + named + " = {0}";
+            rows = await db.Database.SqlQueryRaw<Coded>(sql, code.Trim(), nodes, settings).ToListAsync(ct).ConfigureAwait(false);
+        }
+
+        return rows.Count switch
+        {
+            0 => throw ValidationException.For(Code, $"There is no {code}."),
+            1 => new(rows[0].Id, rows[0].TypeId, rows[0].Code, rows[0].Name),
+            _ => throw ValidationException.For(Code, $"Several rows answer to {code}: give the code of one of them ({string.Join(", ", rows.Select(r => r.Code))})."),
+        };
     }
 
-    private sealed record Coded(Guid Id, string? Code, Guid TypeId);
+    private sealed record Coded(Guid Id, string? Code, Guid TypeId, string? Name);
 }

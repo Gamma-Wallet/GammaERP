@@ -1,4 +1,10 @@
 {
+"A rate needs its date.": "Kurssi tarvitsee päivämääränsä.",
+"{0} has no \"{1}\" among its {2}.": "Kohteella {0} ei ole kohdetta ”{1}” joukossa {2}.",
+"{0} has several {1} called \"{2}\": give the id.": "Kohteella {0} on useita {1} nimellä ”{2}”: anna tunnus.",
+"{0} picks from no table, so give an id.": "{0} ei valitse mistään taulukosta, joten anna tunnus.",
+"Several rows answer to {0}: give the code of one of them ({1}).": "Useat rivit vastaavat kohdetta {0}: anna jonkin niistä koodi ({1}).",
+"{0} is a stored file's link (/api/v1/files/…) or an http(s) address": "{0} on tallennetun tiedoston linkki (/api/v1/files/…) tai http(s)-osoite",
 "A token works for 1 to 3650 days, or until it is switched off.": "Tunnus toimii 1–3650 päivää tai kunnes se poistetaan käytöstä.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "joku muu muutti tätä samalla hetkellä. Mitään ei tallennettu: avaa uudelleen ja toista.",
  "\"{0}\" is not an e-mail address.": "\"{0}\" ei ole sähköpostiosoite.",

@@ -2,6 +2,8 @@
 
 New and changed configuration of a country pack (posting scenarios, accounts, line types, menu items…) for a company made before the change. A new company loads the whole pack when it is made; a company that already exists gets each later change as an **update**, which an administrator previews and applies by hand.
 
+A company made from the pack already holds what the pack's updates bring, so all of them are recorded as applied when it is made (and not offered again). A company copied from another counts as applied exactly the updates that company applied.
+
 **Where:** System settings › Configuration updates (`/pack-updates`; the address works before the menu item arrives). **Who:** administrators only; anyone else is refused with `NotAllowedError: only an administrator does this.`
 
 ## What an update holds

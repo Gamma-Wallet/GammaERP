@@ -27,7 +27,7 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
     // ---------- Configuration ----------
 
     [McpServerTool(Name = "open_banking_status", Title = "Show the company's open banking provider", ReadOnly = true)]
-    [Description("Shows the open banking provider of the company the user works in: the provider, environment (Sandbox or Production), application id, redirect address, how long a bank connection asks for, and whether a private key is set (its fingerprint) and still readable. Never the key itself. Administrators only. The provider and its key are set by an administrator on the screen Currencies and payments › Open banking, or when the company is made; never through Claude, because the key must not pass through a chat.")]
+    [Description("Shows the open banking provider of the company the user works in: the provider, environment (Sandbox or Production), application id, redirect address, how long a bank connection asks for, and whether a private key is set (its fingerprint) and still readable. Never the key itself. Administrators only. The provider and its key are set by an administrator on the screen Currencies and payments › Open banking, or when the company is made; not through Claude.")]
     public Task<object> OpenBankingStatusAsync(CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
@@ -122,7 +122,7 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
     // ---------- Companies and places ----------
 
     [McpServerTool(Name = "add_company_to_group", Title = "Add a company to the group", ReadOnly = false, Destructive = false)]
-    [Description("Adds a company to the group, set up from its country's starter pack (for its activity profile, only the pack groups named) or copied from another company of the group, with its first cash desks and bank accounts. Its open banking provider is not set here (its key must not pass through a chat): tell the user to set it under Currencies and payments › Open banking, or in the New company screen. Only an administrator working at the group (corporate). Show the user what will be made and get an explicit yes; then confirm=true. Returns the new company's id and how many configuration rows it got.")]
+    [Description("Adds a company to the group, set up from its country's starter pack (for its activity profile, only the pack groups named) or copied from another company of the group, with its first cash desks and bank accounts. Its open banking provider is not set here: tell the user to set it under Currencies and payments › Open banking, or in the New company screen. Only an administrator working at the group (corporate). Show the user what will be made and get an explicit yes; then confirm=true. Returns the new company's id and how many configuration rows it got.")]
     public Task<object> AddCompanyToGroupAsync(
         [Description("True only after the user said yes.")] bool confirm,
         [Description("The company's name.")] string name,
@@ -143,7 +143,7 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
         });
 
     [McpServerTool(Name = "set_company_details", Title = "Set the company's details", ReadOnly = false, Destructive = false, Idempotent = true)]
-    [Description("Sets the details of the company the user works in, by the codes of its properties (e.g. TRADE_NAME, TAX_NUMBER, ADDRESS, CITY, PHONE, EMAIL — the company type's own properties; an unknown code is refused with the list). Only the given ones change. Show the user the new values and get an explicit yes; then confirm=true. Returns the company's details.")]
+    [Description("Sets the details of the company the user works in, by the codes of its properties (the company type's own properties — e.g. TRADE_NAME, TAX_NUMBER, ADDRESS, PHONE, EMAIL; an unknown code is refused with the list). Only the given ones change. Show the user the new values and get an explicit yes; then confirm=true. Returns the company's details.")]
     public Task<object> SetCompanyDetailsAsync(
         [Description("True only after the user said yes.")] bool confirm,
         [Description("Property code → value; an empty value clears it.")] Dictionary<string, JsonElement> details, CancellationToken ct = default) =>

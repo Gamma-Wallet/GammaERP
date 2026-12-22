@@ -1,4 +1,10 @@
 {
+"A rate needs its date.": "En kurs skal have sin dato.",
+"{0} has no \"{1}\" among its {2}.": "{0} har ingen »{1}« blandt sine {2}.",
+"{0} has several {1} called \"{2}\": give the id.": "{0} har flere {1} med navnet »{2}«: angiv id'et.",
+"{0} picks from no table, so give an id.": "{0} vælger ikke fra nogen tabel, så angiv et id.",
+"Several rows answer to {0}: give the code of one of them ({1}).": "Flere rækker svarer til {0}: angiv koden på en af dem ({1}).",
+"{0} is a stored file's link (/api/v1/files/…) or an http(s) address": "{0} er linket til en gemt fil (/api/v1/files/…) eller en http(s)-adresse",
 "A token works for 1 to 3650 days, or until it is switched off.": "Et token virker i 1 til 3650 dage, eller indtil det slås fra.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "en anden ændrede dette i samme øjeblik. Intet blev gemt: åbn det igen, og gentag.",
  "\"{0}\" is not an e-mail address.": "\"{0}\" er ikke en e-mailadresse.",

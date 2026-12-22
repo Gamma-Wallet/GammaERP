@@ -256,6 +256,10 @@ internal static class Registers
     /// Property values given by the property's code (or id or name), over the values the row already has: a text may be given as plain text (it is
     /// the English one), a list choice by its name. The register checks them on saving, as for the screens.
     /// </summary>
+    private static string ChoiceName(ElementTypeDto type, Guid choice) =>
+        type.Properties.SelectMany(p => p.Choices.Select(c => (Property: p, Choice: c))).FirstOrDefault(x => x.Choice.Id == choice) is { Property: { } of } found
+            ? $"{Name(of.Name)} = {Name(found.Choice.Name)}" : choice.ToString();
+
     public static Dictionary<Guid, JsonNode?> Values(ElementTypeDto type, IReadOnlyDictionary<string, JsonElement>? given, IReadOnlyDictionary<Guid, JsonNode?>? existing = null)
     {
         var values = existing is null ? new Dictionary<Guid, JsonNode?>() : new Dictionary<Guid, JsonNode?>(existing);
@@ -267,8 +271,20 @@ internal static class Registers
         var unknown = new List<string>();
         foreach (var (key, value) in given)
         {
-            var property = type.Properties.FirstOrDefault(p => p.Active && (string.Equals(p.Code, key, StringComparison.OrdinalIgnoreCase) || Registers.Is(p.Id, key)))
-                ?? type.Properties.FirstOrDefault(p => p.Active && string.Equals(Name(p.Name), key, StringComparison.OrdinalIgnoreCase));
+            // A code several properties share (one per choice of an activating list) does not say which: their names or ids do.
+            var matching = type.Properties.Where(p => p.Active && (string.Equals(p.Code, key, StringComparison.OrdinalIgnoreCase) || Registers.Is(p.Id, key))).ToList();
+            if (matching.Count == 0)
+            {
+                matching = [.. type.Properties.Where(p => p.Active && string.Equals(Name(p.Name), key, StringComparison.OrdinalIgnoreCase))];
+            }
+
+            if (matching.Count > 1)
+            {
+                throw new McpException($"Several properties of {Name(type.Name)} answer to {key}: give one by its id — "
+                    + string.Join("; ", matching.Select(p => $"{p.Id} ({Name(p.Name)}{(p.ShownForChoiceId is { } c ? $", shown for {ChoiceName(type, c)}" : string.Empty)})")) + ".");
+            }
+
+            var property = matching.FirstOrDefault();
             if (property?.Id is not { } id)
             {
                 unknown.Add(key);

@@ -1,4 +1,10 @@
 {
+"A rate needs its date.": "Kursui reikia jo datos.",
+"{0} has no \"{1}\" among its {2}.": "{0} neturi „{1}“ tarp savo {2}.",
+"{0} has several {1} called \"{2}\": give the id.": "{0} turi kelis {1}, pavadintus „{2}“: nurodykite id.",
+"{0} picks from no table, so give an id.": "{0} nesirenka iš jokios lentelės, todėl nurodykite id.",
+"Several rows answer to {0}: give the code of one of them ({1}).": "Kelios eilutės atitinka {0}: nurodykite vienos iš jų kodą ({1}).",
+"{0} is a stored file's link (/api/v1/files/…) or an http(s) address": "{0} yra išsaugoto failo nuoroda (/api/v1/files/…) arba http(s) adresas",
 "A token works for 1 to 3650 days, or until it is switched off.": "Žetonas galioja nuo 1 iki 3650 dienų arba kol bus išjungtas.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "kažkas kitas tai pakeitė tą pačią akimirką. Niekas neišsaugota: atidarykite iš naujo ir pakartokite.",
  "\"{0}\" is not an e-mail address.": "\"{0}\" nėra el. pašto adresas.",

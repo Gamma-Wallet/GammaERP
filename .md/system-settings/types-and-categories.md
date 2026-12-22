@@ -93,10 +93,10 @@ Steps:
 | Date; Date and time | A date; a date and time. |
 | List (one choice); List (several choices) | Its choices. |
 | Choices that show more fields | Choices, each able to show other properties. |
-| Lookup (a row of a register) | A row, chosen from **Picks from**. |
+| Lookup (a row of a register) | A row, chosen from **Picks from**. Given by id, it must be an active row of that scope (its table, type and category); given by code, or else by exact English name, exactly one such row must answer. |
 | Several texts | Several texts, each per language. |
 | Location on a map | A latitude and longitude. |
-| Photo | The link to a stored file. Choosing a file on a form stores it at once (`POST /api/v1/files`, PNG, JPEG, WebP or GIF); the row keeps its link when it is saved. A photo can be changed whenever the row is edited. |
+| Photo | The link to a stored file. Choosing a file on a form stores it at once (`POST /api/v1/files`, PNG, JPEG, WebP or GIF); the row keeps its link when it is saved. A photo can be changed whenever the row is edited. Only a stored file's link (`/api/v1/files/{id}`) or a full http(s) address is accepted. |
 
 3. Fill in **Code** if the system must read this property (hint: "A key the system reads, e.g. BARCODE. Empty for most"). It is saved in upper case, in the column `code`. See [Property codes the system reads](#property-codes-the-system-reads).
 4. For a list kind, press **Choice** and type each choice's name, one box for English and one for the company's own language. A name left empty in one language is copied from the other on save.

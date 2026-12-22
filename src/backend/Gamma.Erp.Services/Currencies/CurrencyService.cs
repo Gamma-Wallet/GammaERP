@@ -108,6 +108,12 @@ public sealed class CurrencyService(ErpDbContext db, RequestContext request, Vis
             throw ValidationException.For("rate", "A rate is above 0.");
         }
 
+        if (rate.RateDate == default)
+        {
+            // A missing date reads as 0001-01-01: such a rate would sit before every document and answer for every day without one.
+            throw ValidationException.For("rateDate", "A rate needs its date.");
+        }
+
         var (currency, baseCurrency) = await PairAsync(rate.CurrencyId, ct).ConfigureAwait(false);
         if (currency.IsBase)
         {

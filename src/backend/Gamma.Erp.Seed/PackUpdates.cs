@@ -46,6 +46,24 @@ public static class PackUpdates
             u["entries"]!.AsArray().Count, applied.TryGetValue((string)u["name"]!, out var on) ? on : null))];
     }
 
+    /// <summary>
+    /// Records every update of the country's pack as applied to a company just made from that pack: the pack already holds what its updates bring,
+    /// so the Configuration updates screen must not offer them again (applying one twice adds rows twice). Saving is the caller's.
+    /// Returns the updates recorded.
+    /// </summary>
+    public static int RecordMadeFromPack(ErpDbContext db, string country, Guid tenantId, Guid companyId)
+    {
+        ArgumentNullException.ThrowIfNull(db);
+        var count = 0;
+        foreach (var name in Names(country.ToUpperInvariant()))
+        {
+            db.Add(new PackUpdate { TenantId = tenantId, OwnerId = companyId, Name = name, Country = country.ToUpperInvariant(), Report = new JsonArray() });
+            count++;
+        }
+
+        return count;
+    }
+
     /// <summary>What applying the update would do to the company; nothing is changed.</summary>
     public static async Task<PackUpdatePlan> PlanAsync(ErpDbContext db, string country, string name, Guid tenantId, Guid companyId, IReadOnlyCollection<Guid> nodes, CancellationToken ct) =>
         (await WorkAsync(db, country, name, tenantId, companyId, nodes, ct).ConfigureAwait(false)).Plan;

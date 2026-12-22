@@ -1,4 +1,10 @@
 {
+"A rate needs its date.": "Tečaj potrebuje svoj datum.",
+"{0} has no \"{1}\" among its {2}.": "{0} nima »{1}« med svojimi {2}.",
+"{0} has several {1} called \"{2}\": give the id.": "{0} ima več {1} z imenom »{2}«: navedite id.",
+"{0} picks from no table, so give an id.": "{0} ne izbira iz nobene tabele, zato navedite id.",
+"Several rows answer to {0}: give the code of one of them ({1}).": "Več vrstic ustreza {0}: navedite kodo ene od njih ({1}).",
+"{0} is a stored file's link (/api/v1/files/…) or an http(s) address": "{0} je povezava shranjene datoteke (/api/v1/files/…) ali naslov http(s)",
 "A token works for 1 to 3650 days, or until it is switched off.": "Žeton velja od 1 do 3650 dni ali dokler ga ne izklopite.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "nekdo drug je to spremenil v istem trenutku. Nič ni bilo shranjeno: odprite znova in ponovite.",
 "\"{0}\" is not an e-mail address.": "\"{0}\" ni e-poštni naslov.",
