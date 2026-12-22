@@ -24,4 +24,22 @@ if [ "${SCHEMA_CHECK_ON_START:-true}" = "true" ]; then
     dotnet /app/Gamma.Erp.Api.dll schema-check || [ "${LIMITED_START:-false}" = "true" ] || exit 1
   fi
 fi
+# Runtime login (ERP_APP_USER + ERP_APP_PASSWORD): the API connects with a login that owns no table, so it cannot change, drop or unprotect
+# a table; the owner's connection above is used only for the steps before this line. Every start grants the tables new migrations added.
+if [ -n "${ERP_APP_USER:-}" ]; then
+  if [ -z "${ERP_APP_PASSWORD:-}" ]; then
+    echo "Set ERP_APP_PASSWORD together with ERP_APP_USER." >&2
+    exit 1
+  fi
+  RUNTIME_FILE=$(umask 077 && mktemp)
+  dotnet /app/Gamma.Erp.Api.dll runtime-login --connection-file "$RUNTIME_FILE" || { rm -f "$RUNTIME_FILE"; exit 1; }
+  RUNTIME_CONNECTION=$(cat "$RUNTIME_FILE")
+  rm -f "$RUNTIME_FILE"
+  # Migrations from the ERP (MCP apply_migrations) still run as the owner: only then does the API keep the owner's connection.
+  if [ "${MCP_MIGRATIONS:-false}" = "true" ]; then
+    export ConnectionStrings__ErpOwner="$ConnectionStrings__Erp"
+  fi
+  export ConnectionStrings__Erp="$RUNTIME_CONNECTION"
+  unset ERP_APP_PASSWORD RUNTIME_CONNECTION
+fi
 exec dotnet /app/Gamma.Erp.Api.dll

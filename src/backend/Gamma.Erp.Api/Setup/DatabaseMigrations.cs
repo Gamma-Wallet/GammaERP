@@ -23,6 +23,9 @@ public sealed class DatabaseMigrations(IServiceScopeFactory scopes, IConfigurati
     /// <summary>The server setting that allows runs from the ERP.</summary>
     public const string Setting = "MCP_MIGRATIONS";
 
+    /// <summary>The owner's connection (ConnectionStrings__ErpOwner), given to the API only when it runs migrations from the ERP and connects with a runtime login.</summary>
+    public const string OwnerConnection = "ErpOwner";
+
     private static readonly SemaphoreSlim OneAtATime = new(1, 1);
 
     /// <summary>Whether migrations are missing (set at start and after every run): the ERP then answers only the database tools.</summary>
@@ -66,6 +69,12 @@ public sealed class DatabaseMigrations(IServiceScopeFactory scopes, IConfigurati
         {
             await using var scope = scopes.CreateAsyncScope();
             var db = scope.ServiceProvider.GetRequiredService<ErpDbContext>();
+            // The API may run with a login that owns no table (ERP_APP_USER): a migration runs as the owner, whose connection the entrypoint hands over.
+            if (configuration.GetConnectionString(OwnerConnection) is { Length: > 0 } owner)
+            {
+                db.Database.SetConnectionString(owner);
+            }
+
             var missing = (await db.Database.GetPendingMigrationsAsync(ct).ConfigureAwait(false)).ToList();
             using var log = new StringWriter(CultureInfo.InvariantCulture);
             string? file = null;

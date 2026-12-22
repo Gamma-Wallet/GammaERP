@@ -343,8 +343,22 @@ if (args.FirstOrDefault() == Gamma.Erp.Api.Setup.SchemaCheckCommand.Name)
 // The sign-in tables are this host's own; the business schema is migrated by its own migrations (the dev seed or the deployment).
 await using (var scope = app.Services.CreateAsyncScope())
 {
-    await scope.ServiceProvider.GetRequiredService<AuthDbContext>().Database.MigrateAsync();
+    // Only when something is missing: the runtime login (ERP_APP_USER) reads the history but owns no table; the owner's start steps migrate first.
+    var auth = scope.ServiceProvider.GetRequiredService<AuthDbContext>().Database;
+    if ((await auth.GetPendingMigrationsAsync()).Any())
+    {
+        await auth.MigrateAsync();
+    }
+
     await RegisterClientsAsync(scope.ServiceProvider, app.Configuration);
+}
+
+if (args.FirstOrDefault() == Gamma.Erp.Api.Setup.RuntimeLoginCommand.Name)
+{
+    await using var command = app.Services.CreateAsyncScope();
+    return await Gamma.Erp.Api.Setup.RuntimeLoginCommand.RunAsync(command.ServiceProvider.GetRequiredService<ErpDbContext>(), args,
+        Environment.GetEnvironmentVariable(Gamma.Erp.Api.Setup.RuntimeLoginCommand.UserSetting),
+        Environment.GetEnvironmentVariable(Gamma.Erp.Api.Setup.RuntimeLoginCommand.PasswordSetting), Console.Out, CancellationToken.None);
 }
 
 if (args.FirstOrDefault() == Gamma.Erp.Api.Setup.CreateCompanyCommand.Name)
