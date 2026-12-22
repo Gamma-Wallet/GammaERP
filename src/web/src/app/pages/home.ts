@@ -88,8 +88,8 @@ interface RecentRow extends DocumentListItem { categoryId: string }
         <header class="card-h"><h2>{{ 'Your last documents' | t }}</h2></header>
         <ui-table [columns]="recentColumns" [rows]="recent()" [pageSize]="8" [loading]="recentLoading()" [rowLink]="recentLink" (rowClick)="openRecent($event)"
           [ariaLabel]="'Your last documents' | t" [emptyText]="'Documents you write show here.' | t">
-          <ng-template uiCell="state" let-row>
-            @if ($any(row).posted) { <ui-status kind="good">{{ 'Posted' | t }}</ui-status> } @else { <ui-status kind="info">{{ 'Draft' | t }}</ui-status> }
+          <ng-template uiCell="state" [uiCellOf]="recent()" let-row>
+            @if (row.posted) { <ui-status kind="good">{{ 'Posted' | t }}</ui-status> } @else { <ui-status kind="info">{{ 'Draft' | t }}</ui-status> }
           </ng-template>
         </ui-table>
       </section>

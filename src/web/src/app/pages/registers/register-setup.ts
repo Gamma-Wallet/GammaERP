@@ -58,11 +58,11 @@ export function typesIn(types: readonly ElementType[], categories: readonly Cate
       </div>
       <ui-tree-table [columns]="categoryColumns" [rows]="categoryRows()" [(expanded)]="openCategories" [ariaLabel]="'Categories' | t" [activeId]="selected()"
         (rowClick)="select($event.id)">
-        <ng-template uiCell="holds" let-row>
-          @if ($any(row).holds) { <ui-status kind="good">{{ 'Holds rows' | t }}</ui-status> } @else { <ui-status>{{ 'Folder' | t }}</ui-status> }
+        <ng-template uiCell="holds" [uiCellOf]="categoryRows()" let-row>
+          @if (row.holds) { <ui-status kind="good">{{ 'Holds rows' | t }}</ui-status> } @else { <ui-status>{{ 'Folder' | t }}</ui-status> }
         </ng-template>
-        <ng-template uiCell="edit" let-row>
-          <button uiButton variant="quiet" size="small" (click)="$event.stopPropagation(); editCategory($any(row).id)">{{ 'Edit' | t }}</button>
+        <ng-template uiCell="edit" [uiCellOf]="categoryRows()" let-row>
+          <button uiButton variant="quiet" size="small" (click)="$event.stopPropagation(); editCategory(row.id)">{{ 'Edit' | t }}</button>
         </ng-template>
       </ui-tree-table>
     </section>
@@ -75,8 +75,8 @@ export function typesIn(types: readonly ElementType[], categories: readonly Cate
         </div>
       </div>
       <ui-tree-table [columns]="typeColumns" [rows]="typeRows()" [(expanded)]="openTypes" [ariaLabel]="'Types' | t" (rowClick)="editType($event.id)">
-        <ng-template uiCell="holds" let-row>
-          @if ($any(row).holds) { <ui-status kind="good">{{ 'Rows' | t }}</ui-status> } @else { <ui-status>{{ 'Folder' | t }}</ui-status> }
+        <ng-template uiCell="holds" [uiCellOf]="typeRows()" let-row>
+          @if (row.holds) { <ui-status kind="good">{{ 'Rows' | t }}</ui-status> } @else { <ui-status>{{ 'Folder' | t }}</ui-status> }
         </ng-template>
       </ui-tree-table>
     </section>

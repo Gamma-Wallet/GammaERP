@@ -36,9 +36,9 @@ export function sizeText(bytes: number): string {
     </section>
     <ui-table [columns]="columns" [rows]="rows()" [total]="total()" [(page)]="page" [pageSize]="50" [sortLocally]="true" [ariaLabel]="'Files' | t"
       [emptyText]="'No files yet.' | t" [loading]="busy()">
-      <ng-template uiCell="download" let-row>
-        <button uiButton size="small" (click)="download($any(row))">{{ 'Download' | t }}</button>
-        <button uiButton size="small" variant="danger" [disabled]="busy()" (click)="remove($any(row))">{{ 'Remove' | t }}</button>
+      <ng-template uiCell="download" [uiCellOf]="rows()" let-row>
+        <button uiButton size="small" (click)="download(row)">{{ 'Download' | t }}</button>
+        <button uiButton size="small" variant="danger" [disabled]="busy()" (click)="remove(row)">{{ 'Remove' | t }}</button>
       </ng-template>
     </ui-table>
   `,

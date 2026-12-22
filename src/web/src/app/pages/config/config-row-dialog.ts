@@ -60,11 +60,11 @@ export function distinctChoices<T extends { value: string; label: string; hint?:
         @for (column of columns; track column.name) {
           <ui-field [class.wide]="column.kind === 'translated'" [label]="label(column)" [required]="column.required" [error]="errors()[column.name] ?? null">
             @if (coded(column); as options) {
-              <ui-select [options]="options" [value]="$any(value(column))" [disabled]="data.readOnly" (valueChange)="set(column, $event)" />
+              <ui-select [options]="options" [value]="codeOf(column)" [disabled]="data.readOnly" (valueChange)="set(column, $event)" />
             } @else {
               @switch (column.kind) {
                 @case ('translated') {
-                  <ui-translated-input [label]="label(column)" [value]="$any(value(column))" [disabled]="data.readOnly" (valueChange)="set(column, $event)" />
+                  <ui-translated-input [label]="label(column)" [value]="textsOf(column)" [disabled]="data.readOnly" (valueChange)="set(column, $event)" />
                 }
                 @case ('boolean') {
                   <ui-checkbox [checked]="!!value(column)" [disabled]="data.readOnly" (checkedChange)="set(column, $event)">{{ label(column) }}</ui-checkbox>
@@ -83,7 +83,7 @@ export function distinctChoices<T extends { value: string; label: string; hint?:
                 }
                 @case ('id') {
                   @if (column.isLink) {
-                    <ui-select [options]="choices()[column.name] ?? []" [searchable]="true" [value]="$any(value(column))" [disabled]="data.readOnly"
+                    <ui-select [options]="choices()[column.name] ?? []" [searchable]="true" [value]="idOf(column)" [disabled]="data.readOnly"
                       (search)="loadChoices(column, $event)" (valueChange)="set(column, $event)" />
                   } @else {
                     <input uiInput [value]="text(column)" [disabled]="data.readOnly" (input)="set(column, textOf($event) || null)" />
@@ -146,6 +146,24 @@ export class ConfigRowDialog {
 
   protected value(column: ConfigColumn): unknown {
     return this.draft()[column.name] ?? null;
+  }
+
+  /** A coded column's value (a number of its code list), for its select. */
+  protected codeOf(column: ConfigColumn): number | null {
+    const value = this.value(column);
+    return typeof value === 'number' ? value : null;
+  }
+
+  /** A translated column's texts, language → text. */
+  protected textsOf(column: ConfigColumn): Record<string, string> | null {
+    const value = this.value(column);
+    return value !== null && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, string>) : null;
+  }
+
+  /** A reference column's value: the id of the row it points at. */
+  protected idOf(column: ConfigColumn): string | null {
+    const value = this.value(column);
+    return typeof value === 'string' ? value : null;
   }
 
   protected text(column: ConfigColumn): string {

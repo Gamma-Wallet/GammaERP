@@ -78,9 +78,9 @@ export function undoMessage(run: Pick<DepreciationRun, 'date' | 'document' | 'po
         @case ('runs') {
           <ui-table [columns]="runColumns" [rows]="runRows()" [pageSize]="100" [ariaLabel]="'Past runs' | t" [emptyText]="'No run on this book yet.' | t" [activeId]="chosenRun()"
             (rowClick)="openRun($event.date)">
-            <ng-template uiCell="actions" let-row>
-              @if ($any(row).documentId) { <button uiButton variant="quiet" size="small" (click)="$event.stopPropagation(); openJournal($any(row).documentId)">{{ 'Open journal' | t }}</button> }
-              @if ($any(row).latest) { <button uiButton variant="quiet" size="small" [disabled]="busy()" (click)="$event.stopPropagation(); undo($any(row))">{{ 'Undo' | t }}</button> }
+            <ng-template uiCell="actions" [uiCellOf]="runRows()" let-row>
+              @if (row.documentId) { <button uiButton variant="quiet" size="small" (click)="$event.stopPropagation(); openJournal(row.documentId)">{{ 'Open journal' | t }}</button> }
+              @if (row.latest) { <button uiButton variant="quiet" size="small" [disabled]="busy()" (click)="$event.stopPropagation(); undo(row)">{{ 'Undo' | t }}</button> }
             </ng-template>
           </ui-table>
           @if (chosenRun()) {

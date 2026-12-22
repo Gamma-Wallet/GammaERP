@@ -160,10 +160,10 @@ export function paramsOf(change: Partial<DocumentFilter>): Record<string, string
       [pageSize]="query().pageSize" [sortLocally]="false" [sort]="sort()" (sortChange)="sortBy($event)" [loading]="loading()" [ariaLabel]="title()"
       [emptyText]="emptyText()" [emptyAction]="emptyAction()" [emptyActionVariant]="filtered() ? 'default' : 'primary'" (emptyActionClick)="emptyStep()"
       [rowLink]="linkOf" (rowClick)="open($event)">
-      <ng-template uiCell="state" let-row>
-        @if ($any(row).reversedDocumentCode) {
-          <ui-status kind="good">{{ 'Reversal of {0}' | t: ($any(row).reversedDocumentCode) }}</ui-status>
-        } @else if ($any(row).posted) {
+      <ng-template uiCell="state" [uiCellOf]="rows()" let-row>
+        @if (row.reversedDocumentCode) {
+          <ui-status kind="good">{{ 'Reversal of {0}' | t: row.reversedDocumentCode }}</ui-status>
+        } @else if (row.posted) {
           <ui-status kind="good">{{ 'Posted' | t }}</ui-status>
         } @else {
           <ui-status kind="info">{{ 'Draft' | t }}</ui-status>

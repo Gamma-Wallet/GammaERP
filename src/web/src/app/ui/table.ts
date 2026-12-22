@@ -84,11 +84,26 @@ export function nextSort(sort: Sort | null, key: string): Sort | null {
   return sort.direction === 'asc' ? { key, direction: 'desc' } : null;
 }
 
-/** A cell drawn by the screen: <ng-template uiCell="amount" let-row let-value="value">…</ng-template> inside a table. */
+/** What a cell template is given: its row and the cell's value. */
+export interface CellContext<T> {
+  $implicit: T;
+  value: unknown;
+}
+
+/**
+ * A cell drawn by the screen: <ng-template uiCell="amount" let-row let-value="value">…</ng-template> inside a table. Give the table's rows as
+ * [uiCellOf] (<ng-template uiCell="state" [uiCellOf]="rows()" let-row>) and row is typed as one of them; without it, row is untyped.
+ */
 @Directive({ selector: 'ng-template[uiCell]' })
-export class CellTemplate {
+export class CellTemplate<T = any> {
   readonly key = input.required<string>({ alias: 'uiCell' });
-  readonly template = inject<TemplateRef<{ $implicit: unknown; value: unknown }>>(TemplateRef);
+  /** Only for the template's types: the rows the cell is drawn for. */
+  readonly rowsOf = input<readonly T[] | null | undefined>(undefined, { alias: 'uiCellOf' });
+  readonly template = inject<TemplateRef<CellContext<T>>>(TemplateRef);
+
+  static ngTemplateContextGuard<T>(_dir: CellTemplate<T>, context: unknown): context is CellContext<T> {
+    return true;
+  }
 }
 
 const DEFAULT_ROW_ID = (row: unknown) => String((row as { id?: unknown }).id ?? '');

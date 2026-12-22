@@ -74,20 +74,20 @@ export function typesUnder(types: readonly ElementType[], parentType: string | n
     <div class="grid">
       @for (c of shownColumns(); track c.key) {
         <ui-field [label]="c.label" [required]="missing().includes(c.key)">
-          <ui-select [options]="$any(options()[c.key]) ?? []" [searchable]="true" [value]="$any(own()[c.key] ?? null)" [placeholder]="inherited(c.shown)" [ariaLabel]="c.label"
-            [disabled]="!canWrite()" (valueChange)="set(c.key, $any($event))" />
+          <ui-select [options]="options()[c.key] ?? []" [searchable]="true" [value]="textOwn(c.key)" [placeholder]="inherited(c.shown)" [ariaLabel]="c.label"
+            [disabled]="!canWrite()" (valueChange)="set(c.key, $event)" />
         </ui-field>
       }
       @if (!till()) {
       <ui-field [label]="'Screen' | t">
-        <ui-select [options]="screenOptions" [value]="$any(own()['screen'] ?? null)" [placeholder]="screenName(settings()?.screen ?? null)" [ariaLabel]="'Screen' | t" [disabled]="!canWrite()" (valueChange)="set('screen', $any($event))" />
+        <ui-select [options]="screenOptions" [value]="textOwn('screen')" [placeholder]="screenName(settings()?.screen ?? null)" [ariaLabel]="'Screen' | t" [disabled]="!canWrite()" (valueChange)="set('screen', $event)" />
       </ui-field>
       }
       <ui-field [label]="'Bills need an open shift' | t">
-        <ui-select [options]="$any(shiftOptions)" [value]="$any(own()['requiresShift'] ?? null)" [placeholder]="(settings()?.requiresShift === false ? 'No' : 'Yes') | t" [ariaLabel]="'Bills need an open shift' | t" [disabled]="!canWrite()" (valueChange)="set('requiresShift', $any($event))" />
+        <ui-select [options]="shiftOptions" [value]="yesNoOwn('requiresShift')" [placeholder]="(settings()?.requiresShift === false ? 'No' : 'Yes') | t" [ariaLabel]="'Bills need an open shift' | t" [disabled]="!canWrite()" (valueChange)="set('requiresShift', $event)" />
       </ui-field>
       <ui-field [label]="'Split bills' | t" [hint]="'Items of a table billed apart, or one bill paid in parts (bars and restaurants)' | t">
-        <ui-select [options]="$any(shiftOptions)" [value]="$any(own()['splitBills'] ?? null)" [placeholder]="(settings()?.splitBills ? 'Yes' : 'No') | t" [ariaLabel]="'Split bills' | t" [disabled]="!canWrite()" (valueChange)="set('splitBills', $any($event))" />
+        <ui-select [options]="shiftOptions" [value]="yesNoOwn('splitBills')" [placeholder]="(settings()?.splitBills ? 'Yes' : 'No') | t" [ariaLabel]="'Split bills' | t" [disabled]="!canWrite()" (valueChange)="set('splitBills', $event)" />
       </ui-field>
     </div>
     @if (canWrite()) {
@@ -156,7 +156,19 @@ export class PosSetup {
   /** The screens a point of sale can open; empty takes its kind's. */
   protected readonly screenOptions: SelectOption[] = [{ value: 'tables', label: t('Tables') }, { value: 'shop', label: t('Shop') }, { value: 'events', label: t('Cinema / theatre') },
     { value: 'stays', label: t('Hotel') }, { value: 'repairs', label: t('Repair shop') }];
-  protected readonly shiftOptions = [{ value: true, label: t('Yes') }, { value: false, label: t('No') }];
+  protected readonly shiftOptions: SelectOption<boolean>[] = [{ value: true, label: t('Yes') }, { value: false, label: t('No') }];
+
+  /** This place's own text setting (an id or a screen), or null when it takes the one above. */
+  protected textOwn(key: string): string | null {
+    const value = this.own()[key];
+    return typeof value === 'string' ? value : null;
+  }
+
+  /** This place's own yes/no setting, or null when it takes the one above. */
+  protected yesNoOwn(key: string): boolean | null {
+    const value = this.own()[key];
+    return typeof value === 'boolean' ? value : null;
+  }
   protected screenName(screen: string | null | undefined): string {
     return this.screenOptions.find(o => o.value === screen)?.label ?? '';
   }
