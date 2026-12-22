@@ -4,7 +4,7 @@ Checks that a fiscal year is finished and locks it. Nothing is written to the bo
 
 **Where:** Accounting setup › Close the year. **Who:** the Close the year item in your menu. Administrators pass.
 
-The fiscal year starts in the month set on the company's property "Fiscal year starts (month)", January when empty.
+The fiscal year starts in the month set on the company's property "Fiscal year starts (month)" (code `FISCAL_YEAR_START`; a company that has not applied the 2026-12-22 pack update is read by the English name), January when empty.
 
 ## Actions
 

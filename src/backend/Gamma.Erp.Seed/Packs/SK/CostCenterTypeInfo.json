@@ -213,7 +213,8 @@
   "Kind": 1,
   "SortOrder": 26.0,
   "ElementsId": "elements:1",
-  "IsFile": false
+  "IsFile": false,
+  "Code": "WEBSITE"
  },
  {
   "Key": "cost_center_type_info:12",
@@ -440,7 +441,7 @@
   "SortOrder": 31,
   "ElementsId": "elements:10",
   "IsFile": false,
-  "Code": "NEGATIVE_STOCK"
+  "Code": "NEGATIVE_STOCK_COST_CENTERS"
  },
  {
   "Key": "cost_center_type_info:24",
@@ -460,7 +461,7 @@
   "SortOrder": 31,
   "ElementsId": "elements:11",
   "IsFile": false,
-  "Code": "NEGATIVE_STOCK"
+  "Code": "NEGATIVE_STOCK_PARTNERS"
  },
  {
   "Key": "cost_center_type_info:25",
@@ -480,7 +481,7 @@
   "SortOrder": 31,
   "ElementsId": "elements:7",
   "IsFile": false,
-  "Code": "NEGATIVE_STOCK"
+  "Code": "NEGATIVE_STOCK_EMPLOYEES"
  },
  {
   "Key": "cost_center_type_info:26",
@@ -511,7 +512,8 @@
   "Required": false,
   "Kind": 2,
   "SortOrder": 32,
-  "IsFile": false
+  "IsFile": false,
+  "Code": "FISCAL_YEAR_START"
  },
  {
   "Key": "cost_center_type_info:table_x",

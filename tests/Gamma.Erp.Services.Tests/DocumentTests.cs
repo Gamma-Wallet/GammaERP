@@ -591,7 +591,7 @@ public sealed class DocumentTests : IAsyncLifetime
         var tirana = _org.Companies["TIRANA"];
         var setting = (await (from p in db.Set<CostCenterTypeInfo>() join e in db.Set<Elements>() on p.ElementsId equals e.Id
                               where p.Kind == PropertyKind.Number && e.Table == table select p).ToListAsync())
-            .Single(p => p.Code == MovementService.NegativeStockCode);
+            .Single(p => p.Code?.StartsWith(MovementService.NegativeStockCode, StringComparison.Ordinal) == true);
         if (allowed is { } value)
         {
             db.Add(new CostCenterInfo { ElementId = tirana, TypeInfoId = setting.Id, Value = JsonValue.Create(value), OwnerId = tirana });

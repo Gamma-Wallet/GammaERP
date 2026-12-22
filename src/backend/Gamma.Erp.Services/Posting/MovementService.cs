@@ -539,8 +539,8 @@ public sealed class MovementService(ErpDbContext db)
     }
 
     /// <summary>
-    /// The start of the English name of the company properties (Company cost-centre type) that say whether an entity's stock may go negative,
-    /// e.g. "Negative stock allowed (partners)"; each points at its entity, which tells them apart.
+    /// The start of the codes of the company properties (Company cost-centre type) that say whether an entity's stock may go negative,
+    /// e.g. NEGATIVE_STOCK_PARTNERS; each points at its entity, which tells them apart.
     /// </summary>
     public const string NegativeStockCode = PropertyCodes.NegativeStock;
 
@@ -554,7 +554,7 @@ public sealed class MovementService(ErpDbContext db)
                             join p in db.Set<Models.CostCenters.CostCenterTypeInfo>().AsNoTracking() on v.TypeInfoId equals p.Id
                             join e in db.Set<Elements>().AsNoTracking() on p.ElementsId equals e.Id
                             where v.ElementId == company && p.Kind == PropertyKind.Number && e.Table == table
-                            && p.Code == NegativeStockCode
+                            && p.Code != null && p.Code.StartsWith(NegativeStockCode)
                             select new { v.Value }).ToListAsync(ct).ConfigureAwait(false);
         var value = values.FirstOrDefault()?.Value;
         return value is null || value.GetValue<decimal>() != 0;

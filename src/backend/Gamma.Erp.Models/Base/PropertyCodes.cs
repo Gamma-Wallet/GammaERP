@@ -36,8 +36,24 @@ public static class PropertyCodes
     /// <summary>How long (minutes) a document stays held by the person editing it.</summary>
     public const string HoldTimeout = "HOLD_TIMEOUT";
 
-    /// <summary>Whether an entity's stock may go negative; several such properties on the Company type, told apart by the entity they point at.</summary>
+    /// <summary>
+    /// The start of the codes that say whether an entity's stock may go negative (several properties on the Company type, told apart by the entity
+    /// they point at): NEGATIVE_STOCK_COST_CENTERS, _PARTNERS, _EMPLOYEES, or NEGATIVE_STOCK alone in a company that has not taken the update that
+    /// gave each its own code.
+    /// </summary>
     public const string NegativeStock = "NEGATIVE_STOCK";
+
+    /// <summary>The negative-stock setting for the company's cost centres (warehouses, cash desks…).</summary>
+    public const string NegativeStockCostCenters = "NEGATIVE_STOCK_COST_CENTERS";
+
+    /// <summary>The negative-stock setting for stock held at partners.</summary>
+    public const string NegativeStockPartners = "NEGATIVE_STOCK_PARTNERS";
+
+    /// <summary>The negative-stock setting for stock held by employees.</summary>
+    public const string NegativeStockEmployees = "NEGATIVE_STOCK_EMPLOYEES";
+
+    /// <summary>The month (1 to 12) a company's fiscal year starts in; January when empty.</summary>
+    public const string FiscalYearStart = "FISCAL_YEAR_START";
 
     /// <summary>Whether a company's stock documents may be dated before the last movement of their product at their place (1 = yes; empty = no).</summary>
     public const string AllowBackdatedStock = "ALLOW_BACKDATED_STOCK";
@@ -57,7 +73,7 @@ public static class PropertyCodes
     /// <summary>Every code the engine reads.</summary>
     public static readonly IReadOnlySet<string> All = new HashSet<string>(StringComparer.Ordinal)
     {
-        Country, Activity, TaxNumber, TradeName, Address, City, Phone, Email, Logo, Barcode, HoldTimeout, NegativeStock, AllowBackdatedStock, OwnershipShare, ConsolidationMethod, Iban, Bic,
+        Country, Activity, TaxNumber, TradeName, Address, City, Phone, Email, Logo, Barcode, HoldTimeout, NegativeStock, NegativeStockCostCenters, NegativeStockPartners, NegativeStockEmployees, FiscalYearStart, AllowBackdatedStock, OwnershipShare, ConsolidationMethod, Iban, Bic,
     };
 
     /// <summary>Whether the engine reads a property with this code.</summary>

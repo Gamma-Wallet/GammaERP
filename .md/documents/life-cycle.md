@@ -96,7 +96,7 @@ Most refusals start with a code, then the plain reason.
 | Flows between types | System settings › Document flows | `tbl_document_type_flow` |
 | Posting | Accounting setup › Posting scenarios, Scenario lines | `tbl_scenario`, `tbl_scenario_conf` |
 | Closed periods | Accounting setup › Closed periods, Close the year | `tbl_posting_lock` |
-| Hold timeout, negative stock | Company properties on the cost centre of type Company, found by their Code | `tbl_cost_center_type_info` rows with Code `HOLD_TIMEOUT`, `NEGATIVE_STOCK`; the values in `tbl_cost_center_info` |
+| Hold timeout, negative stock | Company properties on the cost centre of type Company, found by their Code | `tbl_cost_center_type_info` rows with Code `HOLD_TIMEOUT`, `NEGATIVE_STOCK_*`; the values in `tbl_cost_center_info` |
 | Approval limits | Users and rights › Approval limits | `tbl_approval_limit` |
 
 Configuration rows are written by administrators only.

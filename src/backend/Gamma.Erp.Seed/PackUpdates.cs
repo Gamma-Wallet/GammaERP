@@ -246,6 +246,7 @@ public static class PackUpdates
     private sealed class Resolver(ErpDbContext db, Guid tenantId, Guid companyId, IReadOnlyCollection<Guid> nodes, JsonObject anchors)
     {
         private readonly Dictionary<string, Guid?> found = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, IReadOnlySet<Guid>> candidatesOf = new(StringComparer.Ordinal);
         private readonly Dictionary<string, string> missing = new(StringComparer.Ordinal);
         private readonly Dictionary<Type, List<Row>> rowsOf = [];
         private readonly HashSet<string> deciding = new(StringComparer.Ordinal);
@@ -368,7 +369,9 @@ public static class PackUpdates
                     return decision.Outcome == "exists" && Equals(current, decision.Id);
                 }
 
-                return await ResolveAsync(target, ct).ConfigureAwait(false) is { } id ? Equals(current, id) : null;
+                // Matching only: rows the pack makes alike (e.g. several "cost centres" elements) are interchangeable, so any of them counts.
+                var candidates = await CandidatesAsync(target, ct).ConfigureAwait(false);
+                return candidates.Count == 0 ? null : current is Guid guid && candidates.Contains(guid);
             }
 
             if (value is JsonObject text && property.PropertyType == typeof(TranslatedText))
@@ -409,7 +412,35 @@ public static class PackUpdates
             return null;
         }
 
+        /// <summary>
+        /// Every row a key can stand for when a row is being recognised: its one row when it resolves, otherwise every row its anchor matches (the
+        /// pack makes some rows alike in every column). A value that is set still needs the one row of <see cref="ResolveAsync"/>.
+        /// </summary>
+        private async Task<IReadOnlySet<Guid>> CandidatesAsync(string key, CancellationToken ct)
+        {
+            if (candidatesOf.TryGetValue(key, out var known))
+            {
+                return known;
+            }
+
+            candidatesOf[key] = new HashSet<Guid>();
+            IReadOnlySet<Guid> ids = await ResolveAsync(key, ct).ConfigureAwait(false) is { } id
+                ? new HashSet<Guid> { id }
+                : !Decisions.ContainsKey(key) && anchors[key] is JsonObject named && named["organisation"] is null
+                  && StarterPacks.Models.GetValueOrDefault((string?)named["model"] ?? "") is { } type && named["match"] is JsonObject match
+                    ? (await HitsAsync(type, match, ct).ConfigureAwait(false)).Select(r => r.Id).ToHashSet()
+                    : new HashSet<Guid>();
+            candidatesOf[key] = ids;
+            return ids;
+        }
+
         private async Task<Guid?> FindAsync(Type type, JsonObject match, CancellationToken ct)
+        {
+            var hits = await HitsAsync(type, match, ct).ConfigureAwait(false);
+            return hits.Count == 1 ? hits[0].Id : null;
+        }
+
+        private async Task<List<Row>> HitsAsync(Type type, JsonObject match, CancellationToken ct)
         {
             var candidates = await RowsAsync(type, ct).ConfigureAwait(false);
             var hits = new List<Row>();
@@ -431,7 +462,7 @@ public static class PackUpdates
                 }
             }
 
-            return hits.Count == 1 ? hits[0].Id : null;
+            return hits;
         }
 
         private async Task<List<Row>> RowsAsync(Type type, CancellationToken ct)

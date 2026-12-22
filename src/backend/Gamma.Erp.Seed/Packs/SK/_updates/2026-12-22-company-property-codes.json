@@ -1,0 +1,217 @@
+{
+ "name": "2026-12-22-company-property-codes",
+ "title": "Company properties: each negative-stock setting, the website and the fiscal year start get their own code",
+ "country": "SK",
+ "since": "HEAD",
+ "made": "2026-12-22",
+ "entries": [
+  {
+   "op": "change",
+   "model": "CostCenterTypeInfo",
+   "key": "cost_center_type_info:11",
+   "before": {
+    "Code": null
+   },
+   "after": {
+    "Code": "WEBSITE"
+   }
+  },
+  {
+   "op": "change",
+   "model": "CostCenterTypeInfo",
+   "key": "cost_center_type_info:23",
+   "before": {
+    "Code": "NEGATIVE_STOCK"
+   },
+   "after": {
+    "Code": "NEGATIVE_STOCK_COST_CENTERS"
+   }
+  },
+  {
+   "op": "change",
+   "model": "CostCenterTypeInfo",
+   "key": "cost_center_type_info:24",
+   "before": {
+    "Code": "NEGATIVE_STOCK"
+   },
+   "after": {
+    "Code": "NEGATIVE_STOCK_PARTNERS"
+   }
+  },
+  {
+   "op": "change",
+   "model": "CostCenterTypeInfo",
+   "key": "cost_center_type_info:25",
+   "before": {
+    "Code": "NEGATIVE_STOCK"
+   },
+   "after": {
+    "Code": "NEGATIVE_STOCK_EMPLOYEES"
+   }
+  },
+  {
+   "op": "change",
+   "model": "CostCenterTypeInfo",
+   "key": "cost_center_type_info:fiscal_year",
+   "before": {
+    "Code": null
+   },
+   "after": {
+    "Code": "FISCAL_YEAR_START"
+   }
+  }
+ ],
+ "anchors": {
+  "cost_center_type_info:11": {
+   "model": "CostCenterTypeInfo",
+   "match": {
+    "Code": null,
+    "DefaultElementId": null,
+    "ElementsId": "elements:1",
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "SortOrder": 26.0,
+    "TypeId": "cost_center_type:COMPANY"
+   }
+  },
+  "elements:1": {
+   "model": "Elements",
+   "match": {
+    "CategoryId": null,
+    "Code": null,
+    "ElementsTypeId": "elements_type:3",
+    "Record": null,
+    "RecordId": null,
+    "Table": null,
+    "TypeId": null
+   }
+  },
+  "elements_type:3": {
+   "model": "ElementsType",
+   "match": {
+    "Name": {
+     "en": "empty element"
+    }
+   }
+  },
+  "cost_center_type:COMPANY": {
+   "organisation": "CompanyType"
+  },
+  "cost_center_type_info:23": {
+   "model": "CostCenterTypeInfo",
+   "match": {
+    "Code": "NEGATIVE_STOCK",
+    "DefaultElementId": null,
+    "ElementsId": "elements:10",
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 2,
+    "Required": false,
+    "SortOrder": 31,
+    "TypeId": "cost_center_type:COMPANY"
+   }
+  },
+  "elements:10": {
+   "model": "Elements",
+   "match": {
+    "CategoryId": null,
+    "Code": null,
+    "ElementsTypeId": "elements_type:7",
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_cost_center",
+    "TypeId": null,
+    "Name": {
+     "en": "cost centres"
+    }
+   }
+  },
+  "elements_type:7": {
+   "model": "ElementsType",
+   "match": {
+    "Name": {
+     "en": "document configuration"
+    }
+   }
+  },
+  "cost_center_type_info:24": {
+   "model": "CostCenterTypeInfo",
+   "match": {
+    "Code": "NEGATIVE_STOCK",
+    "DefaultElementId": null,
+    "ElementsId": "elements:11",
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 2,
+    "Required": false,
+    "SortOrder": 31,
+    "TypeId": "cost_center_type:COMPANY"
+   }
+  },
+  "elements:11": {
+   "model": "Elements",
+   "match": {
+    "CategoryId": null,
+    "Code": null,
+    "ElementsTypeId": "elements_type:7",
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_partner",
+    "TypeId": null,
+    "Name": {
+     "en": "Client / supplier / third party"
+    }
+   }
+  },
+  "cost_center_type_info:25": {
+   "model": "CostCenterTypeInfo",
+   "match": {
+    "Code": "NEGATIVE_STOCK",
+    "DefaultElementId": null,
+    "ElementsId": "elements:7",
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 2,
+    "Required": false,
+    "SortOrder": 31,
+    "TypeId": "cost_center_type:COMPANY"
+   }
+  },
+  "elements:7": {
+   "model": "Elements",
+   "match": {
+    "CategoryId": null,
+    "Code": null,
+    "ElementsTypeId": "elements_type:5",
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_employee",
+    "TypeId": null
+   }
+  },
+  "elements_type:5": {
+   "model": "ElementsType",
+   "match": {
+    "Name": {
+     "en": "line configuration"
+    }
+   }
+  },
+  "cost_center_type_info:fiscal_year": {
+   "model": "CostCenterTypeInfo",
+   "match": {
+    "Code": null,
+    "DefaultElementId": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 2,
+    "Required": false,
+    "SortOrder": 32,
+    "TypeId": "cost_center_type:COMPANY"
+   }
+  }
+ }
+}

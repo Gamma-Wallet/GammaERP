@@ -61,7 +61,7 @@ Empty means the stock may go negative. No pack file or setup code fills these va
 
 ## How the rule is found
 
-The engine looks for a Number property of the Company type with the Code `NEGATIVE_STOCK` that points at the side's entity (the property's Elements link). All three properties carry this code; the Elements link tells them apart. The name is not read, so the properties can be renamed and translated freely. The starter packs set the code. See [Property codes the system reads](../system-settings/types-and-categories.md#property-codes-the-system-reads).
+The engine looks for a Number property of the Company type whose Code starts with `NEGATIVE_STOCK` and that points at the side's entity (the property's Elements link). The packs give each its own code (`NEGATIVE_STOCK_COST_CENTERS`, `NEGATIVE_STOCK_PARTNERS`, `NEGATIVE_STOCK_EMPLOYEES`, since the pack update 2026-12-22-company-property-codes); a company made before it still has `NEGATIVE_STOCK` on all three until it applies the update. Either way the Elements link tells them apart. The name is not read, so the properties can be renamed and translated freely. The starter packs set the code. See [Property codes the system reads](../system-settings/types-and-categories.md#property-codes-the-system-reads).
 
 ## Lots and serial numbers
 

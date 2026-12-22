@@ -370,7 +370,10 @@ public sealed partial class ReportService(ErpDbContext db, Visibility visibility
         return ledger;
     }
 
-    /// <summary>The company setting that says in which month its fiscal year starts (1 to 12; January when empty).</summary>
+    /// <summary>
+    /// The English name of the company setting that says in which month its fiscal year starts (1 to 12; January when empty), read when no
+    /// property carries the <see cref="Models.Base.PropertyCodes.FiscalYearStart"/> code (a company that has not taken the update that gave it one).
+    /// </summary>
     public const string FiscalYearProperty = "Fiscal year starts (month)";
 
     /// <summary>The first day of the fiscal year a day falls in, by the request's company's setting.</summary>
@@ -382,8 +385,9 @@ public sealed partial class ReportService(ErpDbContext db, Visibility visibility
             var values = await (from v in db.Set<Models.CostCenters.CostCenterInfo>().AsNoTracking()
                                 join p in db.Set<Models.CostCenters.CostCenterTypeInfo>().AsNoTracking() on v.TypeInfoId equals p.Id
                                 where v.ElementId == company && v.Active && p.Kind == Models.Base.PropertyKind.Number
-                                select new { p.Name, v.Value }).ToListAsync(ct).ConfigureAwait(false);
-            if (values.FirstOrDefault(x => string.Equals(x.Name.In(Models.Base.TranslatedText.DefaultLanguage), FiscalYearProperty, StringComparison.OrdinalIgnoreCase))?.Value
+                                select new { p.Code, p.Name, v.Value }).ToListAsync(ct).ConfigureAwait(false);
+            if ((values.FirstOrDefault(x => x.Code == Models.Base.PropertyCodes.FiscalYearStart)
+                 ?? values.FirstOrDefault(x => string.Equals(x.Name.In(Models.Base.TranslatedText.DefaultLanguage), FiscalYearProperty, StringComparison.OrdinalIgnoreCase)))?.Value
                 is { } value && (int)value.GetValue<decimal>() is >= 1 and <= 12 and var m)
             {
                 month = m;
