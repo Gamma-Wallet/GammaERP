@@ -179,4 +179,4 @@ docker build -f deploy/Dockerfile -t ghcr.io/gamma-wallet/gamma-erp-api:local .
 docker build -f deploy/web.Dockerfile -t ghcr.io/gamma-wallet/gamma-erp-web:local .
 ```
 
-Releases are built by `.github/workflows/release.yml`: pushing a tag `v<version>` publishes both images (amd64 and arm64) and creates the GitHub release.
+Pull requests are checked by `.github/workflows/ci.yml` (build, tests, the 23 languages; the browser tests only when started by hand). Releases are built by `.github/workflows/release.yml`: pushing a tag `v<version>` publishes both images (amd64 and arm64) and creates the GitHub release.

@@ -1,0 +1,95 @@
+# Gamma ERP checks (audit item 27): on every pull request, and by hand (Actions > Checks > Run workflow).
+#
+# - Backend: builds the solution (warnings are errors) and runs the .NET tests; the database tests start their own PostgreSQL (Testcontainers).
+#   The country-pack checks are left out for now (they wait for the packs' review).
+# - Screens: builds the production bundle, runs the unit tests and checks that every text of the screens is in all 23 language files.
+# - Browser (e2e): the Playwright specs against the Docker stack. Long, so only when started by hand with "e2e" ticked.
+name: Checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      e2e:
+        description: Also run the browser tests (e2e) against the Docker stack
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend build and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Restore
+        run: dotnet restore Gamma.Erp.slnx
+      - name: Build
+        run: dotnet build Gamma.Erp.slnx --no-restore -c Release
+      - name: Tests
+        run: |
+          for project in tests/Gamma.Erp.Persistence.Tests tests/Gamma.Erp.Services.Tests tests/Gamma.Erp.Api.Tests; do
+            echo "::group::$project"
+            dotnet test --project "$project" --no-build -c Release --filter-not-class "*CountryPackTests"
+            echo "::endgroup::"
+          done
+
+  web:
+    name: Screens build, tests and texts
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: src/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Production build
+        run: npx ng build --configuration production
+      - name: Unit tests
+        run: npx ng test --watch=false
+      - name: Every text in all 23 languages
+        working-directory: .
+        run: PYTHONIOENCODING=utf-8 python tools/i18n/check_web_keys.py --strict
+
+  e2e:
+    name: Browser tests (e2e)
+    if: github.event_name == 'workflow_dispatch' && inputs.e2e
+    needs: [backend, web]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: tests/e2e
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tests/e2e/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Stack up, every spec, stack down
+        run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-report
+          path: tests/e2e/report
+          retention-days: 7
