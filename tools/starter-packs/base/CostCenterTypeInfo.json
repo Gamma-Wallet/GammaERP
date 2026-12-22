@@ -83,7 +83,8 @@
   "Kind": 9,
   "SortOrder": 20.0,
   "ElementsId": "elements:49",
-  "IsFile": false
+  "IsFile": false,
+  "Code": "CURRENCY"
  },
  {
   "Key": "cost_center_type_info:6",
@@ -100,7 +101,8 @@
   "Kind": 9,
   "SortOrder": 21.0,
   "ElementsId": "elements:50",
-  "IsFile": false
+  "IsFile": false,
+  "Code": "CURRENCY"
  },
  {
   "Key": "cost_center_type_info:7",
@@ -361,7 +363,8 @@
   "Kind": 9,
   "SortOrder": 1,
   "ElementsId": "elements:181",
-  "IsFile": false
+  "IsFile": false,
+  "Code": "ACCOUNT"
  },
  {
   "Key": "cost_center_type_info:22",
@@ -375,7 +378,8 @@
   "Kind": 9,
   "SortOrder": 1,
   "ElementsId": "elements:181",
-  "IsFile": false
+  "IsFile": false,
+  "Code": "ACCOUNT"
  },
  {
   "Key": "cost_center_type_info:23",

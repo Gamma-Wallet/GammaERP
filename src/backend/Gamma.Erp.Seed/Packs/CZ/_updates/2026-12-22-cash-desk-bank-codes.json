@@ -1,0 +1,208 @@
+{
+ "name": "2026-12-22-cash-desk-bank-codes",
+ "title": "Cash desks and banks: their Currency and Account properties get the codes CURRENCY and ACCOUNT",
+ "country": "CZ",
+ "since": "HEAD",
+ "made": "2026-12-22",
+ "entries": [
+  {
+   "op": "change",
+   "model": "CostCenterTypeInfo",
+   "key": "cost_center_type_info:5",
+   "before": {
+    "Code": null
+   },
+   "after": {
+    "Code": "CURRENCY"
+   }
+  },
+  {
+   "op": "change",
+   "model": "CostCenterTypeInfo",
+   "key": "cost_center_type_info:6",
+   "before": {
+    "Code": null
+   },
+   "after": {
+    "Code": "CURRENCY"
+   }
+  },
+  {
+   "op": "change",
+   "model": "CostCenterTypeInfo",
+   "key": "cost_center_type_info:21",
+   "before": {
+    "Code": null
+   },
+   "after": {
+    "Code": "ACCOUNT"
+   }
+  },
+  {
+   "op": "change",
+   "model": "CostCenterTypeInfo",
+   "key": "cost_center_type_info:22",
+   "before": {
+    "Code": null
+   },
+   "after": {
+    "Code": "ACCOUNT"
+   }
+  }
+ ],
+ "anchors": {
+  "cost_center_type_info:5": {
+   "model": "CostCenterTypeInfo",
+   "match": {
+    "Code": null,
+    "DefaultElementId": "currency:CZK",
+    "ElementsId": "elements:49",
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 9,
+    "Required": true,
+    "SortOrder": 20.0,
+    "TypeId": "cost_center_type:CASH_DESK"
+   }
+  },
+  "currency:CZK": {
+   "model": "Currency",
+   "match": {
+    "Code": "CZK"
+   }
+  },
+  "elements:49": {
+   "model": "Elements",
+   "match": {
+    "CategoryId": null,
+    "Code": null,
+    "ElementsTypeId": "elements_type:2",
+    "Record": null,
+    "RecordId": "currency:ALL",
+    "Table": "tbl_currency",
+    "TypeId": null,
+    "Name": {
+     "en": "Currency"
+    }
+   }
+  },
+  "elements_type:2": {
+   "model": "ElementsType",
+   "match": {
+    "Name": {
+     "en": "specified element"
+    }
+   }
+  },
+  "currency:ALL": {
+   "model": "Currency",
+   "match": {
+    "Code": "ALL"
+   }
+  },
+  "cost_center_type:CASH_DESK": {
+   "model": "CostCenterType",
+   "match": {
+    "Code": "CASH_DESK"
+   }
+  },
+  "cost_center_type_info:6": {
+   "model": "CostCenterTypeInfo",
+   "match": {
+    "Code": null,
+    "DefaultElementId": "currency:CZK",
+    "ElementsId": "elements:50",
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 9,
+    "Required": true,
+    "SortOrder": 21.0,
+    "TypeId": "cost_center_type:BANK"
+   }
+  },
+  "elements:50": {
+   "model": "Elements",
+   "match": {
+    "CategoryId": null,
+    "Code": null,
+    "ElementsTypeId": "elements_type:2",
+    "Record": null,
+    "RecordId": "currency:ALL",
+    "Table": "tbl_currency",
+    "TypeId": null,
+    "Name": {
+     "en": "Currency"
+    }
+   }
+  },
+  "cost_center_type:BANK": {
+   "model": "CostCenterType",
+   "match": {
+    "Code": "BANK"
+   }
+  },
+  "cost_center_type_info:21": {
+   "model": "CostCenterTypeInfo",
+   "match": {
+    "Code": null,
+    "DefaultElementId": "chart:211",
+    "ElementsId": "elements:181",
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 9,
+    "Required": true,
+    "SortOrder": 1,
+    "TypeId": "cost_center_type:CASH_DESK"
+   }
+  },
+  "chart:211": {
+   "model": "Chart",
+   "match": {
+    "Code": "211"
+   }
+  },
+  "elements:181": {
+   "model": "Elements",
+   "match": {
+    "CategoryId": null,
+    "Code": null,
+    "ElementsTypeId": "elements_type:1",
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_chart",
+    "TypeId": null,
+    "Name": {
+     "en": "Accounts"
+    }
+   }
+  },
+  "elements_type:1": {
+   "model": "ElementsType",
+   "match": {
+    "Name": {
+     "en": "table"
+    }
+   }
+  },
+  "cost_center_type_info:22": {
+   "model": "CostCenterTypeInfo",
+   "match": {
+    "Code": null,
+    "DefaultElementId": "chart:221",
+    "ElementsId": "elements:181",
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 9,
+    "Required": true,
+    "SortOrder": 1,
+    "TypeId": "cost_center_type:BANK"
+   }
+  },
+  "chart:221": {
+   "model": "Chart",
+   "match": {
+    "Code": "221"
+   }
+  }
+ }
+}

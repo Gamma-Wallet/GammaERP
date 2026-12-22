@@ -47,7 +47,7 @@ API: `POST /cost-centers/types`
 |---|---|
 | Company | Country*, Activity*, Tax number, Trade name, Address, Phone, E-mail, Website, Logo, Negative stock allowed (cost centres), Negative stock allowed (partners), Negative stock allowed (employees), Hold timeout (minutes), Fiscal year starts (month). In a group also Ownership % and Consolidation method. |
 | Base | Owner, Phone |
-| Cash desk, Bank | Name*, Currency*, Account* |
+| Cash desk, Bank | Name*, Currency* (code `CURRENCY`), Account* (code `ACCOUNT`). The codes, since the pack update 2026-12-22-cash-desk-bank-codes, let Claude and imports give them by code; the engine finds the account by its lookup on the chart, not by the code. |
 | Warehouse | Address, Phone, Authorised person |
 | Office | Address |
 | Restaurant / café, Shop, Repair shop, Cinema / theatre, Hotel | Address*, Phone*, E-mail* |

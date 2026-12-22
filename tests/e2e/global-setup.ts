@@ -96,8 +96,8 @@ async function fixtures(base: string, token: string): Promise<void> {
     throw new Error('The e2e owner has no workplace.');
   }
   await mcp(base, token, 'choose_workplace', { id: company.id });
-  // The cash desk's required properties have no code in the AL pack: they are given by their English names (the tools take a name when no code fits).
+  // The cash desk's required properties, by their codes.
   await mcp(base, token, 'add_cost_center', {
-    confirm: true, type: 'CASH_DESK', parent: OWNER.code, name: 'Arka', properties: { Currency: 'ALL', Account: '5311' },
+    confirm: true, type: 'CASH_DESK', parent: OWNER.code, name: 'Arka', properties: { CURRENCY: 'ALL', ACCOUNT: '5311' },
   });
 }

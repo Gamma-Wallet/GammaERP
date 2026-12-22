@@ -94,7 +94,8 @@
   "SortOrder": 20.0,
   "ElementsId": "elements:49",
   "IsFile": false,
-  "DefaultElementId": "currency:HUF"
+  "DefaultElementId": "currency:HUF",
+  "Code": "CURRENCY"
  },
  {
   "Key": "cost_center_type_info:6",
@@ -114,7 +115,8 @@
   "SortOrder": 21.0,
   "ElementsId": "elements:50",
   "IsFile": false,
-  "DefaultElementId": "currency:HUF"
+  "DefaultElementId": "currency:HUF",
+  "Code": "CURRENCY"
  },
  {
   "Key": "cost_center_type_info:7",
@@ -405,7 +407,8 @@
   "SortOrder": 1,
   "ElementsId": "elements:181",
   "IsFile": false,
-  "DefaultElementId": "chart:2801"
+  "DefaultElementId": "chart:2801",
+  "Code": "ACCOUNT"
  },
  {
   "Key": "cost_center_type_info:22",
@@ -421,7 +424,8 @@
   "SortOrder": 1,
   "ElementsId": "elements:181",
   "IsFile": false,
-  "DefaultElementId": "chart:2803"
+  "DefaultElementId": "chart:2803",
+  "Code": "ACCOUNT"
  },
  {
   "Key": "cost_center_type_info:23",
