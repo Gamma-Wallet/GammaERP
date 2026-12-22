@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
@@ -8,7 +9,7 @@ import { firstValueFrom } from 'rxjs';
 import { EntityApi, errorsOf } from '../../core/entities';
 import { Chart } from '../../ui/chart';
 import { ChartSpec } from '../../ui/chart-option';
-import { Button, Field, Input } from '../../ui/controls';
+import { Button, Field } from '../../ui/controls';
 import { formatDate, formatNumber } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
@@ -84,14 +85,14 @@ export function linkOf(item: Pick<DashboardItem, 'kind' | 'documentCategoryId'>,
  */
 @Component({
   selector: 'app-dashboard',
-  imports: [TranslatePipe, Button, Chart, Field, Icon, Input, Kpi, RouterLink, Select, Table],
+  imports: [DateInput, TranslatePipe, Button, Chart, Field, Icon, Kpi, RouterLink, Select, Table],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head"><h1>{{ 'Dashboard' | t }}</h1></div>
     @if (message()) { <p class="message" role="alert"><ui-icon name="critical" [size]="16" />{{ message() }}</p> }
     <section class="filters">
-      <ui-field [label]="'From' | t"><input uiInput type="date" [value]="from()" (change)="from.set($any($event.target).value)" /></ui-field>
-      <ui-field [label]="'Up to' | t"><input uiInput type="date" [value]="to()" (change)="to.set($any($event.target).value)" /></ui-field>
+      <ui-field [label]="'From' | t"><ui-date [value]="from()" (valueChange)="from.set($event)" /></ui-field>
+      <ui-field [label]="'Up to' | t"><ui-date [value]="to()" (valueChange)="to.set($event)" /></ui-field>
       <ui-field [label]="'Cost centre' | t"><ui-select [options]="centerOptions()" [(value)]="costCenter" /></ui-field>
       <button uiButton (click)="refresh()">{{ 'Refresh' | t }}</button>
     </section>

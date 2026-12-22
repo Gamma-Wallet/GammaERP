@@ -23,8 +23,7 @@
           (input)="set(p, $any($event.target).value)" (blur)="touch(p)" />
       }
       @case (Kind.Date) {
-        <input uiInput type="date" [value]="raw(p)" [disabled]="disabled()" (input)="set(p, $any($event.target).value)"
-          (blur)="touch(p)" />
+        <ui-date [value]="raw(p)" [disabled]="disabled()" (valueChange)="set(p, $event)" (touched)="touch(p)" />
       }
       @case (Kind.DateTime) {
         <input uiInput type="datetime-local" [value]="toLocalInput(values()[p.id])" [disabled]="disabled()"

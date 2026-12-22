@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
@@ -5,7 +6,7 @@ import { firstValueFrom } from 'rxjs';
 import { errorsOf } from '../../core/entities';
 import { t } from '../../core/i18n';
 import { TranslatePipe } from '../../core/t.pipe';
-import { Button, Field, Input } from '../../ui/controls';
+import { Button, Field } from '../../ui/controls';
 import { formatNumber } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Toasts } from '../../ui/toast';
@@ -36,12 +37,12 @@ interface Preview {
  */
 @Component({
   selector: 'app-currency-revaluation',
-  imports: [TranslatePipe, Button, Field, Icon, Input],
+  imports: [DateInput, TranslatePipe, Button, Field, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head"><h1>{{ 'Revalue foreign currency' | t }}</h1></div>
     <section class="form">
-      <ui-field [label]="'Day' | t"><input uiInput type="date" [value]="day()" (change)="choose($any($event.target).value)" /></ui-field>
+      <ui-field [label]="'Day' | t"><ui-date [value]="day()" (valueChange)="choose($event)" /></ui-field>
       <div class="actions"><button uiButton variant="primary" [disabled]="busy() || !changed() || !preview()?.documentTypeId" (click)="make()">{{ 'Make the draft' | t }}</button></div>
     </section>
     <p class="muted">{{ 'The revaluation is made as a draft: check it and post it under Documents. Later payments count from the revalued amount.' | t }}</p>

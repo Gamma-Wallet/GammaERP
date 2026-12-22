@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
@@ -10,7 +11,7 @@ import { registerOptions } from '../operations/register-options';
 /** An opportunity's own fields on its register's panel: client, stage, amount, currency, expected close and owner. */
 @Component({
   selector: 'app-opportunity-fields',
-  imports: [TranslatePipe, Field, Input, Select],
+  imports: [DateInput, TranslatePipe, Field, Input, Select],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ui-field class="wide" [label]="'Client or lead' | t" [required]="true">
@@ -23,7 +24,7 @@ import { registerOptions } from '../operations/register-options';
     <ui-field [label]="'Currency' | t">
       <ui-select [options]="currencies()" [value]="value()?.currencyId ?? null" [disabled]="disabled()" (valueChange)="set({ currencyId: $event })" />
     </ui-field>
-    <ui-field [label]="'Expected close' | t"><input uiInput type="date" [value]="value()?.expectedClose ?? ''" [disabled]="disabled()" (input)="set({ expectedClose: $any($event.target).value || null })" /></ui-field>
+    <ui-field [label]="'Expected close' | t"><ui-date [value]="value()?.expectedClose ?? ''" [disabled]="disabled()" (valueChange)="set({ expectedClose: $event || null })" /></ui-field>
     <ui-field [label]="'Owner' | t">
       <ui-select [options]="users()" [searchable]="true" [value]="value()?.ownerUserId ?? null" [disabled]="disabled()" (valueChange)="set({ ownerUserId: $event })" />
     </ui-field>

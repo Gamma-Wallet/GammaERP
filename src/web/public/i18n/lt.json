@@ -1436,5 +1436,10 @@
 "The client id of the company's app on the Bank of Cyprus developer portal.": "Įmonės programėlės kliento ID Bank of Cyprus kūrėjų portale.",
 "The company's own provider reads its bank accounts, so bank statements can be fetched from the bank and payments by bank checked at the till. The company has its own contract with the provider; Gamma holds none.": "Įmonės paslaugų teikėjas skaito jos banko sąskaitas, todėl išrašus galima gauti iš banko, o mokėjimus per banką patikrinti kasoje. Įmonė turi savo sutartį su teikėju; Gamma neturi jokios.",
 "The id of the company's application at the provider.": "Įmonės programos ID pas teikėją.",
-"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Kur bankas grąžina žmones po prisijungimo. Pridėkite jį prie leidžiamų programos adresų pas teikėją."
+"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Kur bankas grąžina žmones po prisijungimo. Pridėkite jį prie leidžiamų programos adresų pas teikėją.",
+"Choose a date": "Pasirinkite datą",
+"dd": "dd",
+"mm": "mm",
+"yyyy": "mmmm",
+"Write the date as {0}.": "Įveskite datą taip: {0}."
 }

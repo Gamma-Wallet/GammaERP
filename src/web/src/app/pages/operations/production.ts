@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
@@ -25,7 +26,7 @@ export function short(line: ProductionLine): boolean {
  */
 @Component({
   selector: 'app-production',
-  imports: [TranslatePipe, Button, Field, Icon, Input, Select, Tabs],
+  imports: [DateInput, TranslatePipe, Button, Field, Icon, Input, Select, Tabs],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head"><h1>{{ 'Orders to produce' | t }}</h1></div>
@@ -38,7 +39,7 @@ export function short(line: ProductionLine): boolean {
           <ui-field [label]="'Unit' | t" [required]="true"><ui-select [options]="units()" [searchable]="true" [value]="unit()" (valueChange)="unit.set($event)" /></ui-field>
           <ui-field [label]="'Quantity' | t" [required]="true"><input uiInput [numeric]="true" inputmode="decimal" [value]="quantity()" (input)="quantity.set($any($event.target).value)" /></ui-field>
           <ui-field [label]="'Made at' | t" [required]="true"><ui-select [options]="places()" [searchable]="true" [value]="place()" (valueChange)="place.set($event)" /></ui-field>
-          <ui-field [label]="'Date' | t"><input uiInput type="date" [value]="date()" (input)="date.set($any($event.target).value)" /></ui-field>
+          <ui-field [label]="'Date' | t"><ui-date [value]="date()" (valueChange)="date.set($event)" /></ui-field>
           @if (produceTypes().length > 1) {
             <ui-field [label]="'Document type' | t" [required]="true"><ui-select [options]="produceTypes()" [value]="produceType()" (valueChange)="produceType.set($event)" /></ui-field>
           }
@@ -76,7 +77,7 @@ export function short(line: ProductionLine): boolean {
           <ui-field [label]="'Unit' | t" [required]="true"><ui-select [options]="units()" [searchable]="true" [value]="unit()" (valueChange)="unit.set($event)" /></ui-field>
           <ui-field [label]="'Quantity' | t" [required]="true"><input uiInput [numeric]="true" inputmode="decimal" [value]="quantity()" (input)="quantity.set($any($event.target).value)" /></ui-field>
           <ui-field [label]="'Taken apart at' | t" [required]="true"><ui-select [options]="places()" [searchable]="true" [value]="place()" (valueChange)="place.set($event)" /></ui-field>
-          <ui-field [label]="'Date' | t"><input uiInput type="date" [value]="date()" (input)="date.set($any($event.target).value)" /></ui-field>
+          <ui-field [label]="'Date' | t"><ui-date [value]="date()" (valueChange)="date.set($event)" /></ui-field>
           @if (disassemblyTypes().length > 1) {
             <ui-field [label]="'Document type' | t" [required]="true"><ui-select [options]="disassemblyTypes()" [value]="disassemblyType()" (valueChange)="disassemblyType.set($event)" /></ui-field>
           }
@@ -107,7 +108,7 @@ export function short(line: ProductionLine): boolean {
         <section class="form">
           <ui-field [label]="'Order type' | t" [required]="true"><ui-select [options]="orderTypes()" [searchable]="true" [value]="orderType()" (valueChange)="loadOrders($event)" /></ui-field>
           <ui-field [label]="'Made at' | t" [required]="true"><ui-select [options]="places()" [searchable]="true" [value]="place()" (valueChange)="place.set($event)" /></ui-field>
-          <ui-field [label]="'Date' | t"><input uiInput type="date" [value]="date()" (input)="date.set($any($event.target).value)" /></ui-field>
+          <ui-field [label]="'Date' | t"><ui-date [value]="date()" (valueChange)="date.set($event)" /></ui-field>
         </section>
         @for (order of orders(); track order.id) {
           <article class="order">

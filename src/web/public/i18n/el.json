@@ -1436,5 +1436,10 @@
 "The client id of the company's app on the Bank of Cyprus developer portal.": "Το client id της εφαρμογής της εταιρείας στην πύλη προγραμματιστών της Bank of Cyprus.",
 "The company's own provider reads its bank accounts, so bank statements can be fetched from the bank and payments by bank checked at the till. The company has its own contract with the provider; Gamma holds none.": "Ο πάροχος της εταιρείας διαβάζει τους τραπεζικούς της λογαριασμούς, ώστε τα αντίγραφα κίνησης να λαμβάνονται από την τράπεζα και οι πληρωμές μέσω τράπεζας να ελέγχονται στο ταμείο. Η εταιρεία έχει δική της σύμβαση με τον πάροχο· η Gamma δεν έχει καμία.",
 "The id of the company's application at the provider.": "Το id της εφαρμογής της εταιρείας στον πάροχο.",
-"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Πού επιστρέφει η τράπεζα τους χρήστες μετά τη σύνδεση. Προσθέστε το στις επιτρεπόμενες διευθύνσεις της εφαρμογής στον πάροχο."
+"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Πού επιστρέφει η τράπεζα τους χρήστες μετά τη σύνδεση. Προσθέστε το στις επιτρεπόμενες διευθύνσεις της εφαρμογής στον πάροχο.",
+"Choose a date": "Επιλέξτε ημερομηνία",
+"dd": "ηη",
+"mm": "μμ",
+"yyyy": "εεεε",
+"Write the date as {0}.": "Γράψτε την ημερομηνία ως {0}."
 }

@@ -68,17 +68,17 @@
       <input uiInput [value]="d.code ?? ''" disabled />
     </ui-field>
     <ui-field [label]="'Posting date' | t" [required]="true" [error]="errors()['postingDate'] ?? null">
-      <input uiInput type="date" [value]="d.postingDate ?? ''" [disabled]="readOnly()" (input)="update({ postingDate: $any($event.target).value || null })" />
+      <ui-date [value]="d.postingDate ?? ''" [disabled]="readOnly()" (valueChange)="update({ postingDate: $event || null })" />
     </ui-field>
     <ui-field [label]="'Document date' | t" [error]="errors()['documentDate'] ?? null">
-      <input uiInput type="date" [value]="d.documentDate ?? ''" [disabled]="readOnly()" (input)="update({ documentDate: $any($event.target).value || null })" />
+      <ui-date [value]="d.documentDate ?? ''" [disabled]="readOnly()" (valueChange)="update({ documentDate: $event || null })" />
     </ui-field>
     <ui-field [label]="'Their number' | t" [error]="errors()['externalNumber'] ?? null">
       <input uiInput [value]="d.externalNumber ?? ''" [disabled]="readOnly()" (input)="update({ externalNumber: $any($event.target).value || null })" />
     </ui-field>
     @if (form()?.holdsOpenItem) {
       <ui-field [label]="'Due date' | t" [hint]="'Empty: the date plus the partner\'s payment days' | t" [error]="errors()['dueDate'] ?? null">
-        <input uiInput type="date" [value]="d.dueDate ?? ''" [disabled]="readOnly()" (input)="update({ dueDate: $any($event.target).value || null })" />
+        <ui-date [value]="d.dueDate ?? ''" [disabled]="readOnly()" (valueChange)="update({ dueDate: $event || null })" />
       </ui-field>
     }
     @if (form()?.from; as side) {

@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
@@ -39,7 +40,7 @@ export function undoMessage(run: Pick<DepreciationRun, 'date' | 'document' | 'po
  */
 @Component({
   selector: 'app-depreciation',
-  imports: [TranslatePipe, Button, CellTemplate, Field, Icon, Input, Kpi, Select, Table, Tabs],
+  imports: [DateInput, TranslatePipe, Button, CellTemplate, Field, Icon, Input, Kpi, Select, Table, Tabs],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head"><h1>{{ 'Depreciation' | t }}</h1></div>
@@ -66,7 +67,7 @@ export function undoMessage(run: Pick<DepreciationRun, 'date' | 'document' | 'po
             <ui-field [label]="'Asset (product)' | t" [required]="true"><ui-select [options]="products()" [searchable]="true" [value]="asset()" (valueChange)="asset.set($event)" /></ui-field>
             <ui-field [label]="'Unit' | t" [required]="true"><ui-select [options]="units()" [searchable]="true" [value]="unit()" (valueChange)="unit.set($event)" /></ui-field>
             <ui-field [label]="'Initial value' | t" [required]="true"><input uiInput [numeric]="true" inputmode="decimal" [value]="value()" (input)="value.set($any($event.target).value)" /></ui-field>
-            <ui-field [label]="'Start date' | t" [required]="true"><input uiInput type="date" [value]="start()" (input)="start.set($any($event.target).value)" /></ui-field>
+            <ui-field [label]="'Start date' | t" [required]="true"><ui-date [value]="start()" (valueChange)="start.set($event)" /></ui-field>
             <ui-field [label]="'Depreciation cost centre' | t" [hint]="'Empty: the place that holds it. Choose one for assets kept at clients' | t"><ui-select [options]="costCenters()" [searchable]="true" [value]="costCenter()" (valueChange)="costCenter.set($event)" /></ui-field>
             <ui-field [label]="'Months' | t" [hint]="'Empty: the book\\'s rate for the asset\\'s category' | t"><input uiInput [numeric]="true" inputmode="numeric" [value]="months()" (input)="months.set($any($event.target).value)" /></ui-field>
             <div class="actions"><button uiButton variant="primary" [disabled]="!asset() || !unit() || !(+value() > 0) || busy()" (click)="register()">{{ 'Register' | t }}</button></div>
@@ -86,7 +87,7 @@ export function undoMessage(run: Pick<DepreciationRun, 'date' | 'document' | 'po
         }
         @case ('run') {
           <section class="form">
-            <ui-field [label]="'Up to' | t" [required]="true"><input uiInput type="date" [value]="date()" (input)="date.set($any($event.target).value)" /></ui-field>
+            <ui-field [label]="'Up to' | t" [required]="true"><ui-date [value]="date()" (valueChange)="date.set($event)" /></ui-field>
             <div class="actions">
               <button uiButton [disabled]="busy()" (click)="calculate()">{{ 'Preview' | t }}</button>
               <button uiButton variant="primary" [disabled]="!lines()?.length || ran() || busy()" (click)="run()">{{ 'Run' | t }}</button>

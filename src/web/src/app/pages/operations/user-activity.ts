@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
@@ -7,7 +8,7 @@ import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { DocumentApi } from '../../core/documents';
 import { errorsOf } from '../../core/entities';
-import { Button, Field, Input } from '../../ui/controls';
+import { Button, Field } from '../../ui/controls';
 import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
 import { Column, Table } from '../../ui/table';
@@ -36,14 +37,14 @@ export function changeTitle(row: Pick<ActivityRow, 'action' | 'record' | 'docume
  */
 @Component({
   selector: 'app-user-activity',
-  imports: [TranslatePipe, Button, Field, Icon, Input, Select, Table, Tabs],
+  imports: [DateInput, TranslatePipe, Button, Field, Icon, Select, Table, Tabs],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head"><h1>{{ 'User activity' | t }}</h1></div>
     @if (message()) { <p class="message" role="alert"><ui-icon name="critical" [size]="16" />{{ message() }}</p> }
     <section class="form">
-      <ui-field [label]="'From' | t"><input uiInput type="date" [value]="from()" (change)="from.set($any($event.target).value)" /></ui-field>
-      <ui-field [label]="'Up to' | t"><input uiInput type="date" [value]="to()" (change)="to.set($any($event.target).value)" /></ui-field>
+      <ui-field [label]="'From' | t"><ui-date [value]="from()" (valueChange)="from.set($event)" /></ui-field>
+      <ui-field [label]="'Up to' | t"><ui-date [value]="to()" (valueChange)="to.set($event)" /></ui-field>
       <ui-field [label]="'User' | t"><ui-select [options]="userOptions()" [(value)]="user" /></ui-field>
     </section>
     <ui-tabs [tabs]="tabs" [(active)]="tab" [ariaLabel]="'User activity' | t" />

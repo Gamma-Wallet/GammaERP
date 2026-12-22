@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
@@ -5,7 +6,7 @@ import { firstValueFrom } from 'rxjs';
 import { EntityApi, REGISTERS, errorsOf } from '../../core/entities';
 import { t } from '../../core/i18n';
 import { TranslatePipe } from '../../core/t.pipe';
-import { Button, Field, Input } from '../../ui/controls';
+import { Button, Field } from '../../ui/controls';
 import { formatNumber, textIn } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
@@ -36,14 +37,14 @@ interface Preview {
  */
 @Component({
   selector: 'app-chart-remap',
-  imports: [TranslatePipe, Button, Field, Icon, Input, Select],
+  imports: [DateInput, TranslatePipe, Button, Field, Icon, Select],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head"><h1>{{ 'Re-map a period' | t }}</h1></div>
     <section class="form">
       <ui-field [label]="'Chart' | t"><ui-select [options]="charts()" [value]="chartId()" (valueChange)="chartId.set($event); load()" /></ui-field>
-      <ui-field [label]="'From' | t"><input uiInput type="date" [value]="from()" (change)="setFrom($any($event.target).value)" /></ui-field>
-      <ui-field [label]="'To' | t"><input uiInput type="date" [value]="to()" (change)="setTo($any($event.target).value)" /></ui-field>
+      <ui-field [label]="'From' | t"><ui-date [value]="from()" (valueChange)="setFrom($event)" /></ui-field>
+      <ui-field [label]="'To' | t"><ui-date [value]="to()" (valueChange)="setTo($event)" /></ui-field>
       @if (journalOptions().length > 1) {
         <ui-field [label]="'Group adjustment journal' | t"><ui-select [options]="journalOptions()" [value]="journalId()" (valueChange)="journalId.set($event)" /></ui-field>
       }

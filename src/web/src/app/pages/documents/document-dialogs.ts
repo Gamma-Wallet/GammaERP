@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { TranslatePipe } from '../../core/t.pipe';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
@@ -39,13 +40,13 @@ export function changedQuantities(lines: readonly Line[], typed: Record<string, 
 
 @Component({
   selector: 'app-reverse-dialog',
-  imports: [TranslatePipe, Button, Checkbox, DialogFrame, Field, Input],
+  imports: [DateInput, TranslatePipe, Button, Checkbox, DialogFrame, Field],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ui-dialog [title]="'Reverse ' + data.code" width="560px">
       <div class="grid">
         <p>{{ 'A reversal document is made and posted on the date below. {0} stays as it is, marked as reversed.' | t: (data.code) }}</p>
-        <ui-field [label]="'Posting date' | t" [required]="true"><input uiInput type="date" [value]="date()" (input)="date.set($any($event.target).value)" /></ui-field>
+        <ui-field [label]="'Posting date' | t" [required]="true"><ui-date [value]="date()" (valueChange)="date.set($event)" /></ui-field>
         @if (data.partial) {
           <table>
             <thead><tr><th>{{ 'Line' | t }}</th><th class="num">{{ 'Quantity' | t }}</th><th class="num">{{ 'Left' | t }}</th><th class="num">{{ 'Reverse' | t }}</th></tr></thead>
@@ -183,13 +184,13 @@ export interface RepeatResult {
 
 @Component({
   selector: 'app-repeat-dialog',
-  imports: [TranslatePipe, Button, Checkbox, DialogFrame, Field, Input],
+  imports: [DateInput, TranslatePipe, Button, Checkbox, DialogFrame, Field],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ui-dialog [title]="'Repeat ' + data" width="440px">
       <div class="grid">
         <p>{{ 'A copy of {0} is made for the date below, with the same lines.' | t: (data) }}</p>
-        <ui-field [label]="'Date' | t" [required]="true"><input uiInput type="date" [value]="date()" (input)="date.set($any($event.target).value)" /></ui-field>
+        <ui-field [label]="'Date' | t" [required]="true"><ui-date [value]="date()" (valueChange)="date.set($event)" /></ui-field>
         <ui-checkbox [(checked)]="post">{{ 'Post it straight away' | t }}</ui-checkbox>
       </div>
       <ng-container dialog-footer>

@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
@@ -49,7 +50,7 @@ export function distinctChoices<T extends { value: string; label: string; hint?:
 
 @Component({
   selector: 'app-config-row-dialog',
-  imports: [TranslatePipe, Button, Checkbox, DialogFrame, Field, Input, Select, TranslatedInput],
+  imports: [DateInput, TranslatePipe, Button, Checkbox, DialogFrame, Field, Input, Select, TranslatedInput],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ui-dialog [title]="(data.row ? '' : 'New: ') + modelName" width="640px">
@@ -74,7 +75,7 @@ export function distinctChoices<T extends { value: string; label: string; hint?:
                   <input uiInput [numeric]="true" inputmode="numeric" [value]="text(column)" [disabled]="data.readOnly" (input)="set(column, numberOf($any($event.target).value))" />
                 }
                 @case ('date') {
-                  <input uiInput type="date" [value]="text(column)" [disabled]="data.readOnly" (input)="set(column, $any($event.target).value || null)" />
+                  <ui-date [value]="text(column)" [disabled]="data.readOnly" (valueChange)="set(column, $event || null)" />
                 }
                 @case ('time') {
                   <input uiInput type="time" [value]="text(column).slice(0, 5)" [disabled]="data.readOnly" (input)="set(column, $any($event.target).value || null)" />

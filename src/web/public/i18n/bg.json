@@ -1436,5 +1436,10 @@
 "The client id of the company's app on the Bank of Cyprus developer portal.": "Клиентският идентификатор на приложението на фирмата в портала за разработчици на Bank of Cyprus.",
 "The company's own provider reads its bank accounts, so bank statements can be fetched from the bank and payments by bank checked at the till. The company has its own contract with the provider; Gamma holds none.": "Собственият доставчик на фирмата чете банковите ѝ сметки, така че извлеченията могат да се изтеглят от банката, а плащанията по банка да се проверяват на касата. Фирмата има собствен договор с доставчика; Gamma няма такъв.",
 "The id of the company's application at the provider.": "Идентификаторът на приложението на фирмата при доставчика.",
-"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Къде банката връща потребителите след вход. Добавете го към разрешените адреси на приложението при доставчика."
+"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Къде банката връща потребителите след вход. Добавете го към разрешените адреси на приложението при доставчика.",
+"Choose a date": "Изберете дата",
+"dd": "дд",
+"mm": "мм",
+"yyyy": "гггг",
+"Write the date as {0}.": "Въведете датата като {0}."
 }

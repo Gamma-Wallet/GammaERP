@@ -1436,5 +1436,10 @@
 "The client id of the company's app on the Bank of Cyprus developer portal.": "Klient-id för företagets app på Bank of Cyprus utvecklarportal.",
 "The company's own provider reads its bank accounts, so bank statements can be fetched from the bank and payments by bank checked at the till. The company has its own contract with the provider; Gamma holds none.": "Företagets egen leverantör läser dess bankkonton, så att kontoutdrag kan hämtas från banken och betalningar via bank kontrolleras i kassan. Företaget har ett eget avtal med leverantören; Gamma har inget.",
 "The id of the company's application at the provider.": "Id för företagets applikation hos leverantören.",
-"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Dit banken skickar tillbaka användarna efter inloggning. Lägg till den bland applikationens tillåtna adresser hos leverantören."
+"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Dit banken skickar tillbaka användarna efter inloggning. Lägg till den bland applikationens tillåtna adresser hos leverantören.",
+"Choose a date": "Välj ett datum",
+"dd": "dd",
+"mm": "mm",
+"yyyy": "åååå",
+"Write the date as {0}.": "Skriv datumet som {0}."
 }

@@ -1,3 +1,4 @@
+import { DateInput } from './date-input';
 import { ChangeDetectionStrategy, Component, computed, input, model, output, signal } from '@angular/core';
 import { text } from '../core/text';
 import { Button, Checkbox, Field, Input } from './controls';
@@ -26,7 +27,7 @@ export interface LookupSearch {
  */
 @Component({
   selector: 'ui-property-form',
-  imports: [Button, Checkbox, Field, Icon, Input, Select],
+  imports: [DateInput, Button, Checkbox, Field, Icon, Input, Select],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './property-form.html',
   styles: `

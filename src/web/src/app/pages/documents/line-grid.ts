@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
@@ -77,7 +78,7 @@ export function draftOf(line: Line): LineDraft {
  */
 @Component({
   selector: 'app-line-grid',
-  imports: [TranslatePipe, Button, CdkMenu, CdkMenuItem, CdkMenuTrigger, Icon, Select],
+  imports: [DateInput, TranslatePipe, Button, CdkMenu, CdkMenuItem, CdkMenuTrigger, Icon, Select],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="wrap">
@@ -120,8 +121,7 @@ export function draftOf(line: Line): LineDraft {
                         <datalist [id]="'lots-' + i">
                           @for (l of heldLots()[line.elementId!] ?? []; track l.id) { <option [value]="l.lot">{{ l.quantity }}{{ l.expiryDate ? ' · ' + l.expiryDate : '' }}</option> }
                         </datalist>
-                        <input class="control" type="date" [attr.aria-label]="'Expiry date' | t" [value]="line.lotExpiryDate ?? ''" [disabled]="readOnly()"
-                          (input)="set(i, { lotExpiryDate: $any($event.target).value || null })" />
+                        <ui-date [value]="line.lotExpiryDate ?? ''" [disabled]="readOnly()" [label]="'Expiry date' | t" (valueChange)="set(i, { lotExpiryDate: $event || null })" />
                       </span>
                     }
                     @if (line.tracksSerial) {

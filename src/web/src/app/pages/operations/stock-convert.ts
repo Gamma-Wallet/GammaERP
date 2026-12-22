@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
@@ -19,7 +20,7 @@ import { registerOptions, today } from './register-options';
  */
 @Component({
   selector: 'app-stock-convert',
-  imports: [TranslatePipe, Button, Field, Icon, Input, Select],
+  imports: [DateInput, TranslatePipe, Button, Field, Icon, Input, Select],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head"><h1>{{ 'Convert stock between units' | t }}</h1></div>
@@ -30,7 +31,7 @@ import { registerOptions, today } from './register-options';
       <ui-field [label]="'From unit' | t" [required]="true"><ui-select [options]="unitChoices()" [searchable]="true" [value]="from()" (valueChange)="from.set($event)" /></ui-field>
       <ui-field [label]="'To unit' | t" [required]="true"><ui-select [options]="unitChoices()" [searchable]="true" [value]="to()" (valueChange)="to.set($event)" /></ui-field>
       <ui-field [label]="'Quantity' | t" [required]="true"><input uiInput [numeric]="true" inputmode="decimal" [value]="quantity()" (input)="quantity.set($any($event.target).value)" /></ui-field>
-      <ui-field [label]="'Date' | t"><input uiInput type="date" [value]="date()" (input)="date.set($any($event.target).value)" /></ui-field>
+      <ui-field [label]="'Date' | t"><ui-date [value]="date()" (valueChange)="date.set($event)" /></ui-field>
       @if (splitTypes().length > 1) {
         <ui-field [label]="'Document type' | t" [required]="true"><ui-select [options]="splitTypes()" [value]="splitType()" (valueChange)="splitType.set($event)" /></ui-field>
       }

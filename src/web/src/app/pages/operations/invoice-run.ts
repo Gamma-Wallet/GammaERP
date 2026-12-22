@@ -1,10 +1,11 @@
+import { DateInput } from '../../ui/date-input';
 import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { errorsOf } from '../../core/entities';
 import { t } from '../../core/i18n';
 import { TranslatePipe } from '../../core/t.pipe';
-import { Button, Field, Input } from '../../ui/controls';
+import { Button, Field } from '../../ui/controls';
 import { formatDate, formatNumber } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Toasts } from '../../ui/toast';
@@ -27,12 +28,12 @@ interface RunResult {
 /** The contracts due for an invoice: a person presses the run, which makes drafts to check and post. Nothing runs by itself. */
 @Component({
   selector: 'app-invoice-run',
-  imports: [TranslatePipe, Button, Field, Icon, Input],
+  imports: [DateInput, TranslatePipe, Button, Field, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head"><h1>{{ 'Invoice run' | t }}</h1></div>
     <section class="form">
-      <ui-field [label]="'Due up to' | t"><input uiInput type="date" [value]="day()" (change)="choose($any($event.target).value)" /></ui-field>
+      <ui-field [label]="'Due up to' | t"><ui-date [value]="day()" (valueChange)="choose($event)" /></ui-field>
       <div class="actions"><button uiButton variant="primary" [disabled]="busy() || !rows().length" (click)="run()">{{ 'Make the invoices' | t }}</button></div>
     </section>
     <p class="muted">{{ 'Invoices are made as drafts: check them and post them under Documents.' | t }}</p>

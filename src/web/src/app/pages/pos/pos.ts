@@ -1005,7 +1005,7 @@ export class Pos {
       h1 { font-size: 13px; text-align: center; margin: 0 0 4px; } table { width: 100%; border-collapse: collapse; } td { padding: 2px 0; vertical-align: top; }
       .n { text-align: right; white-space: nowrap; } .total td { border-top: 1px dashed #000; font-weight: 700; } p { margin: 2px 0; word-break: break-all; }
       .qr { display: block; margin: 6px auto; width: 40mm; height: 40mm; } small { color: #444; }</style></head><body>
-      <h1>${esc(this.pointOfSale()?.name)}</h1><p>${esc(r.bill)} · ${esc(new Date(bill?.documentDate ?? r.confirmedOn ?? Date.now()).toLocaleString())}</p>
+      <h1>${esc(this.pointOfSale()?.name)}</h1><p>${esc(r.bill)} · ${esc(formatDate(bill?.documentDate ?? r.confirmedOn ?? new Date(), true))}</p>
       <table>${lines}<tr class="total"><td>${esc(t('Total'))}</td><td class="n">${this.n(total)}</td></tr></table>
       ${r.qrSvg ? `<img class="qr" alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(r.qrSvg)}">` : ''}${codes}</body></html>`;
     const frame = document.createElement('iframe');

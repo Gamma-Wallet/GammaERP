@@ -1,3 +1,5 @@
+import { DateInput } from '../../ui/date-input';
+import { formatDate } from '../../ui/format';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { errorsOf } from '../../core/entities';
@@ -29,7 +31,7 @@ function monthSoFar(): { from: string; to: string } {
  */
 @Component({
   selector: 'app-fiskalizimi',
-  imports: [TranslatePipe, Button, Checkbox, Icon, Field, Input],
+  imports: [DateInput, TranslatePipe, Button, Checkbox, Icon, Field, Input],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head"><h1>{{ 'Fiskalizimi' | t }}</h1></div>
@@ -189,8 +191,8 @@ function monthSoFar(): { from: string; to: string } {
 
           @case ('register') {
             <div class="filters">
-              <ui-field [label]="'From' | t"><input uiInput type="date" [value]="filter().from" (change)="setFilter({ from: $any($event.target).value })" /></ui-field>
-              <ui-field [label]="'To' | t"><input uiInput type="date" [value]="filter().to" (change)="setFilter({ to: $any($event.target).value })" /></ui-field>
+              <ui-field [label]="'From' | t"><ui-date [value]="filter().from" (valueChange)="setFilter({ from: $event })" /></ui-field>
+              <ui-field [label]="'To' | t"><ui-date [value]="filter().to" (valueChange)="setFilter({ to: $event })" /></ui-field>
               <ui-field [label]="'Status' | t">
                 <select class="control" [value]="filter().status" (change)="setFilter({ status: $any($event.target).value })">
                   @for (x of statuses; track x.id) { <option [value]="x.id" [selected]="filter().status === x.id">{{ x.label | t }}</option> }
@@ -239,8 +241,8 @@ function monthSoFar(): { from: string; to: string } {
 
           @case ('purchases') {
             <div class="filters">
-              <ui-field [label]="'From' | t"><input uiInput type="date" [value]="period().from" (change)="period.set({ from: $any($event.target).value, to: period().to })" /></ui-field>
-              <ui-field [label]="'To' | t"><input uiInput type="date" [value]="period().to" (change)="period.set({ from: period().from, to: $any($event.target).value })" /></ui-field>
+              <ui-field [label]="'From' | t"><ui-date [value]="period().from" (valueChange)="period.set({ from: $event, to: period().to })" /></ui-field>
+              <ui-field [label]="'To' | t"><ui-date [value]="period().to" (valueChange)="period.set({ from: period().from, to: $event })" /></ui-field>
               <button uiButton variant="primary" [disabled]="busy()" (click)="loadPurchases(1)">{{ busy() ? ('Asking…' | t) : ('Fetch from the tax system' | t) }}</button>
             </div>
             @if (purchases(); as p) {
@@ -423,7 +425,7 @@ export class Fiskalizimi {
   }
 
   protected when(value: string | null | undefined): string {
-    return value ? new Date(value).toLocaleString() : '';
+    return formatDate(value, true);
   }
 
   protected statusLabel(status: string): string {

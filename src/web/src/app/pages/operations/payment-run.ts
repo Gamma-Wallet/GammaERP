@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
@@ -6,7 +7,7 @@ import { errorsOf } from '../../core/entities';
 import { t } from '../../core/i18n';
 import { downloadSepa } from '../../core/sepa';
 import { TranslatePipe } from '../../core/t.pipe';
-import { Button, Checkbox, Field, Input } from '../../ui/controls';
+import { Button, Checkbox, Field } from '../../ui/controls';
 import { formatDate, formatNumber } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
@@ -43,14 +44,14 @@ interface Draft {
  */
 @Component({
   selector: 'app-payment-run',
-  imports: [TranslatePipe, Button, Checkbox, Field, Icon, Input, Select],
+  imports: [DateInput, TranslatePipe, Button, Checkbox, Field, Icon, Select],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head"><h1>{{ 'Payment run' | t }}</h1></div>
     <section class="form">
-      <ui-field [label]="'Due by' | t"><input uiInput type="date" [value]="dueBy()" (change)="chooseDue($any($event.target).value)" /></ui-field>
+      <ui-field [label]="'Due by' | t"><ui-date [value]="dueBy()" (valueChange)="chooseDue($event)" /></ui-field>
       <ui-field [label]="'Bank' | t" [required]="true"><ui-select [options]="banks()" [value]="bank()" (valueChange)="bank.set($event)" /></ui-field>
-      <ui-field [label]="'Payment day' | t"><input uiInput type="date" [value]="day()" (change)="day.set($any($event.target).value || day())" /></ui-field>
+      <ui-field [label]="'Payment day' | t"><ui-date [value]="day()" (valueChange)="day.set($event || day())" /></ui-field>
       <div class="actions"><button uiButton variant="primary" [disabled]="busy() || !bank() || !ticked().length" (click)="make()">{{ 'Make the draft payments' | t }}</button></div>
     </section>
     <p class="muted">{{ 'One draft payment per supplier, one line per invoice. Check and post them under Documents, then download the SEPA file for the bank (euro only).' | t }}</p>

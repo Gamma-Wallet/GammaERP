@@ -14,10 +14,10 @@
   <section class="filters">
     @for (f of d.filters; track f) {
       @if (f === 'day') {
-        <ui-field [label]="'At' | t"><input uiInput type="date" [value]="values().to ?? ''" (input)="set('to', $any($event.target).value)" /></ui-field>
+        <ui-field [label]="'At' | t"><ui-date [value]="values().to ?? ''" (valueChange)="set('to', $event)" /></ui-field>
       } @else if (f === 'period') {
-        <ui-field [label]="'From' | t"><input uiInput type="date" [value]="values().from ?? ''" (input)="set('from', $any($event.target).value)" /></ui-field>
-        <ui-field [label]="'Up to' | t"><input uiInput type="date" [value]="values().to ?? ''" (input)="set('to', $any($event.target).value)" /></ui-field>
+        <ui-field [label]="'From' | t"><ui-date [value]="values().from ?? ''" (valueChange)="set('from', $event)" /></ui-field>
+        <ui-field [label]="'Up to' | t"><ui-date [value]="values().to ?? ''" (valueChange)="set('to', $event)" /></ui-field>
       } @else if (isMulti(f)) {
         <ui-field class="wide" [label]="label(f)" [required]="d.required.includes(f)">
           <ui-select [multiple]="true" [options]="options()[f] ?? []" [values]="many(f)" (valuesChange)="set(f, $event)" />

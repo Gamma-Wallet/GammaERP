@@ -1436,5 +1436,10 @@
 "The client id of the company's app on the Bank of Cyprus developer portal.": "Uzņēmuma lietotnes klienta ID Bank of Cyprus izstrādātāju portālā.",
 "The company's own provider reads its bank accounts, so bank statements can be fetched from the bank and payments by bank checked at the till. The company has its own contract with the provider; Gamma holds none.": "Uzņēmuma pakalpojuma sniedzējs nolasa tā bankas kontus, tāpēc izrakstus var saņemt no bankas, bet maksājumus caur banku pārbaudīt pie kases. Uzņēmumam ir savs līgums ar sniedzēju; Gamma tādu nav noslēgusi.",
 "The id of the company's application at the provider.": "Uzņēmuma lietotnes ID pie sniedzēja.",
-"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Kur banka atgriež lietotājus pēc pieteikšanās. Pievienojiet to lietotnes atļautajām adresēm pie sniedzēja."
+"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Kur banka atgriež lietotājus pēc pieteikšanās. Pievienojiet to lietotnes atļautajām adresēm pie sniedzēja.",
+"Choose a date": "Izvēlieties datumu",
+"dd": "dd",
+"mm": "mm",
+"yyyy": "gggg",
+"Write the date as {0}.": "Ierakstiet datumu formātā {0}."
 }

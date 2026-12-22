@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
@@ -21,7 +22,7 @@ function daysFrom(start: string, days: number): string {
 /** Lots: which batch is where and when it expires, read by hand, and lots given to stock already held. */
 @Component({
   selector: 'app-lots',
-  imports: [TranslatePipe, Button, Field, Icon, Input, Table, Tabs],
+  imports: [DateInput, TranslatePipe, Button, Field, Icon, Input, Table, Tabs],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head"><h1>{{ 'Lots' | t }}</h1></div>
@@ -40,7 +41,7 @@ function daysFrom(start: string, days: number): string {
         <h2>{{ '{0} at {1}: {2} without a lot' | t: (s.product) : (s.costCenter) : (s.quantity - s.inLots) }}</h2>
         <section class="form">
           <ui-field [label]="'Lot' | t" [required]="true"><input uiInput [value]="lot()" (input)="lot.set($any($event.target).value)" /></ui-field>
-          <ui-field [label]="'Expiry date' | t"><input uiInput type="date" [value]="expiry()" (input)="expiry.set($any($event.target).value)" /></ui-field>
+          <ui-field [label]="'Expiry date' | t"><ui-date [value]="expiry()" (valueChange)="expiry.set($event)" /></ui-field>
           <ui-field [label]="'Quantity' | t" [required]="true"><input uiInput type="number" min="0" [value]="quantity()" (input)="quantity.set($any($event.target).value)" /></ui-field>
           <div class="actions"><button uiButton variant="primary" [disabled]="!lot().trim() || !(+quantity() > 0) || busy()" (click)="assign(s)">{{ 'Give the lot' | t }}</button></div>
         </section>

@@ -1436,5 +1436,10 @@
 "The client id of the company's app on the Bank of Cyprus developer portal.": "ID klienta aplikace společnosti na vývojářském portálu Bank of Cyprus.",
 "The company's own provider reads its bank accounts, so bank statements can be fetched from the bank and payments by bank checked at the till. The company has its own contract with the provider; Gamma holds none.": "Vlastní poskytovatel společnosti čte její bankovní účty, takže výpisy lze stahovat z banky a platby přes banku kontrolovat na pokladně. Společnost má s poskytovatelem vlastní smlouvu; Gamma žádnou nemá.",
 "The id of the company's application at the provider.": "ID aplikace společnosti u poskytovatele.",
-"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Kam banka vrací uživatele po přihlášení. Přidejte ji mezi povolené adresy aplikace u poskytovatele."
+"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Kam banka vrací uživatele po přihlášení. Přidejte ji mezi povolené adresy aplikace u poskytovatele.",
+"Choose a date": "Vyberte datum",
+"dd": "dd",
+"mm": "mm",
+"yyyy": "rrrr",
+"Write the date as {0}.": "Zadejte datum ve tvaru {0}."
 }

@@ -1,10 +1,11 @@
+import { DateInput } from '../../ui/date-input';
 import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { errorsOf } from '../../core/entities';
 import { t } from '../../core/i18n';
 import { TranslatePipe } from '../../core/t.pipe';
-import { Button, Field, Input } from '../../ui/controls';
+import { Button, Field } from '../../ui/controls';
 import { formatDate, formatNumber } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { OperationsApi } from '../../core/operations';
@@ -27,12 +28,12 @@ interface YearClosingState {
 /** Closing a fiscal year: it checks the year is finished and locks it; nothing is written to the books. Closed periods moves the lock back. */
 @Component({
   selector: 'app-year-closing',
-  imports: [TranslatePipe, Button, Field, Icon, Input, Select],
+  imports: [DateInput, TranslatePipe, Button, Field, Icon, Select],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head"><h1>{{ 'Close the year' | t }}</h1></div>
     <section class="form">
-      <ui-field [label]="'A day in the year' | t"><input uiInput type="date" [value]="day()" (change)="choose($any($event.target).value)" /></ui-field>
+      <ui-field [label]="'A day in the year' | t"><ui-date [value]="day()" (valueChange)="choose($event)" /></ui-field>
     </section>
     @if (message()) { <p class="message" role="alert"><ui-icon name="critical" [size]="16" />{{ message() }}</p> }
     @if (year(); as y) {

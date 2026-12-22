@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { RightsService } from './entities';
 import { language, languageChoices, setCompanyLanguage, switchLanguage } from './i18n';
 import { MenuNode } from './menu';
+import { setFormatLocale } from '../ui/format';
 import { NodeStore } from './node-store';
 import { SkinApi } from './skins';
 
@@ -21,6 +22,8 @@ export interface MeCostCenter {
   language?: string;
   /** The group above the companies, which keeps its own books too. */
   isGroup?: boolean;
+  /** How its company writes dates and numbers: its language in its country, e.g. sq-AL. */
+  locale?: string | null;
 }
 
 export interface Me {
@@ -65,6 +68,7 @@ export class SessionService {
   /** The user's choice where the company has it, else English, the default; the screens start again when that is not the language they are in. */
   private followLanguage(): void {
     setCompanyLanguage(this.place()?.language ?? 'en');
+    setFormatLocale(this.place()?.locale);
     const chosen = this.me()?.language;
     const wanted = chosen && this.languages().includes(chosen) ? chosen : 'en';
     if (wanted !== language()) {

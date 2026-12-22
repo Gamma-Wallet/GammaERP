@@ -1436,5 +1436,10 @@
 "The client id of the company's app on the Bank of Cyprus developer portal.": "L'identifiant client de l'application de la société sur le portail développeurs de Bank of Cyprus.",
 "The company's own provider reads its bank accounts, so bank statements can be fetched from the bank and payments by bank checked at the till. The company has its own contract with the provider; Gamma holds none.": "Le prestataire propre à la société lit ses comptes bancaires : les relevés peuvent être récupérés auprès de la banque et les paiements par banque vérifiés en caisse. La société a son propre contrat avec le prestataire ; Gamma n'en détient aucun.",
 "The id of the company's application at the provider.": "L'identifiant de l'application de la société chez le prestataire.",
-"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "L'adresse où la banque renvoie les utilisateurs après leur connexion. Ajoutez-la aux adresses autorisées de l'application chez le prestataire."
+"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "L'adresse où la banque renvoie les utilisateurs après leur connexion. Ajoutez-la aux adresses autorisées de l'application chez le prestataire.",
+"Choose a date": "Choisir une date",
+"dd": "jj",
+"mm": "mm",
+"yyyy": "aaaa",
+"Write the date as {0}.": "Saisissez la date sous la forme {0}."
 }

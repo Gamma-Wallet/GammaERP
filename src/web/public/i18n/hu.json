@@ -1436,5 +1436,10 @@
 "The client id of the company's app on the Bank of Cyprus developer portal.": "A cég alkalmazásának ügyfélazonosítója a Bank of Cyprus fejlesztői portálján.",
 "The company's own provider reads its bank accounts, so bank statements can be fetched from the bank and payments by bank checked at the till. The company has its own contract with the provider; Gamma holds none.": "A cég saját szolgáltatója olvassa a bankszámláit, így a kivonatok a banktól letölthetők, a banki fizetések pedig a kasszánál ellenőrizhetők. A cégnek saját szerződése van a szolgáltatóval; a Gammának nincs.",
 "The id of the company's application at the provider.": "A cég alkalmazásának azonosítója a szolgáltatónál.",
-"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Ahová a bank bejelentkezés után visszaküldi a felhasználókat. Adja hozzá az alkalmazás engedélyezett címeihez a szolgáltatónál."
+"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Ahová a bank bejelentkezés után visszaküldi a felhasználókat. Adja hozzá az alkalmazás engedélyezett címeihez a szolgáltatónál.",
+"Choose a date": "Dátum választása",
+"dd": "nn",
+"mm": "hh",
+"yyyy": "éééé",
+"Write the date as {0}.": "Írja be a dátumot így: {0}."
 }

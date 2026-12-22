@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { TranslatePipe } from '../../core/t.pipe';
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { localToday } from '../../core/documents';
@@ -18,7 +19,7 @@ const DAYS = 14;
  */
 @Component({
   selector: 'app-pos-stays',
-  imports: [TranslatePipe, Button, Icon],
+  imports: [DateInput, TranslatePipe, Button, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (message()) { <p class="message" role="alert"><ui-icon name="critical" [size]="18" />{{ message() }}</p> }
@@ -57,7 +58,7 @@ const DAYS = 14;
         @if (!s.billId) {
           <button uiButton size="touch" variant="danger" [disabled]="busy()" (click)="cancel(s)">{{ 'Cancel the stay' | t }}</button>
           @if (!s.checkedInOn) { <button uiButton size="touch" [disabled]="busy()" (click)="checkIn(s)">{{ 'Check in' | t }}</button> }
-          <input class="text" type="date" [attr.aria-label]="'Extend to' | t" [min]="s.toDate" [value]="extendTo()" (input)="extendTo.set($any($event.target).value)" />
+          <ui-date [value]="extendTo()" [label]="'Extend to' | t" [min]="s.toDate" (valueChange)="extendTo.set($event)" />
           <button uiButton size="touch" [disabled]="busy() || !extendTo()" (click)="extend(s)">{{ 'Extend' | t }}</button>
           <button uiButton size="touch" variant="primary" [disabled]="busy()" (click)="checkOut(s)">{{ 'Check out' | t }}</button>
         }

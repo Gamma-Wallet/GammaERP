@@ -26,7 +26,7 @@ public sealed record MeRoleDto(Guid Id, string? Code, string? Name);
 /// <summary>
 /// A cost centre the user may work at: linked to them, or a workplace below a linked one (ParentId places it in the entry page's tree).
 /// </summary>
-public sealed record MeCostCenterDto(Guid Id, string? Code, string? Name, Guid? CompanyId, string? CompanyName, Guid? ParentId = null, bool Linked = true, string Language = TranslatedText.DefaultLanguage, bool IsGroup = false);
+public sealed record MeCostCenterDto(Guid Id, string? Code, string? Name, Guid? CompanyId, string? CompanyName, Guid? ParentId = null, bool Linked = true, string Language = TranslatedText.DefaultLanguage, bool IsGroup = false, string? Locale = null);
 
 /// <summary>
 /// Sign-in with OpenID Connect (OpenIddict): the screens use the authorization code flow with PKCE; this host shows the sign-in page,
@@ -200,8 +200,12 @@ public static class AuthEndpoints
                 var visibility = new Visibility(db, new RequestContext(tenantId, userId, node.Id, roleIds, administrator));
                 var company = await visibility.CompanyAsync(ct).ConfigureAwait(false);
                 var companyName = company is { } c ? (await db.Set<CostCenter>().AsNoTracking().FirstOrDefaultAsync(x => x.Id == c, ct).ConfigureAwait(false))?.Name.In("en") : null;
+                var language = await visibility.CompanyLanguageAsync(ct).ConfigureAwait(false);
+                // How the screens write dates and numbers: the company's language in its country (sq-AL, en-IE), both from the company's own rows.
+                var country = company is { } at ? await Gamma.Erp.Services.Fiscalisation.CompanyFacts.PropertyAsync(db, at, Gamma.Erp.Services.Fiscalisation.CompanyFacts.Country, ct).ConfigureAwait(false) : null;
+                var locale = country is { Length: 2 } && country.All(char.IsAsciiLetter) ? $"{language}-{country.ToUpperInvariant()}" : language;
                 places.Add(new MeCostCenterDto(node.Id, node.Code, node.Name.In("en"), company, companyName,
-                    node.IdSup is { } up && offered.Contains(up) ? up : null, linked, await visibility.CompanyLanguageAsync(ct).ConfigureAwait(false), groupTypes.Contains(node.TypeId)));
+                    node.IdSup is { } up && offered.Contains(up) ? up : null, linked, language, groupTypes.Contains(node.TypeId), locale));
             }
 
             return Results.Ok(new MeDto(user.Id, user.Username, user.Name.In("en"), administrator,

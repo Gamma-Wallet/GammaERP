@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
@@ -35,7 +36,7 @@ type Posted = 'draft' | 'posted';
  */
 @Component({
   selector: 'app-document-list',
-  imports: [TranslatePipe, Button, CdkMenu, CdkMenuItem, CdkMenuTrigger, CellTemplate, Chips, Field, Icon, Input, Select, Status, Table],
+  imports: [DateInput, TranslatePipe, Button, CdkMenu, CdkMenuItem, CdkMenuTrigger, CellTemplate, Chips, Field, Icon, Input, Select, Status, Table],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head">
@@ -68,14 +69,14 @@ type Posted = 'draft' | 'posted';
       <ui-field [label]="'Search' | t"><input uiInput type="search" [placeholder]="'Number or name' | t" [value]="query().search ?? ''" (input)="typed({ search: $any($event.target).value })" /></ui-field>
       <ui-field [label]="'From' | t"><input uiInput [value]="query().from ?? ''" (input)="typed({ from: $any($event.target).value })" /></ui-field>
       <ui-field [label]="'To' | t"><input uiInput [value]="query().to ?? ''" (input)="typed({ to: $any($event.target).value })" /></ui-field>
-      <ui-field [label]="'Posted from' | t"><input uiInput type="date" [value]="query().postedFrom ?? ''" (change)="set({ postedFrom: $any($event.target).value })" /></ui-field>
-      <ui-field [label]="'Posted to' | t"><input uiInput type="date" [value]="query().postedTo ?? ''" (change)="set({ postedTo: $any($event.target).value })" /></ui-field>
+      <ui-field [label]="'Posted from' | t"><ui-date [value]="query().postedFrom ?? ''" (valueChange)="set({ postedFrom: $event })" /></ui-field>
+      <ui-field [label]="'Posted to' | t"><ui-date [value]="query().postedTo ?? ''" (valueChange)="set({ postedTo: $event })" /></ui-field>
     </div>
     <div class="filters fields" [style.display]="more() ? null : 'none'">
       <ui-field [label]="'Number' | t"><input uiInput [value]="query().code ?? ''" (input)="typed({ code: $any($event.target).value })" /></ui-field>
       <ui-field [label]="'Their number' | t"><input uiInput [value]="query().externalNumber ?? ''" (input)="typed({ externalNumber: $any($event.target).value })" /></ui-field>
-      <ui-field [label]="'Dated from' | t"><input uiInput type="date" [value]="query().datedFrom ?? ''" (change)="set({ datedFrom: $any($event.target).value })" /></ui-field>
-      <ui-field [label]="'Dated to' | t"><input uiInput type="date" [value]="query().datedTo ?? ''" (change)="set({ datedTo: $any($event.target).value })" /></ui-field>
+      <ui-field [label]="'Dated from' | t"><ui-date [value]="query().datedFrom ?? ''" (valueChange)="set({ datedFrom: $event })" /></ui-field>
+      <ui-field [label]="'Dated to' | t"><ui-date [value]="query().datedTo ?? ''" (valueChange)="set({ datedTo: $event })" /></ui-field>
       <ui-field [label]="'Total from' | t"><input uiInput type="number" [value]="query().totalFrom ?? ''" (input)="typed({ totalFrom: $any($event.target).value })" /></ui-field>
       <ui-field [label]="'Total to' | t"><input uiInput type="number" [value]="query().totalTo ?? ''" (input)="typed({ totalTo: $any($event.target).value })" /></ui-field>
       <ui-field [label]="'Written by' | t"><ui-select [options]="users()" [searchable]="true" [value]="query().createdBy ?? null" (valueChange)="set({ createdBy: $event })" /></ui-field>

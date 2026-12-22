@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
@@ -34,7 +35,7 @@ export function validCode(code: string): boolean {
 /** Currencies and their rates by day: a currency's rates over a period, a rate set for a day; a currency added, renamed or switched off. */
 @Component({
   selector: 'app-currencies',
-  imports: [TranslatePipe, Button, Chart, Field, Icon, Input, Status, Table],
+  imports: [DateInput, TranslatePipe, Button, Chart, Field, Icon, Input, Status, Table],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head">
@@ -73,14 +74,14 @@ export function validCode(code: string): boolean {
             <p class="muted">{{ '{0} is the company\\'s own currency: its rate is always 1.' | t: (c.code) }}</p>
           } @else {
             <section class="form">
-              <ui-field [label]="'From' | t"><input uiInput type="date" [value]="from()" (change)="from.set($any($event.target).value); loadRates()" /></ui-field>
-              <ui-field [label]="'Up to' | t"><input uiInput type="date" [value]="to()" (change)="to.set($any($event.target).value); loadRates()" /></ui-field>
+              <ui-field [label]="'From' | t"><ui-date [value]="from()" (valueChange)="from.set($event); loadRates()" /></ui-field>
+              <ui-field [label]="'Up to' | t"><ui-date [value]="to()" (valueChange)="to.set($event); loadRates()" /></ui-field>
             </section>
             @if (chart(); as spec) { <ui-chart [title]="c.code + ' rate'" [spec]="spec" [height]="220" /> }
             <ui-table [columns]="columns" [rows]="rates()" [pageSize]="100" [sort]="{ key: 'rateDate', direction: 'desc' }" [ariaLabel]="'Rates' | t" [emptyText]="'No rates in this period.' | t" />
             @if (admin()) {
               <section class="form">
-                <ui-field [label]="'Day' | t" [required]="true"><input uiInput type="date" [value]="day()" (input)="day.set($any($event.target).value)" /></ui-field>
+                <ui-field [label]="'Day' | t" [required]="true"><ui-date [value]="day()" (valueChange)="day.set($event)" /></ui-field>
                 <ui-field [label]="'Rate' | t" [required]="true" [hint]="'1 ' + c.code + ' in the own currency'">
                   <input uiInput [numeric]="true" inputmode="decimal" [value]="rate()" (input)="rate.set($any($event.target).value)" />
                 </ui-field>

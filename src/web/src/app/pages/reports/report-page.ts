@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { Latest } from '../../core/latest';
 import { TranslatePipe } from '../../core/t.pipe';
 import { language, t } from '../../core/i18n';
@@ -12,7 +13,7 @@ import { itemAt } from '../../core/menu';
 import { SessionService } from '../../core/session';
 import { Chart } from '../../ui/chart';
 import { ChartSpec } from '../../ui/chart-option';
-import { Button, Field, Input } from '../../ui/controls';
+import { Button, Field } from '../../ui/controls';
 import { formatDate, formatNumber, textIn } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
@@ -90,7 +91,7 @@ export function monthsChart(months: PartnerFigures['months']): ChartSpec | null 
  */
 @Component({
   selector: 'app-report-page',
-  imports: [TranslatePipe, Button, Chart, Field, Icon, Input, Kpi, Select, Table],
+  imports: [DateInput, TranslatePipe, Button, Chart, Field, Icon, Kpi, Select, Table],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './report-page.html',
   styleUrl: './report-page.scss',

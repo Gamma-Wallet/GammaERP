@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { Latest } from '../../core/latest';
 import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
@@ -11,12 +12,12 @@ import { Toasts } from '../../ui/toast';
 /** A saved contract's billing plan: every so many months from a next date; empty stops the billing. */
 @Component({
   selector: 'app-contract-billing',
-  imports: [TranslatePipe, Button, Field, Input],
+  imports: [DateInput, TranslatePipe, Button, Field, Input],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="billing" [attr.aria-label]="'Billing plan' | t">
       <ui-field [label]="'Every (months)' | t"><input uiInput type="number" min="1" max="60" [value]="every() ?? ''" (input)="changed = true; every.set($any($event.target).value === '' ? null : +$any($event.target).value)" /></ui-field>
-      <ui-field [label]="'Next date' | t"><input uiInput type="date" [value]="next() ?? ''" (input)="changed = true; next.set($any($event.target).value || null)" /></ui-field>
+      <ui-field [label]="'Next date' | t"><ui-date [value]="next() ?? ''" (valueChange)="changed = true; next.set($event || null)" /></ui-field>
       <button uiButton (click)="save()">{{ 'Save the billing plan' | t }}</button>
       @if (message()) { <span class="message" role="alert">{{ message() }}</span> }
     </section>

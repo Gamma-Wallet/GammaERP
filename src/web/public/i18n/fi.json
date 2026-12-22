@@ -1436,5 +1436,10 @@
 "The client id of the company's app on the Bank of Cyprus developer portal.": "Yrityksen sovelluksen asiakastunnus Bank of Cyprusin kehittäjäportaalissa.",
 "The company's own provider reads its bank accounts, so bank statements can be fetched from the bank and payments by bank checked at the till. The company has its own contract with the provider; Gamma holds none.": "Yrityksen oma palveluntarjoaja lukee sen pankkitilejä, joten tiliotteet voidaan hakea pankista ja pankkimaksut tarkistaa kassalla. Yrityksellä on oma sopimus palveluntarjoajan kanssa; Gammalla ei ole yhtään.",
 "The id of the company's application at the provider.": "Yrityksen sovelluksen tunnus palveluntarjoajalla.",
-"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Osoite, johon pankki palauttaa käyttäjät kirjautumisen jälkeen. Lisää se sovelluksen sallittuihin osoitteisiin palveluntarjoajalla."
+"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Osoite, johon pankki palauttaa käyttäjät kirjautumisen jälkeen. Lisää se sovelluksen sallittuihin osoitteisiin palveluntarjoajalla.",
+"Choose a date": "Valitse päivämäärä",
+"dd": "pp",
+"mm": "kk",
+"yyyy": "vvvv",
+"Write the date as {0}.": "Kirjoita päivämäärä muodossa {0}."
 }

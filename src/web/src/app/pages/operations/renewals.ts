@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
@@ -22,7 +23,7 @@ interface Renewal {
 /** The contracts ending soon: a person renews each by hand into a new draft contract, linked to the old one; nothing renews by itself. */
 @Component({
   selector: 'app-renewals',
-  imports: [TranslatePipe, Button, Field, Icon, Input],
+  imports: [DateInput, TranslatePipe, Button, Field, Icon, Input],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head"><h1>{{ 'Renewals' | t }}</h1></div>
@@ -37,7 +38,7 @@ interface Renewal {
           @for (c of rows(); track c.contractId) {
             <tr>
               <td>{{ c.code }}</td><td>{{ c.partner }}</td><td>{{ date(c.endDate) }}</td><td class="num">{{ c.daysLeft }}</td><td class="num">{{ n(c.total) }}</td>
-              <td><input uiInput type="date" [attr.aria-label]="'New end date' | t" [value]="ends()[c.contractId] ?? ''" (change)="setEnd(c.contractId, $any($event.target).value)" /></td>
+              <td><ui-date [value]="ends()[c.contractId] ?? ''" [label]="'New end date' | t" (valueChange)="setEnd(c.contractId, $event)" /></td>
               <td><button uiButton [disabled]="busy() || !ends()[c.contractId]" (click)="renew(c)">{{ 'Renew' | t }}</button></td>
             </tr>
           }

@@ -1,3 +1,4 @@
+import { DateInput } from '../../ui/date-input';
 import { Latest } from '../../core/latest';
 import { HttpClient } from '@angular/common/http';
 import { OperationsApi } from '../../core/operations';
@@ -41,7 +42,7 @@ export function documentToSave(document: DocumentData, lines: readonly LineDraft
  */
 @Component({
   selector: 'app-document-editor',
-  imports: [TranslatePipe, ContractBillingPlan, Button, CdkMenu, CdkMenuItem, CdkMenuTrigger, Field, Icon, Input, LineGrid, PropertyForm, Select, SheetGrid, Status, Table, Tabs],
+  imports: [DateInput, TranslatePipe, ContractBillingPlan, Button, CdkMenu, CdkMenuItem, CdkMenuTrigger, Field, Icon, Input, LineGrid, PropertyForm, Select, SheetGrid, Status, Table, Tabs],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './document-editor.html',
   styleUrl: './document-editor.scss',

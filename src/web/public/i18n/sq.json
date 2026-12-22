@@ -1436,5 +1436,10 @@
 "The client id of the company's app on the Bank of Cyprus developer portal.": "ID-ja e klientit e aplikacionit të kompanisë në portalin e zhvilluesve të Bank of Cyprus.",
 "The company's own provider reads its bank accounts, so bank statements can be fetched from the bank and payments by bank checked at the till. The company has its own contract with the provider; Gamma holds none.": "Ofruesi i vetë kompanisë lexon llogaritë e saj bankare, që ekstraktet bankare të merren nga banka dhe pagesat me bankë të kontrollohen në arkë. Kompania ka kontratën e vet me ofruesin; Gamma nuk mban asnjë.",
 "The id of the company's application at the provider.": "ID-ja e aplikacionit të kompanisë te ofruesi.",
-"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Ku banka i kthen njerëzit pasi hyjnë. Shtojeni te adresat e lejuara të aplikacionit te ofruesi."
+"Where the bank sends people back after they sign in. Add it to the application's allowed addresses at the provider.": "Ku banka i kthen njerëzit pasi hyjnë. Shtojeni te adresat e lejuara të aplikacionit te ofruesi.",
+"Choose a date": "Zgjidhni një datë",
+"dd": "dd",
+"mm": "mm",
+"yyyy": "vvvv",
+"Write the date as {0}.": "Shkruani datën si {0}."
 }
