@@ -98,6 +98,8 @@ Inside a tenant, the **node** decides what is seen. The node is the cost centre 
 - A global filter makes reads see active rows only.
 - `IdChange` is a concurrency token on every table (`ModelMapping`): a save whose row changed since it was read updates nothing and is refused. That refusal, a unique index refusing a second row, and two transactions waiting on each other all answer **409** `ChangedError` (`ErrorCodes.Conflict`, in `ErrorMiddleware` and in the MCP tools), never 500.
 
+The history copies stay in the same table, so the tables that change with every posting grow with switched-off rows. Their hot reads have partial indexes `WHERE active` that hold only live rows (migration `ActiveRowIndexes`): the open cost layers of a product unit (`ix_product_cost_layer_open`, also `quantity_left <> 0`) and a document's postings (`ix_transaction_document_active`). The unique find-or-add rows have theirs from `PostingConcurrency`.
+
 Written by plain SQL without a history copy: password hashes, sign-in counters, and a type's next code.
 
 User activity needs no log of its own: it reads these versions. See [User activity](users-and-rights/user-activity.md).
