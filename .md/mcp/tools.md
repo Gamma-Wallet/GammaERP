@@ -75,7 +75,7 @@ Not covered: serial numbers on a reversal (whole or by quantity only); on a shee
 | `sepa_file` | The SEPA credit transfer file (pain.001.001.09) of posted or approved payments, as text; euro only, every supplier with an IBAN | no |
 | `read_configuration` | The configuration models, or a model's rows with filters and its columns; needs that configuration screen | no |
 | `configuration_choices` | What a link column of a model can point at (id, code, name), as the screen offers it; e.g. `scenario-lines` › `chartCategoryId` lists the company's charts and its group's (▲); needs that configuration screen | no |
-| `open_banking_status` | The company's open banking provider: provider, environment, application id, return address, days, whether a key is set (fingerprint) and readable. Never the key (set it with `save_open_banking`, see Outside connections) | no |
+| `open_banking_status` | The company's open banking provider: provider, environment, application id, return address, days, whether a key is set (fingerprint) and readable. Never the key (set only on the screen) | no |
 | `bank_accounts` | The company's bank accounts with IBAN, holder and connection; with a country, the banks the provider reaches there | no |
 | `set_bank_account_iban` | A bank account's IBAN, BIC and holder by hand | yes |
 | `connect_bank_account` | Starts connecting an account: returns the link the user opens to sign in at the bank (Claude never signs in) | yes |
@@ -265,7 +265,7 @@ Open banking, the card gateway, Gamma Wallet, e-invoicing and the tax authority 
 | Tool | Does | Changes |
 |---|---|---|
 | `connections` | Every connection as set, and the kinds the ERP has adapters for | no |
-| `save_open_banking` | The open banking provider, its key and bank payment links | yes |
+| `save_open_banking` | The open banking provider's settings and bank payment links (not its key: screen only) | yes |
 | `save_card_payments` | The card gateway (JCC): API user, password, callback key, return page | yes |
 | `switch_off_connection` | Switches open banking or the card gateway off | yes |
 | `save_gamma_wallet_connection` | The Gamma Wallet integration token (checked with Gamma) | yes |

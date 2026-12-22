@@ -10,13 +10,15 @@ namespace Gamma.Erp.Api.Mcp.Tools;
 
 /// <summary>
 /// The company's outside connections through Claude (the founder, 2026-12-19): open banking, the card gateway, Gamma Wallet, e-invoicing and the tax
-/// authority (other than Fiskalizimi). The same services as their settings screens; administrators only. Keys, passwords, secrets, tokens and certificates
+/// authority (other than Fiskalizimi). The same services as their settings screens; administrators only. The open banking private key is set only on its
+/// screen, never through a chat. Passwords, secrets, tokens and certificates
 /// are taken only with an explicit yes, sealed by the server and never given back: what a tool answers says only whether one is set.
 /// </summary>
 [McpServerToolType]
 public sealed class ConnectionTools(BankProviders bank, CardProviders card, WalletProviders wallet, EInvoiceProviders einvoicing,
     FiscalProviders fiscal)
 {
+    private const string KeyOnScreen = "The open banking private key is set only on the screen Currencies and payments › Open banking, never through a chat: ask the user to save the provider with its key there first; this tool then changes the other settings.";
     private const string SecretNote = " Say only that a secret is given, never repeat it back.";
 
     [Administrator]
@@ -40,12 +42,11 @@ public sealed class ConnectionTools(BankProviders bank, CardProviders card, Wall
 
     [Administrator]
     [McpServerTool(Name = "save_open_banking", Title = "Set the open banking provider", ReadOnly = false, Destructive = false, Idempotent = true)]
-    [Description("Sets the company's open banking provider (connections lists the kinds): what is left out keeps its saved value; a new provider needs the kind, application id and private key (PEM). Payments: paymentsEnabled turns bank payment links on, with their return page and minutes. Administrators only. Show the user every change and get an explicit yes; then confirm=true." + SecretNote)]
+    [Description("Sets the company's open banking provider (connections lists the kinds): what is left out keeps its saved value; the private key (or Bank of Cyprus client secret) is never taken here: it is set only on the screen Currencies and payments › Open banking, so a new provider or another kind is first saved there with its key, after which this tool changes the rest. Payments: paymentsEnabled turns bank payment links on, with their return page and minutes. Administrators only. Show the user every change and get an explicit yes; then confirm=true." + SecretNote)]
     public Task<object> SaveOpenBankingAsync(
         [Description("True only after the user said yes.")] bool confirm,
         [Description("Optional: the provider kind (connections › openBankingKinds).")] string? kind = null,
         [Description("Optional: the application id at the provider.")] string? applicationId = null,
-        [Description("Optional: the private key (PEM). Left out: the saved one is kept.")] string? privateKey = null,
         [Description("Optional: the redirect URL registered at the provider.")] string? redirectUrl = null,
         [Description("Optional: Sandbox or Production.")] string? environment = null,
         [Description("Optional: days a bank consent lasts.")] int? accessDays = null,
@@ -59,8 +60,13 @@ public sealed class ConnectionTools(BankProviders bank, CardProviders card, Wall
         {
             Erp.NeedsYes(confirm, "the open banking settings to change");
             var now = await bank.GetAsync(ct).ConfigureAwait(false);
-            return await bank.SaveAsync(new BankProviderInput(kind ?? now?.Kind ?? throw new McpException("Give the kind."),
-                applicationId ?? now?.ApplicationId ?? throw new McpException("Give the applicationId."), privateKey, redirectUrl ?? now?.RedirectUrl,
+            if (now is null || !now.KeySet || (kind is not null && !string.Equals(kind, now.Kind, StringComparison.OrdinalIgnoreCase)))
+            {
+                throw new McpException(KeyOnScreen);
+            }
+
+            return await bank.SaveAsync(new BankProviderInput(kind ?? now.Kind,
+                applicationId ?? now.ApplicationId, null, redirectUrl ?? now?.RedirectUrl,
                 environment ?? now?.Environment, accessDays ?? now?.AccessDays, name ?? now?.Name, apiBase ?? now?.ApiBase, responseSecret,
                 paymentsEnabled ?? now?.PaymentsEnabled, paymentReturnUrl ?? now?.PaymentReturnUrl, paymentLinkMinutes ?? now?.PaymentLinkMinutes), ct).ConfigureAwait(false);
         });

@@ -28,7 +28,7 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
 
     [ServiceChecks("BankProviders: administrators only")]
     [McpServerTool(Name = "open_banking_status", Title = "Show the company's open banking provider", ReadOnly = true)]
-    [Description("Shows the open banking provider of the company the user works in: the provider, environment (Sandbox or Production), application id, redirect address, how long a bank connection asks for, and whether a private key is set (its fingerprint) and still readable. Never the key itself. Administrators only. The provider and its key are set by an administrator on the screen Currencies and payments › Open banking, or when the company is made; not through Claude.")]
+    [Description("Shows the open banking provider of the company the user works in: the provider, environment (Sandbox or Production), application id, redirect address, how long a bank connection asks for, and whether a private key is set (its fingerprint) and still readable. Never the key itself. Administrators only. The private key is set only by an administrator on the screen Currencies and payments › Open banking (or when the company is made), never through Claude; once it is set, save_open_banking changes the other settings.")]
     public Task<object> OpenBankingStatusAsync(CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {

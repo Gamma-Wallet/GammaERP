@@ -53,7 +53,7 @@ API: `GET /api/v1/open-banking/provider`: `kind`, `name`, `environment`, `apiBas
 
 If the server lost its keys (`DataProtection:KeysFolder`), `keyReadable` is false and the page says "The server can no longer open the key: choose the .pem file again."
 
-Claude: `open_banking_status` shows the same (administrators); `save_open_banking` sets it, only after an explicit yes. The key is sealed by the server and never given back.
+Claude: `open_banking_status` shows the same (administrators); `save_open_banking` changes its settings, only after an explicit yes. The private key (or Bank of Cyprus client secret) is never taken through Claude: it is set only on this screen, so a new provider or another kind is saved here first.
 
 ### Switch it off
 
