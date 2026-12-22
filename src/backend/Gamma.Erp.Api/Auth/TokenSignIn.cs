@@ -43,9 +43,11 @@ public sealed class TokenSignIn(IOptionsMonitor<AuthenticationSchemeOptions> opt
 
         var token = Context.Request.Headers.Authorization.ToString()["Bearer ".Length..].Trim();
         var hash = Hash(token);
-        // Before the corporate is known, as the sign-in page finds a user by name.
+        var now = clock.GetUtcNow();
+        // Before the corporate is known, as the sign-in page finds a user by name. A token past its end date no longer signs in.
         var found = await (from t in db.Set<UserToken>().AsNoTracking() join u in db.Set<User>().AsNoTracking() on t.UserId equals u.Id
-                           where t.Hash == hash && t.Active && u.Active select new { Token = t, User = u }).FirstOrDefaultAsync(Context.RequestAborted).ConfigureAwait(false);
+                           where t.Hash == hash && t.Active && u.Active && (t.ExpiresOn == null || t.ExpiresOn > now)
+                           select new { Token = t, User = u }).FirstOrDefaultAsync(Context.RequestAborted).ConfigureAwait(false);
         if (found is null || found.User.LockoutEnd is { } end && end > clock.GetUtcNow())
         {
             return AuthenticateResult.Fail("The token is not valid.");

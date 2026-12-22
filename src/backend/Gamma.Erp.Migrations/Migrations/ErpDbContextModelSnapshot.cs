@@ -18436,6 +18436,10 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_on");
 
+                    b.Property<DateTimeOffset?>("ExpiresOn")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_on");
+
                     b.Property<string>("Hash")
                         .IsRequired()
                         .HasColumnType("text")

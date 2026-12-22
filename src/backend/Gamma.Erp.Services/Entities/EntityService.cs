@@ -545,6 +545,13 @@ public sealed class EntityService<TCategory, TType, TTypeCategory, TTypeInfo, TC
             throw ValidationException.For("id", "The element does not exist.");
         }
 
+        // A change also needs the right to write the element where it is now, not only in the categories it goes to: a category the user only
+        // reads is never left through a save (the 2026-12-22 review).
+        if (element is not null && !await MayWriteElementAsync(element.Id, ct).ConfigureAwait(false))
+        {
+            throw ValidationException.For("rights", "You may not write elements of this category.");
+        }
+
         var parent = await ParentAsync(element?.Id, dto.IdSup, ct).ConfigureAwait(false);
         // Under a parent of the type above its own (a cash desk under a company), past folders of types (a restaurant, a kind of point of sale,
         // under a company), or of its own type (cm under m) — the founder, 2026-10-31.

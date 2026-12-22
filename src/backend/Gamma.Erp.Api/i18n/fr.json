@@ -1,4 +1,5 @@
 {
+"A token works for 1 to 3650 days, or until it is switched off.": "Un jeton est valable de 1 à 3650 jours, ou jusqu'à ce qu'il soit désactivé.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "quelqu'un d'autre l'a modifié au même moment. Rien n'a été enregistré : rouvrez-le et recommencez.",
  "\"{0}\" is not an e-mail address.": "\"{0}\" n'est pas une adresse e-mail.",
  "A balance item needs a client and supplier category.": "Un poste du bilan nécessite une catégorie client et fournisseur.",

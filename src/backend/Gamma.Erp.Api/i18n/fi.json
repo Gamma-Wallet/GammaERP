@@ -1,4 +1,5 @@
 {
+"A token works for 1 to 3650 days, or until it is switched off.": "Tunnus toimii 1–3650 päivää tai kunnes se poistetaan käytöstä.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "joku muu muutti tätä samalla hetkellä. Mitään ei tallennettu: avaa uudelleen ja toista.",
  "\"{0}\" is not an e-mail address.": "\"{0}\" ei ole sähköpostiosoite.",
  "A balance item needs a client and supplier category.": "Saldoerä tarvitsee asiakas- ja toimittajaluokan.",

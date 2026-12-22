@@ -195,8 +195,18 @@ builder.Services.AddOpenIddict()
             options.AddSigningCertificate(System.Security.Cryptography.X509Certificates.X509CertificateLoader.LoadPkcs12FromFile(signing, auth["CertificatePassword"]))
                 .AddEncryptionCertificate(System.Security.Cryptography.X509Certificates.X509CertificateLoader.LoadPkcs12FromFile(encryption, auth["CertificatePassword"]));
         }
+        else if (builder.Configuration["DataProtection:KeysFolder"] is { Length: > 0 } certificateFolder)
+        {
+            // No certificates from the host: made once and kept in the keys volume, so a restart does not sign everyone out.
+            options.AddSigningCertificate(Gamma.Erp.Api.Auth.HostCertificates.LoadOrCreate(certificateFolder, "signing",
+                    System.Security.Cryptography.X509Certificates.X509KeyUsageFlags.DigitalSignature))
+                .AddEncryptionCertificate(Gamma.Erp.Api.Auth.HostCertificates.LoadOrCreate(certificateFolder, "encryption",
+                    System.Security.Cryptography.X509Certificates.X509KeyUsageFlags.KeyEncipherment));
+        }
         else
         {
+            Console.WriteLine("No sign-in certificates (Auth:SigningCertificate) and no keys folder (DataProtection:KeysFolder): the sign-in keys live only "
+                + "as long as this process, so every restart signs everyone out.");
             options.AddEphemeralEncryptionKey().AddEphemeralSigningKey();
         }
 
@@ -257,8 +267,20 @@ builder.Services.Configure<Microsoft.AspNetCore.Builder.ForwardedHeadersOptions>
     // Behind the host's reverse proxy: the original scheme and client address. Only when the host turns it on (ForwardedHeaders:Enabled),
     // and only where the proxy is the API's only way in: otherwise anyone could claim HTTPS.
     options.ForwardedHeaders = Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedFor | Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto;
+    // Who may name the client: only the proxy in front, one hop. By default the private networks and this machine (the screens' container on the
+    // compose network, a proxy on the host); a host whose proxy comes from elsewhere names its networks (ForwardedHeaders:KnownNetworks, e.g.
+    // 0.0.0.0/0 on Google Cloud Run, where the platform's front end is the only way in). Anyone else's X-Forwarded-For is ignored, so the
+    // sign-in limit per address cannot be dodged by naming another address.
     options.KnownIPNetworks.Clear();
     options.KnownProxies.Clear();
+    options.ForwardLimit = 1;
+    var networks = builder.Configuration.GetSection("ForwardedHeaders:KnownNetworks").Get<string[]>() is { Length: > 0 } named
+        ? named
+        : ["127.0.0.0/8", "::1/128", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7", "fe80::/10"];
+    foreach (var network in networks)
+    {
+        options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse(network));
+    }
 });
 
 builder.AddGammaMcp();

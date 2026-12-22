@@ -1,4 +1,5 @@
 {
+"A token works for 1 to 3650 days, or until it is switched off.": "Token kehtib 1 kuni 3650 päeva või kuni see välja lülitatakse.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "keegi teine muutis seda samal hetkel. Midagi ei salvestatud: avage uuesti ja korrake.",
 "\"{0}\" is not an e-mail address.": "„{0}” ei ole e-posti aadress.",
 "A balance item needs a client and supplier category.": "Bilansikirje vajab kliendi- ja tarnijakategooriat.",

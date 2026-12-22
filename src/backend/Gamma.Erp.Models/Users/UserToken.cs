@@ -5,7 +5,7 @@ namespace Gamma.Erp.Models.Users;
 
 /// <summary>
 /// A user's personal token (the founder, 2026-11-04): Claude, or a script, signs in with it as that user, with that user's
-/// rights. Only its hash is kept; the token is shown once, when it is made. It works until it is switched off (revoked).
+/// rights. Only its hash is kept; the token is shown once, when it is made. It works until it is switched off (revoked) or its end date passes.
 /// </summary>
 [Table("tbl_user_token")]
 public sealed class UserToken : Row
@@ -22,4 +22,7 @@ public sealed class UserToken : Row
     public string? Prefix { get; set; }
 
     public DateTimeOffset? LastUsedOn { get; set; }
+
+    /// <summary>When it stops working (the 2026-12-22 review; 90 days by default on the screen); null: until it is switched off.</summary>
+    public DateTimeOffset? ExpiresOn { get; set; }
 }

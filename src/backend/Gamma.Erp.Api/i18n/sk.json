@@ -1,4 +1,5 @@
 {
+"A token works for 1 to 3650 days, or until it is switched off.": "Token platí 1 až 3650 dní, alebo kým sa nevypne.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "niekto iný to v rovnakom okamihu zmenil. Nič sa neuložilo: otvorte to znova a zopakujte.",
 "\"{0}\" is not an e-mail address.": "\"{0}\" nie je e-mailová adresa.",
 "A balance item needs a client and supplier category.": "Položka zostatku potrebuje kategóriu klienta a dodávateľa.",

@@ -17,11 +17,13 @@ interface UserToken {
   prefix: string | null;
   createdOn: string;
   lastUsedOn: string | null;
+  expiresOn: string | null;
 }
 
 /**
  * The signed-in user's personal tokens (the founder, 2026-11-04): Claude signs in with one as this user, with this user's rights. A new token is shown
- * once; the list shows only its first characters and when it was last used. Switching one off ends it at once.
+ * once; the list shows only its first characters, when it was last used and when it ends (90 days unless chosen otherwise). Switching one off ends
+ * it at once.
  */
 @Component({
   selector: 'app-tokens-dialog',
@@ -42,18 +44,27 @@ interface UserToken {
           <ui-field [label]="'Name of a new token' | t" [error]="error()">
             <input uiInput [placeholder]="'e.g. Claude Desktop' | t" [value]="name()" (input)="name.set($any($event.target).value)" />
           </ui-field>
+          <ui-field [label]="'Valid for' | t">
+            <select class="control" [value]="days()" (change)="days.set($any($event.target).value)">
+              <option value="30">{{ '30 days' | t }}</option>
+              <option value="90">{{ '90 days' | t }}</option>
+              <option value="365">{{ '1 year' | t }}</option>
+              <option value="">{{ 'No end date' | t }}</option>
+            </select>
+          </ui-field>
           <button uiButton variant="primary" [disabled]="busy()" (click)="make()"><ui-icon name="plus" [size]="14" />{{ 'Make a token' | t }}</button>
         </div>
         <table [attr.aria-label]="'Your tokens' | t">
-          <thead><tr><th>{{ 'Name' | t }}</th><th>{{ 'Starts with' | t }}</th><th>{{ 'Made' | t }}</th><th>{{ 'Last used' | t }}</th><th></th></tr></thead>
+          <thead><tr><th>{{ 'Name' | t }}</th><th>{{ 'Starts with' | t }}</th><th>{{ 'Made' | t }}</th><th>{{ 'Last used' | t }}</th><th>{{ 'Ends' | t }}</th><th></th></tr></thead>
           <tbody>
             @for (k of tokens(); track k.id) {
               <tr>
                 <td>{{ k.name }}</td><td><code>{{ k.prefix }}…</code></td><td>{{ day(k.createdOn) }}</td><td>{{ k.lastUsedOn ? day(k.lastUsedOn) : ('Never' | t) }}</td>
+                <td>{{ k.expiresOn ? (ended(k) ? ('Expired' | t) : day(k.expiresOn)) : ('No end date' | t) }}</td>
                 <td class="end"><button uiButton variant="quiet" size="small" [disabled]="busy()" (click)="revoke(k)">{{ 'Switch off' | t }}</button></td>
               </tr>
             } @empty {
-              <tr><td colspan="5" class="muted">{{ 'No tokens yet.' | t }}</td></tr>
+              <tr><td colspan="6" class="muted">{{ 'No tokens yet.' | t }}</td></tr>
             }
           </tbody>
         </table>
@@ -66,7 +77,7 @@ interface UserToken {
   styles: `
     .grid { display: grid; gap: var(--space-4); }
     .muted { color: var(--muted); margin: 0; }
-    .new { display: flex; gap: var(--space-3); align-items: flex-end; flex-wrap: wrap; } .new ui-field { flex: 1; min-width: 200px; }
+    .new { display: flex; gap: var(--space-3); align-items: flex-end; flex-wrap: wrap; } .new ui-field:first-child { flex: 1; min-width: 200px; }
     .made { display: grid; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius); background: var(--warning-bg); color: var(--ink); }
     code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: var(--text-s); word-break: break-all; }
     table { width: 100%; border-collapse: collapse; font-size: var(--text-s); }
@@ -81,6 +92,8 @@ export class TokensDialog {
   protected readonly intro = t("Claude (Code or Desktop) signs in with a token as you, and can do only what your roles allow. Keep a token like a password; switch it off when it's no longer used.");
   protected readonly tokens = signal<UserToken[]>([]);
   protected readonly name = signal('');
+  /** Days a new token works; empty: until it is switched off. */
+  protected readonly days = signal('90');
   protected readonly made = signal<string | null>(null);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
@@ -96,11 +109,15 @@ export class TokensDialog {
 
   protected async make(): Promise<void> {
     await this.act(async () => {
-      const made = await firstValueFrom(this.http.post<{ token: UserToken; value: string }>('/api/v1/account/tokens', { name: this.name().trim() || null }));
+      const made = await firstValueFrom(this.http.post<{ token: UserToken; value: string }>('/api/v1/account/tokens', { name: this.name().trim() || null, days: this.days() ? Number(this.days()) : null }));
       this.made.set(made.value);
       this.name.set('');
       await this.load();
     });
+  }
+
+  protected ended(token: UserToken): boolean {
+    return token.expiresOn !== null && Date.parse(token.expiresOn) <= Date.now();
   }
 
   protected async revoke(token: UserToken): Promise<void> {

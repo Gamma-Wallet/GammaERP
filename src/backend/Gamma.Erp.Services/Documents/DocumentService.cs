@@ -199,6 +199,12 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
         {
             var existing = await db.Set<Document>().AsNoTracking().FirstOrDefaultAsync(d => d.Id == id, ct).ConfigureAwait(false)
                 ?? throw ValidationException.For("id", "The document does not exist.");
+            // Changing a document needs the right to write it, as posting it does (the 2026-12-22 review).
+            if (!await Entities.MayWriteElementAsync(id, ct).ConfigureAwait(false))
+            {
+                throw ValidationException.For("id", "The document does not exist, or you may not write it.");
+            }
+
             await CheckOpenAsync(existing, ct).ConfigureAwait(false);
         }
 

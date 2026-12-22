@@ -1,4 +1,5 @@
 {
+"A token works for 1 to 3650 days, or until it is switched off.": "Un token vale de 1 a 3650 días, o hasta que se desactive.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "otra persona lo ha cambiado en el mismo momento. No se ha guardado nada: ábralo de nuevo y repita.",
  "\"{0}\" is not an e-mail address.": "\"{0}\" no es una dirección de correo electrónico.",
  "A balance item needs a client and supplier category.": "Una partida del balance necesita una categoría de cliente y de proveedor.",

@@ -4,7 +4,7 @@ A personal token lets Claude (Code, Desktop, or a script) sign in as you. With i
 
 **Where:** the account menu (top right) › **Claude tokens**. **Who:** every signed-in user, for their own tokens. An administrator can also see and switch off anyone's tokens through the API (see [Users](../users-and-rights/users.md)).
 
-Configuration: `tbl_user_token`. Each row holds the user, the token's name, the SHA-256 hash of the token, its first 7 characters, when it was made and when it was last used. The token itself is never kept.
+Configuration: `tbl_user_token`. Each row holds the user, the token's name, the SHA-256 hash of the token, its first 7 characters, when it was made, when it was last used and when it ends (`expires_on`, empty: no end date). The token itself is never kept.
 
 ## Actions
 
@@ -12,18 +12,22 @@ Configuration: `tbl_user_token`. Each row holds the user, the token's name, the 
 
 Steps:
 1. Open **Claude tokens**.
-2. Type a name, for example "Claude Desktop", and press **Make a token**.
-3. Copy the token with **Copy**. It starts with `GE_` and is shown only this once.
+2. Type a name, for example "Claude Desktop".
+3. Choose **Valid for**: 30 days, **90 days** (the default), 1 year, or No end date.
+4. Press **Make a token**.
+5. Copy the token with **Copy**. It starts with `GE_` and is shown only this once.
 
-Result: the token works until it is switched off. Requests that carry it (`Authorization: Bearer GE_…`) are signed in as you, with your roles and rights, exactly as on the screens. That includes the menu, categories, document types, approval limits and places. Its last use is recorded at most every five minutes.
+Result: the token works until its end date, or until it is switched off. After its end date it no longer signs in (401); make a new one. Requests that carry it (`Authorization: Bearer GE_…`) are signed in as you, with your roles and rights, exactly as on the screens. That includes the menu, categories, document types, approval limits and places. Its last use is recorded at most every five minutes.
 
-Refused when: "A token's name has up to 60 characters."
+Refused when:
+- "A token's name has up to 60 characters."
+- "A token works for 1 to 3650 days, or until it is switched off."
 
-API: `POST /account/tokens` with `name`. The answer holds `value`, the token, once.
+API: `POST /account/tokens` with `name` and `days` (1–3650; leave it out for no end date). The answer holds `value`, the token, once. MCP: `tokens` with `action: make`, `days` (default 90, 0 for no end date).
 
 ### See your tokens
 
-Result: name, first characters, when made and when last used. Never the token itself.
+Result: name, first characters, when made, when last used and when it ends ("Expired" once passed). Never the token itself.
 
 API: `GET /account/tokens`
 
@@ -40,7 +44,7 @@ API: `DELETE /account/tokens/{id}`
 
 ## The first administrator's token
 
-`create-company` makes a token named "Claude (first)" for the first administrator and prints it once, with the first password. It works at once, even before the administrator has chosen their own password. See [Create a company](../getting-started/create-a-company.md).
+`create-company` makes a token named "Claude (first)" for the first administrator and prints it once, with the first password. It has no end date: switch it off once the administrator has made their own. It works at once, even before the administrator has chosen their own password. See [Create a company](../getting-started/create-a-company.md).
 
 ## Keep it safe
 

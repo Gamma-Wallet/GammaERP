@@ -6,25 +6,34 @@ using Microsoft.EntityFrameworkCore;
 namespace Gamma.Erp.Api.Auth;
 
 /// <summary>A personal token as its list shows it: never the token itself.</summary>
-public sealed record UserTokenDto(Guid Id, string? Name, string? Prefix, DateTimeOffset CreatedOn, DateTimeOffset? LastUsedOn);
+public sealed record UserTokenDto(Guid Id, string? Name, string? Prefix, DateTimeOffset CreatedOn, DateTimeOffset? LastUsedOn, DateTimeOffset? ExpiresOn);
 
 /// <summary>A token just made: the only time the token itself is shown.</summary>
 public sealed record NewUserTokenDto(UserTokenDto Token, string Value);
 
-public sealed record NewUserToken(string? Name);
+/// <summary>A token to make: its name, and for how many days it works (1 to 3650); none: until it is switched off.</summary>
+public sealed record NewUserToken(string? Name, int? Days = null);
 
 /// <summary>
 /// Personal tokens (the founder, 2026-11-04): each user makes and switches off their own; an administrator sees and switches off anyone's. A token is
 /// shown once, when it is made, and kept only as its hash.
 /// </summary>
-public sealed class TokenService(ErpDbContext db, RequestContext request)
+public sealed class TokenService(ErpDbContext db, RequestContext request, TimeProvider clock)
 {
     /// <summary>The visible start of a token: its prefix and the next four characters.</summary>
     public const int Shown = 7;
 
     public Task<IReadOnlyList<UserTokenDto>> MineAsync(CancellationToken ct) => ListAsync(request.UserId!.Value, ct);
 
-    public Task<NewUserTokenDto> MakeAsync(NewUserToken made, CancellationToken ct) => MakeForAsync(db, request.TenantId, request.UserId!.Value, made?.Name, ct);
+    public Task<NewUserTokenDto> MakeAsync(NewUserToken made, CancellationToken ct)
+    {
+        if (made?.Days is { } days && days is < 1 or > 3650)
+        {
+            throw ValidationException.For("days", "A token works for 1 to 3650 days, or until it is switched off.");
+        }
+
+        return MakeForAsync(db, request.TenantId, request.UserId!.Value, made?.Name, ct, made?.Days is { } d ? clock.GetUtcNow().AddDays(d) : null);
+    }
 
     public Task RevokeMineAsync(Guid id, CancellationToken ct) => RevokeAsync(request.UserId!.Value, id, ct);
 
@@ -41,7 +50,7 @@ public sealed class TokenService(ErpDbContext db, RequestContext request)
     }
 
     /// <summary>Makes a token for a user (also the first administrator's, made on the server by create-company).</summary>
-    internal static async Task<NewUserTokenDto> MakeForAsync(ErpDbContext db, Guid tenantId, Guid userId, string? name, CancellationToken ct)
+    internal static async Task<NewUserTokenDto> MakeForAsync(ErpDbContext db, Guid tenantId, Guid userId, string? name, CancellationToken ct, DateTimeOffset? expiresOn = null)
     {
         var label = string.IsNullOrWhiteSpace(name) ? "Claude" : name.Trim();
         if (label.Length > 60)
@@ -50,7 +59,7 @@ public sealed class TokenService(ErpDbContext db, RequestContext request)
         }
 
         var value = TokenSignIn.Make();
-        var token = new UserToken { UserId = userId, Name = label, Hash = TokenSignIn.Hash(value), Prefix = value[..Shown], TenantId = tenantId };
+        var token = new UserToken { UserId = userId, Name = label, Hash = TokenSignIn.Hash(value), Prefix = value[..Shown], TenantId = tenantId, ExpiresOn = expiresOn };
         db.Add(token);
         await db.SaveChangesAsync(ct).ConfigureAwait(false);
         return new NewUserTokenDto(Dto(token), value);
@@ -68,7 +77,7 @@ public sealed class TokenService(ErpDbContext db, RequestContext request)
         await db.SaveChangesAsync(ct).ConfigureAwait(false);
     }
 
-    private static UserTokenDto Dto(UserToken t) => new(t.Id, t.Name, t.Prefix, t.CreatedOn, t.LastUsedOn);
+    private static UserTokenDto Dto(UserToken t) => new(t.Id, t.Name, t.Prefix, t.CreatedOn, t.LastUsedOn, t.ExpiresOn);
 
     private void Administrator()
     {

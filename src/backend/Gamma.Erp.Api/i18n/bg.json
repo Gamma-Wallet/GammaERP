@@ -1,4 +1,5 @@
 {
+"A token works for 1 to 3650 days, or until it is switched off.": "Токенът важи от 1 до 3650 дни или докато не бъде изключен.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "някой друг го промени в същия момент. Нищо не е записано: отворете го отново и повторете.",
  "\"{0}\" is not an e-mail address.": "„{0}“ не е имейл адрес.",
  "A balance item needs a client and supplier category.": "Елемент на салдото изисква категория клиент и доставчик.",

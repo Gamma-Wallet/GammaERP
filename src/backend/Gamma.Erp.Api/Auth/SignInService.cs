@@ -20,6 +20,9 @@ public sealed class SignInService(ErpDbContext db, TenantContext tenant, TimePro
 
     private static readonly PasswordHasher<User> Hasher = new();
 
+    /// <summary>A hash made once, checked against an unknown name's password: the same work as one real check, so names can't be guessed by time.</summary>
+    private static readonly string TimingHash = Hasher.HashPassword(null!, "timing");
+
     /// <summary>A user name as it is kept and compared: trimmed, lower case.</summary>
     public static string Normalize(string username) => (username ?? string.Empty).Trim().ToLowerInvariant();
 
@@ -39,7 +42,7 @@ public sealed class SignInService(ErpDbContext db, TenantContext tenant, TimePro
         var user = await db.Set<User>().AsNoTracking().FirstOrDefaultAsync(u => u.Username == name, ct).ConfigureAwait(false);
         if (user?.PasswordHash is null)
         {
-            Hasher.VerifyHashedPassword(null!, Hash("timing"), password); // the same work as for a real user, so names can't be guessed by time
+            Hasher.VerifyHashedPassword(null!, TimingHash, password); // one check, as for a real user, so names can't be guessed by time
             return new Result(null, "The name or the password is wrong.");
         }
 

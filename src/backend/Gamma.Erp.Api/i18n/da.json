@@ -1,4 +1,5 @@
 {
+"A token works for 1 to 3650 days, or until it is switched off.": "Et token virker i 1 til 3650 dage, eller indtil det slås fra.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "en anden ændrede dette i samme øjeblik. Intet blev gemt: åbn det igen, og gentag.",
  "\"{0}\" is not an e-mail address.": "\"{0}\" er ikke en e-mailadresse.",
  "A balance item needs a client and supplier category.": "En balancepost kræver en kunde- og leverandørkategori.",

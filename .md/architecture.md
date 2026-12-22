@@ -157,7 +157,9 @@ The sign-in tables have their own migration, `20261029182131_Auth`, in `Gamma.Er
 - **Lifetimes:** the access token lasts 30 minutes. The sign-in cookie `gamma-erp-login` lasts 8 hours.
 - **Sign-in pages:** plain HTML from the API: `/account/login`, `/account/forgot`, `/account/reset`.
 - **Passwords:** PBKDF2 hashes, at least 12 characters. 5 wrong passwords lock a user for 15 minutes. One network address gets `Auth:SignInLimitPerMinute` tries a minute, 10 by default.
-- **Keys:** PFX files from the host. Without them the keys last only while the process runs.
+- **Keys:** PFX files from the host (`Auth:SigningCertificate`, `Auth:EncryptionCertificate`). Without them the server makes its own once, self-signed, and keeps them in the keys folder (`DataProtection:KeysFolder`, `/data/keys` in the container: `auth-signing.pfx`, `auth-encryption.pfx`), so restarts and replicas sharing the folder keep everyone signed in (`Auth/HostCertificates.cs`). Only with no keys folder at all (a local run) do the keys last just while the process runs.
+- **Proxy headers:** with `ForwardedHeaders:Enabled`, `X-Forwarded-For` and `-Proto` are taken only from the private networks and this machine, one hop (`ForwardedHeaders:KnownNetworks` names others), so the sign-in limit per address can't be dodged by naming another address.
+- **Personal tokens** (`GE_…`) end on their `expires_on` (90 days by default on the screen and in MCP); sign-in compares a wrong name's password against a hash made once, the same work as a real check.
 
 Access has four layers:
 
@@ -166,6 +168,8 @@ Access has four layers:
 | Menu screen | Rights › Menu | `RequireScreen`, `RequireReport`, `Visibility.OpensScreenAsync` |
 | Entity and category | Rights › Registers | `Visibility.RightsAsync` |
 | Document type | Document types › Users | `DocumentService` |
+
+Changing a row or a document needs the write right where it is now as well as where it goes (`EntityService.SaveElementAsync`, `DocumentService.SaveAsync`), as posting does.
 | Administrator | A role with `IsAdministrator` | `Administrator()` checks in services |
 
 The menu is the rule on the server too: a route that needs a screen answers 403 when that screen is not in the user's menu. An administrator passes every screen check, but still sees only at their node and below.

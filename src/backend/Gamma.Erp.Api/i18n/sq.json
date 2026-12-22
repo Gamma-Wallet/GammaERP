@@ -1,4 +1,5 @@
 {
+"A token works for 1 to 3650 days, or until it is switched off.": "Një token vlen nga 1 deri në 3650 ditë, ose derisa të çaktivizohet.",
 "someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "dikush tjetër e ndryshoi këtë në të njëjtin moment. Asgjë nuk u ruajt: hapeni përsëri dhe përsëriteni.",
 "\"{0}\" is not an e-mail address.": "\"{0}\" nuk është adresë e-maili.",
 "A balance item needs a client and supplier category.": "Një element bilanci kërkon një kategori klientësh dhe furnitorësh.",

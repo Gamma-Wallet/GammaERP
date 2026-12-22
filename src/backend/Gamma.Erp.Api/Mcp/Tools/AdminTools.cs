@@ -113,10 +113,11 @@ public sealed class AdminTools(ErpDbContext db, RequestContext request, Visibili
     // ---------- Personal tokens ----------
 
     [McpServerTool(Name = "tokens", Title = "Personal tokens", ReadOnly = false, Destructive = true)]
-    [Description("Personal tokens (Claude or a script signs in with one as its user): action list (the user's tokens: name, made, last used, switched off), make (a new token for the signed-in user; its value is shown once in the answer: hand it over and never repeat it later), or revoke (switches a token off for good). With a user, an administrator lists or revokes that user's tokens. Make and revoke need an explicit yes; then confirm=true.")]
+    [Description("Personal tokens (Claude or a script signs in with one as its user): action list (the user's tokens: name, made, last used, end date), make (a new token for the signed-in user, working 90 days unless days says otherwise; its value is shown once in the answer: hand it over and never repeat it later), or revoke (switches a token off for good). With a user, an administrator lists or revokes that user's tokens. Make and revoke need an explicit yes; then confirm=true.")]
     public Task<object> TokensAsync(
         [Description("list, make or revoke.")] string action,
         [Description("make: the token's name (e.g. 'Claude on the laptop').")] string? name = null,
+        [Description("make: for how many days it works (1 to 3650; default 90). 0: until it is switched off.")] int days = 90,
         [Description("revoke: the token's id.")] Guid? token = null,
         [Description("Optional, administrators: another user (id or exact code).")] string? user = null,
         [Description("True only after the user said yes (make, revoke).")] bool confirm = false, CancellationToken ct = default) =>
@@ -136,7 +137,7 @@ public sealed class AdminTools(ErpDbContext db, RequestContext request, Visibili
                         throw new McpException("A token is made only by its own user.");
                     }
 
-                    return await tokens.MakeAsync(new NewUserToken(name), ct).ConfigureAwait(false);
+                    return await tokens.MakeAsync(new NewUserToken(name, days == 0 ? null : days), ct).ConfigureAwait(false);
                 case "REVOKE":
                     Erp.NeedsYes(confirm, "the token to switch off for good");
                     var id = token ?? throw new McpException("Give the token's id.");
