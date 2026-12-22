@@ -311,123 +311,15 @@ kbd {
   }
 }
 
-.empty-step {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-3);
-  padding: var(--space-5);
-  border: 1px dashed var(--line);
-  border-radius: var(--radius-l);
-}
-
-.chart-group {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.chart-h {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-
-  h3 {
-    font-size: var(--text-l);
-    font-weight: 600;
-  }
-}
-
-.preview {
-  max-height: 520px;
-}
-
-.links {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  .muted {
-    margin-left: var(--space-2);
-  }
-}
-
 .activity {
   position: sticky;
   top: 150px;
   max-height: calc(100vh - 220px);
   overflow: auto;
 
-  .timeline {
+  app-document-timeline-list {
+    display: block;
     padding: var(--space-4);
-  }
-}
-
-.timeline {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    position: relative;
-    padding: 0 0 16px 22px;
-    font-size: var(--text-s);
-
-    &::before {
-      content: '';
-      position: absolute;
-      left: 5px;
-      top: 6px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--link);
-    }
-
-    &::after {
-      content: '';
-      position: absolute;
-      left: 8.5px;
-      top: 16px;
-      bottom: 0;
-      width: 1px;
-      background: var(--line);
-    }
-
-    &:last-child::after {
-      display: none;
-    }
-
-    &.none {
-      color: var(--muted);
-
-      &::before {
-        background: var(--line);
-      }
-    }
-  }
-
-  .who {
-    font-weight: 600;
-  }
-
-  .diff {
-    color: var(--ink-2);
-    font-variant-numeric: tabular-nums;
-
-    s {
-      color: var(--muted);
-    }
-
-    ins {
-      text-decoration: none;
-      font-weight: 600;
-    }
-  }
-
-  .when {
-    color: var(--muted);
-    font-size: var(--text-xs);
   }
 }
 

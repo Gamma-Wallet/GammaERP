@@ -26,12 +26,14 @@ import { LookupSearch, PropertyForm } from '../../ui/property-form';
 import { Property, PropertyKind } from '../../ui/property-form.logic';
 import { Select, SelectOption } from '../../ui/select';
 import { Status } from '../../ui/status';
-import { Column, Table } from '../../ui/table';
 import { Tab, Tabs } from '../../ui/tabs';
 import { Toasts } from '../../ui/toast';
 import { EmailDialog, EmailResult, RepeatDialog, RepeatResult, ReverseData, ReverseDialog, ReverseResult } from './document-dialogs';
 import { LineDraft, LineGrid, draftOf, totalsOf } from './line-grid';
 import { SheetGrid } from './sheet-grid';
+import { DocumentLinks } from './document-links';
+import { DocumentPosting } from './document-posting';
+import { DocumentTimelineList } from './document-timeline-list';
 import { textOf } from '../../ui/events';
 import { orElse, reportPartFailed } from '../../core/async';
 
@@ -47,7 +49,7 @@ export function documentToSave(document: DocumentData, lines: readonly LineDraft
  */
 @Component({
   selector: 'app-document-editor',
-  imports: [NgTemplateOutlet, DateInput, TranslatePipe, ContractBillingPlan, Button, CdkMenu, CdkMenuItem, CdkMenuTrigger, Field, Icon, Input, LineGrid, PropertyForm, Select, SheetGrid, Status, Table, Tabs],
+  imports: [NgTemplateOutlet, DateInput, TranslatePipe, ContractBillingPlan, Button, CdkMenu, CdkMenuItem, CdkMenuTrigger, Field, Icon, Input, LineGrid, PropertyForm, Select, SheetGrid, Status, Tabs, DocumentPosting, DocumentLinks, DocumentTimelineList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './document-editor.html',
   styleUrl: './document-editor.scss',
@@ -181,7 +183,6 @@ export class DocumentEditor {
   /** The journal types under this document's type: it is a sheet, its rows journals, when it has lines of none of its own. */
   protected readonly journalTypes = signal<ElementType[]>([]);
   /** What posting does on a type that books nothing (offers, contracts, orders). */
-  protected readonly bookNothing = t('Posting books nothing: it only makes the document final.');
   /** A contract's billing plan, saved with the contract. */
   private readonly billingPlan = viewChild(ContractBillingPlan);
   protected readonly journals = signal<DocumentData[]>([]);
@@ -200,37 +201,7 @@ export class DocumentEditor {
     }
     return tabs;
   });
-  protected readonly previewColumns: Column<PostingRow & { id: string }>[] = [
-    { key: 'line', label: t('Line'), width: '70px' },
-    { key: 'account', label: t('Account'), width: '110px' },
-    { key: 'accountName', label: t('Name') },
-    { key: 'costCenter', label: t('Cost centre'), width: '180px' },
-    { key: 'debit', label: t('Debit'), format: 'number', width: '130px' },
-    { key: 'credit', label: t('Credit'), format: 'number', width: '130px' },
-  ];
-  protected readonly previewRows = computed(() => (this.preview() ?? []).map((r, i) => ({ ...r, id: String(i) })));
-  protected readonly previewFooter = computed(() => {
-    const rows = this.preview() ?? [];
-    return { accountName: t('Total'), debit: formatNumber(rows.reduce((s, r) => s + r.debit, 0)), credit: formatNumber(rows.reduce((s, r) => s + r.credit, 0)) };
-  });
-
-  /** The entries posting would write, one group per chart (the state chart, IFRS, the group's), each with its totals and whether it balances. */
-  protected readonly previewGroups = computed(() => {
-    const groups = new Map<string, { key: string; name: string; rows: (PostingRow & { id: string })[]; debit: number; credit: number }>();
-    for (const row of this.previewRows()) {
-      const key = row.chartCategoryId ?? '-';
-      const group = groups.get(key) ?? { key, name: row.chartName ?? t('Chart of accounts'), rows: [], debit: 0, credit: 0 };
-      group.rows.push(row);
-      group.debit += row.debit;
-      group.credit += row.credit;
-      groups.set(key, group);
-    }
-    return [...groups.values()].map(g => ({
-      ...g,
-      balanced: Math.abs(g.debit - g.credit) < 0.005,
-      footer: { accountName: t('Total'), debit: formatNumber(g.debit), credit: formatNumber(g.credit) },
-    }));
-  });
+  protected readonly bookNothing = t('Posting books nothing: it only makes the document final.');
   protected readonly linkCount = computed(() => {
     const d = this.document();
     return (d?.reversedDocumentId ? 1 : 0) + Math.max(this.sources().length, d?.createdFromIds.length ?? 0) + this.made().length;
@@ -771,10 +742,6 @@ export class DocumentEditor {
 
   protected money(value: number): string {
     return formatNumber(value);
-  }
-
-  protected date(value: string | null | undefined): string {
-    return formatDate(value ?? null, true);
   }
 
   /** Saves the document; true when it was saved. */

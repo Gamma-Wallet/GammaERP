@@ -204,53 +204,18 @@
           }
         }
         @case ('posting') {
-          @if (form()?.neverPosted) {
-            <p class="muted">{{ bookNothing }}</p>
-          } @else if (isNew() || (dirty() && !readOnly())) {
-            <div class="empty-step">
-              <p>{{ 'The preview is worked out from the saved draft. Save it first: it stays a draft, nothing is posted.' | t }}</p>
-              <button uiButton variant="primary" [disabled]="busy()" (click)="previewPosting()"><ui-icon name="eye" />{{ 'Save and preview' | t }}</button>
-            </div>
-          } @else if (preview() === null) {
-            <p class="muted">{{ 'Loading…' | t }}</p>
-          } @else {
-            <p class="muted">{{ d.posted ? ('The entries this document wrote, per chart.' | t) : ('What posting would write, per chart: nothing is booked until you post.' | t) }}</p>
-            @for (group of previewGroups(); track group.key) {
-              <section class="chart-group">
-                <div class="chart-h">
-                  <h3>{{ group.name }}</h3>
-                  @if (group.balanced) { <ui-status kind="good">{{ 'Balanced' | t }}</ui-status> } @else { <ui-status kind="serious">{{ 'Not balanced' | t }}</ui-status> }
-                </div>
-                <ui-table class="preview" [columns]="previewColumns" [rows]="group.rows" [pageSize]="1000" [footer]="group.footer" [ariaLabel]="group.name" />
-              </section>
-            } @empty {
-              <p class="muted">{{ 'Posting writes no entries for this document.' | t }}</p>
-            }
-          }
+          <app-document-posting [rows]="preview()" [neverPosted]="!!form()?.neverPosted" [needsSave]="isNew() || (dirty() && !readOnly())" [busy]="busy()"
+            [posted]="d.posted" (saveAndPreview)="previewPosting()" />
         }
         @case ('history') {
           @if (changes() === null) {
             <p class="muted">{{ 'Loading…' | t }}</p>
           } @else {
-            <ng-container *ngTemplateOutlet="timelineList; context: { $implicit: timeline() }" />
+            <app-document-timeline-list [events]="timeline()" />
           }
         }
         @case ('links') {
-          <ul class="links">
-            @if (d.reversedDocumentId) {
-              <li><button uiButton variant="quiet" (click)="go(d.reversedDocumentId)"><ui-icon name="undo" />{{ 'Reverses {0}' | t: (d.reversedDocumentCode) }}</button></li>
-            }
-            @for (source of sources(); track source.id) {
-              <li><button uiButton variant="quiet" (click)="openMade(source)"><ui-icon name="file-text" />{{ 'Created from {0}' | t: (source.type + ' ' + (source.code ?? '')) }}{{ source.posted ? '' : ' (' + ('draft' | t) + ')' }}</button></li>
-            } @empty {
-              @for (source of d.createdFromIds; track source) {
-                <li><button uiButton variant="quiet" (click)="go(source)"><ui-icon name="file-text" />{{ 'Created from a document' | t }}</button></li>
-              }
-            }
-            @for (m of made(); track m.id) {
-              <li><button uiButton variant="quiet" (click)="openMade(m)"><ui-icon name="file-text" />{{ m.type }} {{ m.code }}{{ m.posted ? '' : ' (' + ('draft' | t) + ')' }}<span class="muted">{{ 'made from this one' | t }}</span></button></li>
-            }
-          </ul>
+          <app-document-links [document]="d" [sources]="sources()" [made]="made()" (go)="go($event)" (openMade)="openMade($event)" />
         }
       }
     </div>
@@ -263,27 +228,12 @@
         @if (changes() === null) {
           <p class="muted">{{ 'Loading…' | t }}</p>
         } @else {
-          <ng-container *ngTemplateOutlet="timelineList; context: { $implicit: timeline().slice(0, 12) }" />
+          <app-document-timeline-list [events]="timeline().slice(0, 12)" />
         }
       </aside>
     }
   </div>
 
-  <ng-template #timelineList let-events>
-    <ul class="timeline">
-      @for (e of events; track e.key) {
-        <li>
-          <span class="who">{{ e.by ?? ('Someone' | t) }}</span> {{ e.text }}
-          @for (c of e.changes; track c.field) {
-            <div class="diff">{{ c.field }}: <s>{{ c.before }}</s> → <ins>{{ c.after }}</ins></div>
-          }
-          <div class="when">{{ date(e.on) }}</div>
-        </li>
-      } @empty {
-        <li class="none">{{ 'No changes recorded yet.' | t }}</li>
-      }
-    </ul>
-  </ng-template>
 } @else if (message()) {
   <p class="message" role="alert"><ui-icon name="critical" [size]="16" />{{ message() }}</p>
 } @else {
