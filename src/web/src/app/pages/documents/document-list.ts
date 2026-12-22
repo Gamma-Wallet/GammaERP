@@ -253,8 +253,8 @@ export class DocumentList {
   protected readonly postedChips: Chip<Posted>[] = [{ value: 'draft', label: t('Drafts') }, { value: 'posted', label: t('Posted') }];
   // The type's name, with its code muted beside it and the full name on hover.
   protected readonly typeChips = computed<Chip[]>(() =>
-    this.types().map(t => ({ value: t.id!, label: textIn(t.name) || (t.code ?? ''), code: t.code ?? undefined, title: textIn(t.name) || undefined })));
-  protected readonly typeOptions = computed<SelectOption[]>(() => this.types().map(t => ({ value: t.id!, label: t.code ? `${t.code} · ${textIn(t.name)}` : textIn(t.name) })));
+    this.types().map(t => ({ value: t.id!, label: textIn(t.name) || (t.code ?? ''), title: textIn(t.name) || undefined })));
+  protected readonly typeOptions = computed<SelectOption[]>(() => this.types().map(t => ({ value: t.id!, label: textIn(t.name) || (t.code ?? '') })));
   /** Any filter beyond the menu's own type. */
   protected readonly filtered = computed(() => {
     const q = this.query();

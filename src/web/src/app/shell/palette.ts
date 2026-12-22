@@ -224,7 +224,8 @@ export class Palette {
   }
 
   private destination(d: Destination): Found {
-    return { label: d.code && !d.action ? `${d.label}  ·  ${d.code}` : d.label, path: d.path, icon: d.icon, route: d.route, queryParams: d.queryParams };
+    // A type's code still finds it (see score) but is not shown: the name says what it is.
+    return { label: d.label, path: d.path, icon: d.icon, route: d.route, queryParams: d.queryParams };
   }
 
   private page(route: string, title: string): Found {
