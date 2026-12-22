@@ -40,6 +40,8 @@ Result: everything below happens together, or nothing does.
 - **Group:** a sale that a Purchases from the group setting names makes an unposted purchase in the buying company, in the same transaction. If that is refused, the posting is refused.
 - All holds on the document end.
 
+**Two postings at the same moment** (a double click, the screen and Claude, several tills): a posting holds the document, and before it reads stock or open items it holds the products its lines move (with their recipes' ingredients) and the client's or supplier's open items when it pays them. Postings that share none of these run side by side. Those that share something wait for each other, so the second sees what the first wrote: a second posting of the same document is refused with `PostedError`, and a sale that would take stock the first one took is refused with `StockError`. Chart entries are only ever added, so postings of several companies into their group charts never wait for each other.
+
 A sheet posts with its journals. See [Journal](categories/journal.md).
 
 Refused when, in this order:
@@ -56,6 +58,7 @@ Refused when, in this order:
 | Open a shift first: this point of sale has none open. | The type is a point of sale's bill or order and that point requires a shift |
 | Open a shift first: the point of sale of this cash desk has none open. | The type is a point of sale's money in or out, a line names its cash desk, and that point requires a shift |
 | `StockError` | See [lines.md](lines.md#stock-and-cost-checks) |
+| `ChangedError`: someone else changed this at the same moment (HTTP 409). | Another save got there first; nothing was written. Open it again and repeat |
 | `OpenItemError` | See [payments-and-open-invoices.md](payments-and-open-invoices.md) |
 | `NoScenarioError`: no scenario fits the transaction {n} ({item}). | Add one under Accounting setup › Posting scenarios |
 | `NotConfiguredError`: the transaction's scenario has no lines. | |

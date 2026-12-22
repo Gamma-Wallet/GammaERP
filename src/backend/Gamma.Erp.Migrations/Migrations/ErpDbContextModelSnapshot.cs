@@ -51,6 +51,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -128,6 +129,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -221,6 +223,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("credit_side");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -314,6 +317,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("document_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -410,6 +414,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -488,6 +493,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -579,6 +585,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("credit_side");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -664,6 +671,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -762,6 +770,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -848,6 +857,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -947,6 +957,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -1046,6 +1057,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("document_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -1134,6 +1146,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -1205,6 +1218,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -1272,6 +1286,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -1347,6 +1362,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -1428,6 +1444,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -1550,6 +1567,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("exchange_rate_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -1630,6 +1648,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -1704,6 +1723,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -1799,6 +1819,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -1897,6 +1918,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -1996,6 +2018,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -2073,6 +2096,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -2140,6 +2164,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -2215,6 +2240,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("employee_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -2286,6 +2312,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -2360,6 +2387,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -2439,6 +2467,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("from_date");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -2518,6 +2547,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -2591,6 +2621,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("currency_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -2697,6 +2728,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("document_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -2799,6 +2831,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("document_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -2940,6 +2973,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("end_date");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -3030,6 +3064,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -3113,6 +3148,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("formula");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -3191,6 +3227,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -3279,6 +3316,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("depreciation_scenario_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -3350,6 +3388,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -3444,6 +3483,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("format_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -3544,6 +3584,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("header_lines");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -3653,6 +3694,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("external_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -3744,6 +3786,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("every_months");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -3857,6 +3900,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("group_sale_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -4006,6 +4050,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -4091,6 +4136,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -4165,6 +4211,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -4267,6 +4314,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("exchange_rate");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -4403,6 +4451,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("holds_open_item");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -4558,6 +4607,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -4647,6 +4697,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -4720,6 +4771,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -4829,6 +4881,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -4928,6 +4981,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -5005,6 +5059,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("document_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -5083,6 +5138,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -5169,6 +5225,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -5240,6 +5297,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("document2id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -5307,6 +5365,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -5378,6 +5437,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("document_type_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -5459,6 +5519,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("document_type_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -5526,6 +5587,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -5598,6 +5660,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -5679,6 +5742,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -5762,6 +5826,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -5839,6 +5904,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -5961,6 +6027,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("exchange_rate_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -6041,6 +6108,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -6115,6 +6183,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -6210,6 +6279,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -6296,6 +6366,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -6395,6 +6466,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -6472,6 +6544,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -6539,6 +6612,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -6614,6 +6688,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -6675,6 +6750,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -6757,6 +6833,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("expected_close");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -6853,6 +6930,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -6935,6 +7013,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -7009,6 +7088,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -7083,6 +7163,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -7174,6 +7255,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -7260,6 +7342,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -7359,6 +7442,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -7436,6 +7520,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -7503,6 +7588,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -7582,6 +7668,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("group_member_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -7666,6 +7753,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -7784,6 +7872,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("exchange_rate_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -7868,6 +7957,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -7942,6 +8032,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -8037,6 +8128,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -8123,6 +8215,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -8222,6 +8315,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -8331,6 +8425,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("iban");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -8461,6 +8556,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("external_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -8586,6 +8682,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("environment");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -8701,6 +8798,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("environment");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -8819,6 +8917,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("external_number");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -8935,6 +9034,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("environment");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -9006,6 +9106,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -9106,6 +9207,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("environment");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -9250,6 +9352,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("hash");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -9380,6 +9483,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("fiscal_provider_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -9472,6 +9576,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("document_type_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -9581,6 +9686,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("gamma_link");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -9719,6 +9825,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -9812,6 +9919,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -9886,6 +9994,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -9967,6 +10076,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("document_type_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -10080,6 +10190,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("gamma_bill_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -10199,6 +10310,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("gamma_business_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -10278,6 +10390,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("document_category_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -10388,6 +10501,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_type_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -10484,6 +10598,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("forward");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -10573,6 +10688,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -10650,6 +10766,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("icon");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -10742,6 +10859,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("entity");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -10834,6 +10952,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("file_name");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -10918,6 +11037,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -11008,6 +11128,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_table");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -11101,6 +11222,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -11178,6 +11300,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -11269,6 +11392,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -11341,6 +11465,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("dark");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -11426,6 +11551,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("file_name");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -11509,6 +11635,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("document_type_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -11597,6 +11724,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -11676,6 +11804,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -11787,6 +11916,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("document_quantity");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -11882,6 +12012,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("employee_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -11973,6 +12104,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("document_quantity");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -12063,6 +12195,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -12130,6 +12263,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -12197,6 +12331,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -12276,6 +12411,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -12343,6 +12479,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -12430,6 +12567,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("gamma_staff_login");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -12584,6 +12722,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("guest_name");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -12705,6 +12844,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("expected_cash");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -12804,6 +12944,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("day");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -12893,6 +13034,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -12986,6 +13128,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -13070,6 +13213,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -13188,6 +13332,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("exchange_rate_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -13272,6 +13417,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -13358,6 +13504,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("holder_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -13471,6 +13618,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("document_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -13570,6 +13718,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -13653,6 +13802,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("expiry_date");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -13737,6 +13887,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("holder_table");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -13837,6 +13988,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("exchange_rate_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -13945,6 +14097,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -14049,6 +14202,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("currency_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -14154,6 +14308,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("currency_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -14257,6 +14412,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("holder_table");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -14357,6 +14513,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("fixed_asset");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -14462,6 +14619,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -14561,6 +14719,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -14651,6 +14810,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("exchange_rate_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -14744,6 +14904,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -14841,6 +15002,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("ends_at");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -14918,6 +15080,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -15005,6 +15168,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_type_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -15106,6 +15270,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("document_type_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -15185,6 +15350,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_debit_value_elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -15262,6 +15428,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -15341,6 +15508,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -15408,6 +15576,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -15579,6 +15748,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("from_name");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -15768,6 +15938,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -15853,6 +16024,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -15945,6 +16117,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -16041,6 +16214,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -16116,6 +16290,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -16216,6 +16391,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -16290,6 +16466,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -16369,6 +16546,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -16440,6 +16618,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -16519,6 +16698,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -16618,6 +16798,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -16695,6 +16876,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -16762,6 +16944,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -16837,6 +17020,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -16914,6 +17098,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -16999,6 +17184,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -17078,6 +17264,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("from_unit_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -17156,6 +17343,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -17251,6 +17439,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -17337,6 +17526,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -17436,6 +17626,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -17505,6 +17696,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -17594,6 +17786,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -17661,6 +17854,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("created_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -17732,6 +17926,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("failed");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -17809,6 +18004,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("expires_on");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -17897,6 +18093,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("email");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -17999,6 +18196,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -18084,6 +18282,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -18162,6 +18361,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("element_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -18242,6 +18442,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("hash");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -18338,6 +18539,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -18424,6 +18626,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("elements_id");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 
@@ -18523,6 +18726,7 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnName("description");
 
                     b.Property<Guid?>("IdChange")
+                        .IsConcurrencyToken()
                         .HasColumnType("uuid")
                         .HasColumnName("id_change");
 

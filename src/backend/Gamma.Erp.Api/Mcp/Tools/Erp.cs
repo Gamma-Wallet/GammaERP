@@ -20,6 +20,10 @@ internal static class Erp
         {
             throw new McpException(string.Join(" ", refused.Errors.Select(e => $"{e.Key}: {e.Value}")));
         }
+        catch (Exception failure) when (failure is not McpException && ErrorCodes.Conflict(failure) is { } conflict)
+        {
+            throw new McpException(string.Join(" ", conflict.Errors.Select(e => $"{e.Key}: {e.Value}")));
+        }
     }
 
     /// <summary>Refuses when no place is chosen (a user with several and no choice yet).</summary>

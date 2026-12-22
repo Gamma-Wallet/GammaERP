@@ -1,4 +1,5 @@
 {
+"someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "valaki más ugyanabban a pillanatban módosította. Semmi sem lett mentve: nyissa meg újra, és ismételje meg.",
 "\"{0}\" is not an e-mail address.": "\"{0}\" nem e-mail-cím.",
 "A balance item needs a client and supplier category.": "Az egyenlegtételhez ügyfél- és szállítókategória szükséges.",
 "A book that posts needs the asset's account, and its depreciation account when it has any.": "A könyvelő könyvhöz kell az eszköz főkönyvi számlája, és ha van, az értékcsökkenési számlája is.",

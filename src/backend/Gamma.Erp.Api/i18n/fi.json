@@ -1,4 +1,5 @@
 {
+"someone else changed this at the same moment. Nothing was saved: open it again and repeat.": "joku muu muutti tätä samalla hetkellä. Mitään ei tallennettu: avaa uudelleen ja toista.",
  "\"{0}\" is not an e-mail address.": "\"{0}\" ei ole sähköpostiosoite.",
  "A balance item needs a client and supplier category.": "Saldoerä tarvitsee asiakas- ja toimittajaluokan.",
  "A book that posts needs the asset's account, and its depreciation account when it has any.": "Kirjaava kirja tarvitsee omaisuuserän tilin ja sen poistotilin, jos sellainen on.",

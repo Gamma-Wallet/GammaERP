@@ -74,6 +74,9 @@ public static class ModelMapping
             entity.HasKey(nameof(Row.Id));
             entity.Property(nameof(Row.Id)).ValueGeneratedNever();
             entity.Property(nameof(Row.Active)).HasDefaultValue(true);
+            // Every change gives a row a new IdChange (HistoryInterceptor), so a save whose row changed since it was read finds no row and is refused
+            // (DbUpdateConcurrencyException → 409) instead of writing over the other change.
+            entity.Property(nameof(Row.IdChange)).IsConcurrencyToken();
             entity.HasIndex(nameof(Row.TenantId));
             entity.HasIndex(nameof(Row.OwnerId));
             typeof(ModelMapping).GetMethod(nameof(OnlyActive), BindingFlags.NonPublic | BindingFlags.Static)!.MakeGenericMethod(type).Invoke(null, [entity]);

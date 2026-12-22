@@ -374,7 +374,17 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
     /// </summary>
     private async Task<DocumentDto> PostOneAsync(Guid id, CancellationToken ct)
     {
+        // The transaction first, and the document held in it: everything below is read and written inside it, so a second posting of the same
+        // document waits and then finds it posted, and nothing it reads can change under it before it writes (PostingLocks).
+        await using var transaction = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct).ConfigureAwait(false) : null;
+        await PostingLocks.HoldDocumentAsync(db, id, ct).ConfigureAwait(false);
         var document = await WritableAsync(id, ct).ConfigureAwait(false);
+        if (db.Entry(document).State == EntityState.Unchanged)
+        {
+            // Read before the hold (earlier in the same request): as stored now.
+            await db.Entry(document).ReloadAsync(ct).ConfigureAwait(false);
+        }
+
         await CheckOpenAsync(document, ct).ConfigureAwait(false);
         // A type that books nothing (an offer, a contract, an order; the founder, 2026-11-04): posting writes no entry, moves no stock and opens no invoice,
         // it only makes the document final. Its posting date is its document date when none is given.
@@ -416,6 +426,11 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
 
             await ReleaseAsync(id, everyone: true, ct).ConfigureAwait(false);
             await db.SaveChangesAsync(ct).ConfigureAwait(false);
+            if (transaction is not null)
+            {
+                await transaction.CommitAsync(ct).ConfigureAwait(false);
+            }
+
             return (await DocumentAsync(id, ct).ConfigureAwait(false))!;
         }
 
@@ -441,6 +456,8 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
         // The payment's cover first: it writes the exchange difference each line carries, which the partner's balance and the entries read.
         var openItems = new OpenItems(db, visibility);
         var kind = await db.Set<DocumentType>().AsNoTracking().FirstAsync(t => t.Id == document.TypeId, ct).ConfigureAwait(false);
+        // What the posting reads and then writes is held from here: the stock and cost layers of its products, the partner's open items.
+        await PostingLocks.HoldForPostingAsync(db, document, lines, kind.PaysOpenItems, ct).ConfigureAwait(false);
         if (kind.PaysOpenItems)
         {
             await openItems.CoverAsync(document, lines, ct).ConfigureAwait(false);
@@ -472,8 +489,6 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
             _sheetTotals = (sheetDebit + entries.Sum(e => e.Debit), sheetCredit + entries.Sum(e => e.Credit));
         }
 
-
-        await using var transaction = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct).ConfigureAwait(false) : null;
         posting.Write(document, entries);
         await movements.ApplyAsync(ct).ConfigureAwait(false);
         await assets.CloseAsync(document, lines, ct).ConfigureAwait(false);

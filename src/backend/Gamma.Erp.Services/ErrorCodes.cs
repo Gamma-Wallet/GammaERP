@@ -71,4 +71,29 @@ public static class ErrorCodes
 
     /// <summary>The posting date falls in a closed period of the company.</summary>
     public const string PeriodClosedError = nameof(PeriodClosedError);
+
+    /// <summary>Someone else changed or posted the same thing at the same moment: nothing was saved; open it again and repeat.</summary>
+    public const string ChangedError = nameof(ChangedError);
+
+    /// <summary>The sentence of <see cref="ChangedError"/> (translated with the server messages).</summary>
+    public const string ChangedMessage = "someone else changed this at the same moment. Nothing was saved: open it again and repeat.";
+
+    /// <summary>
+    /// A save refused by the database because another one got there first: a row changed since it was read (its IdChange), a row that must be
+    /// unique already exists, or two postings waited on each other. Null for any other failure.
+    /// </summary>
+    public static ValidationException? Conflict(Exception failure)
+    {
+        for (var e = failure; e is not null; e = e.InnerException)
+        {
+            if (e is Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException
+                || e is Npgsql.PostgresException { SqlState: Npgsql.PostgresErrorCodes.UniqueViolation or Npgsql.PostgresErrorCodes.DeadlockDetected
+                    or Npgsql.PostgresErrorCodes.SerializationFailure })
+            {
+                return ValidationException.For("changed", $"{ChangedError}: {ChangedMessage}");
+            }
+        }
+
+        return null;
+    }
 }

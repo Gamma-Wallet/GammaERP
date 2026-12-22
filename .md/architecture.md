@@ -94,6 +94,7 @@ Inside a tenant, the **node** decides what is seen. The node is the cost centre 
 - `CreatedOn` and `CreatedBy` say when and by whom this version was written.
 - A disabled row never changes, except by being switched back on.
 - A global filter makes reads see active rows only.
+- `IdChange` is a concurrency token on every table (`ModelMapping`): a save whose row changed since it was read updates nothing and is refused. That refusal, a unique index refusing a second row, and two transactions waiting on each other all answer **409** `ChangedError` (`ErrorCodes.Conflict`, in `ErrorMiddleware` and in the MCP tools), never 500.
 
 Written by plain SQL without a history copy: password hashes, sign-in counters, and a type's next code.
 
@@ -116,6 +117,7 @@ Posting is `DocumentService.PostAsync`. It is one transaction: all or nothing. P
 
 Order of work in `PostOneAsync`:
 
+0. The transaction opens first and holds the document (`PostingLocks.HoldDocumentAsync`, a PostgreSQL advisory lock until the transaction ends). Before anything stock or open items is read it holds the company's products the lines move, their recipes' ingredients at any depth, and the partner's open items when the type pays them (`PostingLocks.HoldForPostingAsync`), always in the same order, so two postings never wait for each other for ever. The unique indexes `ux_product_specific_unit` and `ux_*_product_stock` (migration `PostingConcurrency`) keep posting's find-or-add rows single.
 1. Checks: never-posted type, posting date, closed period, lines filled, exchange rates, shift.
 2. `MovementService` plans stock and balances. It gives each line its stock cost, first in, first out.
 3. `PostingService` finds the most specific scenario for each line and works out every entry.
