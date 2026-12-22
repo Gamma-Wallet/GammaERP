@@ -21,19 +21,13 @@
   color: var(--muted);
 }
 
-.halls,
-.categories,
-.methods,
-.parties {
+.methods {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
 }
 
-.halls button,
-.categories button,
 .methods button,
-.parties button,
 .toggle {
   min-height: var(--control-h);
   padding: 0 var(--space-5);
@@ -44,8 +38,7 @@
   font: 500 var(--text-m) / var(--line-body) var(--font-text);
   cursor: pointer;
 
-  &.current,
-  &.on {
+  &.current {
     border-color: var(--primary);
     background: var(--primary);
     color: var(--primary-ink);
@@ -82,8 +75,7 @@
 }
 
 .bills,
-.cash,
-.unpaid {
+.cash {
   display: grid;
   gap: var(--space-3);
   padding: var(--space-4);
@@ -168,13 +160,8 @@
 }
 
 @media (max-width: 900px) {
-  main.wide,
   .pay {
     grid-template-columns: 1fr;
-  }
-
-  .views button span {
-    display: none;
   }
 }
 
