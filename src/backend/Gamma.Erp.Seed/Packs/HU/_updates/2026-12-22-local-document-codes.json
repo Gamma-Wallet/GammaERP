@@ -1,0 +1,1830 @@
+{
+ "name": "2026-12-22-local-document-codes",
+ "title": "Document type codes in the country's own language",
+ "country": "HU",
+ "since": "HEAD",
+ "made": "2026-12-22",
+ "entries": [
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:SALES_INVOICE_GOODS",
+   "before": {
+    "Code": "INV"
+   },
+   "after": {
+    "Code": "SÁ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:CREDIT_NOTE_GOODS_SOLD",
+   "before": {
+    "Code": "CN"
+   },
+   "after": {
+    "Code": "HSÁ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:SALES_INVOICE_SERVICES",
+   "before": {
+    "Code": "INVS"
+   },
+   "after": {
+    "Code": "SS"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:CREDIT_NOTE_SERVICES_SOLD",
+   "before": {
+    "Code": "CNS"
+   },
+   "after": {
+    "Code": "HSS"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:PURCHASE_INVOICE_GOODS",
+   "before": {
+    "Code": "PINV"
+   },
+   "after": {
+    "Code": "BSÁ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:CREDIT_NOTE_GOODS_BOUGHT",
+   "before": {
+    "Code": "PCN"
+   },
+   "after": {
+    "Code": "BHSÁ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:PURCHASE_INVOICE_SERVICES",
+   "before": {
+    "Code": "PINVS"
+   },
+   "after": {
+    "Code": "BSS"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:CREDIT_NOTE_SERVICES_BOUGHT",
+   "before": {
+    "Code": "PCNS"
+   },
+   "after": {
+    "Code": "BHSS"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:GOODS_TRANSFER",
+   "before": {
+    "Code": "DN"
+   },
+   "after": {
+    "Code": "SZÁ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:PAYMENT",
+   "before": {
+    "Code": "PAY"
+   },
+   "after": {
+    "Code": "KIF"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:RECEIPT",
+   "before": {
+    "Code": "REC"
+   },
+   "after": {
+    "Code": "BEF"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:PREPAYMENT",
+   "before": {
+    "Code": "PPAY"
+   },
+   "after": {
+    "Code": "EF"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:GOODS_TRANSFER_TO_STAFF",
+   "before": {
+    "Code": "DNS"
+   },
+   "after": {
+    "Code": "ÁKM"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:SALES_OFFER_GOODS",
+   "before": {
+    "Code": "QUO"
+   },
+   "after": {
+    "Code": "ÁÁ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:DEPRECIATION_SHEET",
+   "before": {
+    "Code": "DEPS"
+   },
+   "after": {
+    "Code": "ÉT"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:DEPRECIATION_JOURNAL",
+   "before": {
+    "Code": "DEP"
+   },
+   "after": {
+    "Code": "ÉK"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:JOURNAL_SHEET",
+   "before": {
+    "Code": "JVS"
+   },
+   "after": {
+    "Code": "VB"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:JOURNAL_PAYMENT",
+   "before": {
+    "Code": "PAYJ"
+   },
+   "after": {
+    "Code": "KIFJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:JOURNAL_RECEIPT",
+   "before": {
+    "Code": "RECJ"
+   },
+   "after": {
+    "Code": "BEFJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:JOURNAL_PREPAYMENT",
+   "before": {
+    "Code": "PPAYJ"
+   },
+   "after": {
+    "Code": "EFJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVALUATION_SHEET",
+   "before": {
+    "Code": "REVS"
+   },
+   "after": {
+    "Code": "ÁK"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVALUATION_JOURNAL",
+   "before": {
+    "Code": "REV"
+   },
+   "after": {
+    "Code": "ÁTK"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:ADVANCE",
+   "before": {
+    "Code": "ADV"
+   },
+   "after": {
+    "Code": "ELŐ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:EMPLOYEE_ADVANCE",
+   "before": {
+    "Code": "EADV"
+   },
+   "after": {
+    "Code": "ME"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:JOURNAL_ADVANCE",
+   "before": {
+    "Code": "ADVJ"
+   },
+   "after": {
+    "Code": "ELŐJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:JOURNAL_EMPLOYEE_ADVANCE",
+   "before": {
+    "Code": "EADVJ"
+   },
+   "after": {
+    "Code": "MEJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:SALES_CONTRACT_GOODS",
+   "before": {
+    "Code": "SCON"
+   },
+   "after": {
+    "Code": "ASE"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:PURCHASE_CONTRACT_GOODS",
+   "before": {
+    "Code": "PCON"
+   },
+   "after": {
+    "Code": "ASV"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:PURCHASE_OFFER_GOODS",
+   "before": {
+    "Code": "RFQ"
+   },
+   "after": {
+    "Code": "AÁ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:SALES_OFFER_SERVICES",
+   "before": {
+    "Code": "QUOS"
+   },
+   "after": {
+    "Code": "ÁS"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REPAIR_INTAKE",
+   "before": {
+    "Code": "RIN"
+   },
+   "after": {
+    "Code": "JÁ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REPAIR_OFFER",
+   "before": {
+    "Code": "ROF"
+   },
+   "after": {
+    "Code": "JA"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:PURCHASE_OFFER_SERVICES",
+   "before": {
+    "Code": "RFQS"
+   },
+   "after": {
+    "Code": "AS"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:SALES_CONTRACT_SERVICES",
+   "before": {
+    "Code": "SCONS"
+   },
+   "after": {
+    "Code": "SZS"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:PURCHASE_CONTRACT_SERVICES",
+   "before": {
+    "Code": "PCONS"
+   },
+   "after": {
+    "Code": "IVSS"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:RECURRING_DEPRECIATION_SHEET",
+   "before": {
+    "Code": "DEPR"
+   },
+   "after": {
+    "Code": "ÉTI"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:RECURRING_JOURNAL_SHEET",
+   "before": {
+    "Code": "JVR"
+   },
+   "after": {
+    "Code": "VBI"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:RECURRING_REVALUATION_SHEET",
+   "before": {
+    "Code": "REVR"
+   },
+   "after": {
+    "Code": "ÁKI"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:GENERAL_JOURNAL_ENTRY",
+   "before": {
+    "Code": "JV"
+   },
+   "after": {
+    "Code": "ÁKT"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:POS_RECEIPT",
+   "before": {
+    "Code": "RCPT"
+   },
+   "after": {
+    "Code": "NYU"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:GOODS_TRANSFER_FROM_STAFF",
+   "before": {
+    "Code": "DNSC"
+   },
+   "after": {
+    "Code": "ÁMK"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:GOODS_TRANSFER_TO_CLIENT",
+   "before": {
+    "Code": "DNCC"
+   },
+   "after": {
+    "Code": "KKV"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:GOODS_TRANSFER_FROM_CLIENT",
+   "before": {
+    "Code": "DNKC"
+   },
+   "after": {
+    "Code": "VVK"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:POS_CONTRACT",
+   "before": {
+    "Code": "POSC"
+   },
+   "after": {
+    "Code": "ÉPS"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:POS_MONEY_IN",
+   "before": {
+    "Code": "POSR"
+   },
+   "after": {
+    "Code": "BÉP"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:POS_MONEY_OUT",
+   "before": {
+    "Code": "POSP"
+   },
+   "after": {
+    "Code": "KÉP"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:POS_GOODS_IN",
+   "before": {
+    "Code": "POSIN"
+   },
+   "after": {
+    "Code": "BEÉP"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:POS_GOODS_OUT",
+   "before": {
+    "Code": "POSOUT"
+   },
+   "after": {
+    "Code": "KIÉP"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:WAGE_PAYMENT",
+   "before": {
+    "Code": "PAYW"
+   },
+   "after": {
+    "Code": "BÉR"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:RENT_PAYMENT",
+   "before": {
+    "Code": "PAYR"
+   },
+   "after": {
+    "Code": "BDF"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:CUSTOMS_DECLARATION",
+   "before": {
+    "Code": "CUS"
+   },
+   "after": {
+    "Code": "VN"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:CUSTOMS_DECLARATION_ASSETS",
+   "before": {
+    "Code": "CUSA"
+   },
+   "after": {
+    "Code": "VNTE"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:POS_REVERSAL",
+   "before": {
+    "Code": "RRET"
+   },
+   "after": {
+    "Code": "PS"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:POS_REFUND",
+   "before": {
+    "Code": "POSREF"
+   },
+   "after": {
+    "Code": "VÉP"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:POS_MONEY_FROM_STAFF",
+   "before": {
+    "Code": "POSRS"
+   },
+   "after": {
+    "Code": "BMÉP"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:GOODS_OUT_TO_STAFF",
+   "before": {
+    "Code": "SOUT"
+   },
+   "after": {
+    "Code": "KM"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:GOODS_TRANSFER_STAFF_TO_CLIENT",
+   "before": {
+    "Code": "DNSK"
+   },
+   "after": {
+    "Code": "KMV"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:GOODS_IN_FROM_STAFF",
+   "before": {
+    "Code": "SIN"
+   },
+   "after": {
+    "Code": "BM"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_PAYMENT",
+   "before": {
+    "Code": "RPAY"
+   },
+   "after": {
+    "Code": "SKIF"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_RECEIPT",
+   "before": {
+    "Code": "RREC"
+   },
+   "after": {
+    "Code": "SBEF"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_PREPAYMENT",
+   "before": {
+    "Code": "RPPAY"
+   },
+   "after": {
+    "Code": "SEF"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_DEPRECIATION_JOURNAL",
+   "before": {
+    "Code": "RDEP"
+   },
+   "after": {
+    "Code": "SÉK"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_JOURNAL_PAYMENT",
+   "before": {
+    "Code": "RPAYJ"
+   },
+   "after": {
+    "Code": "SKIFJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_JOURNAL_RECEIPT",
+   "before": {
+    "Code": "RRECJ"
+   },
+   "after": {
+    "Code": "SBEFJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_JOURNAL_PREPAYMENT",
+   "before": {
+    "Code": "RPPAYJ"
+   },
+   "after": {
+    "Code": "SEFJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_ADVANCE",
+   "before": {
+    "Code": "RADV"
+   },
+   "after": {
+    "Code": "SELŐ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_EMPLOYEE_ADVANCE",
+   "before": {
+    "Code": "READV"
+   },
+   "after": {
+    "Code": "SME"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_JOURNAL_ADVANCE",
+   "before": {
+    "Code": "RADVJ"
+   },
+   "after": {
+    "Code": "SELŐJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_JOURNAL_EMPLOYEE_ADVANCE",
+   "before": {
+    "Code": "READVJ"
+   },
+   "after": {
+    "Code": "SMEJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:PRODUCTION",
+   "before": {
+    "Code": "PRD"
+   },
+   "after": {
+    "Code": "GYÁ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:UNIT_SPLIT",
+   "before": {
+    "Code": "UNS"
+   },
+   "after": {
+    "Code": "MÁ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_UNIT_SPLIT",
+   "before": {
+    "Code": "RUNS"
+   },
+   "after": {
+    "Code": "SMÁ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_JOURNAL_SHEET",
+   "before": {
+    "Code": "RJVSJ"
+   },
+   "after": {
+    "Code": "SVBJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_DEPRECIATION_SHEET",
+   "before": {
+    "Code": "RDEPSJ"
+   },
+   "after": {
+    "Code": "SÉTJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_GENERAL_JOURNAL_ENTRY",
+   "before": {
+    "Code": "RJVJ"
+   },
+   "after": {
+    "Code": "SÁKTJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:RECURRING_JOURNAL_PAYMENT",
+   "before": {
+    "Code": "PAYRR"
+   },
+   "after": {
+    "Code": "KIFI"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_RECURRING_JOURNAL_PAYMENT",
+   "before": {
+    "Code": "RPAYRJ"
+   },
+   "after": {
+    "Code": "SKIFIJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:RECURRING_JOURNAL_RECEIPT",
+   "before": {
+    "Code": "RECR"
+   },
+   "after": {
+    "Code": "BEFI"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_RECURRING_JOURNAL_RECEIPT",
+   "before": {
+    "Code": "RRECRJ"
+   },
+   "after": {
+    "Code": "SBEFIJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:RECURRING_JOURNAL_PREPAYMENT",
+   "before": {
+    "Code": "PPAYR"
+   },
+   "after": {
+    "Code": "EFI"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_RECURRING_JOURNAL_PREPAYMENT",
+   "before": {
+    "Code": "RPPAYRJ"
+   },
+   "after": {
+    "Code": "SEFIJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:RECURRING_JOURNAL_ADVANCE",
+   "before": {
+    "Code": "ADVR"
+   },
+   "after": {
+    "Code": "ELŐI"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_RECURRING_JOURNAL_ADVANCE",
+   "before": {
+    "Code": "RADVRJ"
+   },
+   "after": {
+    "Code": "SELŐIJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:RECURRING_JOURNAL_EMPLOYEE_ADVANCE",
+   "before": {
+    "Code": "EADVR"
+   },
+   "after": {
+    "Code": "MEI"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_RECURRING_JOURNAL_EMPLOYEE_ADVANCE",
+   "before": {
+    "Code": "READVRJ"
+   },
+   "after": {
+    "Code": "SMEIJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:RECURRING_GENERAL_JOURNAL_ENTRY",
+   "before": {
+    "Code": "JVRR"
+   },
+   "after": {
+    "Code": "ÁKTI"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_RECURRING_GENERAL_JOURNAL_ENTRY",
+   "before": {
+    "Code": "RJVRJ"
+   },
+   "after": {
+    "Code": "SÁKTIJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_RECURRING_JOURNAL_SHEET",
+   "before": {
+    "Code": "RJVRJR"
+   },
+   "after": {
+    "Code": "SVBIJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:RECURRING_DEPRECIATION_JOURNAL",
+   "before": {
+    "Code": "DEPRR"
+   },
+   "after": {
+    "Code": "ÉKI"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_RECURRING_DEPRECIATION_JOURNAL",
+   "before": {
+    "Code": "RDEPRJ"
+   },
+   "after": {
+    "Code": "SÉKIJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_RECURRING_DEPRECIATION_SHEET",
+   "before": {
+    "Code": "RDEPRJR"
+   },
+   "after": {
+    "Code": "SÉTIJ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:RECURRING_REVALUATION_JOURNAL",
+   "before": {
+    "Code": "REVRR"
+   },
+   "after": {
+    "Code": "ÁTKI"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:PURCHASE_REQUEST",
+   "before": {
+    "Code": "PRQ"
+   },
+   "after": {
+    "Code": "BI"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:PURCHASE_ORDER",
+   "before": {
+    "Code": "POR"
+   },
+   "after": {
+    "Code": "BR"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:SALES_ORDER",
+   "before": {
+    "Code": "SOR"
+   },
+   "after": {
+    "Code": "VR"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:POS_ORDER",
+   "before": {
+    "Code": "PSO"
+   },
+   "after": {
+    "Code": "ÉPR"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:DISASSEMBLY",
+   "before": {
+    "Code": "DIS"
+   },
+   "after": {
+    "Code": "SZÉ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_CUSTOMS_DECLARATION",
+   "before": {
+    "Code": "RCUS"
+   },
+   "after": {
+    "Code": "SVN"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_CUSTOMS_DECLARATION_ASSETS",
+   "before": {
+    "Code": "RCUSA"
+   },
+   "after": {
+    "Code": "SVNTE"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_GOODS_TRANSFER",
+   "before": {
+    "Code": "RDN"
+   },
+   "after": {
+    "Code": "SSZÁ"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_GOODS_TRANSFER_TO_STAFF",
+   "before": {
+    "Code": "RDNS"
+   },
+   "after": {
+    "Code": "SÁKM"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_GOODS_TRANSFER_FROM_STAFF",
+   "before": {
+    "Code": "RDNSC"
+   },
+   "after": {
+    "Code": "SÁMK"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_GOODS_TRANSFER_TO_CLIENT",
+   "before": {
+    "Code": "RDNCC"
+   },
+   "after": {
+    "Code": "SKKV"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_GOODS_TRANSFER_FROM_CLIENT",
+   "before": {
+    "Code": "RDNKC"
+   },
+   "after": {
+    "Code": "SVVK"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_GOODS_TRANSFER_STAFF_TO_CLIENT",
+   "before": {
+    "Code": "RDNSK"
+   },
+   "after": {
+    "Code": "SKMV"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:WRITE_OFF",
+   "before": {
+    "Code": "WOF"
+   },
+   "after": {
+    "Code": "KÉS"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_WRITE_OFF",
+   "before": {
+    "Code": "RWOF"
+   },
+   "after": {
+    "Code": "SKÉS"
+   }
+  }
+ ],
+ "anchors": {
+  "document_type:SALES_INVOICE_GOODS": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "INV"
+   }
+  },
+  "document_type:CREDIT_NOTE_GOODS_SOLD": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "CN"
+   }
+  },
+  "document_type:SALES_INVOICE_SERVICES": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "INVS"
+   }
+  },
+  "document_type:CREDIT_NOTE_SERVICES_SOLD": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "CNS"
+   }
+  },
+  "document_type:PURCHASE_INVOICE_GOODS": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PINV"
+   }
+  },
+  "document_type:CREDIT_NOTE_GOODS_BOUGHT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PCN"
+   }
+  },
+  "document_type:PURCHASE_INVOICE_SERVICES": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PINVS"
+   }
+  },
+  "document_type:CREDIT_NOTE_SERVICES_BOUGHT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PCNS"
+   }
+  },
+  "document_type:GOODS_TRANSFER": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "DN"
+   }
+  },
+  "document_type:PAYMENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PAY"
+   }
+  },
+  "document_type:RECEIPT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "REC"
+   }
+  },
+  "document_type:PREPAYMENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PPAY"
+   }
+  },
+  "document_type:GOODS_TRANSFER_TO_STAFF": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "DNS"
+   }
+  },
+  "document_type:SALES_OFFER_GOODS": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "QUO"
+   }
+  },
+  "document_type:DEPRECIATION_SHEET": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "DEPS"
+   }
+  },
+  "document_type:DEPRECIATION_JOURNAL": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "DEP"
+   }
+  },
+  "document_type:JOURNAL_SHEET": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "JVS"
+   }
+  },
+  "document_type:JOURNAL_PAYMENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PAYJ"
+   }
+  },
+  "document_type:JOURNAL_RECEIPT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RECJ"
+   }
+  },
+  "document_type:JOURNAL_PREPAYMENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PPAYJ"
+   }
+  },
+  "document_type:REVALUATION_SHEET": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "REVS"
+   }
+  },
+  "document_type:REVALUATION_JOURNAL": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "REV"
+   }
+  },
+  "document_type:ADVANCE": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "ADV"
+   }
+  },
+  "document_type:EMPLOYEE_ADVANCE": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "EADV"
+   }
+  },
+  "document_type:JOURNAL_ADVANCE": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "ADVJ"
+   }
+  },
+  "document_type:JOURNAL_EMPLOYEE_ADVANCE": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "EADVJ"
+   }
+  },
+  "document_type:SALES_CONTRACT_GOODS": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "SCON"
+   }
+  },
+  "document_type:PURCHASE_CONTRACT_GOODS": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PCON"
+   }
+  },
+  "document_type:PURCHASE_OFFER_GOODS": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RFQ"
+   }
+  },
+  "document_type:SALES_OFFER_SERVICES": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "QUOS"
+   }
+  },
+  "document_type:REPAIR_INTAKE": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RIN"
+   }
+  },
+  "document_type:REPAIR_OFFER": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "ROF"
+   }
+  },
+  "document_type:PURCHASE_OFFER_SERVICES": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RFQS"
+   }
+  },
+  "document_type:SALES_CONTRACT_SERVICES": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "SCONS"
+   }
+  },
+  "document_type:PURCHASE_CONTRACT_SERVICES": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PCONS"
+   }
+  },
+  "document_type:RECURRING_DEPRECIATION_SHEET": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "DEPR"
+   }
+  },
+  "document_type:RECURRING_JOURNAL_SHEET": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "JVR"
+   }
+  },
+  "document_type:RECURRING_REVALUATION_SHEET": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "REVR"
+   }
+  },
+  "document_type:GENERAL_JOURNAL_ENTRY": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "JV"
+   }
+  },
+  "document_type:POS_RECEIPT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RCPT"
+   }
+  },
+  "document_type:GOODS_TRANSFER_FROM_STAFF": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "DNSC"
+   }
+  },
+  "document_type:GOODS_TRANSFER_TO_CLIENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "DNCC"
+   }
+  },
+  "document_type:GOODS_TRANSFER_FROM_CLIENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "DNKC"
+   }
+  },
+  "document_type:POS_CONTRACT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "POSC"
+   }
+  },
+  "document_type:POS_MONEY_IN": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "POSR"
+   }
+  },
+  "document_type:POS_MONEY_OUT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "POSP"
+   }
+  },
+  "document_type:POS_GOODS_IN": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "POSIN"
+   }
+  },
+  "document_type:POS_GOODS_OUT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "POSOUT"
+   }
+  },
+  "document_type:WAGE_PAYMENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PAYW"
+   }
+  },
+  "document_type:RENT_PAYMENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PAYR"
+   }
+  },
+  "document_type:CUSTOMS_DECLARATION": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "CUS"
+   }
+  },
+  "document_type:CUSTOMS_DECLARATION_ASSETS": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "CUSA"
+   }
+  },
+  "document_type:POS_REVERSAL": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RRET"
+   }
+  },
+  "document_type:POS_REFUND": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "POSREF"
+   }
+  },
+  "document_type:POS_MONEY_FROM_STAFF": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "POSRS"
+   }
+  },
+  "document_type:GOODS_OUT_TO_STAFF": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "SOUT"
+   }
+  },
+  "document_type:GOODS_TRANSFER_STAFF_TO_CLIENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "DNSK"
+   }
+  },
+  "document_type:GOODS_IN_FROM_STAFF": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "SIN"
+   }
+  },
+  "document_type:REVERSAL_PAYMENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RPAY"
+   }
+  },
+  "document_type:REVERSAL_RECEIPT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RREC"
+   }
+  },
+  "document_type:REVERSAL_PREPAYMENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RPPAY"
+   }
+  },
+  "document_type:REVERSAL_DEPRECIATION_JOURNAL": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RDEP"
+   }
+  },
+  "document_type:REVERSAL_JOURNAL_PAYMENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RPAYJ"
+   }
+  },
+  "document_type:REVERSAL_JOURNAL_RECEIPT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RRECJ"
+   }
+  },
+  "document_type:REVERSAL_JOURNAL_PREPAYMENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RPPAYJ"
+   }
+  },
+  "document_type:REVERSAL_ADVANCE": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RADV"
+   }
+  },
+  "document_type:REVERSAL_EMPLOYEE_ADVANCE": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "READV"
+   }
+  },
+  "document_type:REVERSAL_JOURNAL_ADVANCE": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RADVJ"
+   }
+  },
+  "document_type:REVERSAL_JOURNAL_EMPLOYEE_ADVANCE": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "READVJ"
+   }
+  },
+  "document_type:PRODUCTION": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PRD"
+   }
+  },
+  "document_type:UNIT_SPLIT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "UNS"
+   }
+  },
+  "document_type:REVERSAL_UNIT_SPLIT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RUNS"
+   }
+  },
+  "document_type:REVERSAL_JOURNAL_SHEET": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RJVSJ"
+   }
+  },
+  "document_type:REVERSAL_DEPRECIATION_SHEET": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RDEPSJ"
+   }
+  },
+  "document_type:REVERSAL_GENERAL_JOURNAL_ENTRY": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RJVJ"
+   }
+  },
+  "document_type:RECURRING_JOURNAL_PAYMENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PAYRR"
+   }
+  },
+  "document_type:REVERSAL_RECURRING_JOURNAL_PAYMENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RPAYRJ"
+   }
+  },
+  "document_type:RECURRING_JOURNAL_RECEIPT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RECR"
+   }
+  },
+  "document_type:REVERSAL_RECURRING_JOURNAL_RECEIPT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RRECRJ"
+   }
+  },
+  "document_type:RECURRING_JOURNAL_PREPAYMENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PPAYR"
+   }
+  },
+  "document_type:REVERSAL_RECURRING_JOURNAL_PREPAYMENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RPPAYRJ"
+   }
+  },
+  "document_type:RECURRING_JOURNAL_ADVANCE": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "ADVR"
+   }
+  },
+  "document_type:REVERSAL_RECURRING_JOURNAL_ADVANCE": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RADVRJ"
+   }
+  },
+  "document_type:RECURRING_JOURNAL_EMPLOYEE_ADVANCE": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "EADVR"
+   }
+  },
+  "document_type:REVERSAL_RECURRING_JOURNAL_EMPLOYEE_ADVANCE": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "READVRJ"
+   }
+  },
+  "document_type:RECURRING_GENERAL_JOURNAL_ENTRY": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "JVRR"
+   }
+  },
+  "document_type:REVERSAL_RECURRING_GENERAL_JOURNAL_ENTRY": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RJVRJ"
+   }
+  },
+  "document_type:REVERSAL_RECURRING_JOURNAL_SHEET": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RJVRJR"
+   }
+  },
+  "document_type:RECURRING_DEPRECIATION_JOURNAL": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "DEPRR"
+   }
+  },
+  "document_type:REVERSAL_RECURRING_DEPRECIATION_JOURNAL": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RDEPRJ"
+   }
+  },
+  "document_type:REVERSAL_RECURRING_DEPRECIATION_SHEET": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RDEPRJR"
+   }
+  },
+  "document_type:RECURRING_REVALUATION_JOURNAL": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "REVRR"
+   }
+  },
+  "document_type:PURCHASE_REQUEST": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PRQ"
+   }
+  },
+  "document_type:PURCHASE_ORDER": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "POR"
+   }
+  },
+  "document_type:SALES_ORDER": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "SOR"
+   }
+  },
+  "document_type:POS_ORDER": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PSO"
+   }
+  },
+  "document_type:DISASSEMBLY": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "DIS"
+   }
+  },
+  "document_type:REVERSAL_CUSTOMS_DECLARATION": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RCUS"
+   }
+  },
+  "document_type:REVERSAL_CUSTOMS_DECLARATION_ASSETS": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RCUSA"
+   }
+  },
+  "document_type:REVERSAL_GOODS_TRANSFER": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RDN"
+   }
+  },
+  "document_type:REVERSAL_GOODS_TRANSFER_TO_STAFF": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RDNS"
+   }
+  },
+  "document_type:REVERSAL_GOODS_TRANSFER_FROM_STAFF": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RDNSC"
+   }
+  },
+  "document_type:REVERSAL_GOODS_TRANSFER_TO_CLIENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RDNCC"
+   }
+  },
+  "document_type:REVERSAL_GOODS_TRANSFER_FROM_CLIENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RDNKC"
+   }
+  },
+  "document_type:REVERSAL_GOODS_TRANSFER_STAFF_TO_CLIENT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RDNSK"
+   }
+  },
+  "document_type:WRITE_OFF": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "WOF"
+   }
+  },
+  "document_type:REVERSAL_WRITE_OFF": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RWOF"
+   }
+  }
+ }
+}

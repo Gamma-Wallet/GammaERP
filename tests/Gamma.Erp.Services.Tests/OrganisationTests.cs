@@ -90,7 +90,7 @@ public sealed class OrganisationTests : IAsyncLifetime
         await db.SaveChangesAsync(ct);
 
         var codes = await db.Set<DocumentType>().Where(t => t.TenantId == tenantId).Select(t => t.Code).Distinct().ToListAsync(ct);
-        codes.Should().Contain(["FSHSH", "PSH", "MA", "FAA", "FA", "FKSHSH", "KMA"], "Beauty's types, their reversal types and the journals' sheets");
+        codes.Should().Contain(["FSHSH", "FPOS", "MA", "FAA", "FA", "FKSHSH", "KMA"], "Beauty's types, their reversal types and the journals' sheets");
         codes.Should().NotContain(["FSHM", "FTM", "OSHM", "KOBM"], "goods sales, transfers, offers and contracts are not a barber's");
         var types = db.Set<DocumentType>().Where(t => t.TenantId == tenantId).Select(t => (Guid?)t.Id);
         var links = db.Set<InterDocumentTypeTransactionType>().Where(l => types.Contains(l.DocumentTypeId)).Select(l => (Guid?)l.Id);

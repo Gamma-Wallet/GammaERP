@@ -5149,7 +5149,7 @@
   "Key": "scenario:OPENING_STOCK",
   "Name": {
    "en": "Opening stock",
-   "mk": "Opening stock"
+   "mk": "Почетна состојба"
   },
   "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:OPENING_STOCK",
   "ElementsId": "elements:3"
@@ -5160,7 +5160,7 @@
   "Key": "scenario:OPENING_STOCK_REVERSAL",
   "Name": {
    "en": "Opening stock",
-   "mk": "Opening stock"
+   "mk": "Почетна состојба"
   },
   "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:OPENING_STOCK_REVERSAL",
   "ElementsId": "elements:3"

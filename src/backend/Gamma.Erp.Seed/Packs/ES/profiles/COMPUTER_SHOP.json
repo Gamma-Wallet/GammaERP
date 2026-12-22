@@ -46,6 +46,7 @@
   "HRV",
   "HRVP",
   "NOM",
+  "OR",
   "PAG",
   "PAGJ",
   "PAGP",
@@ -53,15 +54,14 @@
   "PAN",
   "PANJ",
   "PANP",
-  "POR",
-  "PRD",
+  "PC",
+  "PRO",
   "PRS",
   "PRV",
+  "PV",
   "REMPV",
-  "RIN",
-  "ROF",
-  "SALPV",
-  "SOR"
+  "RR",
+  "SALPV"
  ],
  "CostCenterType": [
   "BASE",

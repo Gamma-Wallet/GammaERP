@@ -18,7 +18,9 @@
   "CVM",
   "DA",
   "DAF",
+  "EC",
   "ENTC",
+  "EV",
   "FC",
   "FCS",
   "FL",
@@ -48,10 +50,9 @@
   "PAN",
   "PANJ",
   "PANP",
+  "PC",
   "POM",
-  "POR",
   "POS",
-  "PRQ",
   "REN",
   "RG",
   "RGJ",
@@ -59,8 +60,7 @@
   "RGPC",
   "SAIC",
   "SAIPV",
-  "SAL",
-  "SOR"
+  "SAL"
  ],
  "CostCenterType": [
   "BASE",

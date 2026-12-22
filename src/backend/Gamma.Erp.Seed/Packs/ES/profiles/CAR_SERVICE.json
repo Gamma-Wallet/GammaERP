@@ -46,6 +46,7 @@
   "HRV",
   "HRVP",
   "NOM",
+  "OR",
   "PAG",
   "PAGJ",
   "PAGP",
@@ -56,8 +57,7 @@
   "PRS",
   "PRV",
   "REMPV",
-  "RIN",
-  "ROF",
+  "RR",
   "SALPV"
  ],
  "CostCenterType": [

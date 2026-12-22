@@ -8,13 +8,14 @@
   "FBM",
   "FBSH",
   "FK",
-  "FKBP",
   "FKR",
+  "FPOS",
   "FR",
   "FRR",
   "FRV",
   "FRVR",
   "FSHSH",
+  "FSPOS",
   "GJ",
   "GJR",
   "KASG",
@@ -43,8 +44,7 @@
   "PPP",
   "PPPJ",
   "PPPR",
-  "PPR",
-  "PSH"
+  "PPR"
  ],
  "CostCenterType": [
   "BASE",

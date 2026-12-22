@@ -1,0 +1,96 @@
+{
+ "name": "2026-12-22-local-document-codes",
+ "title": "Document type codes in the country's own language",
+ "country": "XK",
+ "since": "HEAD",
+ "made": "2026-12-22",
+ "entries": [
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REPAIR_INTAKE",
+   "before": {
+    "Code": "RIN"
+   },
+   "after": {
+    "Code": "PRP"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REPAIR_OFFER",
+   "before": {
+    "Code": "ROF"
+   },
+   "after": {
+    "Code": "OFRP"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:POS_RECEIPT",
+   "before": {
+    "Code": "PSH"
+   },
+   "after": {
+    "Code": "FPOS"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:POS_REVERSAL",
+   "before": {
+    "Code": "FKBP"
+   },
+   "after": {
+    "Code": "FSPOS"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:POS_ORDER",
+   "before": {
+    "Code": "PSO"
+   },
+   "after": {
+    "Code": "PPOS"
+   }
+  }
+ ],
+ "anchors": {
+  "document_type:REPAIR_INTAKE": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RIN"
+   }
+  },
+  "document_type:REPAIR_OFFER": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "ROF"
+   }
+  },
+  "document_type:POS_RECEIPT": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PSH"
+   }
+  },
+  "document_type:POS_REVERSAL": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "FKBP"
+   }
+  },
+  "document_type:POS_ORDER": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PSO"
+   }
+  }
+ }
+}

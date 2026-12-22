@@ -80,7 +80,8 @@ public sealed class PosTests : IAsyncLifetime
             OwnerId = company.Corporate };
         var night = new SaleMenu { Code = "PM", Name = TranslatedText.English("Natë"), StartsAt = new TimeOnly(18, 0), EndsAt = new TimeOnly(2, 0), TenantId = tenantId,
             OwnerId = company.Corporate };
-        context.AddRange(walkIn, beer, morning, night, new InterProductCategory { ElementId = beer.Id, CategoryId = goods.Id, TenantId = tenantId, OwnerId = company.Corporate },
+        context.AddRange(walkIn, beer, morning, night, new PointOfSaleSetting { PointOfSaleId = centres["BAR"], TenantId = tenantId, OwnerId = company.Companies["CO"], RequiresShift = false },
+            new InterProductCategory { ElementId = beer.Id, CategoryId = goods.Id, TenantId = tenantId, OwnerId = company.Corporate },
             new SaleMenuCategory { SaleMenuId = morning.Id, ProductCategoryId = goods.Id, TenantId = tenantId, OwnerId = company.Corporate },
             new SaleMenuCategory { SaleMenuId = night.Id, ProductCategoryId = goods.Id, TenantId = tenantId, OwnerId = company.Corporate },
             new ProductSalePrice { CompanyId = company.Corporate, ProductId = beer.Id, Value = 150, ValueLcu = 150, TenantId = tenantId, OwnerId = company.Corporate });
@@ -93,7 +94,7 @@ public sealed class PosTests : IAsyncLifetime
         (await pos.CurrentMenusAsync(centres["BAR"], new TimeOnly(15, 0), "en", ct)).Should().BeEmpty();
 
         var types = await context.Set<DocumentType>().ToListAsync(ct);
-        var bill = types.Single(t => t.Code == "PSH");
+        var bill = types.Single(t => t.Code == "FPOS");
         var moneyIn = types.Single(t => t.Name.In("en") == "Point-of-sale receipt of money");
         var billCategory = await context.Set<InterDocumentTypeCategory>().Where(l => l.TypeId == bill.Id).Select(l => l.CategoryId).FirstAsync(ct);
         var methods = await context.Set<PaymentMethod>().ToListAsync(ct);

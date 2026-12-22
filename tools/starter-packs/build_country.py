@@ -43,7 +43,14 @@ def add_cost_of_sales(pack, code, lang):
                                              'SideValue': 'Credit' if credit else 'Debit', 'Value': made['Value'], 'ValueName': made['ValueName'], 'ValueElementsId': 'elements:195', 'Place': place, 'CostCenterPlace': place})
 
 
-def add_opening_stock(pack, offset, lang):
+# The opening-stock types' names and scenario name in the languages of the countries that have them (an opening account in their chart).
+OPENING_STOCK_NAMES = {
+    'sq': ('Çelje e gjendjes së mallrave', 'Kthim i çeljes së gjendjes', 'Çelje e gjendjes'),
+    'mk': ('Почетна состојба на стоки', 'Сторно на почетна состојба', 'Почетна состојба'),
+}
+
+
+def add_opening_stock(pack, offset, lang, codes):
     """A document type that brings stock in at the file's cost against the opening account, and its reversal: the inventory account is the one a goods purchase debits."""
     purchase = 'document_type:PURCHASE_INVOICE_GOODS'
     link = next(l for l in pack['InterDocumentTypeTransactionType'] if l['DocumentTypeId'] == purchase and l['TransactionTypeId'] == 'transaction_type:ITEM')
@@ -51,11 +58,13 @@ def add_opening_stock(pack, offset, lang):
     debit = next(c for c in pack['ScenarioConf'] if c['ScenarioId'] == scenario['Key'] and not c['Side'] and c['Value'] == 1)
     account = next(r for r in pack['Chart'] if r['Code'] == offset)
     zero = next(v for v in pack['VatGroup'] if v['Rate'] == 0)
-    name = lambda en, local: {lang: local if lang == 'sq' else en, 'en': en}
+    local = OPENING_STOCK_NAMES.get(lang)
+    name = lambda en, n: {lang: local[n] if local else en, 'en': en}
     def add(model, **row):
         pack.setdefault(model, []).append({'IdSup': None, 'Active': True, **row})
-    types = (('OPENING_STOCK', 'CGJ', name('Opening stock', 'Çelje e gjendjes së mallrave'), False, None, 'document_category:TRANSFERS'),
-             ('OPENING_STOCK_REVERSAL', 'KCGJ', name('Reversal of opening stock', 'Kthim i çeljes së gjendjes'), True, 'document_type:OPENING_STOCK', 'document_category:REVERSALS'))
+    # Codes from the country's document_codes, like every other type's.
+    types = (('OPENING_STOCK', codes.get('OPENING_STOCK', 'OPS'), name('Opening stock', 0), False, None, 'document_category:TRANSFERS'),
+             ('OPENING_STOCK_REVERSAL', codes.get('OPENING_STOCK_REVERSAL', 'ROPS'), name('Reversal of opening stock', 1), True, 'document_type:OPENING_STOCK', 'document_category:REVERSALS'))
     for key, code, text, reversal, reverses, category in types:
         type_key = f'document_type:{key}'
         add('DocumentType', Key=type_key, IsElement=False, Code=code, CodeStart=0, CodeEnd=9999, CodeCurrent=0, Name=text, Description=None, SortOrder=99.0, MenuId=None, AllowsPartialReversal=False,
@@ -63,7 +72,7 @@ def add_opening_stock(pack, offset, lang):
         add('InterDocumentTypeCategory', Key=f'inter_document_type_category:{key}', TypeId=type_key, CategoryId=category)
         add('InterDocumentTypeVatGroup', Key=f'inter_document_type_vat_group:{key}', DocumentTypeId=type_key, VatGroupId=zero['Key'])
         add('InterDocumentTypeTransactionType', Key=f'inter_document_type_transaction_type:{key}', DocumentTypeId=type_key, TransactionTypeId='transaction_type:ITEM', ElementDebitValueElementsId=None, ElementCreditValueElementsId=None)
-        add('Scenario', Key=f'scenario:{key}', Name=name('Opening stock', 'Çelje e gjendjes'), DocumentTypeTransactionTypeId=f'inter_document_type_transaction_type:{key}', ElementsId=scenario['ElementsId'])
+        add('Scenario', Key=f'scenario:{key}', Name=name('Opening stock', 2), DocumentTypeTransactionTypeId=f'inter_document_type_transaction_type:{key}', ElementsId=scenario['ElementsId'])
         place = 1 if reversal else 2
         for n, (chart, chart_name, side) in enumerate(((debit['ChartId'], debit['ChartName'], reversal), (account['Key'], account['Name'].get(lang), not reversal))):
             add('ScenarioConf', Key=f'scenario_conf:{key}:{n}', ScenarioId=f'scenario:{key}', ChartId=chart, ChartName=chart_name, Side=side, SideValue='Credit' if side else 'Debit', Value=debit['Value'], ValueName=debit['ValueName'],
@@ -265,7 +274,7 @@ def build(country):
         add_cost_of_sales(pack, conf['roles']['cost_of_sales'], lang)
     offset = next((r['OffsetAccount'] for r in pack.get('MigrationItem', []) if r.get('OffsetAccount') in codes), None)
     if offset:
-        add_opening_stock(pack, offset, lang)
+        add_opening_stock(pack, offset, lang, conf['document_codes'])
     for r in pack.get('MigrationItem', []):
         if r.get('OffsetAccount') not in codes:
             r['OffsetAccount'] = None

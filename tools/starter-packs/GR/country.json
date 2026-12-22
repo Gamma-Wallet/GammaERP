@@ -204,12 +204,12 @@
     ]
   },
   "document_codes": {
-    "PURCHASE_REQUEST": "PRQ",
-    "PURCHASE_ORDER": "POR",
-    "SALES_ORDER": "SOR",
-    "REPAIR_INTAKE": "RIN",
-    "REPAIR_OFFER": "ROF",
-    "POS_ORDER": "PSO",
+    "PURCHASE_REQUEST": "ΑΑ",
+    "PURCHASE_ORDER": "ΠΑ",
+    "SALES_ORDER": "ΠΠ",
+    "REPAIR_INTAKE": "ΠΕ",
+    "REPAIR_OFFER": "ΠΡΕ",
+    "POS_ORDER": "ΠΣΠ",
     "SALES_INVOICE_GOODS": "ΤΠ",
     "CREDIT_NOTE_GOODS_SOLD": "ΠΤ",
     "SALES_INVOICE_SERVICES": "ΤΠΥ",

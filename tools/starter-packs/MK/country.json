@@ -217,12 +217,12 @@
     ]
   },
   "document_codes": {
-    "PURCHASE_REQUEST": "PRQ",
-    "PURCHASE_ORDER": "POR",
-    "SALES_ORDER": "SOR",
-    "REPAIR_INTAKE": "RIN",
-    "REPAIR_OFFER": "ROF",
-    "POS_ORDER": "PSO",
+    "PURCHASE_REQUEST": "БН",
+    "PURCHASE_ORDER": "НН",
+    "SALES_ORDER": "НАП",
+    "REPAIR_INTAKE": "ПП",
+    "REPAIR_OFFER": "ПОП",
+    "POS_ORDER": "НАПМ",
     "SALES_INVOICE_GOODS": "ИФС",
     "CREDIT_NOTE_GOODS_SOLD": "ОДС",
     "SALES_INVOICE_SERVICES": "ИФУ",
@@ -323,7 +323,9 @@
     "REVERSAL_GOODS_TRANSFER_FROM_CLIENT": "СИСКМ",
     "REVERSAL_GOODS_TRANSFER_STAFF_TO_CLIENT": "СИСВК",
     "WRITE_OFF": "ОТП",
-    "REVERSAL_WRITE_OFF": "СОТП"
+    "REVERSAL_WRITE_OFF": "СОТП",
+    "OPENING_STOCK": "ПС",
+    "OPENING_STOCK_REVERSAL": "СПС"
   },
   "document_descriptions": {}
 }

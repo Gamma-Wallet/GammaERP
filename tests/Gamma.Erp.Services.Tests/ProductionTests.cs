@@ -135,11 +135,12 @@ public sealed class ProductionTests : IAsyncLifetime
         (await itself.Should().ThrowAsync<ValidationException>()).Which.Errors.Should().ContainKey("quantity");
 
         // Two macchiatos sold on a point-of-sale bill: the bar gives up 16 g of coffee and 44 g of milk, no macchiato, and their value at cost.
-        var bill = types.Single(t => t.Code == "PSH");
+        var bill = types.Single(t => t.Code == "FPOS");
         var billCategory = await context.Set<InterDocumentTypeCategory>().Where(l => l.TypeId == bill.Id).Select(l => l.CategoryId).FirstAsync(ct);
         var walkIn = new Partner { TypeId = (await context.Set<PartnerType>().SingleAsync(t => t.Code == "UNKNOWN", ct)).Id, Code = "WALKIN", Name = TranslatedText.English("Klient"),
             TenantId = tenantId, OwnerId = company.Corporate };
-        context.AddRange(walkIn, new ProductSalePrice { CompanyId = company.Corporate, ProductId = macchiato.Id, Value = 120, ValueLcu = 120, TenantId = tenantId, OwnerId = company.Corporate });
+        context.AddRange(walkIn, new PointOfSaleSetting { PointOfSaleId = centres["BAR"], TenantId = tenantId, OwnerId = company.Companies["CO"], RequiresShift = false }, // no shift here; shifts have their own tests
+            new ProductSalePrice { CompanyId = company.Corporate, ProductId = macchiato.Id, Value = 120, ValueLcu = 120, TenantId = tenantId, OwnerId = company.Corporate });
         await context.SaveChangesAsync(ct);
         await documents.PostAsync((await documents.SaveAsync(new DocumentDto
         {
@@ -178,7 +179,7 @@ public sealed class ProductionTests : IAsyncLifetime
         entries.Where(e => production331.Contains(e.ChartId!.Value)).Sum(e => (e.Debit ?? 0) - (e.Credit ?? 0)).Should().Be(0, "the production account nets to 0");
 
         // As actually used, and refused when the company has too little.
-        var used = await production.ProduceAsync(new ProduceRequest(centres["KITCHEN"], cake.Id, units["PIECE"], 1,
+        var used = await production.ProduceAsync(new ProduceRequest(centres["KITCHEN"], cake.Id, units["PIECE"], 1, new DateOnly(2026, 10, 30),
             Lines: [new ProductionLineDto(flour.Id, null, units["KG"], 0.6m, 0.1m), new ProductionLineDto(eggs.Id, null, units["PIECE"], 3, 0)]), ct);
         context.ChangeTracker.Clear();
         used.Transactions.Single(t => t.ElementId == cake.Id).CostLcu.Should().Be(10m, "0.5 kg of flour and 3 eggs; the 0.1 kg lost is waste");
@@ -186,12 +187,13 @@ public sealed class ProductionTests : IAsyncLifetime
         (await tooMany.Should().ThrowAsync<ValidationException>()).Which.Message.Should().Contain(ErrorCodes.StockError);
         context.ChangeTracker.Clear();
 
-        // A production is reversed like any document: the cakes go, the flour and eggs come back at what they cost.
-        await documents.ReverseAsync(run.Id!.Value, null, new DateOnly(2026, 10, 30), ct);
+        // A production is not reversed (a disassembly runs the recipe backwards): the pack sets no reversal type, so the reversal is refused and nothing moves.
+        var reverse = async () => await documents.ReverseAsync(run.Id!.Value, null, new DateOnly(2026, 10, 30), ct);
+        (await reverse.Should().ThrowAsync<ValidationException>()).Which.Errors.Should().ContainKey("typeId");
         context.ChangeTracker.Clear();
-        (await Held("KITCHEN", cake, "PIECE")).Should().Be(1);
-        (await Held("KITCHEN", flour, "KG")).Should().Be(9.4m);
-        ((await Value(cake)), (await Value(flour))).Should().Be((10m, 75.2m));
+        (await Held("KITCHEN", cake, "PIECE")).Should().Be(5);
+        (await Held("KITCHEN", flour, "KG")).Should().Be(7.2m);
+        ((await Value(cake)), (await Value(flour))).Should().Be((50m, 57.6m));
 
         // A customer's order for two cakes: listed until it is produced, then produced, linked to it.
         var orderType = types.Single(t => t.Code == "OSHM");
@@ -213,6 +215,6 @@ public sealed class ProductionTests : IAsyncLifetime
         context.ChangeTracker.Clear();
         made.Should().ContainSingle().Which.CreatedFromIds.Should().Equal(order.Id!.Value);
         (await production.OrdersToProduceAsync(orderType.Id, ct)).Should().NotContain(o => o.Id == order.Id!.Value);
-        (await Held("KITCHEN", cake, "PIECE")).Should().Be(3);
+        (await Held("KITCHEN", cake, "PIECE")).Should().Be(7);
     }
 }

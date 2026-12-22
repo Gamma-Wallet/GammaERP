@@ -107,6 +107,12 @@ API: `POST /documents/types` with `properties`; `POST /documents/types/{id}/prop
 
 Through Claude: `save_register_type` and `copy_type_properties` with `register: documents`; `document_types` lists a type's properties; `save_draft_document` fills them with `properties` (property code → value) and `get_document` returns them under `values`.
 
+### Codes
+
+A type's code is the start of its documents' numbers (FSHM1, FSHM2…) and shows on the screens that list documents; the menus show the type's name only. Every country's starter pack gives the codes in the country's language, built one way: a code of its own for each plain type (Italy: PAG for a payment), the journal mark after it for its journal (PAGJ; Η in Greek, Н in Macedonian, Ж in Bulgarian), the language's reversal letter before it (SPAG) and its recurring letter after it (PAGR), so a code says what it is. The letters come from the words each language uses (Italian storno and ricorrente, German Storno and wiederkehrend…). Albania: the point-of-sale receipt is FPOS, its reversal FSPOS and the point-of-sale order PPOS.
+
+Until 2026-12-22 many countries had English codes (INV, PINV, PAY…), and North Macedonia Albanian ones for opening stock. The configuration update `2026-12-22-local-document-codes` (System settings › Configuration updates) changes them in an existing company; a code the company changed by hand is left as it is. A renamed code numbers the documents made after it; those already made keep their numbers. The pack scripts: `tools/starter-packs/base_local_codes.py`.
+
 ### Numbering
 
 A type's codes come from its First number and Last number, in the file above. The next number is changed in the Migration step Next document numbers (`NUMBERS`).

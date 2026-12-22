@@ -1,0 +1,130 @@
+{
+ "name": "2026-12-22-local-document-codes",
+ "title": "Document type codes in the country's own language",
+ "country": "AT",
+ "since": "HEAD",
+ "made": "2026-12-22",
+ "entries": [
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REPAIR_INTAKE",
+   "before": {
+    "Code": "RIN"
+   },
+   "after": {
+    "Code": "RA"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:REPAIR_OFFER",
+   "before": {
+    "Code": "ROF"
+   },
+   "after": {
+    "Code": "RAN"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:PRODUCTION",
+   "before": {
+    "Code": "PRD"
+   },
+   "after": {
+    "Code": "PROD"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:PURCHASE_REQUEST",
+   "before": {
+    "Code": "PRQ"
+   },
+   "after": {
+    "Code": "BANF"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:PURCHASE_ORDER",
+   "before": {
+    "Code": "POR"
+   },
+   "after": {
+    "Code": "BEST"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:SALES_ORDER",
+   "before": {
+    "Code": "SOR"
+   },
+   "after": {
+    "Code": "KA"
+   }
+  },
+  {
+   "op": "change",
+   "model": "DocumentType",
+   "key": "document_type:POS_ORDER",
+   "before": {
+    "Code": "PSO"
+   },
+   "after": {
+    "Code": "KASB"
+   }
+  }
+ ],
+ "anchors": {
+  "document_type:REPAIR_INTAKE": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "RIN"
+   }
+  },
+  "document_type:REPAIR_OFFER": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "ROF"
+   }
+  },
+  "document_type:PRODUCTION": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PRD"
+   }
+  },
+  "document_type:PURCHASE_REQUEST": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PRQ"
+   }
+  },
+  "document_type:PURCHASE_ORDER": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "POR"
+   }
+  },
+  "document_type:SALES_ORDER": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "SOR"
+   }
+  },
+  "document_type:POS_ORDER": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "PSO"
+   }
+  }
+ }
+}
