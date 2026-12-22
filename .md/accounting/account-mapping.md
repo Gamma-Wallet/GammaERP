@@ -47,6 +47,8 @@ API: `DELETE /config/chart-mappings/{id}`
 
 A document type that [posts to one chart only](chart-only-documents.md) is not mapped: its entries go to that chart as they are.
 
+Mapping copies every statutory entry. To write only some entries on another chart (the group's, or one of the company's), give the posting group lines that chart instead: see [Lines on other charts](scenario-lines.md#lines-on-other-charts). A chart filled by mapping can't also take such lines.
+
 ## What refuses a posting
 
 - `MappingError: in chart {c}, {code} has no account.` A statutory account posted has no mapping in a chart the company posts to. Add the row.

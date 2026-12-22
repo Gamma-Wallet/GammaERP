@@ -8,7 +8,7 @@ Per account: the balance before the period, the period's debit and credit, the b
 
 ### Show the trial balance
 
-Filters: **From**, **Up to**, **Chart of accounts** (empty: the company's statutory chart), **Cost centre** (empty: all).
+Filters: **From**, **Up to**, **Chart of accounts** (empty: the company's statutory chart), **Cost centre** (empty: all), **Company** (empty: all; at the group, one member's entries on the group's chart).
 
 Steps:
 1. Set the filters and press **Show**.
@@ -26,8 +26,9 @@ Refused when:
 - "There is no such chart."
 - "Name the chart: the request is not inside one company."
 - "The company has no statutory chart."
+- "There is no such company."
 
-API: `GET /reports/trial-balance?from=&to=&chart=&costCenter=`. Excel: `/reports/trial-balance/xlsx`. PDF: `/reports/trial-balance/pdf`, same parameters.
+API: `GET /reports/trial-balance?from=&to=&chart=&costCenter=&company=`. Claude: `trial_balance` with `company` (code, name or id). Excel: `/reports/trial-balance/xlsx`. PDF: `/reports/trial-balance/pdf`, same parameters.
 
 ## Related
 

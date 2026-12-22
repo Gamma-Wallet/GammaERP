@@ -6,6 +6,7 @@ using Gamma.Erp.Services.Documents;
 using Gamma.Erp.Services.Entities;
 using Gamma.Erp.Services.Opportunities;
 using Gamma.Erp.Services.Reports;
+using Microsoft.EntityFrameworkCore;
 using ModelContextProtocol;
 using ModelContextProtocol.Server;
 
@@ -23,13 +24,15 @@ public sealed class ReportTools(ReportService reports, StockReportService stock,
     public Task<object> TrialBalanceAsync([Description("From (yyyy-mm-dd).")] DateOnly from, [Description("To (yyyy-mm-dd).")] DateOnly to,
         [Description("Optional: the chart (code, name or id); the statutory chart when left out.")] string? chart = null,
         [Description(CostCenterHelp)] string? costCenter = null,
-        [Description("Optional: only accounts up to this level of the tree (1 = top).")] int? maxLevel = null, CancellationToken ct = default) =>
+        [Description("Optional: only accounts up to this level of the tree (1 = top).")] int? maxLevel = null,
+        [Description("Optional: one company's entries only (code, name or id), e.g. one member's on the group's chart; every company's when left out.")] string? company = null,
+        CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
             await Registers.Report(visibility, ct, "trial-balance").ConfigureAwait(false);
-            var tb = await reports.TrialBalanceAsync(from, to, await ChartAsync(chart, ct).ConfigureAwait(false), Registers.English, await CostCenterAsync(costCenter, ct).ConfigureAwait(false), ct)
-                .ConfigureAwait(false);
+            var tb = await reports.TrialBalanceAsync(from, to, await ChartAsync(chart, ct).ConfigureAwait(false), Registers.English, await CostCenterAsync(costCenter, ct).ConfigureAwait(false), ct,
+                await CompanyAsync(company, ct).ConfigureAwait(false)).ConfigureAwait(false);
             return new
             {
                 tb.Chart, tb.From, tb.To, tb.TotalDebit, tb.TotalCredit,
@@ -212,6 +215,27 @@ public sealed class ReportTools(ReportService reports, StockReportService stock,
         string.IsNullOrWhiteSpace(given) ? null
             : await Registers.ElementAsync(s => Registers.CostCenters(db, request, visibility).LookupAsync(null, null, s, Registers.English, 1, Registers.MaxPage, ct), given, "cost centre")
                 .ConfigureAwait(false);
+
+    /// <summary>A company the user sees (one that keeps its own books), by id, code or English name.</summary>
+    private async Task<Guid?> CompanyAsync(string? given, CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(given))
+        {
+            return null;
+        }
+
+        var companies = await visibility.CompaniesAsync(ct).ConfigureAwait(false);
+        var rows = await db.Set<Gamma.Erp.Models.CostCenters.CostCenter>().AsNoTracking().Where(c => c.Active && companies.Contains(c.Id)).ToListAsync(ct).ConfigureAwait(false);
+        var term = given.Trim();
+        var found = rows.Where(c => c.Id.ToString() == term || string.Equals(c.Code, term, StringComparison.OrdinalIgnoreCase)).ToList();
+        found = found.Count > 0 ? found : [.. rows.Where(c => string.Equals(c.Name.In(Registers.English), term, StringComparison.OrdinalIgnoreCase))];
+        return found.Count switch
+        {
+            1 => found[0].Id,
+            0 => throw new McpException($"No company \"{term}\" that you may see."),
+            _ => throw new McpException($"Several companies answer to \"{term}\": give the id of one ({string.Join(", ", found.Select(c => c.Id))})."),
+        };
+    }
 
     private async Task<Guid?> ChartAsync(string? given, CancellationToken ct) =>
         Registers.Category(await Registers.Charts(db, request, visibility).CategoriesAsync(ct).ConfigureAwait(false), given, "chart");

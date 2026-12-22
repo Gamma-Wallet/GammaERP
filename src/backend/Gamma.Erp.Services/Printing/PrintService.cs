@@ -65,9 +65,9 @@ public sealed partial class PrintService(ErpDbContext db, DocumentService docume
         return new PdfFile(Render(pdf), $"{FileNamePart(type?.Code ?? "document")}-{FileNamePart(document.Code ?? id.ToString("N"))}.pdf");
     }
 
-    public async Task<PdfFile> TrialBalanceAsync(DateOnly from, DateOnly to, Guid? chart, string language, Guid? costCenter, CancellationToken ct)
+    public async Task<PdfFile> TrialBalanceAsync(DateOnly from, DateOnly to, Guid? chart, string language, Guid? costCenter, CancellationToken ct, Guid? company = null)
     {
-        var report = await reports.TrialBalanceAsync(from, to, chart, language, costCenter, ct).ConfigureAwait(false);
+        var report = await reports.TrialBalanceAsync(from, to, chart, language, costCenter, ct, company).ConfigureAwait(false);
         var culture = Culture(language);
         var (pdf, section) = Page(await RequestCompanyAsync(language, ct).ConfigureAwait(false), $"{Word(language, "trialBalance")} — {report.Chart}",
             Period(language, from, to, culture), language, landscape: true);

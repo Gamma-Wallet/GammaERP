@@ -54,6 +54,12 @@ public sealed class RequestContextMiddleware(RequestDelegate next)
                 return;
             }
         }
+        else if (mcp && await workplaces.OfAsync(userId, Mcp.McpWorkplaces.SignInOf(http.User), ct).ConfigureAwait(false) is { } chosen
+            && await Auth.Workplaces.MayWorkAtAsync(db, nodes, chosen, ct).ConfigureAwait(false))
+        {
+            // Where Claude chose to work (choose_workplace), also below a user's only cost centre.
+            node = chosen;
+        }
         else if (nodes.Count == 1)
         {
             node = nodes[0];
@@ -61,7 +67,7 @@ public sealed class RequestContextMiddleware(RequestDelegate next)
         else if (mcp)
         {
             // Claude chooses where to work with a tool (choose_workplace); until then the tools that need a place say so.
-            node = await workplaces.OfAsync(userId, Mcp.McpWorkplaces.SignInOf(http.User), ct).ConfigureAwait(false) is { } chosen && await Auth.Workplaces.MayWorkAtAsync(db, nodes, chosen, ct).ConfigureAwait(false) ? chosen : Guid.Empty;
+            node = Guid.Empty;
         }
         else
         {

@@ -157,6 +157,11 @@ public sealed partial class ConfigurationService(ErpDbContext db, RequestContext
 
         TranslatedText.Complete(row, await visibility.CompanyLanguageAsync(ct).ConfigureAwait(false));
         await CheckLinksAsync(type, row, errors, ct).ConfigureAwait(false);
+        if (row is ScenarioConf scenarioLine && errors.Count == 0)
+        {
+            await Posting.PostingGroupCharts.SettleAsync(db, company, scenarioLine, errors, "chartCategoryId", ct).ConfigureAwait(false);
+        }
+
         if (row is Gamma.Erp.Models.Units.UnitConversion conversion && (conversion.Factor <= 0 || conversion.FromUnitId == conversion.ToUnitId))
         {
             errors["factor"] = "A conversion is between two units, by a factor above 0.";
@@ -350,6 +355,7 @@ public sealed partial class ConfigurationService(ErpDbContext db, RequestContext
     private async Task CheckLinksAsync(Type type, Row row, Dictionary<string, string> errors, CancellationToken ct)
     {
         var nodes = (await visibility.ConfigurationNodesAsync(ct).ConfigureAwait(false)).Concat(await visibility.NodesAsync(ct).ConfigureAwait(false)).ToHashSet();
+        var group = await visibility.GroupAsync(ct).ConfigureAwait(false);
         foreach (var key in db.Model.FindEntityType(type)!.GetForeignKeys().Where(k => k.Properties.Count == 1))
         {
             var property = key.Properties[0];
@@ -365,12 +371,18 @@ public sealed partial class ConfigurationService(ErpDbContext db, RequestContext
             }
 
             var found = await Query(principal).Where(r => r.Id == target).Select(r => new { r.OwnerId }).FirstOrDefaultAsync(ct).ConfigureAwait(false);
-            if (found is null || (found.OwnerId is { } owner && !nodes.Contains(owner)))
+            // A posting group line may name its group's charts and accounts (read only: they stay the group's).
+            var ofGroup = found?.OwnerId is { } groupOwner && groupOwner == group && OffersGroupRows(type, principal);
+            if (found is null || (found.OwnerId is { } owner && !nodes.Contains(owner) && !ofGroup))
             {
                 errors[Camel(property.Name)] = $"{ErrorCodes.NotConfiguredError}: there is no such {principal.Name} for this company.";
             }
         }
     }
+
+    /// <summary>Whether a column of the type may link to its group's rows of the principal: a posting group line to the group's charts and accounts.</summary>
+    internal static bool OffersGroupRows(Type type, Type principal) =>
+        type == typeof(ScenarioConf) && (principal == typeof(Models.Charts.Chart) || principal == typeof(Models.Charts.ChartCategory));
 
     private async Task<Row?> VisibleAsync(Type type, Guid id, CancellationToken ct)
     {

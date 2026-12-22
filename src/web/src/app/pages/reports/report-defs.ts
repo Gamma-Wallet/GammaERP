@@ -6,7 +6,7 @@ import { Column } from '../../ui/table';
 
 /** A filter a report takes; a lookup picks from a register's scope, a category from a register's categories. */
 export type FilterKind = 'period' | 'day' | 'stage' | 'account' | 'costCenter' | 'partner' | 'product' | 'documentCategories' | 'outputCategories' | 'inputCategories'
-  | 'productCategory' | 'documentCategory' | 'chart' | 'employee' | 'holder';
+  | 'productCategory' | 'documentCategory' | 'chart' | 'employee' | 'holder' | 'company';
 
 export type Row = Record<string, unknown> & { id: string };
 
@@ -138,10 +138,11 @@ const linesData = (v: Values) => ({ path: 'reports/lines', params: { category: (
 
 export const REPORT_DEFS: Record<string, ReportDef> = {
   'trial-balance': {
-    key: 'trial-balance', filters: ['period', 'chart', 'costCenter'], required: [],
-    data: v => ({ path: 'reports/trial-balance', params: { ...period(v), chart: (v.chart as string) ?? '', costCenter: (v.costCenter as string) ?? '' } }),
-    xlsx: v => `reports/trial-balance/xlsx?${query({ ...period(v), chart: v.chart as string, costCenter: v.costCenter as string })}`,
-    pdf: v => `reports/trial-balance/pdf?${query({ ...period(v), chart: v.chart as string, costCenter: v.costCenter as string })}`,
+    // Company: one company's entries only, e.g. one member's on the group's chart.
+    key: 'trial-balance', filters: ['period', 'chart', 'costCenter', 'company'], required: [],
+    data: v => ({ path: 'reports/trial-balance', params: { ...period(v), chart: (v.chart as string) ?? '', costCenter: (v.costCenter as string) ?? '', company: (v.company as string) ?? '' } }),
+    xlsx: v => `reports/trial-balance/xlsx?${query({ ...period(v), chart: v.chart as string, costCenter: v.costCenter as string, company: v.company as string })}`,
+    pdf: v => `reports/trial-balance/pdf?${query({ ...period(v), chart: v.chart as string, costCenter: v.costCenter as string, company: v.company as string })}`,
     columns: [text('code', 'Account', '110px'), text('name', 'Name'), num('openingDebit', 'Opening debit'), num('openingCredit', 'Opening credit'),
       num('debit', 'Debit'), num('credit', 'Credit'), num('closingDebit', 'Closing debit'), num('closingCredit', 'Closing credit'),
       num('yearDebit', 'Debit, year to date'), num('yearCredit', 'Credit, year to date')],

@@ -58,6 +58,20 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
             return new { model = key, count = rows.Count, page = p, pageSize = size, rows = rows.Skip((p - 1) * size).Take(size), schema = withSchema ? configuration.Schema(key) : null };
         });
 
+    [McpServerTool(Name = "configuration_choices", Title = "What a configuration link can point at", ReadOnly = true, Idempotent = true)]
+    [Description("The rows a link column of a configuration model can point at, as the screen offers them: id, code and name. E.g. model scenario-lines, column chartCategoryId: the charts a posting group line can write, the company's and its group's (the group's are marked ▲); column chartId: the accounts, the group's with ▲ and their chart's code. Use the id in save_configuration_row. For administrators and users with that configuration screen in their menu.")]
+    public Task<object> ConfigurationChoicesAsync(
+        [Description("The model's key, as read_configuration lists it.")] string model,
+        [Description("The link column, as the model's schema names it (e.g. chartCategoryId).")] string column,
+        [Description("Optional: part of the code or name.")] string? search = null, CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsPlace(request);
+            var key = model.Trim();
+            await Registers.Screen(visibility, ["config"], [key], ct).ConfigureAwait(false);
+            return await configuration.ChoicesAsync(key, column.Trim(), search, Registers.English, ct).ConfigureAwait(false);
+        });
+
     [McpServerTool(Name = "save_configuration_row", Title = "Save a configuration row", ReadOnly = false, Destructive = false)]
     [Description("Adds a row to a configuration model (no id) or changes one (with its id; the columns given change, the old row is kept as history). Covers e.g. payment methods by cost centre and point-of-sale settings. Administrators only. Read the model with read_configuration (withSchema) first. Show the user the row as it will be saved and get an explicit yes; then confirm=true. Returns the saved row.")]
     public Task<object> SaveConfigurationRowAsync(

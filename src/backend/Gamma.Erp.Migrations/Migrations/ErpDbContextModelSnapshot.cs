@@ -1056,6 +1056,11 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("document_id");
 
+                    b.Property<decimal?>("GroupRate")
+                        .HasPrecision(28, 10)
+                        .HasColumnType("numeric(28,10)")
+                        .HasColumnName("group_rate");
+
                     b.Property<Guid?>("IdChange")
                         .IsConcurrencyToken()
                         .HasColumnType("uuid")
@@ -11783,6 +11788,10 @@ namespace Gamma.Erp.Migrations.Migrations
                         .HasDefaultValue(true)
                         .HasColumnName("active");
 
+                    b.Property<Guid?>("ChartCategoryId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("chart_category_id");
+
                     b.Property<Guid?>("ChartId")
                         .HasColumnType("uuid")
                         .HasColumnName("chart_id");
@@ -11850,6 +11859,9 @@ namespace Gamma.Erp.Migrations.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_tbl_scenario_conf");
+
+                    b.HasIndex("ChartCategoryId")
+                        .HasDatabaseName("ix_tbl_scenario_conf_chart_category_id");
 
                     b.HasIndex("ChartId")
                         .HasDatabaseName("ix_tbl_scenario_conf_chart_id");
@@ -23847,6 +23859,12 @@ namespace Gamma.Erp.Migrations.Migrations
 
             modelBuilder.Entity("Gamma.Erp.Models.Posting.ScenarioConf", b =>
                 {
+                    b.HasOne("Gamma.Erp.Models.Charts.ChartCategory", null)
+                        .WithMany()
+                        .HasForeignKey("ChartCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_tbl_scenario_conf_chart_category_id");
+
                     b.HasOne("Gamma.Erp.Models.Charts.Chart", null)
                         .WithMany()
                         .HasForeignKey("ChartId")

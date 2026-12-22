@@ -76,7 +76,7 @@ public sealed partial class ReportService(ErpDbContext db, Visibility visibility
     /// The trial balance of a chart (by default the company's statutory chart) for a period: per account, the balance before the period, the
     /// period's debit and credit, and the balance at its end; accounts with nothing on them are left out, the groups above those kept.
     /// </summary>
-    public async Task<TrialBalanceDto> TrialBalanceAsync(DateOnly from, DateOnly to, Guid? chartCategoryId, string language, Guid? costCenter, CancellationToken ct)
+    public async Task<TrialBalanceDto> TrialBalanceAsync(DateOnly from, DateOnly to, Guid? chartCategoryId, string language, Guid? costCenter, CancellationToken ct, Guid? company = null)
     {
         Period(from, to);
         var category = await ChartCategoryAsync(chartCategoryId, ct).ConfigureAwait(false);
@@ -86,6 +86,12 @@ public sealed partial class ReportService(ErpDbContext db, Visibility visibility
                               select c).ToListAsync(ct).ConfigureAwait(false);
         var ids = accounts.Select(a => a.Id).ToList();
         var companies = await visibility.CompaniesAsync(ct).ConfigureAwait(false);
+        // One company's entries only (e.g. one member's on the group's chart).
+        if (company is { } one)
+        {
+            companies = companies.Contains(one) ? [one] : throw ValidationException.For("company", "There is no such company.");
+        }
+
         // What was posted before a change of the company's currency is read at its rate (one period, factor 1, when there is none).
         var periods = await Gamma.Erp.Services.Currencies.CurrencyHistory.PeriodsAsync(db, companies, to, ct).ConfigureAwait(false);
         var yearStart = await FiscalYearStartAsync(to, ct).ConfigureAwait(false);

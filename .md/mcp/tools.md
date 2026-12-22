@@ -49,7 +49,7 @@ Not covered: serial numbers on a reversal (whole or by quantity only); on a shee
 ## Reports
 
 `trial_balance`, `balance_sheet`, `profit_and_loss`, `account_ledger`, `open_items`, `stock`, `sales_lines`, `vat_return`, `forecast`, `dashboard`. Each needs its report in the user's menu, as on the screens.
-- `trial_balance` leaves out rows that are all zero.
+- `trial_balance` leaves out rows that are all zero. `company` (code, name or id) shows one company's entries only, e.g. one member's on the group's chart.
 - `open_items` gives each invoice's open amount in the company's currency (`open`) and in its own currency (`currency`, `openInCurrency`). A payment line's `invoiceNumber` must cover `openInCurrency`; posting books the exchange gain or loss, which `get_document` shows on the line (`paidInInvoiceCurrency`, `exchangeGain`, `exchangeLoss`).
 - `vat_return` without categories gives the configured return form; with output and input categories, the return by category.
 
@@ -70,6 +70,7 @@ Not covered: serial numbers on a reversal (whole or by quantity only); on a shee
 | `payment_run_make_draft` | Draft payments of the invoices given, one per supplier, from a bank account on a day; post them with `post_document` | yes |
 | `sepa_file` | The SEPA credit transfer file (pain.001.001.09) of posted or approved payments, as text; euro only, every supplier with an IBAN | no |
 | `read_configuration` | The configuration models, or a model's rows with filters and its columns; needs that configuration screen | no |
+| `configuration_choices` | What a link column of a model can point at (id, code, name), as the screen offers it; e.g. `scenario-lines` › `chartCategoryId` lists the company's charts and its group's (▲); needs that configuration screen | no |
 | `open_banking_status` | The company's open banking provider: provider, environment, application id, return address, days, whether a key is set (fingerprint) and readable. Never the key (set it with `save_open_banking`, see Outside connections) | no |
 | `bank_accounts` | The company's bank accounts with IBAN, holder and connection; with a country, the banks the provider reaches there | no |
 | `set_bank_account_iban` | A bank account's IBAN, BIC and holder by hand | yes |

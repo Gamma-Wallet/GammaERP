@@ -67,6 +67,13 @@ public sealed partial class ConfigurationService
         }
 
         var nodes = (await visibility.ConfigurationNodesAsync(ct).ConfigureAwait(false)).Concat(await visibility.NodesAsync(ct).ConfigureAwait(false)).ToHashSet();
+        // A posting group line is offered its group's charts and accounts too, read only.
+        var group = OffersGroupRows(type, principal) ? await visibility.GroupAsync(ct).ConfigureAwait(false) : null;
+        if (group is { } g)
+        {
+            nodes.Add(g);
+        }
+
         var rows = (await Query(principal).ToListAsync(ct).ConfigureAwait(false)).Where(r => r.Active && (r.OwnerId is null || nodes.Contains(r.OwnerId.Value))).ToList();
         if (ids is { Count: > 0 })
         {
@@ -75,12 +82,44 @@ public sealed partial class ConfigurationService
 
         var code = principal.GetProperty("Code");
         var labels = await LabelsAsync(principal, rows, language, ct).ConfigureAwait(false);
+        if (group is not null)
+        {
+            await NameGroupRowsAsync(principal, rows.Where(r => r.OwnerId == group).ToList(), labels, ct).ConfigureAwait(false);
+        }
+
         var term = ids is { Count: > 0 } ? null : search?.Trim();
         var found = rows.Select(r => new ConfigChoiceDto(r.Id, code?.GetValue(r) as string, labels.GetValueOrDefault(r.Id) ?? "—"))
             .Where(c => string.IsNullOrEmpty(term) || c.Name.Contains(term, StringComparison.OrdinalIgnoreCase) || (c.Code?.Contains(term, StringComparison.OrdinalIgnoreCase) ?? false))
             .OrderBy(c => c.Code ?? c.Name, StringComparer.CurrentCulture);
         return [.. all || ids is { Count: > 0 } ? found : found.Take(200)];
     }
+
+    /// <summary>The group's charts and accounts are told apart from the company's: "group" before a chart, its chart's code before an account.</summary>
+    private async Task NameGroupRowsAsync(Type principal, List<Row> rows, Dictionary<Guid, string?> labels, CancellationToken ct)
+    {
+        if (principal == typeof(Models.Charts.ChartCategory))
+        {
+            foreach (var row in rows)
+            {
+                labels[row.Id] = $"{GroupMark} · {labels.GetValueOrDefault(row.Id)}";
+            }
+
+            return;
+        }
+
+        var ids = rows.Select(r => r.Id).ToList();
+        var charts = await (from c in db.Set<Models.Charts.InterChartCategory>().AsNoTracking()
+                            join k in db.Set<Models.Charts.ChartCategory>().AsNoTracking() on c.CategoryId equals k.Id
+                            where c.Active && ids.Contains(c.ElementId)
+                            select new { c.ElementId, k.Code }).ToListAsync(ct).ConfigureAwait(false);
+        foreach (var row in rows)
+        {
+            labels[row.Id] = $"{GroupMark} {charts.FirstOrDefault(c => c.ElementId == row.Id)?.Code} · {labels.GetValueOrDefault(row.Id)}";
+        }
+    }
+
+    /// <summary>The mark before a group's chart or account in a choice list.</summary>
+    private const string GroupMark = "▲";
 
     /// <summary>What a row is called: its name or code; else its entity scope's parts; else the names of the rows it links to.</summary>
     private async Task<Dictionary<Guid, string?>> LabelsAsync(Type type, List<Row> rows, string language, CancellationToken ct)

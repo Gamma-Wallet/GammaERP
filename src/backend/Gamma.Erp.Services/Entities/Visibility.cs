@@ -143,6 +143,20 @@ public sealed class Visibility(ErpDbContext db, RequestContext request)
         return null;
     }
 
+    /// <summary>The group above the request's company: the root of its tree (the corporate), when that is not the company itself.</summary>
+    public async Task<Guid?> GroupAsync(CancellationToken ct)
+    {
+        var parents = await ParentsAsync(ct).ConfigureAwait(false);
+        var company = await CompanyAsync(ct).ConfigureAwait(false);
+        var root = company;
+        for (var steps = 0; root is { } r && parents.TryGetValue(r, out var parent) && parent is not null && steps < 1000; steps++)
+        {
+            root = parent;
+        }
+
+        return root == company ? null : root;
+    }
+
     /// <summary>The nodes that keep their own books: those whose type does, and every root (a group behaves as a company).</summary>
     public async Task<HashSet<Guid>> CompaniesAsync(CancellationToken ct) =>
         _companies ??= [.. await (from c in db.Set<CostCenter>().AsNoTracking() join t in db.Set<CostCenterType>().AsNoTracking() on c.TypeId equals t.Id

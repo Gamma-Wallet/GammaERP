@@ -2,6 +2,7 @@ using System.Text.Json.Nodes;
 using Gamma.Erp.Models.Base;
 using Gamma.Erp.Models.Charts;
 using Gamma.Erp.Models.CostCenters;
+using Gamma.Erp.Models.Currencies;
 using Gamma.Erp.Models.Documents;
 using Gamma.Erp.Models.Platform;
 using Gamma.Erp.Models.Posting;
@@ -14,8 +15,11 @@ namespace Gamma.Erp.Services.Posting;
 /// <summary>A scenario that cannot balance: which one, and why.</summary>
 public sealed record UnbalancedScenarioDto(Guid Id, string? Scenario, string? DocumentType, string Reason);
 
-/// <summary>One account entry a posting writes; <paramref name="Country"/> only on another chart than the statutory one.</summary>
-public sealed record PostingEntry(Guid ChartId, Guid? CostCenterId, Guid TransactionId, decimal Debit, decimal Credit, string? Country = null);
+/// <summary>
+/// One account entry a posting writes; <paramref name="Country"/> only on another chart than the statutory one; <paramref name="GroupRate"/> only on
+/// the group's chart when its currency differs from the company's (the amounts are then in the group's currency).
+/// </summary>
+public sealed record PostingEntry(Guid ChartId, Guid? CostCenterId, Guid TransactionId, decimal Debit, decimal Credit, string? Country = null, decimal? GroupRate = null);
 
 /// <summary>
 /// Posting a document to the accounts through its scenarios. Every rule is configuration in the database; the engine only guarantees integrity:
@@ -50,6 +54,7 @@ public sealed class PostingService(ErpDbContext db)
         ArgumentNullException.ThrowIfNull(transactions);
         var errors = new Dictionary<string, string>();
         var entries = new List<PostingEntry>();
+        var chartOf = new List<Guid?>(); // the chart (category) each entry's line writes, empty for the statutory one
         var (fromSide, toSide) = await SidesAsync(document.TypeId, ct).ConfigureAwait(false);
         foreach (var (t, i) in transactions.Select((t, i) => (t, i)))
         {
@@ -108,8 +113,16 @@ public sealed class PostingService(ErpDbContext db)
                     continue; // nothing to write (e.g. the debit line of a credit-only journal line)
                 }
 
+                // A line taking its account from the document writes the statutory chart only: the account is the company's.
+                if (line.ChartCategoryId is not null && line.Place is OnElement or FromSideAccount or ToSideAccount or ElementAccount)
+                {
+                    errors[$"{at}.scenario"] = $"{ErrorCodes.NotConfiguredError}: a line taking its account from the document writes the company's statutory chart only.";
+                    continue;
+                }
+
                 var costCenter = line.CostCenterPlace switch { 1 => from, 2 => to, _ => null };
                 entries.Add(line.Side ? new PostingEntry(chart.Value, costCenter, t.Id, 0, amount) : new PostingEntry(chart.Value, costCenter, t.Id, amount, 0));
+                chartOf.Add(line.ChartCategoryId);
             }
         }
 
@@ -119,24 +132,169 @@ public sealed class PostingService(ErpDbContext db)
             errors["entries.chart"] = $"{ErrorCodes.GroupAccountError}: {string.Join(", ", groups)} has accounts under it; post to one of those.";
         }
 
-        var (debit, credit) = (entries.Sum(e => e.Debit), entries.Sum(e => e.Credit));
-        if (errors.Count == 0 && balanced && debit != credit)
+        var charts = errors.Count == 0 ? await ChartsOfAsync(document.CompanyId, chartOf, errors, ct).ConfigureAwait(false) : [];
+        // Each chart balances on its own: the statutory one (with what it is mapped to), each other chart a line writes.
+        foreach (var chart in errors.Count == 0 && balanced ? entries.Zip(chartOf).GroupBy(x => x.Second) : [])
         {
-            errors["entries"] = $"{ErrorCodes.UnbalancedError}: debit {debit} ≠ credit {credit}.";
+            var (debit, credit) = (chart.Sum(x => x.First.Debit), chart.Sum(x => x.First.Credit));
+            if (debit != credit)
+            {
+                errors[chart.Key is { } c ? $"entries.{charts[c].Code}" : "entries"] = chart.Key is { } k
+                    ? $"{ErrorCodes.UnbalancedError}: in chart {charts[k].Code}, debit {debit} ≠ credit {credit}."
+                    : $"{ErrorCodes.UnbalancedError}: debit {debit} ≠ credit {credit}.";
+            }
         }
 
+        var statutory = entries.Zip(chartOf).Where(x => x.Second is null || charts[x.Second.Value].IsStatutory).Select(x => x.First).ToList();
+        var direct = entries.Zip(chartOf).Where(x => x.Second is { } c && !charts[c].IsStatutory).GroupBy(x => x.Second!.Value).ToList();
         // A type with its own chart (a group adjustment journal) posts there only, unmapped; any other posts the statutory chart, mapped to the rest.
         var ownChart = await db.Set<DocumentType>().AsNoTracking().Where(d => d.Id == document.TypeId).Select(d => d.ChartCategoryId).FirstOrDefaultAsync(ct).ConfigureAwait(false);
         if (errors.Count == 0 && ownChart is { } own)
         {
-            entries = await OnOwnChartAsync(document.CompanyId, own, entries, errors, ct).ConfigureAwait(false);
+            if (direct.Count > 0)
+            {
+                errors["entries.chart"] = $"{ErrorCodes.NotConfiguredError}: this type posts to its own chart only, so its posting group lines name no chart.";
+            }
+            else
+            {
+                entries = await OnOwnChartAsync(document.CompanyId, own, entries, errors, ct).ConfigureAwait(false);
+            }
         }
         else if (errors.Count == 0)
         {
-            entries.AddRange(await MappedAsync(document.CompanyId, entries, errors, ct).ConfigureAwait(false));
+            var written = statutory.ToList();
+            written.AddRange(await MappedAsync(document.CompanyId, statutory, errors, ct).ConfigureAwait(false));
+            foreach (var chart in direct)
+            {
+                written.AddRange(await DirectAsync(document, charts[chart.Key], [.. chart.Select(x => x.First)], balanced, errors, ct).ConfigureAwait(false));
+            }
+
+            entries = written;
         }
 
         return errors.Count == 0 ? entries : throw new ValidationException(errors);
+    }
+
+    /// <summary>A chart (chart category) a posting group line names: whose it is and what it is.</summary>
+    private sealed record LineChart(Guid Id, string? Code, bool IsStatutory, Guid? OwnerId, bool OfGroup);
+
+    /// <summary>
+    /// The charts the lines name, each checked: the company's own or its group's (the corporate at the root of its tree), never one the company fills
+    /// through its account mapping (that chart would hold the entries twice).
+    /// </summary>
+    private async Task<Dictionary<Guid, LineChart>> ChartsOfAsync(Guid company, IEnumerable<Guid?> named, Dictionary<string, string> errors, CancellationToken ct)
+    {
+        var ids = named.OfType<Guid>().Distinct().ToList();
+        if (ids.Count == 0)
+        {
+            return [];
+        }
+
+        var group = await PostingGroupCharts.GroupOfAsync(db, company, ct).ConfigureAwait(false);
+        var rows = await db.Set<ChartCategory>().AsNoTracking().Where(k => ids.Contains(k.Id)).Select(k => new { k.Id, k.Code, k.IsStatutory, k.OwnerId, k.Active }).ToListAsync(ct).ConfigureAwait(false);
+        var mapped = await MappedChartsAsync(company, ct).ConfigureAwait(false);
+        var charts = new Dictionary<Guid, LineChart>();
+        foreach (var id in ids)
+        {
+            var row = rows.FirstOrDefault(r => r.Id == id);
+            var ofGroup = row is not null && group is not null && row.OwnerId == group;
+            if (row is null || !row.Active || (row.OwnerId != company && !ofGroup))
+            {
+                errors["entries.chart"] = $"{ErrorCodes.NotConfiguredError}: a posting group line names the chart {row?.Code}, which is neither the company's nor its group's.";
+            }
+            else if (mapped.Contains(id))
+            {
+                errors[$"entries.{row.Code}"] = $"{ErrorCodes.MappingError}: the company fills the chart {row.Code} through its account mapping, so a posting group line cannot write it directly.";
+            }
+            else if (ofGroup && row.IsStatutory)
+            {
+                // The group's statutory chart is still another chart for the company: never mixed with the company's own entries.
+                charts[id] = new LineChart(id, row.Code, false, row.OwnerId, true);
+                continue;
+            }
+
+            charts[id] = new LineChart(id, row?.Code, row?.IsStatutory == true, row?.OwnerId, ofGroup);
+        }
+
+        return charts;
+    }
+
+    /// <summary>The charts the company fills through its account mapping (tbl_inter_chart_chart, its rows).</summary>
+    private async Task<HashSet<Guid>> MappedChartsAsync(Guid company, CancellationToken ct) =>
+        [.. await (from m in db.Set<InterChartChart>().AsNoTracking()
+                   join c in db.Set<InterChartCategory>().AsNoTracking() on m.Chart2Id equals c.ElementId
+                   where m.OwnerId == company && m.Active && m.Chart1Id != null && c.Active
+                   select c.CategoryId).Distinct().ToListAsync(ct).ConfigureAwait(false)];
+
+    /// <summary>
+    /// The entries of the lines naming one chart other than the statutory one, written as the lines say (never mapped), carrying the company's country.
+    /// Every account must be of that chart. Its closed periods stop the posting. On the group's chart, the amounts are turned into the group's currency
+    /// when it differs from the company's, at the company's rate of that currency on the posting day (none: refused); the rate is kept on the entries,
+    /// and a cent rounding leaves is put on the largest entry so the chart still balances.
+    /// </summary>
+    private async Task<List<PostingEntry>> DirectAsync(Document document, LineChart chart, List<PostingEntry> entries, bool balanced, Dictionary<string, string> errors, CancellationToken ct)
+    {
+        var accounts = entries.Select(e => e.ChartId).Distinct().ToList();
+        var inChart = await db.Set<InterChartCategory>().AsNoTracking().Where(c => c.Active && c.CategoryId == chart.Id && accounts.Contains(c.ElementId))
+            .Select(c => c.ElementId).Distinct().ToListAsync(ct).ConfigureAwait(false);
+        if (accounts.Except(inChart).ToList() is { Count: > 0 } outside)
+        {
+            var codes = await db.Set<Chart>().AsNoTracking().Where(c => outside.Contains(c.Id)).Select(c => c.Code).ToListAsync(ct).ConfigureAwait(false);
+            errors[$"entries.{chart.Code}"] = $"{ErrorCodes.NotConfiguredError}: {string.Join(", ", codes)} is not an account of the chart {chart.Code}.";
+            return [];
+        }
+
+        if (document.PostingDate is { } day
+            && await db.Set<PostingLock>().AsNoTracking().Where(l => l.OwnerId == chart.OwnerId && l.Active && (l.ChartCategoryId == null || l.ChartCategoryId == chart.Id))
+                .Select(l => (DateOnly?)l.LockedUntil).MaxAsync(ct).ConfigureAwait(false) is { } until && day <= until)
+        {
+            errors["postingDate"] = $"{ErrorCodes.PeriodClosedError}: the period is closed up to {until:yyyy-MM-dd}.";
+            return [];
+        }
+
+        var country = await CountryAsync(document.CompanyId, ct).ConfigureAwait(false);
+        if (!chart.OfGroup)
+        {
+            return [.. entries.Select(e => e with { Country = country })];
+        }
+
+        var currencies = await db.Set<Currency>().AsNoTracking().Where(c => c.Active && (c.OwnerId == document.CompanyId || c.OwnerId == chart.OwnerId))
+            .Select(c => new { c.Id, c.Code, c.IsBase, c.OwnerId }).ToListAsync(ct).ConfigureAwait(false);
+        var companyBase = currencies.FirstOrDefault(c => c.OwnerId == document.CompanyId && c.IsBase);
+        var groupBase = currencies.FirstOrDefault(c => c.OwnerId == chart.OwnerId && c.IsBase);
+        if (companyBase is null || groupBase is null)
+        {
+            errors[$"entries.{chart.Code}"] = $"{ErrorCodes.NotConfiguredError}: the chart {chart.Code} is the group's: the company and its group both need a base currency.";
+            return [];
+        }
+
+        if (string.Equals(companyBase.Code, groupBase.Code, StringComparison.OrdinalIgnoreCase))
+        {
+            return [.. entries.Select(e => e with { Country = country })];
+        }
+
+        var inCompany = currencies.FirstOrDefault(c => c.OwnerId == document.CompanyId && string.Equals(c.Code, groupBase.Code, StringComparison.OrdinalIgnoreCase));
+        var rate = inCompany is null || document.PostingDate is not { } on ? null : await Currencies.CurrencyService.RateOnAsync(db, inCompany.Id, companyBase.Id, on, ct).ConfigureAwait(false);
+        if (rate is not > 0)
+        {
+            errors[$"entries.{chart.Code}"] = $"{ErrorCodes.NotConfiguredError}: the chart {chart.Code} is kept in {groupBase.Code}: the company has no rate of {groupBase.Code} in {companyBase.Code} on or before {document.PostingDate:yyyy-MM-dd}.";
+            return [];
+        }
+
+        decimal Convert(decimal amount) => Math.Round(amount / rate.Value, 2, MidpointRounding.AwayFromZero);
+        var converted = entries.Select(e => e with { Debit = Convert(e.Debit), Credit = Convert(e.Credit), Country = country, GroupRate = rate }).ToList();
+        var difference = converted.Sum(e => e.Debit) - converted.Sum(e => e.Credit);
+        if (balanced && difference != 0)
+        {
+            // The cents rounding leaves go on the largest entry of the smaller side.
+            var side = converted.Where(e => difference > 0 ? e.Credit != 0 : e.Debit != 0).MaxBy(e => e.Debit + e.Credit);
+            if (side is not null)
+            {
+                converted[converted.IndexOf(side)] = difference > 0 ? side with { Credit = side.Credit + difference } : side with { Debit = side.Debit - difference };
+            }
+        }
+
+        return converted;
     }
 
     /// <summary>The company setting (a property of the Company type) holding its country, carried by the entries of its other charts.</summary>
@@ -247,7 +405,7 @@ public sealed class PostingService(ErpDbContext db)
             var value = new ChartValue
             {
                 CompanyId = document.CompanyId, ChartId = e.ChartId, CostCenterId = e.CostCenterId, DocumentId = document.Id, TransactionId = e.TransactionId,
-                PostingDate = document.PostingDate, Debit = e.Debit, Credit = e.Credit, Country = e.Country, OwnerId = document.OwnerId,
+                PostingDate = document.PostingDate, Debit = e.Debit, Credit = e.Credit, Country = e.Country, GroupRate = e.GroupRate, OwnerId = document.OwnerId,
             };
             db.Add(value);
             foreach (var signed in new[] { e.Debit, -e.Credit }.Where(v => v != 0))
@@ -464,11 +622,17 @@ public sealed class PostingService(ErpDbContext db)
                 DiscountLcu = discount, ValueLcu = value, VatLcu = vat, ValueVatLcu = value + vat, Debit = own, Credit = own,
                 AssetCostLcu = cost, AssetDepreciatedLcu = depreciated, AssetBookValueLcu = cost - depreciated,
             };
-            var debit = lines.Where(l => !l.Side).Sum(l => amounts[l.ValueElementsId!.Value](sample));
-            var credit = lines.Where(l => l.Side).Sum(l => amounts[l.ValueElementsId!.Value](sample));
-            if (debit != credit)
+            // Each chart the lines write balances on its own (empty: the statutory chart).
+            foreach (var chart in lines.GroupBy(l => l.ChartCategoryId))
             {
-                return $"{ErrorCodes.UnbalancedError}: the lines do not balance (for a sample line, debit {debit} ≠ credit {credit}).";
+                var debit = chart.Where(l => !l.Side).Sum(l => amounts[l.ValueElementsId!.Value](sample));
+                var credit = chart.Where(l => l.Side).Sum(l => amounts[l.ValueElementsId!.Value](sample));
+                if (debit != credit)
+                {
+                    return chart.Key is null
+                        ? $"{ErrorCodes.UnbalancedError}: the lines do not balance (for a sample line, debit {debit} ≠ credit {credit})."
+                        : $"{ErrorCodes.UnbalancedError}: the lines of one chart do not balance (for a sample line, debit {debit} ≠ credit {credit}).";
+                }
             }
         }
 

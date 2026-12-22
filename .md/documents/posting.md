@@ -28,7 +28,7 @@ Steps:
 
 Result: everything below happens together, or nothing does.
 
-- **Accounts:** the entries are written, with their signed copies. Each line takes the most specific scenario of its document type × transaction type. Entries are repeated on every other chart the company maps to (corporate, IFRS…), carrying its country.
+- **Accounts:** the entries are written, with their signed copies. Each line takes the most specific scenario of its document type × transaction type. Entries are repeated on every other chart the company maps to (corporate, IFRS…), carrying its country. Posting group lines that name another chart (one of the company's or its group's) write there directly: each chart must balance on its own, the group's chart is kept in the group's currency (the company's rate on the posting day, kept on the entries; none refuses), and the group's closed periods stop the posting. See [Lines on other charts](../accounting/scenario-lines.md#lines-on-other-charts).
 - **Balances:** the from and to sides' balances move, by the amounts their side rows name. A line's own element moves too, where the type × line type says so (journal rows on a client or staff member).
 - **Stock:** quantities move between holders. Recipes give up ingredients.
 - **Cost:** cost layers are taken, made or carried, and each line keeps its cost.

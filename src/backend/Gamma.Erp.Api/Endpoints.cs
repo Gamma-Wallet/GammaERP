@@ -313,7 +313,7 @@ public static class Endpoints
         // Reports: the accounts' language is the one asked for, else the chart's own (each country's chart is in its language).
         var reports = api.MapGroup("/reports").WithTags("reports");
         reports.MapGet("/trial-balance", (Gamma.Erp.Services.Reports.ReportService s, DateOnly from, DateOnly to, Guid? chart, string? language, Guid? costCenter,
-            CancellationToken ct) => s.TrialBalanceAsync(from, to, chart, language ?? "en", costCenter, ct)).RequireReport("trial-balance");
+            Guid? company, CancellationToken ct) => s.TrialBalanceAsync(from, to, chart, language ?? "en", costCenter, ct, company)).RequireReport("trial-balance");
         reports.MapGet("/ledger", async (Gamma.Erp.Services.Reports.ReportService s, Guid account, DateOnly from, DateOnly to, string? language, Guid? costCenter,
             CancellationToken ct) => await s.LedgerAsync(account, from, to, language ?? "en", costCenter, ct) is { } l ? Results.Ok(l) : Results.NotFound()).RequireReport("ledger");
         reports.MapGet("/vat-register", (Gamma.Erp.Services.Reports.ReportService s, Guid[] category, DateOnly from, DateOnly to, string? language, CancellationToken ct) =>
@@ -331,7 +331,7 @@ public static class Endpoints
 
         // The reports as PDF, with the same parameters.
         reports.MapGet("/trial-balance/pdf", async (Gamma.Erp.Services.Printing.PrintService s, DateOnly from, DateOnly to, Guid? chart, string? language,
-            Guid? costCenter, CancellationToken ct) => Pdf(await s.TrialBalanceAsync(from, to, chart, language ?? "en", costCenter, ct))).RequireReport("trial-balance");
+            Guid? costCenter, Guid? company, CancellationToken ct) => Pdf(await s.TrialBalanceAsync(from, to, chart, language ?? "en", costCenter, ct, company))).RequireReport("trial-balance");
         reports.MapGet("/ledger/pdf", async (Gamma.Erp.Services.Printing.PrintService s, Guid account, DateOnly from, DateOnly to, string? language,
             Guid? costCenter, CancellationToken ct) => await s.LedgerAsync(account, from, to, language ?? "en", costCenter, ct) is { } pdf ? Pdf(pdf) : Results.NotFound()).RequireReport("ledger");
         reports.MapGet("/vat-register/pdf", async (Gamma.Erp.Services.Printing.PrintService s, Guid[] category, DateOnly from, DateOnly to, string? language, CancellationToken ct) =>
@@ -624,7 +624,7 @@ public static class Endpoints
 
         // Every list and report as an Excel sheet.
         reports.MapGet("/trial-balance/xlsx", async (Gamma.Erp.Services.Reports.ReportService s, DateOnly from, DateOnly to, Guid? chart, string? language, Guid? costCenter,
-            CancellationToken ct) => Xlsx((await s.TrialBalanceAsync(from, to, chart, language ?? "en", costCenter, ct)).Rows, "trial-balance")).RequireReport("trial-balance");
+            Guid? company, CancellationToken ct) => Xlsx((await s.TrialBalanceAsync(from, to, chart, language ?? "en", costCenter, ct, company)).Rows, "trial-balance")).RequireReport("trial-balance");
         reports.MapGet("/ledger/xlsx", async (Gamma.Erp.Services.Reports.ReportService s, Guid account, DateOnly from, DateOnly to, string? language, Guid? costCenter,
             CancellationToken ct) => await s.LedgerAsync(account, from, to, language ?? "en", costCenter, ct) is { } l ? Xlsx(l.Lines, "ledger") : Results.NotFound()).RequireReport("ledger");
         reports.MapGet("/vat-register/xlsx", async (Gamma.Erp.Services.Reports.ReportService s, Guid[] category, DateOnly from, DateOnly to, string? language,

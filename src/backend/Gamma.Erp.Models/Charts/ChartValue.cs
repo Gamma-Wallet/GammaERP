@@ -25,4 +25,10 @@ public sealed class ChartValue : Row
 
     /// <summary>The company's country (ISO code), on the entries of a chart other than the statutory one (the corporate's), so it reads per country and company.</summary>
     public string? Country { get; set; }
+
+    /// <summary>
+    /// On an entry on the group's chart (the corporate's) whose currency differs from the company's: the rate used, the company's rate of the group's
+    /// currency on the posting day; the amounts are the company's divided by it.
+    /// </summary>
+    public decimal? GroupRate { get; set; }
 }

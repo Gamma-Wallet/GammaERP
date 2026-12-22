@@ -160,7 +160,8 @@ export class ReportPage {
     await Promise.all(filters.map(async f => {
       switch (f) {
         case 'account': options[f] = await lookup('tbl_chart'); break;
-        case 'costCenter': options[f] = await lookup('tbl_cost_center'); break;
+        case 'costCenter':
+        case 'company': options[f] = await lookup('tbl_cost_center'); break;
         case 'partner': options[f] = await lookup('tbl_partner'); break;
         case 'product': options[f] = await lookup('tbl_product'); break;
         case 'employee': options[f] = await lookup('tbl_employee'); break;
@@ -199,7 +200,7 @@ export class ReportPage {
   protected label(kind: FilterKind): string {
     return { period: t('Period'), day: t('At'), account: t('Account'), costCenter: t('Cost centre'), partner: t('Partner'), product: t('Product'), documentCategories: t('Document categories'),
       outputCategories: t('Sales (output VAT)'), inputCategories: t('Purchases (input VAT)'), productCategory: t('Product category'), documentCategory: t('Document category'),
-      chart: t('Chart of accounts'), employee: t('Staff'), holder: t('Held by'), stage: t('Stage') }[kind];
+      chart: t('Chart of accounts'), employee: t('Staff'), holder: t('Held by'), stage: t('Stage'), company: t('Company') }[kind];
   }
 
   protected async run(): Promise<void> {

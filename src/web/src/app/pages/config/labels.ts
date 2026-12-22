@@ -21,6 +21,8 @@ const WORDS: Record<string, string> = { vat: 'VAT', lcu: 'LCU', pos: 'POS', id: 
 const MODEL_LABELS: Record<string, Record<string, string>> = {
   'sale-prices': { valueLcu: t('Value LCU when set') },
   'sale-price-types': { valueLcu: t('Value LCU when set') },
+  // A posting group line names an account and the chart it writes (empty: the company's statutory chart).
+  'scenario-lines': { chartId: t('Account'), chartCategoryId: t('Chart of accounts') },
 };
 
 /** A column's name for people: "vatGroupId" → "VAT group", "valueLcu" → "Value LCU". */

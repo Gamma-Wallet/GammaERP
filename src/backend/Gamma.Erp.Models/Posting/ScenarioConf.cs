@@ -10,6 +10,13 @@ public sealed class ScenarioConf : Row
 
     public Guid? ChartId { get; set; }
 
+    /// <summary>
+    /// The chart the line writes (a chart category): empty for the company's statutory chart, which is then copied to the charts the company maps it
+    /// to; or one of the company's other charts, or a chart of its group (the corporate above it), written as the line says and never mapped. A line
+    /// with a fixed account writes that account's chart; a line taking its account from the document (Place 3 to 6) writes the statutory chart only.
+    /// </summary>
+    public Guid? ChartCategoryId { get; set; }
+
     public string? ChartName { get; set; }
 
     public bool Side { get; set; }
