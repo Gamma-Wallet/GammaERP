@@ -22,6 +22,7 @@ import { Palette } from './palette';
 import { PasswordDialog } from './password-dialog';
 import { TokensDialog } from './tokens-dialog';
 import { textOf } from '../ui/events';
+import { reportPartFailed } from '../core/async';
 
 const MORE_OPEN = 'gamma-erp.more-types';
 
@@ -194,7 +195,7 @@ export class Shell {
 
   protected async signOut(): Promise<void> {
     // The drafts the user holds are let go, so no one waits for a hold to run out.
-    await this.documents.releaseAll().catch(() => undefined);
+    await this.documents.releaseAll().catch(reportPartFailed);
     this.auth.signOut();
   }
 

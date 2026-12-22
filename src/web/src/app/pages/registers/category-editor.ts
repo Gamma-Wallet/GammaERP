@@ -12,6 +12,7 @@ import { Select, SelectOption } from '../../ui/select';
 import { Toasts } from '../../ui/toast';
 import { TranslatedInput } from '../../ui/translated-input';
 import { textOf } from '../../ui/events';
+import { reportPartFailed } from '../../core/async';
 
 export interface CategoryEditorData {
   register: Register;
@@ -79,7 +80,7 @@ export class CategoryEditor {
     const id = this.data.category?.id;
     if (this.data.register.key === 'charts' && id) {
       void firstValueFrom(this.http.get<{ id: string | null }>('/api/v1/charts/categories/statutory'))
-        .then(s => { this.statutoryWas = s.id === id; this.statutory.set(this.statutoryWas); }).catch(() => undefined);
+        .then(s => { this.statutoryWas = s.id === id; this.statutory.set(this.statutoryWas); }).catch(reportPartFailed);
     }
   }
   protected readonly name = computed(() => textIn(this.draft().name));

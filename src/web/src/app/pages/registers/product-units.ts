@@ -9,6 +9,7 @@ import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
 import { Status } from '../../ui/status';
 import { Toasts } from '../../ui/toast';
+import { attempt, orElse } from '../../core/async';
 
 /** A unit moved from one place of the list to another. */
 export function moveUnit<T>(list: readonly T[], from: number, to: number): T[] {
@@ -182,7 +183,7 @@ export class ProductUnits {
     if (!scope) {
       return;
     }
-    const page = await this.api.lookup(scope.id, search, 50).catch(() => null);
+    const page = await this.api.lookup(scope.id, search, 50).catch(orElse(null));
     this.found.set((page?.items ?? []).map(o => ({ unitId: o.id, code: o.code, name: o.name || o.code, inUse: false })));
   }
 
@@ -210,9 +211,7 @@ export class ProductUnits {
   }
 
   protected async save(): Promise<void> {
-    this.saving.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.saving, this.message, async () => {
       const ids = this.units().map(u => u.unitId);
       if (this.mode() === 'product') {
         const units = await this.api.saveProductUnits(this.id(), ids);
@@ -222,10 +221,6 @@ export class ProductUnits {
         this.show(await this.api.saveTypeUnits(this.id(), ids));
       }
       this.toasts.good(t('Units saved.'));
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.saving.set(false);
-    }
+    });
   }
 }

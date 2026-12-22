@@ -1591,5 +1591,6 @@
 "weighted {0}": "σταθμισμένη {0}",
 "Posted, never sent": "Καταχωρημένα, δεν στάλθηκαν",
 "The first {0} are shown; send them and the next ones follow.": "Εμφανίζονται τα πρώτα {0}· στείλτε τα και θα ακολουθήσουν τα επόμενα.",
-"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Ο διακομιστής σταμάτησε αφού καταχωρήθηκαν και πριν φτάσουν στο φορολογικό σύστημα, οπότε δεν έχουν απόδειξη. Στείλτε το καθένα: φεύγει όπως θα έφευγε με την καταχώρηση και δεν μπορεί ποτέ να δημιουργήσει δεύτερο φορολογικό παραστατικό."
+"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Ο διακομιστής σταμάτησε αφού καταχωρήθηκαν και πριν φτάσουν στο φορολογικό σύστημα, οπότε δεν έχουν απόδειξη. Στείλτε το καθένα: φεύγει όπως θα έφευγε με την καταχώρηση και δεν μπορεί ποτέ να δημιουργήσει δεύτερο φορολογικό παραστατικό.",
+"Part of this screen could not be loaded: {0}": "Μέρος αυτής της οθόνης δεν φορτώθηκε: {0}"
 }

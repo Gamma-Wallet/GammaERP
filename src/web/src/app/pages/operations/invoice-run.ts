@@ -9,6 +9,7 @@ import { Button, Field } from '../../ui/controls';
 import { formatDate, formatNumber } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Toasts } from '../../ui/toast';
+import { attempt } from '../../core/async';
 
 interface DueContract {
   contractId: string;
@@ -90,17 +91,11 @@ export class InvoiceRun {
   }
 
   protected async run(): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       const result = await firstValueFrom(this.http.post<RunResult>('/api/v1/contract-billing/run', null, { params: { until: this.day() } }));
       this.result.set(result);
       this.toasts.good(result.made.length === 1 ? t('1 invoice made.') : t('{0} invoices made.', result.made.length));
       await this.load();
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

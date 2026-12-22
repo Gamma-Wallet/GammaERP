@@ -1,5 +1,6 @@
 import { EntityApi, LookupScope } from '../../core/entities';
 import { SelectOption } from '../../ui/select';
+import { reportPartFailed } from '../../core/async';
 
 /** The choices of a whole register (products, units, cost centres…), through its lookup scope; none when the register has no scope. */
 export async function registerOptions(entities: EntityApi, scopes: LookupScope[], table: string, search = ''): Promise<SelectOption[]> {
@@ -7,7 +8,7 @@ export async function registerOptions(entities: EntityApi, scopes: LookupScope[]
   if (!scope) {
     return [];
   }
-  const page = await entities.lookup(scope.id, search, 500).catch(() => ({ items: [] }));
+  const page = await entities.lookup(scope.id, search, 500).catch(error => (reportPartFailed(error), ({ items: [] })));
   return page.items.map(o => ({ value: o.id, label: o.name || o.code || o.id, hint: o.code ?? undefined }));
 }
 

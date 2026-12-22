@@ -11,6 +11,7 @@ import { formatDate, formatNumber } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Toasts } from '../../ui/toast';
 import { textOf } from '../../ui/events';
+import { attempt } from '../../core/async';
 
 interface Renewal {
   contractId: string;
@@ -88,17 +89,11 @@ export class Renewals {
   }
 
   protected async renew(contract: Renewal): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       const made = await firstValueFrom(this.http.post<{ id: string; code: string | null; categoryIds: string[] }>(`/api/v1/contract-billing/${contract.contractId}/renew`, null,
         { params: { endDate: this.ends()[contract.contractId] } }));
       this.toasts.good(t('{0} renewed as {1}.', contract.code, made.code));
       await this.router.navigate(['/documents', made.categoryIds[0], made.id]);
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

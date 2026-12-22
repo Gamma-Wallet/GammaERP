@@ -15,6 +15,7 @@ import { Toasts } from '../../ui/toast';
 import { TranslatedInput } from '../../ui/translated-input';
 import { ProductUnits } from './product-units';
 import { textOf } from '../../ui/events';
+import { reportPartFailed } from '../../core/async';
 
 export interface TypeEditorData {
   register: Register;
@@ -114,7 +115,7 @@ export class TypeEditor {
 
   constructor() {
     if (this.data.register.key === 'products') {
-      void this.config.list('vat-groups').then(rows => this.vatOptions.set([{ value: null, label: '—' }, ...vatOptionsOf(rows)])).catch(() => undefined);
+      void this.config.list('vat-groups').then(rows => this.vatOptions.set([{ value: null, label: '—' }, ...vatOptionsOf(rows)])).catch(reportPartFailed);
     }
   }
 

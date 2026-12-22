@@ -9,6 +9,7 @@ import { TranslatePipe } from '../../core/t.pipe';
 import { Button, Field, Input } from '../../ui/controls';
 import { Toasts } from '../../ui/toast';
 import { textOf } from '../../ui/events';
+import { orElse } from '../../core/async';
 
 /** A saved contract's billing plan: every so many months from a next date; empty stops the billing. */
 @Component({
@@ -52,7 +53,7 @@ export class ContractBillingPlan {
 
   private async load(id: string): Promise<void> {
     const current = this.loads.start();
-    const plan = await firstValueFrom(this.http.get<{ everyMonths: number; nextDate: string } | null>(`/api/v1/contract-billing/${id}`)).catch(() => null);
+    const plan = await firstValueFrom(this.http.get<{ everyMonths: number; nextDate: string } | null>(`/api/v1/contract-billing/${id}`)).catch(orElse(null));
     if (!current()) {
       return;
     }

@@ -8,6 +8,7 @@ import { Button } from '../../ui/controls';
 import { formatDate, formatNumber } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Toasts } from '../../ui/toast';
+import { attempt } from '../../core/async';
 
 interface Waiting {
   id: string;
@@ -69,16 +70,10 @@ export class Approvals {
   }
 
   protected async approve(document: Waiting): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       await firstValueFrom(this.http.post(`/api/v1/approvals/${document.id}`, null));
       this.toasts.good(t('{0} approved.', document.code));
       await this.load();
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

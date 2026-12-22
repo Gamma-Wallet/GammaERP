@@ -15,6 +15,7 @@ import { Activity, ActivityPicker, COUNTRY_NAMES, GROUP_NAMES, GroupsPicker, Pac
 import { BankProviderChoices, BankProviderModel, BankingApi, bankProviderInputOf, bankProviderProblem, emptyBankProvider } from '../../core/banking';
 import { BankProviderFields } from './bank-provider-fields';
 import { textOf } from '../../ui/events';
+import { attempt } from '../../core/async';
 
 // No cash desks or banks here: they are cost centres, set up in the cost-centre register (the founder, 2026-10-31).
 // Open banking is asked for every new company and may be left for later (the founder, 2026-11-14); it is never copied from another company.
@@ -149,16 +150,10 @@ export class NewCompany {
     if (!corporate) {
       return;
     }
-    this.linking.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.linking, this.message, async () => {
       const made = await firstValueFrom(this.http.post<{ rows: number }>('/api/v1/group-books/partners', {}, { headers: new HttpHeaders({ [NODE_HEADER]: corporate.id }) }));
       this.toasts.good(made.rows ? t('{0} partner links made.', made.rows) : t('The group and its companies are already partners of each other.'));
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.linking.set(false);
-    }
+    });
   }
 
   protected async create(): Promise<void> {
@@ -166,18 +161,12 @@ export class NewCompany {
     if (!corporate) {
       return;
     }
-    this.creating.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.creating, this.message, async () => {
       // Made at the group: the request names the corporate as its cost centre.
       const made = await firstValueFrom(this.http.post<{ company: string; rows: number }>('/api/v1/companies', companyRequestOf(this.model()),
         { headers: new HttpHeaders({ [NODE_HEADER]: corporate.id }) }));
       this.toasts.good(t('{0} is set up ({1} configuration rows).', this.model().name.trim(), made.rows));
       await this.router.navigateByUrl('/choose');
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.creating.set(false);
-    }
+    });
   }
 }

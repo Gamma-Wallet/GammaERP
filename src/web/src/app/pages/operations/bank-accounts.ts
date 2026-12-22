@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, output, signal } from '@angular/core';
 import { BankAspsp, BankConnection, BankConnectionsApi, ibanShown } from '../../core/banking';
-import { errorsOf } from '../../core/entities';
 import { t } from '../../core/i18n';
 import { TranslatePipe } from '../../core/t.pipe';
 import { Button, Field, Input } from '../../ui/controls';
@@ -10,6 +9,7 @@ import { Select, SelectOption } from '../../ui/select';
 import { Dialogs } from '../../ui/dialog';
 import { COUNTRY_NAMES } from '../setup/setup-parts';
 import { textOf } from '../../ui/events';
+import { attempt } from '../../core/async';
 
 /** What the person is doing with one account: typing its IBAN, or choosing the bank to connect it at. */
 type Editing = { bankId: string; kind: 'account'; iban: string; bic: string; holder: string } | { bankId: string; kind: 'connect'; country: string; aspsp: string | null; psu: string };
@@ -123,15 +123,9 @@ export class BankAccounts {
   }
 
   private async run(work: () => Promise<void>): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       await work();
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   protected edit(change: Partial<{ iban: string; bic: string; holder: string; country: string; aspsp: string | null; psu: string }>): void {

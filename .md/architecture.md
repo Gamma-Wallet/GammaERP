@@ -261,6 +261,14 @@ After changing an API record or route: build the API, run `npm run api:types`, a
 
 Templates read DOM events through the typed helpers in `ui/events.ts` (`textOf($event)`, `checkedOf($event)`, `inputOf($event)`, `selectOf($event)`), never `$any($event.target)`; a component exposes the ones it uses as `protected readonly textOf = textOf;`. Table row clicks are typed by the table's rows, so they need no cast.
 
+## Screens: errors
+
+One policy (`core/async.ts`):
+
+- **What the person asked for** (a page's load, a button's action): the API's refusal shows inline, in the page's message line. `attempt(busy, message, work)` sets busy, clears the line, runs the work and puts the refusal there; it replaces the repeated try / catch / finally blocks. Toasts say what was done ("Invoice 42 posted."), not why something was refused.
+- **A part of a screen that can do without its data** (choices, a side panel, a badge): `.catch(orElse(fallback))`, or `.catch(reportPartFailed)` for a call started without waiting. The part stays empty quietly only when the API says the data is not open to this user (403) or does not exist (404); any other failure still gives the fallback but shows a warning toast ("Part of this screen could not be loaded: …"), so a broken call never looks like an empty list. The same warning is not shown twice at once.
+- Silent on purpose: renewing or releasing a document's hold (it lapses by itself), full screen, and switching off a refused POS draft (the refusal itself is shown).
+
 ## Screens: the newest load wins
 
 A screen that loads again when a filter, row or date changes keeps only the answer of its newest call (`core/latest.ts`): `const current = this.loads.start()` before the call, and nothing is set once `current()` is false. A slow earlier answer never overwrites a newer one, so a list, a form or a payment QR always shows what was asked last. The document editor also gives back a hold taken by a call that was overtaken, and the record panel fills its form only from the row clicked last.

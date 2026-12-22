@@ -2,12 +2,12 @@ import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { errorsOf } from '../../core/entities';
 import { TranslatePipe } from '../../core/t.pipe';
 import { Button, Field, Input } from '../../ui/controls';
 import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
 import { textOf } from '../../ui/events';
+import { attempt } from '../../core/async';
 
 interface Stage {
   id: string;
@@ -147,15 +147,9 @@ export class Repairs {
   }
 
   private async run(work: () => Promise<void>): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       await work();
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   protected find(text: string): void {

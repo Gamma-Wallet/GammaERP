@@ -8,6 +8,7 @@ import { Dialogs } from '../../ui/dialog';
 import { Icon } from '../../ui/icon';
 import { Toasts } from '../../ui/toast';
 import { textOf } from '../../ui/events';
+import { attempt } from '../../core/async';
 
 /**
  * Currencies and payments › Card payments (the founder, 2026-11-19: card payments are not open banking, so they have their own page): the
@@ -111,16 +112,10 @@ export class CardPayments {
   }
 
   protected async save(): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       this.show(await this.api.saveCardProvider(this.model()));
       this.toasts.good(t('Card payments saved.'));
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   protected async switchOff(): Promise<void> {
@@ -129,16 +124,10 @@ export class CardPayments {
     if (!yes) {
       return;
     }
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       await this.api.switchOffCardProvider();
       this.show(null);
       this.toasts.good(t('Card payments switched off.'));
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

@@ -1591,5 +1591,6 @@
 "weighted {0}": "vážená hodnota {0}",
 "Posted, never sent": "Zaúčtované, neodoslané",
 "The first {0} are shown; send them and the next ones follow.": "Zobrazených je prvých {0}; odošlite ich a zobrazia sa ďalšie.",
-"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Server sa zastavil po ich zaúčtovaní a pred odoslaním do daňového systému, preto nemajú doklad. Odošlite každý z nich: odíde tak, ako by odišiel pri zaúčtovaní, a nikdy nevytvorí druhý fiškálny doklad."
+"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Server sa zastavil po ich zaúčtovaní a pred odoslaním do daňového systému, preto nemajú doklad. Odošlite každý z nich: odíde tak, ako by odišiel pri zaúčtovaní, a nikdy nevytvorí druhý fiškálny doklad.",
+"Part of this screen could not be loaded: {0}": "Časť tejto obrazovky sa nepodarilo načítať: {0}"
 }

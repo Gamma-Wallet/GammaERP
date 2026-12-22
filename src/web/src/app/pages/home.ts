@@ -14,7 +14,6 @@ import { Kpi, Status } from '../ui/status';
 import { CellTemplate, Column, Table } from '../ui/table';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { errorsOf } from '../core/entities';
 import { routeOf } from '../core/menu';
 import { SessionService } from '../core/session';
 import { text } from '../core/text';
@@ -22,6 +21,7 @@ import { Icon } from '../ui/icon';
 import { Select, SelectOption } from '../ui/select';
 import { Toasts } from '../ui/toast';
 import { COUNTRY_NAMES, SetupApi, SetupCountry } from './setup/setup-parts';
+import { attempt, reportPartFailed, orElse } from '../core/async';
 
 /** A document of the user's, as the home page lists it. */
 interface RecentRow extends DocumentListItem { categoryId: string }
@@ -235,16 +235,16 @@ export class Home {
       jobs.push(firstValueFrom(this.http.get<{ categoryId: string; document: DocumentListItem }[]>('/api/v1/documents/find',
         { params: { categories: categories.join(','), mine: 'true', limit: '8' } }))
         .then(found => this.recent.set(found.map(f => ({ ...f.document, categoryId: f.categoryId }))))
-        .catch(() => this.recent.set([])).finally(() => this.recentLoading.set(false)));
+        .catch(error => (reportPartFailed(error), this.recent.set([]))).finally(() => this.recentLoading.set(false)));
     } else {
       this.recentLoading.set(false);
     }
     if (this.approvalsRoute()) {
-      jobs.push(firstValueFrom(this.http.get<unknown[]>('/api/v1/approvals')).then(list => this.waiting.set(list.length)).catch(() => this.waiting.set(null)));
+      jobs.push(firstValueFrom(this.http.get<unknown[]>('/api/v1/approvals')).then(list => this.waiting.set(list.length)).catch(error => (reportPartFailed(error), this.waiting.set(null))));
     }
     if (this.dashboardRoute()) {
       jobs.push(firstValueFrom(this.http.get<{ currency: string | null; items: DashboardItem[] }>('/api/v1/dashboard', { params: { from: this.period.from, to: this.period.to } }))
-        .then(answer => { this.items.set(answer.items); this.currency.set(answer.currency); }).catch(() => this.items.set([])));
+        .then(answer => { this.items.set(answer.items); this.currency.set(answer.currency); }).catch(error => (reportPartFailed(error), this.items.set([]))));
     }
     await Promise.all(jobs);
   }
@@ -271,26 +271,20 @@ export class Home {
   }
 
   private async checkGroupBooks(): Promise<void> {
-    const state = await firstValueFrom(this.http.get<{ needed: boolean }>('/api/v1/group-books')).catch(() => null);
+    const state = await firstValueFrom(this.http.get<{ needed: boolean }>('/api/v1/group-books')).catch(orElse(null));
     if (state?.needed) {
-      this.countries.set(await this.setup.countries().catch(() => []));
+      this.countries.set(await this.setup.countries().catch(orElse([])));
       this.groupBooks.set(true);
     }
   }
 
   protected async setUpGroup(): Promise<void> {
-    this.settingUp.set(true);
-    this.groupMessage.set(null);
-    try {
+    await attempt(this.settingUp, this.groupMessage, async () => {
       const made = await firstValueFrom(this.http.post<{ rows: number }>('/api/v1/group-books', { country: this.groupCountry() }));
       this.toasts.good(t('The group\'s books are set up ({0} configuration rows).', made.rows));
       this.groupBooks.set(false);
       await this.session.loadMenu();
-    } catch (error) {
-      this.groupMessage.set(errorsOf(error).message);
-    } finally {
-      this.settingUp.set(false);
-    }
+    });
   }
 
   protected dismiss(): void {

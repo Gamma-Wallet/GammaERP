@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { orElse } from './async';
 
 export type SkinKind = 'erp' | 'pos';
 
@@ -70,7 +71,7 @@ export class SkinApi {
 
   /** Reads the skin in use for the kind and applies it on the element; a failure keeps the built-in look. */
   async applyInUse(kind: SkinKind, element: HTMLElement = document.documentElement): Promise<void> {
-    const skin = await this.inUse(kind).catch(() => null);
+    const skin = await this.inUse(kind).catch(orElse(null));
     this.apply(element, skin?.tokens ?? {}, skin?.dark ?? false);
   }
 

@@ -10,6 +10,7 @@ import { Icon } from '../../ui/icon';
 import { Toasts } from '../../ui/toast';
 import { BankProviderFields } from '../setup/bank-provider-fields';
 import { textOf } from '../../ui/events';
+import { attempt } from '../../core/async';
 
 /**
  * Currencies and payments › Open banking (the founder, 2026-11-14): the company's own open banking provider, set when the company was made or here.
@@ -112,17 +113,11 @@ export class OpenBanking {
   protected readonly walletApi = signal('');
 
   protected async saveWallet(): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       this.wallet.set(await this.api.saveWalletProvider(this.walletToken(), this.walletApi()));
       this.walletToken.set('');
       this.toasts.good(t('Gamma Wallet connected.'));
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   protected responseUrl(p: BankProvider): string {
@@ -149,16 +144,10 @@ export class OpenBanking {
   }
 
   protected async save(): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       this.show(await this.api.save(this.model()));
       this.toasts.good(t('Open banking saved.'));
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   protected async switchOff(): Promise<void> {
@@ -167,16 +156,10 @@ export class OpenBanking {
     if (!yes) {
       return;
     }
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       await this.api.switchOff();
       this.show(null);
       this.toasts.good(t('Open banking switched off.'));
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

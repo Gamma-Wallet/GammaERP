@@ -2,7 +2,6 @@ import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, inject, input, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { errorsOf } from '../../core/entities';
 import { t } from '../../core/i18n';
 import { TranslatePipe } from '../../core/t.pipe';
 import { Button, Field } from '../../ui/controls';
@@ -14,6 +13,7 @@ import { Toasts } from '../../ui/toast';
 import { BankAccounts } from './bank-accounts';
 import { BankConnection, BankConnectionsApi, BankFetch } from '../../core/banking';
 import { inputOf } from '../../ui/events';
+import { attempt } from '../../core/async';
 
 interface Option {
   id: string;
@@ -222,15 +222,9 @@ export class BankStatements {
   }
 
   private async run(work: () => Promise<void>): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       await work();
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   private async load(): Promise<void> {

@@ -14,6 +14,7 @@ import { Select, SelectOption } from '../../ui/select';
 import { SerialDialog, SerialDialogData } from './serial-dialog';
 import { Toasts } from '../../ui/toast';
 import { textOf } from '../../ui/events';
+import { orElse } from '../../core/async';
 
 /** A line on the screen: the API's line, a key to track it, and the names its pickers show. */
 export interface LineDraft extends Line {
@@ -462,7 +463,7 @@ export class LineGrid {
     if (!scope) {
       return;
     }
-    const page = await this.entities.lookup(scope, query, 50).catch(() => null);
+    const page = await this.entities.lookup(scope, query, 50).catch(orElse(null));
     this.places.set(page?.items.map(o => ({ value: o.id, label: o.name || o.code || o.id, hint: o.code ?? undefined })) ?? []);
   }
 
@@ -509,7 +510,7 @@ export class LineGrid {
       return;
     }
     const product = line.elementId;
-    const lots = await this.api.heldLots(product, holder, line.unitId ?? null).catch(() => []);
+    const lots = await this.api.heldLots(product, holder, line.unitId ?? null).catch(orElse([]));
     this.heldLots.update(held => ({ ...held, [product]: lots }));
   }
 

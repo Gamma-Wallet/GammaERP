@@ -11,6 +11,7 @@ import { Icon } from '../../ui/icon';
 import { OperationsApi } from '../../core/operations';
 import { Select, SelectOption } from '../../ui/select';
 import { Toasts } from '../../ui/toast';
+import { attempt, reportPartFailed } from '../../core/async';
 
 interface YearClosingState {
   from: string;
@@ -74,7 +75,7 @@ export class YearClosing {
 
   constructor() {
     void this.load();
-    void this.api.currencies().then(list => this.currencies.set(list.map(c => ({ value: c.id, label: c.code ?? c.name ?? c.id, hint: c.name ?? undefined })))).catch(() => undefined);
+    void this.api.currencies().then(list => this.currencies.set(list.map(c => ({ value: c.id, label: c.code ?? c.name ?? c.id, hint: c.name ?? undefined })))).catch(reportPartFailed);
   }
 
   protected choose(day: string): void {
@@ -94,9 +95,7 @@ export class YearClosing {
   }
 
   protected async close(): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       const next = this.nextCurrency();
       const params: Record<string, string> = { day: this.day() };
       if (next && next !== this.year()?.currencyId) {
@@ -104,10 +103,6 @@ export class YearClosing {
       }
       this.year.set(await firstValueFrom(this.http.post<YearClosingState>('/api/v1/year-closing', null, { params })));
       this.toasts.good(t('This year is closed.'));
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

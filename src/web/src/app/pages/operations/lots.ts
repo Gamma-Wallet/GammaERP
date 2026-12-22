@@ -12,6 +12,7 @@ import { Tab, Tabs } from '../../ui/tabs';
 import { Toasts } from '../../ui/toast';
 import { today } from './register-options';
 import { textOf } from '../../ui/events';
+import { attempt } from '../../core/async';
 
 /** The day a number of days from now, as the API reads it. */
 function daysFrom(start: string, days: number): string {
@@ -119,17 +120,11 @@ export class Lots {
   }
 
   protected async assign(row: LotStock): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       await this.api.assignLot({ costCenterId: row.costCenterId, productId: row.productId, unitId: row.unitId, lot: this.lot().trim(), expiryDate: this.expiry() || null, quantity: Number(this.quantity()) });
       this.toasts.good(t('Lot {0} given.', this.lot().trim()));
       (this.stockRow.set(null), this.lot.set(''), this.expiry.set(''), this.quantity.set(''));
       await this.load(this.search(), this.days(), this.tab());
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

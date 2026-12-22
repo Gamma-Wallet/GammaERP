@@ -10,6 +10,7 @@ import { Icon } from '../../ui/icon';
 import { CellTemplate, Column, Table } from '../../ui/table';
 import { Toasts } from '../../ui/toast';
 import { textOf } from '../../ui/events';
+import { attempt } from '../../core/async';
 
 /** A size people read: bytes, KB, MB. */
 export function sizeText(bytes: number): string {
@@ -106,17 +107,11 @@ export class Files {
     if (!file) {
       return;
     }
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       const stored = await this.api.upload(file);
       this.toasts.good(t('{0} uploaded.', stored.fileName));
       await this.load(this.search(), 1);
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   /** Takes the file away after a confirmation; refused while a property still uses it. */
@@ -124,17 +119,11 @@ export class Files {
     if (!(await this.dialogs.confirm({ title: t('Remove {0}?', file.fileName), message: t('The file is switched off; a property that still uses it keeps it.'), confirmLabel: t('Remove') }))) {
       return;
     }
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       await this.api.removeFile(file.id);
       this.toasts.good(t('{0} removed.', file.fileName));
       await this.load(this.search(), this.page());
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   protected async download(file: StoredFile): Promise<void> {

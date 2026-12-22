@@ -21,12 +21,27 @@ export interface Toast {
 const STAYS_MS: Record<ToastKind, number | null> = { good: 4000, info: 5000, warning: 8000, critical: null };
 
 /** Short messages after an action: "Invoice 42 posted." Shown bottom right by ui-toasts (in the app root). */
+/** The app's one Toasts, for code outside a component (the error policy in core/async.ts). */
+let shared: Toasts | undefined;
+export function sharedToasts(): Toasts | undefined {
+  return shared;
+}
+
 @Injectable({ providedIn: 'root' })
 export class Toasts {
   private nextId = 0;
   readonly shown = signal<Toast[]>([]);
 
+  constructor() {
+    shared = this;
+  }
+
   show(kind: ToastKind, message: string, action?: ToastAction): number {
+    // The same message already on screen is not shown twice (several parts of a screen failing for one reason).
+    const same = this.shown().find(t => t.kind === kind && t.message === message && !t.action && !action);
+    if (same) {
+      return same.id;
+    }
     const toast: Toast = { id: ++this.nextId, kind, message, action };
     // At most 4 at a time: the oldest goes first.
     this.shown.update(list => [...list, toast].slice(-4));

@@ -16,6 +16,7 @@ import { Dialogs } from '../../ui/dialog';
 import { Icon } from '../../ui/icon';
 import { Toasts } from '../../ui/toast';
 import { textOf } from '../../ui/events';
+import { attempt, orElse } from '../../core/async';
 
 type Tab = 'settings' | 'register' | 'purchases';
 
@@ -672,7 +673,7 @@ export class Fiskalizimi {
     if (term.trim().length < 2) {
       return;
     }
-    const items = await this.api.products(term, language()).catch(() => []);
+    const items = await this.api.products(term, language()).catch(orElse([]));
     this.found.set({ ...this.found(), [index]: items });
     if (items.length === 1) {
       this.pick(index, items[0].id);
@@ -703,14 +704,8 @@ export class Fiskalizimi {
   }
 
   private async act(work: () => Promise<void>): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       await work();
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, computed, inject, signal } from '@angular/core';
-import { errorsOf } from '../../core/entities';
 import { t } from '../../core/i18n';
 import { Skin, SkinApi, SkinFile, SkinKind } from '../../core/skins';
 import { TranslatePipe } from '../../core/t.pipe';
@@ -7,6 +6,7 @@ import { Button } from '../../ui/controls';
 import { Icon } from '../../ui/icon';
 import { Toasts } from '../../ui/toast';
 import { inputOf } from '../../ui/events';
+import { attempt } from '../../core/async';
 
 /** The file name a skin downloads as: its name in lowercase with hyphens, and its kind. */
 export function fileNameOf(skin: Pick<Skin, 'name' | 'kind'>): string {
@@ -213,14 +213,8 @@ export class Skins implements OnDestroy {
   }
 
   private async act(work: () => Promise<void>): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       await work();
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

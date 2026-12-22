@@ -2,7 +2,6 @@ import { HttpClient } from '@angular/common/http';
 import { DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { errorsOf } from '../core/entities';
 import { t } from '../core/i18n';
 import { TranslatePipe } from '../core/t.pipe';
 import { Button, Field, Input } from '../ui/controls';
@@ -11,6 +10,7 @@ import { formatDate } from '../ui/format';
 import { Icon } from '../ui/icon';
 import { Toasts } from '../ui/toast';
 import { textOf } from '../ui/events';
+import { attempt, orElse } from '../core/async';
 
 interface UserToken {
   id: string;
@@ -106,7 +106,7 @@ export class TokensDialog {
   }
 
   private async load(): Promise<void> {
-    this.tokens.set(await firstValueFrom(this.http.get<UserToken[]>('/api/v1/account/tokens')).catch(() => []));
+    this.tokens.set(await firstValueFrom(this.http.get<UserToken[]>('/api/v1/account/tokens')).catch(orElse([])));
   }
 
   protected async make(): Promise<void> {
@@ -140,14 +140,8 @@ export class TokensDialog {
   }
 
   private async act(work: () => Promise<void>): Promise<void> {
-    this.busy.set(true);
-    this.error.set(null);
-    try {
+    await attempt(this.busy, this.error, async () => {
       await work();
-    } catch (error) {
-      this.error.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

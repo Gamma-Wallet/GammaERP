@@ -1591,5 +1591,6 @@
 "weighted {0}": "pondéré {0}",
 "Posted, never sent": "Comptabilisés, jamais envoyés",
 "The first {0} are shown; send them and the next ones follow.": "Les {0} premiers sont affichés ; envoyez-les et les suivants apparaîtront.",
-"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Le serveur s’est arrêté après leur comptabilisation et avant leur arrivée au système fiscal : ils n’ont donc pas de reçu. Envoyez chacun : il part comme sa comptabilisation l’aurait envoyé et ne peut jamais créer une seconde facture fiscale."
+"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Le serveur s’est arrêté après leur comptabilisation et avant leur arrivée au système fiscal : ils n’ont donc pas de reçu. Envoyez chacun : il part comme sa comptabilisation l’aurait envoyé et ne peut jamais créer une seconde facture fiscale.",
+"Part of this screen could not be loaded: {0}": "Une partie de cet écran n'a pas pu être chargée : {0}"
 }

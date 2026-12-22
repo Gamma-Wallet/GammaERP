@@ -13,6 +13,7 @@ import { Column, Table, TreeTable } from '../../ui/table';
 import { ConfigRowData, ConfigRowDialog } from './config-row-dialog';
 import { codedText, columnLabel } from './labels';
 import { textOf } from '../../ui/events';
+import { orElse } from '../../core/async';
 
 /** A row as the table shows it: every column as text, links by the name of what they point at. */
 export interface ShownRow {
@@ -183,7 +184,7 @@ export class ConfigTable {
     const links = schema.columns.filter(c => c.isLink && shown.has(c.name) && rows.some(r => r[c.name]));
     const names: Record<string, Map<string, string>> = {};
     await Promise.all(links.map(async c => {
-      const choices = await this.api.choices(model, c.name, '', { all: true }).catch(() => []);
+      const choices = await this.api.choices(model, c.name, '', { all: true }).catch(orElse([]));
       names[c.name] = new Map(choices.map(x => [x.id, x.code ? `${x.code} · ${x.name}` : x.name]));
     }));
     if (current()) {

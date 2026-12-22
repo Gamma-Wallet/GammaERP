@@ -18,6 +18,7 @@ import { Tab, Tabs } from '../../ui/tabs';
 import { Toasts } from '../../ui/toast';
 import { registerOptions, today } from './register-options';
 import { textOf } from '../../ui/events';
+import { attempt, orElse } from '../../core/async';
 
 /** The run's total and the book values before and after it. */
 export function runTotals(lines: readonly DepreciationLine[]): { amount: number; before: number; after: number } {
@@ -221,17 +222,11 @@ export class Depreciation {
 
   /** Marks the asset disposed, or back in use, by hand; a sold asset is closed by its sale. */
   protected async setDisposed(asset: AssetRow, disposed: boolean): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       await this.api.setDisposed(asset.assetValueId, disposed);
       this.assets.set(await this.api.assets(this.book()!));
       this.chosenAsset.set(this.assets().find(a => a.assetValueId === asset.assetValueId) ?? null);
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   protected async openAsset(asset: AssetRow): Promise<void> {
@@ -272,7 +267,7 @@ export class Depreciation {
 
   private async load(): Promise<void> {
     try {
-      const scopes = await this.entities.lookupScopes().catch(() => []);
+      const scopes = await this.entities.lookupScopes().catch(orElse([]));
       this.costCenters.set(await registerOptions(this.entities, scopes, 'tbl_cost_center'));
       const [books, products, units, types, categories] = await Promise.all([this.api.books(), this.api.assetProducts(),
         registerOptions(this.entities, scopes, 'tbl_unit'), this.documents.types(), this.documents.categories()]);
@@ -336,14 +331,8 @@ export class Depreciation {
   }
 
   private async act(work: () => Promise<void>): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       await work();
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

@@ -3,6 +3,7 @@ import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http
 import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { Property, Translated, toSaveJson } from '../ui/property-form.logic';
+import { reportPartFailed } from './async';
 
 /** The registers (C3 phase 3): the route's entity key → its API and its element table (as the rights name it). */
 /** An opportunity's own fields. */
@@ -241,7 +242,7 @@ export class EntityApi {
   async users(): Promise<LookupOption[]> {
     const register = REGISTERS['users'];
     const roles = (await this.categories(register)).filter(c => c.isElement && c.id);
-    const pages = await Promise.all(roles.map(r => this.elements(register, r.id!, null, '', 1, 500).catch(() => ({ items: [] as Element[] }))));
+    const pages = await Promise.all(roles.map(r => this.elements(register, r.id!, null, '', 1, 500).catch(error => (reportPartFailed(error), ({ items: [] as Element[] })))));
     const seen = new Map<string, LookupOption>();
     for (const user of pages.flatMap(p => p.items)) {
       seen.set(user.id!, { id: user.id!, code: user.code, name: Object.values(user.name)[0] ?? user.code ?? user.id! });

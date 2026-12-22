@@ -1591,5 +1591,6 @@
 "weighted {0}": "ponderado {0}",
 "Posted, never sent": "Lançados, nunca enviados",
 "The first {0} are shown; send them and the next ones follow.": "São mostrados os primeiros {0}; envie-os e seguem-se os próximos.",
-"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "O servidor parou depois de serem lançados e antes de chegarem ao sistema fiscal, por isso não têm recibo. Envie cada um: segue como o lançamento o teria enviado e nunca pode criar uma segunda fatura fiscal."
+"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "O servidor parou depois de serem lançados e antes de chegarem ao sistema fiscal, por isso não têm recibo. Envie cada um: segue como o lançamento o teria enviado e nunca pode criar uma segunda fatura fiscal.",
+"Part of this screen could not be loaded: {0}": "Não foi possível carregar uma parte deste ecrã: {0}"
 }

@@ -9,6 +9,7 @@ import { Dialogs } from '../../ui/dialog';
 import { formatDate } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Toasts } from '../../ui/toast';
+import { attempt } from '../../core/async';
 
 interface UpdateInfo {
   name: string;
@@ -136,17 +137,11 @@ export class PackUpdates {
     if (!yes) {
       return;
     }
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       const plan = await firstValueFrom(this.http.post<Plan>(`/api/v1/pack-updates/${encodeURIComponent(name)}/apply`, null));
       this.toasts.good(t('Update applied: {0} added, {1} changed, {2} switched off.', plan.add, plan.change, plan.off));
       this.plan.set({ ...plan, applied: true });
       await this.load();
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

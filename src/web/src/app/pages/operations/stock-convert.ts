@@ -4,7 +4,7 @@ import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { Router } from '@angular/router';
-import { EntityApi, errorsOf } from '../../core/entities';
+import { EntityApi } from '../../core/entities';
 import { OperationsApi } from '../../core/operations';
 import { DocumentApi } from '../../core/documents';
 import { Button, Field, Input } from '../../ui/controls';
@@ -14,6 +14,7 @@ import { Select, SelectOption } from '../../ui/select';
 import { Toasts } from '../../ui/toast';
 import { registerOptions, today } from './register-options';
 import { textOf } from '../../ui/events';
+import { attempt, orElse, reportPartFailed } from '../../core/async';
 
 /**
  * Stock conversion: a quantity of a product at a place turned from one unit into another by the conversion's
@@ -83,7 +84,7 @@ export class StockConvert {
       if (product) {
         const current = this.unitLoads.start();
         void this.entities.productUnits(product).then(u => current() && this.productUnits.set(new Set((u.units.length ? u.units : u.typeUnits).map(x => x.unitId))))
-          .catch(() => undefined);
+          .catch(reportPartFailed);
       }
     });
   });
@@ -106,15 +107,15 @@ export class StockConvert {
   }
 
   private async load(): Promise<void> {
-    const scopes = await this.entities.lookupScopes().catch(() => []);
+    const scopes = await this.entities.lookupScopes().catch(orElse([]));
     const [places, products, units] = await Promise.all([registerOptions(this.entities, scopes, 'tbl_cost_center'),
       registerOptions(this.entities, scopes, 'tbl_product'), registerOptions(this.entities, scopes, 'tbl_unit')]);
     this.places.set(places);
     this.products.set(products);
     this.units.set(units);
-    const ids = await this.api.stockTypes('unit-split').catch(() => [] as string[]);
+    const ids = await this.api.stockTypes('unit-split').catch(error => (reportPartFailed(error), [] as string[]));
     if (ids.length > 1) {
-      const types = await this.documents.types().catch(() => []);
+      const types = await this.documents.types().catch(orElse([]));
       this.splitTypes.set(types.filter(t => t.id && ids.includes(t.id)).map(t => ({ value: t.id!, label: `${t.code ?? ''} ${textIn(t.name)}`.trim() })));
       this.splitType.set(ids[0]);
     }
@@ -139,19 +140,13 @@ export class StockConvert {
   }
 
   protected async convert(): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       const document = await this.api.convert({ costCenterId: this.place()!, productId: this.product()!, fromUnitId: this.from()!, toUnitId: this.to()!,
         quantity: this.qty(), date: this.date() || null, typeId: this.splitTypes().length > 1 ? this.splitType() : null });
       this.toasts.good(t('Converted: {0}.', document.code));
       if (document.id && document.categoryIds[0]) {
         void this.router.navigate(['/documents', document.categoryIds[0], document.id]);
       }
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

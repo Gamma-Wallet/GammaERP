@@ -10,6 +10,7 @@ import { Button, Field } from '../../ui/controls';
 import { formatNumber } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Toasts } from '../../ui/toast';
+import { attempt } from '../../core/async';
 
 interface RevaluationRow {
   documentId: string;
@@ -106,9 +107,7 @@ export class CurrencyRevaluation {
   }
 
   protected async make(): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       const draft = await firstValueFrom(this.http.post<{ id: string; code: string | null; categoryIds?: string[]; lines: number }>('/api/v1/currency-revaluation/draft', null,
         { params: { date: this.day() } }));
       this.toasts.good(t('{0} made as a draft.', draft.code ?? ''));
@@ -116,10 +115,6 @@ export class CurrencyRevaluation {
       if (category) {
         await this.router.navigate(['/documents', category, draft.id]);
       }
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

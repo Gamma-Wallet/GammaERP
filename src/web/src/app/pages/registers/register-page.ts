@@ -21,6 +21,7 @@ import { ElementPanel } from './element-panel';
 import { TREE_LIMIT, TreeListNode, TreeListRow, elementTree, nests } from './element-tree';
 import { RegisterSetup } from './register-setup';
 import { textOf } from '../../ui/events';
+import { orElse, reportPartFailed } from '../../core/async';
 
 /** The categories a person sees in the tree: those they may read, and the folders above them. */
 export function readableTree(tree: TreeRow<Category>[], canRead: (id: string) => boolean): TreeRow<Category>[] {
@@ -158,7 +159,7 @@ export class RegisterPage {
             this.categoryId.set(row.categoryIds[0] ?? this.categoryId());
             this.open.set(row.id);
           }
-        }).catch(() => undefined));
+        }).catch(reportPartFailed));
       }
     });
     // A new tree or filter opens the top level, or the parents of what was found.
@@ -198,7 +199,7 @@ export class RegisterPage {
     try {
       await this.rights.load();
       const [categories, types, scopes] = await Promise.all([this.api.categories(register), this.api.types(register),
-        this.api.lookupScopes().catch(() => [] as LookupScope[])]);
+        this.api.lookupScopes().catch(error => (reportPartFailed(error), [] as LookupScope[]))]);
       if (!current()) {
         return;
       }
@@ -221,7 +222,7 @@ export class RegisterPage {
       }
       const asked = this.element();
       if (asked) {
-        const row = await this.api.element(register, asked).catch(() => null);
+        const row = await this.api.element(register, asked).catch(orElse(null));
         if (row?.id && current()) {
           this.categoryId.set(row.categoryIds[0] ?? this.categoryId());
           this.open.set(row.id);
@@ -305,7 +306,7 @@ export class RegisterPage {
   }
 
   private async loadOrphans(register: Register | null): Promise<void> {
-    this.orphans.set(register?.hasElements && this.session.me()?.isAdministrator ? await this.api.withoutCategory(register).catch(() => []) : []);
+    this.orphans.set(register?.hasElements && this.session.me()?.isAdministrator ? await this.api.withoutCategory(register).catch(orElse([])) : []);
   }
 
   protected chooseCategory(node: TreeRow<Category>): void {

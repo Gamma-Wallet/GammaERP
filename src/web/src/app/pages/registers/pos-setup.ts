@@ -11,6 +11,7 @@ import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
 import { Toasts } from '../../ui/toast';
 import { textOf } from '../../ui/events';
+import { attempt } from '../../core/async';
 
 const MODEL = 'point-of-sale-settings';
 
@@ -232,17 +233,11 @@ export class PosSetup {
 
   protected async save(): Promise<void> {
     const id = this.element().id!;
-    this.saving.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.saving, this.message, async () => {
       this.own.set(await this.config.save(MODEL, { ...this.own(), pointOfSaleId: id }));
       this.settings.set(await this.pos.settings(id));
       this.toasts.good(t('Settings saved.'));
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.saving.set(false);
-    }
+    });
   }
 
   protected async addPlace(): Promise<void> {
@@ -251,18 +246,12 @@ export class PosSetup {
     if (!type) {
       return;
     }
-    this.saving.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.saving, this.message, async () => {
       await this.entities.saveElement({ key: 'cost-centers', api: '/api/v1/cost-centers', table: 'tbl_cost_center', hasElements: true }, {
         typeId: type.id!, idSup: this.under() ?? id, name: { en: this.addName().trim(), [language()]: this.addName().trim() }, categoryIds: type.categoryIds.slice(0, 1), values: {},
       });
       this.addName.set('');
       this.places.set(await this.pos.places(id));
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.saving.set(false);
-    }
+    });
   }
 }

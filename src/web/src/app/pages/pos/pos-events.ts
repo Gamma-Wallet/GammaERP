@@ -8,6 +8,7 @@ import { formatDate, formatNumber } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { seatRows } from './pos-reserve-logic';
 import { textOf } from '../../ui/events';
+import { attempt } from '../../core/async';
 
 /**
  * A cinema or theatre (the founder, 2026-10-31): the shows to come, each show's seats, and the seats chosen booked on one bill that is paid at
@@ -189,18 +190,12 @@ export class PosEvents {
 
   protected async cancel(bill: string): Promise<void> {
     const show = this.show();
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       await this.api.cancelSeats(bill);
       this.held.set(null);
       if (show) {
         await this.loadTaken(show.id);
       }
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

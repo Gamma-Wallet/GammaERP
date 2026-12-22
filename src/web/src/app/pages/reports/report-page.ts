@@ -21,6 +21,7 @@ import { Kpi } from '../../ui/status';
 import { Column, Table } from '../../ui/table';
 import { Toasts } from '../../ui/toast';
 import { FilterKind, HOLDERS, REPORT_DEFS, ReportView, Row, Values } from './report-defs';
+import { reportPartFailed, orElse } from '../../core/async';
 
 const MULTI: readonly FilterKind[] = ['documentCategories', 'outputCategories', 'inputCategories'];
 
@@ -154,11 +155,11 @@ export class ReportPage {
 
   private async loadOptions(filters: FilterKind[]): Promise<void> {
     const current = this.optionLoads.start();
-    this.scopes = this.scopes.length ? this.scopes : await this.entities.lookupScopes().catch(() => []);
+    this.scopes = this.scopes.length ? this.scopes : await this.entities.lookupScopes().catch(orElse([]));
     const scopeOf = (table: string) => this.scopes.find(s => s.table === table && !s.categoryId && !s.typeId);
     const lookup = async (table: string): Promise<SelectOption[]> => {
       const scope = scopeOf(table);
-      return scope ? (await this.entities.lookup(scope.id, '', 500).catch(() => ({ items: [] }))).items
+      return scope ? (await this.entities.lookup(scope.id, '', 500).catch(error => (reportPartFailed(error), ({ items: [] })))).items
         .map(o => ({ value: o.id, label: o.name || o.code || o.id, hint: o.code ?? undefined })) : [];
     };
     const categories = (list: { id: string | null; isElement: boolean; name: Record<string, string>; code: string | null }[]): SelectOption[] =>
@@ -175,11 +176,11 @@ export class ReportPage {
         case 'holder': options[f] = HOLDERS; break;
         case 'documentCategories':
         case 'outputCategories':
-        case 'inputCategories': options[f] = categories(await this.documents.categories().catch(() => [])); break;
-        case 'productCategory': options[f] = categories(await this.entities.categories(REGISTERS['products']).catch(() => [])); break;
-        case 'documentCategory': options[f] = categories(await this.documents.categories().catch(() => [])); break;
-        case 'chart': options[f] = categories(await this.entities.categories(REGISTERS['charts']).catch(() => [])); break;
-        case 'stage': options[f] = (await firstValueFrom(this.http.get<{ stages: { id: string; name: string | null }[] }>('/api/v1/opportunities/form')).catch(() => ({ stages: [] })))
+        case 'inputCategories': options[f] = categories(await this.documents.categories().catch(orElse([]))); break;
+        case 'productCategory': options[f] = categories(await this.entities.categories(REGISTERS['products']).catch(orElse([]))); break;
+        case 'documentCategory': options[f] = categories(await this.documents.categories().catch(orElse([]))); break;
+        case 'chart': options[f] = categories(await this.entities.categories(REGISTERS['charts']).catch(orElse([]))); break;
+        case 'stage': options[f] = (await firstValueFrom(this.http.get<{ stages: { id: string; name: string | null }[] }>('/api/v1/opportunities/form')).catch(error => (reportPartFailed(error), ({ stages: [] }))))
           .stages.map(s => ({ value: s.id, label: s.name ?? '' })); break;
       }
     }));

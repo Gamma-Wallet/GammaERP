@@ -12,6 +12,7 @@ import { formatDate, formatNumber } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
 import { Toasts } from '../../ui/toast';
+import { attempt } from '../../core/async';
 
 interface RunRow {
   documentId: string;
@@ -167,18 +168,12 @@ export class PaymentRun {
   }
 
   protected async make(): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       const drafts = await firstValueFrom(this.http.post<Draft[]>('/api/v1/payment-run/drafts', { bankId: this.bank(), date: this.day(), documentIds: this.ticked() }));
       this.drafts.set(drafts);
       this.chosen.set(new Set());
       this.toasts.good(t('{0} draft payments made.', drafts.length));
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   protected async open(draft: Draft): Promise<void> {
@@ -189,14 +184,8 @@ export class PaymentRun {
   }
 
   protected async sepa(): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       await downloadSepa(this.http, this.drafts().map(d => d.id), `SEPA-${this.day()}.xml`);
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

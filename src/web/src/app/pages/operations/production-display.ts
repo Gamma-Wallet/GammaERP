@@ -6,6 +6,7 @@ import { TranslatePipe } from '../../core/t.pipe';
 import { Button, Field } from '../../ui/controls';
 import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
+import { attempt } from '../../core/async';
 
 interface Item {
   lineId: string;
@@ -167,16 +168,10 @@ export class ProductionDisplay {
   }
 
   private async send(action: string, lineIds: string[]): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       await firstValueFrom(this.http.post(`${this.base}/${this.point()}/${action}`, { lineIds }));
       await this.load();
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   protected produced(lineIds: string[]): Promise<void> {

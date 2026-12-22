@@ -1591,5 +1591,6 @@
 "weighted {0}": "súlyozott {0}",
 "Posted, never sent": "Könyvelve, soha nem elküldve",
 "The first {0} are shown; send them and the next ones follow.": "Az első {0} látható; küldje el őket, és megjelennek a következők.",
-"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "A szerver a könyvelésük után, de az adórendszerbe érkezésük előtt leállt, ezért nincs nyugtájuk. Küldje el mindegyiket: úgy megy el, ahogy a könyvelése küldte volna, és soha nem hozhat létre második adóügyi számlát."
+"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "A szerver a könyvelésük után, de az adórendszerbe érkezésük előtt leállt, ezért nincs nyugtájuk. Küldje el mindegyiket: úgy megy el, ahogy a könyvelése küldte volna, és soha nem hozhat létre második adóügyi számlát.",
+"Part of this screen could not be loaded: {0}": "A képernyő egy részét nem sikerült betölteni: {0}"
 }

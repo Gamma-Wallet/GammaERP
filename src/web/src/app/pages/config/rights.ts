@@ -10,6 +10,7 @@ import { textIn } from '../../ui/format';
 import { Select, SelectOption } from '../../ui/select';
 import { CellTemplate, Column, TreeTable } from '../../ui/table';
 import { Toasts } from '../../ui/toast';
+import { orElse } from '../../core/async';
 
 type Kind = 'users' | 'roles';
 type View = 'registers' | 'menu';
@@ -175,12 +176,12 @@ export class Rights {
       await this.rights.load();
       // Rights are given on every register through its own elements row (each pack has one per register); the names come from those rows
       // where the lookups list them (documents have no lookup), else from the register.
-      const scopes = await this.entities.lookupScopes().catch(() => []);
+      const scopes = await this.entities.lookupScopes().catch(orElse([]));
       const named = new Map(scopes.filter(s => !s.categoryId && !s.typeId && s.name).map(s => [s.table, s.name]));
       const registers = [...Object.values(REGISTERS).map(r => ({ table: r.table, load: () => this.entities.categories(r) })),
         { table: 'tbl_document', load: () => this.documents.categories() }];
       const catalogue = await Promise.all(registers.map(async r => ({ table: r.table, entity: named.get(r.table) ?? REGISTER_NAMES[r.table] ?? r.table,
-        categories: await r.load().catch(() => []) })));
+        categories: await r.load().catch(orElse([])) })));
       this.catalogue.set(catalogue.filter(e => e.categories.length));
       const roles = catalogue.length ? await this.entities.categories(REGISTERS['users']) : [];
       this.roles.set(roles.filter(r => r.isElement).map(r => ({ value: r.id!, label: textIn(r.name) })));

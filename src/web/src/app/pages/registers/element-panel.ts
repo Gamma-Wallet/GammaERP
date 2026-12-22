@@ -27,6 +27,7 @@ import { PosSetup } from './pos-setup';
 import { OpportunityFieldsForm } from './opportunity-fields';
 import { ProductUnits } from './product-units';
 import { textOf } from '../../ui/events';
+import { orElse, reportPartFailed } from '../../core/async';
 
 /** What an element looks like before it is saved: in the category the list shows, of the type chosen there. */
 export function newElement(categoryId: string, typeId: string | null): Element {
@@ -214,11 +215,11 @@ export class ElementPanel {
   }
 
   private async loadVatGroups(): Promise<void> {
-    this.vatOptions.set([{ value: null, label: '—' }, ...vatOptionsOf(await this.config.list('vat-groups').catch(() => []))]);
+    this.vatOptions.set([{ value: null, label: '—' }, ...vatOptionsOf(await this.config.list('vat-groups').catch(orElse([])))]);
   }
 
   private async loadPosKinds(): Promise<void> {
-    const rows = await this.config.list('point-of-sale-settings').catch(() => []);
+    const rows = await this.config.list('point-of-sale-settings').catch(orElse([]));
     this.posKinds.set(new Set(rows.map(r => r['pointOfSaleTypeId']).filter(Boolean)));
   }
 
@@ -260,7 +261,7 @@ export class ElementPanel {
       this.element.set(element);
       this.isTill.set(false);
       if (register.key === 'cost-centers' && !this.isPointOfSale()) {
-        void this.pos.pointOfSaleOf(id).then(at => current() && this.isTill.set(!!at && at !== id)).catch(() => undefined);
+        void this.pos.pointOfSaleOf(id).then(at => current() && this.isTill.set(!!at && at !== id)).catch(reportPartFailed);
       }
       void this.loadLookups();
       void this.findParents('');
@@ -308,7 +309,7 @@ export class ElementPanel {
       const page = await this.api.elements(register, this.categoryId(), null, query, 1, 50);
       const options = page.items.filter(e => e.id !== element.id).map(e => ({ value: e.id!, label: textIn(e.name) || e.code || e.id!, hint: e.code ?? undefined }));
       if (element.idSup && !options.some(o => o.value === element.idSup)) {
-        const parent = await this.api.element(register, element.idSup).catch(() => null);
+        const parent = await this.api.element(register, element.idSup).catch(orElse(null));
         options.unshift({ value: element.idSup, label: parent ? textIn(parent.name) || parent.code || element.idSup : element.idSup, hint: parent?.code ?? undefined });
       }
       this.parentOptions.set(options);
@@ -462,7 +463,7 @@ export class ElementPanel {
   protected readonly tokensNote = t('Tokens this user made for Claude. Switch one off if it may be lost; the user makes new ones in their account menu.');
 
   private async loadTokens(userId: string): Promise<void> {
-    this.userTokens.set(await firstValueFrom(this.http.get<UserTokenRow[]>(`/api/v1/users/${userId}/tokens`)).catch(() => []));
+    this.userTokens.set(await firstValueFrom(this.http.get<UserTokenRow[]>(`/api/v1/users/${userId}/tokens`)).catch(orElse([])));
   }
 
   protected async revokeToken(token: { id: string; name: string | null }): Promise<void> {

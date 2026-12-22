@@ -14,6 +14,7 @@ import { Tab, Tabs } from '../../ui/tabs';
 import { Toasts } from '../../ui/toast';
 import { registerOptions, today } from './register-options';
 import { textOf } from '../../ui/events';
+import { attempt, reportPartFailed, orElse } from '../../core/async';
 
 /** Whether a line's place lacks what it needs (held is known and below the quantity, which already counts the waste). */
 export function short(line: ProductionLine): boolean {
@@ -172,11 +173,11 @@ export class Production {
   }
 
   private async load(): Promise<void> {
-    const scopes = await this.entities.lookupScopes().catch(() => []);
+    const scopes = await this.entities.lookupScopes().catch(orElse([]));
     const [products, units, places, types] = await Promise.all([registerOptions(this.entities, scopes, 'tbl_product'),
-      registerOptions(this.entities, scopes, 'tbl_unit'), registerOptions(this.entities, scopes, 'tbl_cost_center'), this.documents.types().catch(() => [] as ElementType[])]);
-    const orders = new Set(await this.api.orderTypes().catch(() => [] as string[]));
-    const [making, apart] = await Promise.all([this.api.stockTypes('production').catch(() => [] as string[]), this.api.stockTypes('disassembly').catch(() => [] as string[])]);
+      registerOptions(this.entities, scopes, 'tbl_unit'), registerOptions(this.entities, scopes, 'tbl_cost_center'), this.documents.types().catch(error => (reportPartFailed(error), [] as ElementType[]))]);
+    const orders = new Set(await this.api.orderTypes().catch(error => (reportPartFailed(error), [] as string[])));
+    const [making, apart] = await Promise.all([this.api.stockTypes('production').catch(error => (reportPartFailed(error), [] as string[])), this.api.stockTypes('disassembly').catch(error => (reportPartFailed(error), [] as string[]))]);
     const named = (ids: string[]) => types.filter(t => t.id && ids.includes(t.id)).map(t => ({ value: t.id!, label: `${t.code ?? ''} ${textIn(t.name)}`.trim() }));
     this.produceTypes.set(named(making));
     this.produceType.set(making[0] ?? null);
@@ -194,7 +195,7 @@ export class Production {
     if (!id) {
       return;
     }
-    const units = await this.entities.productUnits(id).catch(() => null);
+    const units = await this.entities.productUnits(id).catch(orElse(null));
     const first = units?.units[0] ?? units?.typeUnits[0];
     if (first && this.product() === id) {
       this.unit.set(first.unitId);
@@ -244,7 +245,7 @@ export class Production {
     this.message.set(null);
     try {
       this.parts.set(await this.api.calculateDisassembly(this.product()!, this.unit()!, Number(this.quantity()), this.place()));
-      this.productHeld.set(this.place() ? await this.api.held(this.place()!, this.product()!, this.unit()!).catch(() => null) : null);
+      this.productHeld.set(this.place() ? await this.api.held(this.place()!, this.product()!, this.unit()!).catch(orElse(null)) : null);
     } catch (error) {
       this.message.set(errorsOf(error).message);
     }
@@ -292,15 +293,9 @@ export class Production {
   }
 
   private async act(work: () => Promise<void>): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       await work();
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   protected format(value: number): string {

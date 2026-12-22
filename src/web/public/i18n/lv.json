@@ -1591,5 +1591,6 @@
 "weighted {0}": "svērtā {0}",
 "Posted, never sent": "Grāmatoti, nekad nav nosūtīti",
 "The first {0} are shown; send them and the next ones follow.": "Parādīti pirmie {0}; nosūtiet tos, un sekos nākamie.",
-"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Serveris apstājās pēc to grāmatošanas un pirms tie sasniedza nodokļu sistēmu, tāpēc tiem nav čeka. Nosūtiet katru: tas tiek nosūtīts tā, kā to būtu darījusi grāmatošana, un nekad nevar izveidot otru fiskālo rēķinu."
+"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Serveris apstājās pēc to grāmatošanas un pirms tie sasniedza nodokļu sistēmu, tāpēc tiem nav čeka. Nosūtiet katru: tas tiek nosūtīts tā, kā to būtu darījusi grāmatošana, un nekad nevar izveidot otru fiskālo rēķinu.",
+"Part of this screen could not be loaded: {0}": "Daļu šī ekrāna neizdevās ielādēt: {0}"
 }

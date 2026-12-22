@@ -11,6 +11,7 @@ import { formatNumber, textIn } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
 import { Toasts } from '../../ui/toast';
+import { attempt, orElse } from '../../core/async';
 
 interface RemapRow {
   accountId: string;
@@ -105,7 +106,7 @@ export class ChartRemap {
   }
 
   private async loadCharts(): Promise<void> {
-    const charts = await this.entities.categories(REGISTERS['charts']).catch(() => []);
+    const charts = await this.entities.categories(REGISTERS['charts']).catch(orElse([]));
     this.charts.set(charts.filter(c => !c.idSup && c.id).map(c => ({ value: c.id as string | null, label: `${c.code ?? ''} ${textIn(c.name)}`.trim() })));
   }
 
@@ -138,9 +139,7 @@ export class ChartRemap {
   }
 
   protected async make(): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       const draft = await firstValueFrom(this.http.post<{ id: string; code: string | null; categoryIds?: string[]; lines: number }>('/api/v1/chart-remap/draft',
         { chartCategoryId: this.chartId(), from: this.from(), to: this.to(), journalTypeId: this.journalId() }));
       this.toasts.good(t('{0} made as a draft.', draft.code ?? ''));
@@ -148,10 +147,6 @@ export class ChartRemap {
       if (category) {
         await this.router.navigate(['/documents', category, draft.id]);
       }
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

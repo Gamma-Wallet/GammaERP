@@ -21,6 +21,7 @@ import {
   layoutTables, menuCategories, orderTotal, scanned, scopesOf, withVat,
 } from './pos-logic';
 import { textOf } from '../../ui/events';
+import { attempt, orElse, reportPartFailed } from '../../core/async';
 
 type View = 'floor' | 'order' | 'shop' | 'events' | 'stays' | 'pay' | 'unpaid' | 'contracts' | 'cash' | 'shift';
 
@@ -208,7 +209,7 @@ export class Pos {
       return;
     }
     let live = true;
-    const ask = () => void this.api.bankNotices(place, method, qr.amount, qr.reference).then(lines => live && this.bankNotices.set(lines)).catch(() => undefined);
+    const ask = () => void this.api.bankNotices(place, method, qr.amount, qr.reference).then(lines => live && this.bankNotices.set(lines)).catch(reportPartFailed);
     ask();
     const timer = setInterval(ask, 3000);
     onCleanup(() => { live = false; clearInterval(timer); });
@@ -235,8 +236,8 @@ export class Pos {
       if (link.status === 'Paid' && link.paymentId) {
         done = true;
         this.toasts.good(t('Paid {0}: the bank confirmed it, the bill is paid.', this.n(qr!.amount)));
-        this.fiscal.set(await this.api.fiscalReceipts(billIds).catch(() => []));
-        this.wallet.set(await this.api.walletBills([link.paymentId]).catch(() => []));
+        this.fiscal.set(await this.api.fiscalReceipts(billIds).catch(orElse([])));
+        this.wallet.set(await this.api.walletBills([link.paymentId]).catch(orElse([])));
         if (!await this.nextPart(billIds)) {
           this.show(this.home());
         }
@@ -245,7 +246,7 @@ export class Pos {
       } else if (link.gammaErrors) {
         this.linkNote.set(link.gammaErrors);
       }
-    }).catch(() => undefined);
+    }).catch(reportPartFailed);
     ask();
     const timer = setInterval(ask, 3000);
     onCleanup(() => { done = true; clearInterval(timer); });
@@ -257,7 +258,7 @@ export class Pos {
       this.allowedMethods.set(null);
       if (place) {
         const current = this.methodLoads.start();
-        void this.api.methodsAt(place).then(ids => current() && this.allowedMethods.set(ids)).catch(() => undefined);
+        void this.api.methodsAt(place).then(ids => current() && this.allowedMethods.set(ids)).catch(reportPartFailed);
       }
     });
   });
@@ -332,7 +333,7 @@ export class Pos {
       };
       const [bill, moneyIn, moneyOut, order] = await Promise.all([writes(settings.billTypeId), writes(settings.moneyInTypeId), writes(settings.moneyOutTypeId), writes(settings.orderTypeId)]);
       this.writes.set({ bill, in: moneyIn, out: moneyOut, order });
-      this.hasContracts.set((await this.api.contracts(place.id, null).catch(() => [])).length > 0);
+      this.hasContracts.set((await this.api.contracts(place.id, null).catch(orElse([]))).length > 0);
       if (settings.screen === 'shop') {
         this.barcodes.set(await this.api.barcodes());
       }
@@ -401,18 +402,12 @@ export class Pos {
     if (!place || this.openingCash() === '') {
       return;
     }
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       this.shift.set(await this.api.openShift(place.id, Number(this.openingCash())));
       this.closedShift.set(null);
       this.openingCash.set('');
       this.show(this.home());
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   /** The count goes in first: only the closed shift says what was expected. */
@@ -421,19 +416,13 @@ export class Pos {
     if (!shift || this.countedCash() === '') {
       return;
     }
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       this.closedShift.set(await this.api.closeShift(shift.id, Number(this.countedCash()), this.shiftNote()));
       this.shift.set(null);
       this.shiftSummary.set(null);
       this.countedCash.set('');
       this.shiftNote.set('');
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   // ---------- Shop ----------
@@ -497,7 +486,7 @@ export class Pos {
       try {
         const bill = await this.api.checkOut(stay.id, method);
         await this.refresh();
-        this.payBills.set((await this.api.unpaid(type, null, null, this.pointOfSale()?.id ?? null).catch(() => [])).filter(b => b.id === bill));
+        this.payBills.set((await this.api.unpaid(type, null, null, this.pointOfSale()?.id ?? null).catch(orElse([]))).filter(b => b.id === bill));
         ids = [bill];
       } catch (error) {
         this.message.set(errorsOf(error).message);
@@ -513,7 +502,7 @@ export class Pos {
         return false;
       }
       await this.refresh();
-      const bills = (await this.api.unpaid(type, null, null, this.pointOfSale()?.id ?? null).catch(() => [])).filter(b => b.id === posted);
+      const bills = (await this.api.unpaid(type, null, null, this.pointOfSale()?.id ?? null).catch(orElse([]))).filter(b => b.id === posted);
       this.payBills.set(bills);
       ids = [posted];
     } else {
@@ -548,7 +537,7 @@ export class Pos {
     this.chosen.set(new Set(this.payBills().map(b => b.id)));
     this.pending.set(null);
     this.methodLocked.set(true);
-    this.fiscal.set(await this.api.fiscalReceipts(ids).catch(() => []));
+    this.fiscal.set(await this.api.fiscalReceipts(ids).catch(orElse([])));
     return this.payBills().length > 0;
   }
 
@@ -557,12 +546,12 @@ export class Pos {
     const type = this.settings()?.billTypeId;
     if (type) {
       await this.refresh();
-      this.startPay((await this.api.unpaid(type, null, null, this.pointOfSale()?.id ?? null).catch(() => [])).filter(b => b.id === id));
+      this.startPay((await this.api.unpaid(type, null, null, this.pointOfSale()?.id ?? null).catch(orElse([]))).filter(b => b.id === id));
       if (methodId) {
         this.methodId.set(methodId);
         this.methodLocked.set(true);
       }
-      this.fiscal.set(await this.api.fiscalReceipts([id]).catch(() => []));
+      this.fiscal.set(await this.api.fiscalReceipts([id]).catch(orElse([])));
     }
   }
 
@@ -597,9 +586,9 @@ export class Pos {
     const type = this.settings()?.billTypeId;
     const orderType = this.settings()?.orderTypeId;
     if (table && type) {
-      this.tableBills.set(await this.api.unpaid(type, table.id).catch(() => []));
+      this.tableBills.set(await this.api.unpaid(type, table.id).catch(orElse([])));
     }
-    this.tableOrders.set(table && orderType ? await this.api.openOrders(orderType, table.id).catch(() => []) : []);
+    this.tableOrders.set(table && orderType ? await this.api.openOrders(orderType, table.id).catch(orElse([])) : []);
   }
 
   /** A cancelled order simply stops: what was already produced stays in stock. */
@@ -685,7 +674,7 @@ export class Pos {
     if (!settings || !bill || this.rates().has(productId)) {
       return;
     }
-    const proposal = await this.documents.lineProposal(bill.typeId, productId, settings.walkInClientId, null, null).catch(() => null);
+    const proposal = await this.documents.lineProposal(bill.typeId, productId, settings.walkInClientId, null, null).catch(orElse(null));
     const rate = bill.form.vatGroups.find(v => v.id === proposal?.vatGroupId)?.rate;
     if (rate !== undefined) {
       this.rates.update(map => new Map(map).set(productId, rate));
@@ -855,7 +844,7 @@ export class Pos {
       const change = this.change();
       this.toasts.good(`Paid ${this.n(this.due())}${change ? `; change ${this.n(change)}` : ''}.`);
       // What the tax authority answered for the bills just paid: the fiscal QR, or Not fiscalised with Send again.
-      this.fiscal.set(await this.api.fiscalReceipts(ids).catch(() => this.fiscal()));
+      this.fiscal.set(await this.api.fiscalReceipts(ids).catch(error => (reportPartFailed(error), this.fiscal())));
       if (!await this.nextPart(ids)) {
         this.show(this.home());
       }
@@ -921,7 +910,7 @@ export class Pos {
   private async nextPart(ids: string[]): Promise<boolean> {
     const type = this.settings()?.billTypeId;
     if (this.part() !== null && type) {
-      const left = (await this.api.unpaid(type, null, null, this.pointOfSale()?.id ?? null).catch(() => [])).filter(b => ids.includes(b.id));
+      const left = (await this.api.unpaid(type, null, null, this.pointOfSale()?.id ?? null).catch(orElse([]))).filter(b => ids.includes(b.id));
       if (left.length) {
         const shares = this.sharesLeft() - 1;
         this.payBills.set(left);
@@ -952,15 +941,9 @@ export class Pos {
     if (!qr || !method || !place) {
       return;
     }
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       this.bankLines.set(await this.api.bankCheck(place, method, qr.amount, qr.reference));
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   /** The last payment's Gamma bill: its QR while Waiting, Claimed when the customer took the reward, Held / Failed with Send again. */
@@ -995,7 +978,7 @@ export class Pos {
     if (!r.documentId) {
       return;
     }
-    const bill = await this.documents.get(r.documentId).catch(() => null);
+    const bill = await this.documents.get(r.documentId).catch(orElse(null));
     const esc = (s: string | null | undefined) => (s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
     const lines = (bill?.transactions ?? []).map(l => `<tr><td>${esc(l.elementName)}<br><small>${this.n(l.quantity ?? 0)} × ${this.n((l.valueVat ?? 0) / (l.quantity || 1))}</small></td>`
       + `<td class="n">${this.n(l.valueVat ?? 0)}</td></tr>`).join('');
@@ -1031,7 +1014,7 @@ export class Pos {
       // A Gamma bill held for this confirmation was sent: show its state.
       const ids = this.wallet().map(w => w.documentId);
       if (ids.length) {
-        this.wallet.set(await this.api.walletBills(ids).catch(() => this.wallet()));
+        this.wallet.set(await this.api.walletBills(ids).catch(error => (reportPartFailed(error), this.wallet())));
       }
     } catch (error) {
       this.message.set(errorsOf(error).message);
@@ -1046,46 +1029,35 @@ export class Pos {
     if (!qr || !method || !place) {
       return;
     }
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       const lines = await this.api.cardCheck(place, method, qr.amount, qr.reference);
       this.bankNotices.set(lines);
       if (!lines.length) {
         this.message.set(t('The card is not paid yet.'));
       }
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   /** Paid on the line the cashier chose: posts the receipt into the bank and matches that line to it. */
   protected async paidByBank(line: BankPaymentLine): Promise<void> {
     const settings = this.settings();
+    const billTypeId = settings?.billTypeId, moneyInTypeId = settings?.moneyInTypeId, cashDeskId = settings?.cashDeskId;
     const ids = this.payBills().filter(b => this.chosen().has(b.id)).map(b => b.id);
-    if (!settings?.billTypeId || !settings.moneyInTypeId || !settings.cashDeskId || ids.length === 0) {
+    if (!billTypeId || !moneyInTypeId || !cashDeskId || ids.length === 0) {
       return;
     }
-    this.busy.set(true);
-    this.message.set(null);
-    try {
-      const paid = await this.api.payByBank({ billTypeId: settings.billTypeId, paymentTypeId: settings.moneyInTypeId, cashDeskId: settings.cashDeskId, billIds: ids,
+    await attempt(this.busy, this.message, async () => {
+      const paid = await this.api.payByBank({ billTypeId, paymentTypeId: moneyInTypeId, cashDeskId, billIds: ids,
         paymentMethodId: this.methodId(), pointOfSaleId: this.pointOfSale()?.id ?? null, amount: this.part() }, line);
       this.toasts.good(t('Paid {0} by bank; the bank line is matched.', this.n(this.due())));
       // Confirmation 2: what the tax authority answered (when the bill's type is declared).
-      this.fiscal.set(await this.api.fiscalReceipts(ids).catch(() => []));
+      this.fiscal.set(await this.api.fiscalReceipts(ids).catch(orElse([])));
       // Then Gamma Wallet: the payment's bill and its QR for the customer (or why it is held).
-      this.wallet.set(await this.api.walletBills(paid.map(d => d.id!).filter(x => !!x)).catch(() => []));
+      this.wallet.set(await this.api.walletBills(paid.map(d => d.id!).filter(x => !!x)).catch(orElse([])));
       if (!await this.nextPart(ids)) {
         this.show(this.home());
       }
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   // ---------- Unpaid bills ----------
@@ -1093,7 +1065,7 @@ export class Pos {
   protected async loadContracts(): Promise<void> {
     const place = this.pointOfSale();
     if (place) {
-      this.contracts.set(await this.api.contracts(place.id, this.contractSearch().trim() || null).catch(() => []));
+      this.contracts.set(await this.api.contracts(place.id, this.contractSearch().trim() || null).catch(orElse([])));
     }
   }
 
@@ -1103,16 +1075,10 @@ export class Pos {
     if (!place || this.busy()) {
       return;
     }
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       const bill = await this.api.billContract(contract.id, place.id);
       this.startPay([bill]);
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   protected day(value: string | null): string {
@@ -1122,7 +1088,7 @@ export class Pos {
   private async loadUnpaid(): Promise<void> {
     const type = this.settings()?.billTypeId;
     if (type) {
-      this.unpaid.set(await this.api.unpaid(type, null, null, this.pointOfSale()?.id ?? null).catch(() => []));
+      this.unpaid.set(await this.api.unpaid(type, null, null, this.pointOfSale()?.id ?? null).catch(orElse([])));
     }
   }
 
@@ -1145,7 +1111,7 @@ export class Pos {
     if (!side) {
       return;
     }
-    const found = (await this.entities.lookup(side.scopeId, search, 30, this.settings()?.pointOfSaleId ?? null).catch(() => null))?.items ?? [];
+    const found = (await this.entities.lookup(side.scopeId, search, 30, this.settings()?.pointOfSaleId ?? null).catch(orElse(null)))?.items ?? [];
     this.parties.set(found);
     const walkIn = this.settings()?.walkInClientId;
     this.partyId.set(found.find(p => p.id === walkIn)?.id ?? (found.length === 1 ? found[0].id : null));
@@ -1163,19 +1129,13 @@ export class Pos {
       this.message.set(document.problem);
       return;
     }
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       const saved = await this.documents.save(document);
       const posted = await this.documents.post(saved.id!);
       this.toasts.good(`${type.form.name} ${posted.code ?? ''}: ${this.n(amount)}.`);
       this.amount.set('');
       this.reason.set('');
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   /** When a bill was written, in the local time (the API sends UTC). */

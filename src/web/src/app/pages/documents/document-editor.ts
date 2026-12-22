@@ -33,6 +33,7 @@ import { EmailDialog, EmailResult, RepeatDialog, RepeatResult, ReverseData, Reve
 import { LineDraft, LineGrid, draftOf, totalsOf } from './line-grid';
 import { SheetGrid } from './sheet-grid';
 import { textOf } from '../../ui/events';
+import { orElse, reportPartFailed } from '../../core/async';
 
 /** The document as the API takes it: its lines without the screen's own fields. */
 export function documentToSave(document: DocumentData, lines: readonly LineDraft[]): Partial<DocumentData> {
@@ -157,7 +158,7 @@ export class DocumentEditor {
       this.allowedMethods.set(null);
       if (place && this.form()?.paymentMethods?.length) {
         const current = this.methodLoads.start();
-        void this.api.methodsAt(place).then(ids => current() && this.allowedMethods.set(ids)).catch(() => undefined);
+        void this.api.methodsAt(place).then(ids => current() && this.allowedMethods.set(ids)).catch(reportPartFailed);
       }
     });
   });
@@ -304,7 +305,7 @@ export class DocumentEditor {
   protected readonly currencyCode = computed(() => this.form()?.currencies.find(c => c.id === this.currencyId())?.code ?? '');
 
   constructor() {
-    void this.entities.lookupScopes().then(scopes => registerOptions(this.entities, scopes, 'tbl_opportunity')).then(options => this.opportunities.set(options)).catch(() => undefined);
+    void this.entities.lookupScopes().then(scopes => registerOptions(this.entities, scopes, 'tbl_opportunity')).then(options => this.opportunities.set(options)).catch(reportPartFailed);
     effect(() => {
       const id = this.id();
       const type = this.type();
@@ -377,8 +378,8 @@ export class DocumentEditor {
   /** The document's history and what is still open on it (read only: neither changes anything). */
   private async loadRecord(id: string, current: () => boolean = () => true): Promise<void> {
     const [changes, open] = await Promise.all([
-      this.api.changes(id).catch(() => null),
-      this.form()?.holdsOpenItem && this.document()?.posted ? this.api.openAmount(id).catch(() => undefined) : Promise.resolve(null),
+      this.api.changes(id).catch(orElse(null)),
+      this.form()?.holdsOpenItem && this.document()?.posted ? this.api.openAmount(id).catch(orElse(undefined)) : Promise.resolve(null),
     ]);
     if (current()) {
       this.changes.set(changes);
@@ -452,7 +453,7 @@ export class DocumentEditor {
   }
 
   private async findLookup(scope: string, query: string): Promise<void> {
-    const page = await this.entities.lookup(scope, query, 50).catch(() => ({ items: [] }));
+    const page = await this.entities.lookup(scope, query, 50).catch(error => (reportPartFailed(error), ({ items: [] })));
     this.lookups.update(all => ({ ...all, [scope]: page.items.map(o => ({ value: o.id, label: o.name || o.code || o.id, hint: o.code ?? undefined })) }));
   }
 
@@ -501,7 +502,7 @@ export class DocumentEditor {
       return;
     }
     this.journalTypes.set(types);
-    if (!types.length && (await this.api.types().catch(() => [] as ElementType[])).some(t => t.idSup === type) && current()) {
+    if (!types.length && (await this.api.types().catch(error => (reportPartFailed(error), [] as ElementType[]))).some(t => t.idSup === type) && current()) {
       this.message.set(t('This sheet has row types, but none is given to you: ask an administrator for them.'));
     }
     const journals = types.length && id ? await this.api.journals(id) : [];
@@ -523,7 +524,7 @@ export class DocumentEditor {
 
   /** E-invoicing (Jinius) of a posted document: whether it may be sent, and what the network last said of it. */
   private async loadEInvoice(document: DocumentData): Promise<void> {
-    this.einvoice.set(document.posted && document.id ? await this.api.einvoice(document.id).catch(() => null) : null);
+    this.einvoice.set(document.posted && document.id ? await this.api.einvoice(document.id).catch(orElse(null)) : null);
   }
 
   /** The network's word for the invoice, shown next to Posted: sent, approved, paid… and when the ERP booked the payment. */
@@ -638,7 +639,7 @@ export class DocumentEditor {
       if (!side) {
         return [];
       }
-      const options = (await this.entities.lookup(side.scopeId, query, 50).catch(() => ({ items: [] }))).items
+      const options = (await this.entities.lookup(side.scopeId, query, 50).catch(error => (reportPartFailed(error), ({ items: [] })))).items
         .map(o => ({ value: o.id, label: o.name || o.code || o.id, hint: o.code ?? undefined }));
       return id && !options.some(o => o.value === id) ? [{ value: id, label: name ?? '' }, ...options] : options;
     };
@@ -651,7 +652,7 @@ export class DocumentEditor {
     if (!side) {
       return;
     }
-    const page = await this.entities.lookup(side.scopeId, query, 50).catch(() => ({ items: [] }));
+    const page = await this.entities.lookup(side.scopeId, query, 50).catch(error => (reportPartFailed(error), ({ items: [] })));
     const options = page.items.map(o => ({ value: o.id, label: o.name || o.code || o.id, hint: o.code ?? undefined }));
     this.sideOptions.update(all => ({ ...all, [which]: options }));
   }
@@ -666,7 +667,7 @@ export class DocumentEditor {
       if (!side || !id) {
         return null;
       }
-      const balances = await this.api.balance(side.table, id).catch(() => null);
+      const balances = await this.api.balance(side.table, id).catch(orElse(null));
       return balances ? balanceLcu(balances) : null;
     };
     const [from, to] = await Promise.all([of(form.from, document.fromId), of(form.to, document.toId)]);
@@ -706,7 +707,7 @@ export class DocumentEditor {
     this.rate.set(String(saved));
     this.noRate.set(false);
     const document = this.document();
-    const day = document ? await this.api.dayRate(this.currencyId()!, dayOf(document, localToday())).catch(() => null) : null;
+    const day = document ? await this.api.dayRate(this.currencyId()!, dayOf(document, localToday())).catch(orElse(null)) : null;
     this.rateTyped = day !== saved;
   }
 
@@ -720,7 +721,7 @@ export class DocumentEditor {
       return;
     }
     if (!this.rateTyped) {
-      const day = await this.api.dayRate(currency, dayOf(document, localToday())).catch(() => null);
+      const day = await this.api.dayRate(currency, dayOf(document, localToday())).catch(orElse(null));
       this.rate.set(day === null ? '' : String(day));
       this.noRate.set(day === null);
     }
@@ -859,7 +860,7 @@ export class DocumentEditor {
     // A type reversed in part shows what earlier reversals left: the quantity and the serial numbers not yet back; lines with nothing left go.
     let lines: ReverseData['lines'] = document.transactions;
     if (form.allowsPartialReversal && document.id) {
-      const left = new Map((await this.api.reversible(document.id).catch(() => [])).map(l => [l.id, l]));
+      const left = new Map((await this.api.reversible(document.id).catch(orElse([]))).map(l => [l.id, l]));
       lines = document.transactions.map(l => {
         const open = l.id ? left.get(l.id) : undefined;
         return open ? { ...l, original: l.quantity, quantity: open.left, serials: (l.serials ?? []).filter(s => open.serials.includes(s.serial)) } : l;

@@ -8,6 +8,7 @@ import { Field, Input } from '../../ui/controls';
 import { Select, SelectOption } from '../../ui/select';
 import { registerOptions } from '../operations/register-options';
 import { textOf } from '../../ui/events';
+import { orElse } from '../../core/async';
 
 /** An opportunity's own fields on its register's panel: client, stage, amount, currency, expected close and owner. */
 @Component({
@@ -61,7 +62,7 @@ export class OpportunityFieldsForm {
     this.stages.set(form.stages.map(s => ({ value: s.id, label: s.name })));
     this.lostStages.set(form.stages.filter(s => s.outcome === 2).map(s => s.id));
     this.currencies.set(form.currencies.map(c => ({ value: c.id, label: c.code })));
-    const scopes = await this.entities.lookupScopes().catch(() => []);
+    const scopes = await this.entities.lookupScopes().catch(orElse([]));
     this.partners.set(await registerOptions(this.entities, scopes, 'tbl_partner'));
     this.users.set(await registerOptions(this.entities, scopes, 'tbl_user'));
   }

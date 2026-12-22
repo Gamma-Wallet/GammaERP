@@ -11,6 +11,7 @@ import { Tab, Tabs } from '../../ui/tabs';
 import { Toasts } from '../../ui/toast';
 import { MigrationFile } from '../operations/migration-file';
 import { ConfigTable } from './config-table';
+import { orElse } from '../../core/async';
 
 interface TypeGroup {
   category: Category;
@@ -222,12 +223,12 @@ export class DocumentTypes {
   }
 
   private async loadPeople(): Promise<void> {
-    const roles = await this.entities.categories(REGISTERS['users']).catch(() => []);
+    const roles = await this.entities.categories(REGISTERS['users']).catch(orElse([]));
     this.roleOptions.set(roles.filter(r => r.isElement).map(r => ({ value: r.id!, label: textIn(r.name) })));
-    this.userOptions.set((await this.entities.users().catch(() => [])).map(u => ({ value: u.id, label: u.name, hint: u.code ?? undefined })));
-    const charts = await this.entities.categories(REGISTERS['charts']).catch(() => []);
+    this.userOptions.set((await this.entities.users().catch(orElse([]))).map(u => ({ value: u.id, label: u.name, hint: u.code ?? undefined })));
+    const charts = await this.entities.categories(REGISTERS['charts']).catch(orElse([]));
     this.chartOptions.set([{ value: null, label: '—' }, ...charts.filter(c => !c.idSup && c.id).map(c => ({ value: c.id as string | null, label: `${c.code ?? ''} ${textIn(c.name)}`.trim() }))]);
-    const transactionTypes = await this.entities.types(REGISTERS['transactions']).catch(() => []);
+    const transactionTypes = await this.entities.types(REGISTERS['transactions']).catch(orElse([]));
     this.kindNames.set(new Map(transactionTypes.map(t => [t.id!, `${t.code ?? ''} ${textIn(t.name)}`.trim()])));
   }
 

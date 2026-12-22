@@ -11,6 +11,7 @@ import { formatDate } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { addDays, dayRange, roomsOf, stayOn } from './pos-reserve-logic';
 import { textOf } from '../../ui/events';
+import { attempt } from '../../core/async';
 
 const DAYS = 14;
 
@@ -160,15 +161,9 @@ export class PosStays {
   }
 
   private async run(action: () => Promise<void>): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       await action();
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 
   protected book(room: PosPlace): Promise<void> {

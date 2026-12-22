@@ -7,6 +7,7 @@ import { formatNumber } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
 import { registerOptions } from './register-options';
+import { attempt, orElse } from '../../core/async';
 
 /** What an asset is still worth in a depreciation book: its values less their depreciation. */
 @Component({
@@ -49,7 +50,7 @@ export class AssetValue {
 
   private async load(): Promise<void> {
     try {
-      const scopes = await this.entities.lookupScopes().catch(() => []);
+      const scopes = await this.entities.lookupScopes().catch(orElse([]));
       const [books, products, units] = await Promise.all([this.api.books(), this.api.assetProducts(), registerOptions(this.entities, scopes, 'tbl_unit')]);
       this.books.set(books);
       this.products.set(products);
@@ -68,14 +69,8 @@ export class AssetValue {
   }
 
   protected async show(): Promise<void> {
-    this.busy.set(true);
-    this.message.set(null);
-    try {
+    await attempt(this.busy, this.message, async () => {
       this.remaining.set(await this.api.remainingValue(this.asset()!, this.unit()!, this.book()!));
-    } catch (error) {
-      this.message.set(errorsOf(error).message);
-    } finally {
-      this.busy.set(false);
-    }
+    });
   }
 }

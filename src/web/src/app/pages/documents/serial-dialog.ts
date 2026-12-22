@@ -6,6 +6,7 @@ import { SerialRow, OperationsApi } from '../../core/operations';
 import { Button, Checkbox, Input } from '../../ui/controls';
 import { DialogFrame } from '../../ui/dialog';
 import { textOf } from '../../ui/events';
+import { reportPartFailed } from '../../core/async';
 
 export interface SerialDialogData {
   product: string;
@@ -85,7 +86,7 @@ export class SerialDialog {
 
   constructor() {
     if (this.data.mode === 'pick' && !this.data.readOnly && this.data.holderId) {
-      void this.api.serials(this.data.productId, this.data.holderId).then(rows => this.held.set(rows)).catch(() => this.held.set([]));
+      void this.api.serials(this.data.productId, this.data.holderId).then(rows => this.held.set(rows)).catch(error => (reportPartFailed(error), this.held.set([])));
     }
   }
 
