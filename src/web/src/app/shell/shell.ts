@@ -36,7 +36,7 @@ const MORE_OPEN = 'gamma-erp.more-types';
   selector: 'app-shell',
   imports: [AppFooter, TranslatePipe, RouterOutlet, RouterLink, RouterLinkActive, Icon, CdkMenuTrigger, CdkMenu, CdkMenuItem],
   templateUrl: './shell.html',
-  styleUrl: './shell.scss',
+  styleUrls: ['./shell.scss', './shell-sidebar.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(document:keydown)': 'shortcut($event)' },
 })

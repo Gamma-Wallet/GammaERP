@@ -52,7 +52,7 @@ export function documentToSave(document: DocumentData, lines: readonly LineDraft
   imports: [NgTemplateOutlet, DateInput, TranslatePipe, ContractBillingPlan, Button, CdkMenu, CdkMenuItem, CdkMenuTrigger, Field, Icon, Input, LineGrid, PropertyForm, Select, SheetGrid, Status, Tabs, DocumentPosting, DocumentLinks, DocumentTimelineList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './document-editor.html',
-  styleUrl: './document-editor.scss',
+  styleUrls: ['./document-editor-head.scss', './document-editor.scss'],
   host: { '[class.read-only]': 'readOnly()', '(window:beforeunload)': 'beforeUnload($event)', '(document:keydown)': 'shortcut($event)' },
 })
 export class DocumentEditor {

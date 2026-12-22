@@ -218,186 +218,6 @@
   min-height: 0;
 }
 
-.sidebar {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  border-right: 1px solid var(--line);
-  background: var(--sidebar);
-  color: var(--sidebar-ink);
-}
-
-.sb-scroll {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding: var(--space-2);
-}
-
-.sb-module {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-3) 10px var(--space-2);
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.sb-head {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 14px 10px 6px calc(10px + var(--depth, 0) * 12px);
-  color: var(--muted);
-  font: 600 var(--text-xs) / 1.2 var(--font-text);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-
-  &.sub {
-    padding-top: 10px;
-  }
-}
-
-.sb-row {
-  position: relative;
-
-  &:hover .star,
-  .star:focus-visible,
-  .star.on {
-    opacity: 1;
-  }
-}
-
-.sb-item {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-  width: 100%;
-  min-height: 32px;
-  padding: 6px 30px 6px calc(10px + var(--depth, 0) * 12px);
-  border: 0;
-  border-radius: var(--radius);
-  background: none;
-  color: var(--ink-2);
-  font: inherit;
-  line-height: 1.3;
-  text-align: left;
-  cursor: pointer;
-
-  ui-icon {
-    margin-top: 1px;
-  }
-
-  &:hover {
-    background: var(--hover);
-    text-decoration: none;
-  }
-
-  &.on {
-    background: var(--sidebar-active);
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  &.fav {
-    padding-right: 10px;
-  }
-}
-
-.lbl {
-  flex: 1;
-  min-width: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.ini {
-  display: none;
-}
-
-.sb-more {
-  color: var(--muted);
-  padding-right: 10px;
-}
-
-.star {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border: 0;
-  border-radius: var(--radius-s);
-  background: none;
-  color: var(--muted);
-  cursor: pointer;
-  opacity: 0;
-
-  &:hover {
-    background: var(--hover);
-    color: var(--ink);
-  }
-
-  &.on {
-    color: var(--warning, #b7791f);
-
-    ::ng-deep svg {
-      fill: currentColor;
-    }
-  }
-}
-
-.sb-foot {
-  flex: none;
-  display: grid;
-  gap: var(--space-1);
-  padding: var(--space-2);
-  border-top: 1px solid var(--line);
-}
-
-.chip-wp {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--ink);
-
-  &:hover {
-    background: var(--hover);
-    text-decoration: none;
-  }
-}
-
-.wp {
-  flex: 1;
-  min-width: 0;
-  display: grid;
-
-  small {
-    color: var(--muted);
-    font-size: var(--text-xs);
-  }
-}
-
-.wp-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.empty {
-  margin: 0;
-  padding: var(--space-3);
-  color: var(--muted);
-}
-
 .scrim {
   display: none;
 }
@@ -424,42 +244,6 @@
     grid-template-columns: var(--rail-w) minmax(0, 1fr);
   }
 
-  .sidebar:not(.open) {
-    .lbl,
-    .sb-head span,
-    .sb-module span,
-    .sb-more,
-    .wp,
-    .chip-wp > ui-icon:last-child,
-    .star,
-    .sb-item.type {
-      display: none;
-    }
-
-    .sb-head.sub {
-      display: none;
-    }
-
-    .sb-item,
-    .sb-head,
-    .sb-module,
-    .chip-wp {
-      justify-content: center;
-      padding-left: 0;
-      padding-right: 0;
-    }
-
-    .ini {
-      display: grid;
-      place-items: center;
-      width: 20px;
-      height: 20px;
-      border-radius: var(--radius-s);
-      background: var(--selected);
-      font: 600 var(--text-xs) / 1 var(--font-text);
-    }
-  }
-
   .search span,
   .search kbd,
   .hide-md {
@@ -480,22 +264,6 @@
 
   .drawer-toggle {
     display: inline-flex;
-  }
-
-  .sidebar {
-    position: absolute;
-    inset: 0 auto 0 0;
-    z-index: 30;
-    width: min(var(--sidebar-w), 86vw);
-    transform: translateX(-100%);
-    visibility: hidden;
-    transition: transform 0.18s ease, visibility 0.18s;
-    box-shadow: var(--shadow-pop);
-
-    &.open {
-      transform: none;
-      visibility: visible;
-    }
   }
 
   .scrim {
@@ -519,11 +287,5 @@
   .product,
   .tb-hide-sm {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sidebar {
-    transition: none;
   }
 }

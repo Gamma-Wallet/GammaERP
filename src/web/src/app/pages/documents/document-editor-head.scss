@@ -1,0 +1,158 @@
+// The record's head: title row, its buttons and steps, the unsaved mark and the facts strip.
+// Its own file beside document-editor.scss (same component, same encapsulation), so each stylesheet stays within the size budget.
+.rec-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-6) var(--space-3);
+  background: var(--canvas);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--sticky-shadow);
+}
+
+.rec-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+
+  h1 {
+    font-size: var(--title-l);
+  }
+
+  .kind {
+    font: 500 var(--title-s) / 1 var(--font-text);
+    color: var(--muted);
+  }
+}
+
+.rec-sub {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+
+  .activity-toggle {
+    margin-left: auto;
+  }
+}
+
+.spacer {
+  flex: 1;
+}
+
+kbd {
+  font: 500 var(--text-xs) / 1 var(--font-text);
+  padding: 2px 5px;
+  margin-left: 4px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-s);
+  opacity: 0.55;
+}
+
+.split {
+  display: inline-flex;
+
+  > :first-child {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  > :last-child {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-left: 1px solid rgb(255 255 255 / 0.25);
+  }
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-s);
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--line-strong, var(--line));
+  }
+
+  &.done {
+    color: var(--good);
+
+    i {
+      background: var(--good);
+      border-color: var(--good);
+    }
+  }
+
+  &.cur {
+    color: var(--ink);
+    font-weight: 600;
+
+    i {
+      background: var(--link);
+      border-color: var(--link);
+    }
+  }
+}
+
+.step-line {
+  width: 22px;
+  height: 2px;
+  background: var(--line);
+}
+
+.dirty {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--warning);
+  font-size: var(--text-s);
+  font-weight: 500;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  margin: 0;
+  font-size: var(--text-s);
+  color: var(--muted);
+
+  div {
+    display: flex;
+    gap: 6px;
+  }
+
+  dt::after {
+    content: '';
+  }
+
+  dd {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}
