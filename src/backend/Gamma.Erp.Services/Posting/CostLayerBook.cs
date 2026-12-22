@@ -55,6 +55,19 @@ public sealed class CostLayerBook(ErpDbContext db, Document document)
     public async Task<(List<Piece> Pieces, string? Error)> TakeAsync(Guid holder, Guid product, Guid unit, decimal quantity, Transaction line, string? name, CancellationToken ct)
     {
         var all = await LayersAsync(product, unit, ct).ConfigureAwait(false);
+        if (all.Where(l => l.Holder == holder && l.Left > 0).Sum(l => l.Left) < quantity)
+        {
+            // The place goes short: what it lacks is valued at what other places hold, and the company's total decides. Those must not change
+            // meanwhile, so the company's hold becomes this posting's own, and the other places' layers are read again as they stand now.
+            // A draft's check (saving, a preview) writes nothing and runs outside a transaction: it holds nothing and only reads again.
+            if (db.Database.CurrentTransaction is not null)
+            {
+                await PostingLocks.HoldCompanyStockAsync(db, document.CompanyId, product, ct).ConfigureAwait(false);
+            }
+
+            all = await RefreshAsync(product, unit, ct).ConfigureAwait(false);
+        }
+
         var held = all.Sum(l => l.Left);
         if (held < quantity)
         {
@@ -279,6 +292,25 @@ public sealed class CostLayerBook(ErpDbContext db, Document document)
         var layers = rows.Select(Of).ToList();
         _layers[(product, unit)] = layers;
         return layers;
+    }
+
+    /// <summary>
+    /// The product's layers with those this posting has not touched read again from the database (other places' layers may have changed since they
+    /// were first read); those it changed or made stay as worked out, since only the places this posting holds are changed.
+    /// </summary>
+    private async Task<List<Layer>> RefreshAsync(Guid product, Guid unit, CancellationToken ct)
+    {
+        var known = await LayersAsync(product, unit, ct).ConfigureAwait(false);
+        var mine = known.Where(l => l.IsNew || l.Changed).ToList();
+        var ids = mine.Select(l => l.Id).ToHashSet();
+        var rows = await (from l in db.Set<ProductCostLayer>().AsNoTracking()
+                          join s in db.Set<InterProductSpecificUnit>().AsNoTracking() on l.ProductSpecificUnitId equals s.Id
+                          where l.Active && l.CompanyId == document.CompanyId && s.ProductId == product && s.UnitId == unit && l.QuantityLeft != 0
+                          select l).ToListAsync(ct).ConfigureAwait(false);
+        known.Clear();
+        known.AddRange(mine);
+        known.AddRange(rows.Where(r => !ids.Contains(r.Id)).Select(Of));
+        return known;
     }
 
     private static Layer Of(ProductCostLayer l) => new()

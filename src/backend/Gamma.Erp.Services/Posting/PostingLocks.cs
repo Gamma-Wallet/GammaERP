@@ -62,13 +62,33 @@ public static class PostingLocks
     /// Holds a document for its posting until the database transaction ends: a second posting of the same document (a double click, the screen
     /// and Claude at once) waits, then finds it posted. Needs an open transaction.
     /// </summary>
-    public static Task HoldDocumentAsync(ErpDbContext db, Guid document, CancellationToken ct) => HoldAsync(db, [$"document:{document}"], ct);
+    public static Task HoldDocumentAsync(ErpDbContext db, Guid document, CancellationToken ct) => HoldAsync(db, [Hold.Own($"document:{document}")], ct);
+
+    /// <summary>
+    /// Makes the company's hold on a product's stock the posting's own: for a place that lacks stock and is valued at the cost other places hold,
+    /// which must not change meanwhile. Waits until the postings sharing it end; afterwards the other places' layers are read again. Rare: only
+    /// when a place goes short. Two places going short at once may wait for each other; the database then stops one (ChangedError, nothing saved).
+    /// </summary>
+    public static Task HoldCompanyStockAsync(ErpDbContext db, Guid company, Guid product, CancellationToken ct) => HoldAsync(db, [Hold.Own(CompanyStock(company, product))], ct);
+
+    // "stock~" sorts after every "stock:" key, so a posting takes its places' holds before the company's shared ones.
+    private static string CompanyStock(Guid company, Guid product) => $"stock~{company}:{product}";
+
+    private sealed record Hold(string Key, bool IsShared)
+    {
+        public static Hold Own(string key) => new(key, false);
+
+        public static Hold Shared(string key) => new(key, true);
+    }
 
     /// <summary>
     /// Holds what a posting reads and then writes, until the database transaction ends, so postings that share nothing run side by side and
-    /// those that share something wait for each other instead of booking on what the other is changing: the stock and cost layers of every product
-    /// the lines move in the company, with the ingredients of their recipes (at any depth), and the client's or supplier's open items when the
-    /// document pays them. Taken in one fixed order, so two postings never wait for each other for ever. Needs an open transaction.
+    /// those that share something wait for each other instead of booking on what the other is changing. Per cost centre (the founder,
+    /// 2026-12-22: a company may have a hundred bars posting at once): every product the lines move (with the ingredients of their recipes, at any
+    /// depth) is held at each place the lines move it from or to (a cost centre, a staff member, a partner), and only shared for the company, so
+    /// places never wait for each other; a place that runs short makes the company's hold its own (<see cref="HoldCompanyStockAsync"/>). The
+    /// client's or supplier's open items are held when the document pays them. Taken in one fixed order, the company's shared holds last, so two
+    /// postings never wait for each other for ever. Needs an open transaction.
     /// </summary>
     public static async Task HoldForPostingAsync(ErpDbContext db, Models.Documents.Document document, IEnumerable<Models.Transactions.Transaction> lines, bool paysOpenItems,
         CancellationToken ct) =>
@@ -84,7 +104,7 @@ public static class PostingLocks
     {
         ArgumentNullException.ThrowIfNull(db);
         ArgumentNullException.ThrowIfNull(documents);
-        var keys = documents.Select(d => $"document:{d}").ToList();
+        var keys = documents.Select(d => Hold.Own($"document:{d}")).ToList();
         var rows = await db.Set<Models.Documents.Document>().AsNoTracking().Where(d => documents.Contains(d.Id)).ToListAsync(ct).ConfigureAwait(false);
         var typeIds = rows.Select(d => d.TypeId).Distinct().ToList();
         var paying = (await db.Set<DocumentType>().AsNoTracking().Where(t => typeIds.Contains(t.Id) && t.PaysOpenItems).Select(t => t.Id).ToListAsync(ct).ConfigureAwait(false)).ToHashSet();
@@ -98,7 +118,7 @@ public static class PostingLocks
         await HoldAsync(db, keys, ct).ConfigureAwait(false);
     }
 
-    private static async Task<List<string>> PostingKeysAsync(ErpDbContext db, Models.Documents.Document document, IEnumerable<Models.Transactions.Transaction> lines,
+    private static async Task<List<Hold>> PostingKeysAsync(ErpDbContext db, Models.Documents.Document document, IEnumerable<Models.Transactions.Transaction> lines,
         bool paysOpenItems, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(db);
@@ -114,16 +134,20 @@ public static class PostingLocks
             next = components.Where(products.Add).ToList();
         }
 
-        var keys = products.Select(p => $"stock:{document.CompanyId}:{p}").ToList();
+        // Each product at the places its lines move it, the ingredients at the places of the lines that use them (a recipe's ingredients move where the
+        // line does); the company's stock of each, shared.
+        var places = lines.SelectMany(l => new[] { l.FromId ?? document.FromId, l.ToId ?? document.ToId }).Where(p => p is not null).Select(p => p!.Value).Distinct().ToList();
+        var keys = products.SelectMany(p => places.Select(place => Hold.Own($"stock:{document.CompanyId}:{place}:{p}"))).ToList();
+        keys.AddRange(products.Select(p => Hold.Shared(CompanyStock(document.CompanyId, p))));
         if (paysOpenItems)
         {
-            keys.AddRange(new[] { document.FromId, document.ToId }.Where(p => p is not null).Select(p => $"open-items:{document.CompanyId}:{p}"));
+            keys.AddRange(new[] { document.FromId, document.ToId }.Where(p => p is not null).Select(p => Hold.Own($"open-items:{document.CompanyId}:{p}")));
         }
 
         return keys;
     }
 
-    private static async Task HoldAsync(ErpDbContext db, IEnumerable<string> keys, CancellationToken ct)
+    private static async Task HoldAsync(ErpDbContext db, IEnumerable<Hold> holds, CancellationToken ct)
     {
         if (db.Database.CurrentTransaction is null)
         {
@@ -134,10 +158,19 @@ public static class PostingLocks
         // with lock_not_available, which the user reads as BusyError, nothing saved. For the rest of this transaction only.
         var limit = "SET LOCAL lock_timeout = " + ((long)WaitLimit.TotalMilliseconds).ToString(System.Globalization.CultureInfo.InvariantCulture);
         await db.Database.ExecuteSqlRawAsync(limit, ct).ConfigureAwait(false);
-
-        foreach (var key in keys.Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal))
+        // A key asked both ways is held as the posting's own.
+        foreach (var hold in holds.GroupBy(h => h.Key, StringComparer.Ordinal).Select(g => g.All(h => h.IsShared) ? Hold.Shared(g.Key) : Hold.Own(g.Key))
+                     .OrderBy(h => h.Key, StringComparer.Ordinal))
         {
-            await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock(hashtextextended({key}, 0))", ct).ConfigureAwait(false);
+            var key = hold.Key;
+            if (hold.IsShared)
+            {
+                await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock_shared(hashtextextended({key}, 0))", ct).ConfigureAwait(false);
+            }
+            else
+            {
+                await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock(hashtextextended({key}, 0))", ct).ConfigureAwait(false);
+            }
         }
     }
 }
