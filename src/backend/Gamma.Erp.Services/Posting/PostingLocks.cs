@@ -12,6 +12,13 @@ namespace Gamma.Erp.Services.Posting;
 public static class PostingLocks
 {
     /// <summary>
+    /// How long a posting waits for another posting of the same products or partners before it is refused as busy (nothing saved). Normally a
+    /// wait lasts milliseconds; the limit only stops one posting that hangs from holding all the others. Set at start from Posting:WaitSeconds
+    /// (1 to 300, default 10).
+    /// </summary>
+    public static TimeSpan WaitLimit { get; set; } = TimeSpan.FromSeconds(10);
+
+    /// <summary>
     /// The last closed day for a document of the type: the latest lock with no chart or on a chart the document writes to. A type with its own
     /// chart writes there only; any other writes the statutory chart and the charts the company maps it to. No type: an ordinary posting.
     /// </summary>
@@ -64,7 +71,35 @@ public static class PostingLocks
     /// document pays them. Taken in one fixed order, so two postings never wait for each other for ever. Needs an open transaction.
     /// </summary>
     public static async Task HoldForPostingAsync(ErpDbContext db, Models.Documents.Document document, IEnumerable<Models.Transactions.Transaction> lines, bool paysOpenItems,
-        CancellationToken ct)
+        CancellationToken ct) =>
+        await HoldAsync(db, await PostingKeysAsync(db, document, lines, paysOpenItems, ct).ConfigureAwait(false), ct).ConfigureAwait(false);
+
+    /// <summary>
+    /// Holds, all at once and in the one fixed order, what posting these documents together (a sheet and its journals, in one transaction) reads
+    /// and writes: each document and what each posting holds. Taken one document after the other instead, two sheets sharing accounts' products
+    /// or partners in another order could wait for each other; the database would then stop one. Each posting holds its own again later, which
+    /// does not wait: the transaction holds it already. Needs an open transaction.
+    /// </summary>
+    public static async Task HoldForPostingsAsync(ErpDbContext db, IReadOnlyCollection<Guid> documents, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(db);
+        ArgumentNullException.ThrowIfNull(documents);
+        var keys = documents.Select(d => $"document:{d}").ToList();
+        var rows = await db.Set<Models.Documents.Document>().AsNoTracking().Where(d => documents.Contains(d.Id)).ToListAsync(ct).ConfigureAwait(false);
+        var typeIds = rows.Select(d => d.TypeId).Distinct().ToList();
+        var paying = (await db.Set<DocumentType>().AsNoTracking().Where(t => typeIds.Contains(t.Id) && t.PaysOpenItems).Select(t => t.Id).ToListAsync(ct).ConfigureAwait(false)).ToHashSet();
+        var lines = (await db.Set<Models.Transactions.Transaction>().AsNoTracking().Where(t => t.DocumentId != null && documents.Contains(t.DocumentId.Value))
+            .ToListAsync(ct).ConfigureAwait(false)).ToLookup(t => t.DocumentId!.Value);
+        foreach (var document in rows)
+        {
+            keys.AddRange(await PostingKeysAsync(db, document, lines[document.Id], paying.Contains(document.TypeId), ct).ConfigureAwait(false));
+        }
+
+        await HoldAsync(db, keys, ct).ConfigureAwait(false);
+    }
+
+    private static async Task<List<string>> PostingKeysAsync(ErpDbContext db, Models.Documents.Document document, IEnumerable<Models.Transactions.Transaction> lines,
+        bool paysOpenItems, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(db);
         ArgumentNullException.ThrowIfNull(document);
@@ -85,7 +120,7 @@ public static class PostingLocks
             keys.AddRange(new[] { document.FromId, document.ToId }.Where(p => p is not null).Select(p => $"open-items:{document.CompanyId}:{p}"));
         }
 
-        await HoldAsync(db, keys, ct).ConfigureAwait(false);
+        return keys;
     }
 
     private static async Task HoldAsync(ErpDbContext db, IEnumerable<string> keys, CancellationToken ct)
@@ -94,6 +129,11 @@ public static class PostingLocks
         {
             throw new InvalidOperationException("A posting hold needs an open database transaction.");
         }
+
+        // A posting waits at most WaitLimit for another one (one that hangs must not hold every other behind it); past it the database refuses
+        // with lock_not_available, which the user reads as BusyError, nothing saved. For the rest of this transaction only.
+        var limit = "SET LOCAL lock_timeout = " + ((long)WaitLimit.TotalMilliseconds).ToString(System.Globalization.CultureInfo.InvariantCulture);
+        await db.Database.ExecuteSqlRawAsync(limit, ct).ConfigureAwait(false);
 
         foreach (var key in keys.Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal))
         {

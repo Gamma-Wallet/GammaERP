@@ -105,6 +105,8 @@ public sealed partial class DocumentService
         }
 
         await using var transaction = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct).ConfigureAwait(false) : null;
+        // The sheet, its journals and everything their postings touch are held at once, before the first journal posts (PostingLocks).
+        await Posting.PostingLocks.HoldForPostingsAsync(db, [id, .. journals], ct).ConfigureAwait(false);
         _sheetTotals = (0, 0);
         try
         {

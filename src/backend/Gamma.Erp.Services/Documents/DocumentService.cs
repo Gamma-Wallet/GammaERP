@@ -532,10 +532,20 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
     /// <summary>The reversal, naming per line of a partial reversal which of its serial numbers come back.</summary>
     public async Task<DocumentDto> ReverseAsync(Guid id, IReadOnlyDictionary<Guid, decimal>? quantities, IReadOnlyDictionary<Guid, IReadOnlyList<string>>? serials, DateOnly postingDate, CancellationToken ct)
     {
+        // The original is held before what is left of it is counted: two reversals of the same document at once (two people, the screen and
+        // Claude) take turns, and the second counts what the first reversed, so together they never reverse more than was posted.
+        await using var transaction = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct).ConfigureAwait(false) : null;
+        await PostingLocks.HoldDocumentAsync(db, id, ct).ConfigureAwait(false);
         await CheckLatestRunAsync(id, ct).ConfigureAwait(false);
         if (_reversalUnder is null && await db.Set<Document>().AsNoTracking().AnyAsync(d => d.IdSup == id, ct).ConfigureAwait(false))
         {
-            return await ReverseSheetAsync(id, postingDate, ct).ConfigureAwait(false);
+            var sheet = await ReverseSheetAsync(id, postingDate, ct).ConfigureAwait(false);
+            if (transaction is not null)
+            {
+                await transaction.CommitAsync(ct).ConfigureAwait(false);
+            }
+
+            return sheet;
         }
 
         var original = await WritableAsync(id, ct).ConfigureAwait(false);
@@ -620,7 +630,6 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
         }
 
         var categories = await db.Set<InterDocumentTypeCategory>().AsNoTracking().Where(l => l.TypeId == reversalType).Select(l => l.CategoryId).ToListAsync(ct).ConfigureAwait(false);
-        await using var transaction = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct).ConfigureAwait(false) : null;
         DocumentDto reversal;
         _reversing = original;
         try

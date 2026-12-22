@@ -44,6 +44,7 @@ services:
       # The MCP endpoint's public address, as Claude names it when it signs in (e.g. https://erp.example.com/mcp).
       Mcp__Resources__0: ${MCP_RESOURCE:-http://127.0.0.1:8090/mcp}
       ForwardedHeaders__Enabled: ${FORWARDED_HEADERS:-true}
+      Posting__WaitSeconds: ${POSTING_WAIT_SECONDS:-10}
       Auth__SigningCertificate: ${AUTH_SIGNING_CERTIFICATE:-}
       Auth__EncryptionCertificate: ${AUTH_ENCRYPTION_CERTIFICATE:-}
       Auth__CertificatePassword: ${AUTH_CERTIFICATE_PASSWORD:-}

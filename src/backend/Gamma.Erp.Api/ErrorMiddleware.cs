@@ -22,8 +22,9 @@ public sealed class ErrorMiddleware(RequestDelegate next)
         }
         catch (Exception failure) when (!http.Response.HasStarted && ErrorCodes.Conflict(failure) is { } conflict)
         {
-            // Another save got there first (a changed row, a unique row, postings waiting on each other): nothing was written; 409, not 500.
-            await WriteAsync(http, conflict, StatusCodes.Status409Conflict, "Changed meanwhile").ConfigureAwait(false);
+            // Another save got there first (a changed row, a unique row, postings waiting on each other), or a posting waited past its limit
+            // (busy): nothing was written; 409, not 500.
+            await WriteAsync(http, conflict, StatusCodes.Status409Conflict, conflict.Errors.ContainsKey("busy") ? "Busy" : "Changed meanwhile").ConfigureAwait(false);
         }
     }
 

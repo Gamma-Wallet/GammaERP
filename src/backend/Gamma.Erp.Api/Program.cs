@@ -285,6 +285,15 @@ builder.Services.Configure<Microsoft.AspNetCore.Builder.ForwardedHeadersOptions>
 
 builder.AddGammaMcp();
 
+// How long a posting waits for another posting of the same products or partners before it is refused as busy (PostingLocks.WaitLimit).
+var waitSeconds = builder.Configuration.GetValue("Posting:WaitSeconds", 10);
+if (waitSeconds is < 1 or > 300)
+{
+    throw new InvalidOperationException("Posting:WaitSeconds is 1 to 300.");
+}
+
+Gamma.Erp.Services.Posting.PostingLocks.WaitLimit = TimeSpan.FromSeconds(waitSeconds);
+
 var app = builder.Build();
 if (app.Configuration.GetValue("ForwardedHeaders:Enabled", false))
 {

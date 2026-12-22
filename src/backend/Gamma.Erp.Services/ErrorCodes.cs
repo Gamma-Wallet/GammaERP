@@ -78,14 +78,25 @@ public static class ErrorCodes
     /// <summary>The sentence of <see cref="ChangedError"/> (translated with the server messages).</summary>
     public const string ChangedMessage = "someone else changed this at the same moment. Nothing was saved: open it again and repeat.";
 
+    /// <summary>A posting waited longer than its limit for another posting of the same products or partners: nothing was saved; try again.</summary>
+    public const string BusyError = nameof(BusyError);
+
+    /// <summary>The sentence of <see cref="BusyError"/> (translated with the server messages).</summary>
+    public const string BusyMessage = "another posting of the same products or partners is taking long. Nothing was saved: try again in a moment.";
+
     /// <summary>
     /// A save refused by the database because another one got there first: a row changed since it was read (its IdChange), a row that must be
-    /// unique already exists, or two postings waited on each other. Null for any other failure.
+    /// unique already exists, two postings waited on each other, or a posting waited past its limit (busy). Null for any other failure.
     /// </summary>
     public static ValidationException? Conflict(Exception failure)
     {
         for (var e = failure; e is not null; e = e.InnerException)
         {
+            if (e is Npgsql.PostgresException { SqlState: Npgsql.PostgresErrorCodes.LockNotAvailable })
+            {
+                return ValidationException.For("busy", $"{BusyError}: {BusyMessage}");
+            }
+
             if (e is Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException
                 || e is Npgsql.PostgresException { SqlState: Npgsql.PostgresErrorCodes.UniqueViolation or Npgsql.PostgresErrorCodes.DeadlockDetected
                     or Npgsql.PostgresErrorCodes.SerializationFailure })
