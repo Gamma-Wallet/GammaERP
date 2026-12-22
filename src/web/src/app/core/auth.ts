@@ -4,7 +4,8 @@ import { challengeOf, randomString } from './pkce';
 
 /** The API's client for the screens: public, authorization code with PKCE (registered by the API with the redirect below). */
 export const CLIENT_ID = 'gamma-erp-web';
-const TOKENS = 'gamma-erp.tokens';
+/** Where earlier versions kept the tokens: removed at start, so none stays readable in the tab's storage. */
+const OLD_TOKENS = 'gamma-erp.tokens';
 const FLOW = 'gamma-erp.sign-in';
 
 interface Tokens {
@@ -22,12 +23,19 @@ interface Flow {
 
 /**
  * Sign-in through the API's own OpenID Connect server: the browser goes to its sign-in page and comes back to /signed-in with a code,
- * exchanged here for the tokens. The tokens live in this tab's session storage only; the access token is refreshed shortly before it expires.
+ * exchanged here for the tokens. The tokens live in this page's memory only, never in storage a script could read later: a reload signs in again,
+ * which the API's sign-in session (its cookie) answers at once without the password. The access token is refreshed shortly before it expires.
+ * Only the sign-in in progress (the PKCE verifier and state) waits in session storage for the length of the redirect.
  */
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly window = inject(DOCUMENT).defaultView!;
   private refreshing: Promise<string | null> | null = null;
+  private tokens: Tokens | null = null;
+
+  constructor() {
+    sessionStorage.removeItem(OLD_TOKENS);
+  }
 
   get redirectUri(): string {
     return `${this.window.location.origin}/signed-in`;
@@ -99,7 +107,7 @@ export class AuthService {
   }
 
   clear(): void {
-    sessionStorage.removeItem(TOKENS);
+    this.tokens = null;
   }
 
   private async token(body: Record<string, string>): Promise<Tokens> {
@@ -113,15 +121,11 @@ export class AuthService {
     }
     const json = (await response.json()) as { access_token: string; refresh_token?: string; expires_in: number };
     const tokens: Tokens = { access: json.access_token, refresh: json.refresh_token, expiresAt: Date.now() + json.expires_in * 1000 };
-    sessionStorage.setItem(TOKENS, JSON.stringify(tokens));
+    this.tokens = tokens;
     return tokens;
   }
 
   private read(): Tokens | null {
-    try {
-      return JSON.parse(sessionStorage.getItem(TOKENS) ?? 'null') as Tokens | null;
-    } catch {
-      return null;
-    }
+    return this.tokens;
   }
 }

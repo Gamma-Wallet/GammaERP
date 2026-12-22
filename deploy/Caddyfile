@@ -45,6 +45,13 @@
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
 		X-Frame-Options DENY
+		# Scripts only from this address (no inline script, no eval): a script slipped into a page cannot run. Styles allow inline (the screens'
+		# components and the API's own pages carry theirs); pictures allow data: and blob: (QR codes, downloads). Forms are not limited: the sign-in
+		# and the payment pages end on another address (Claude's, the bank's, the card company's) after their form.
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; object-src 'self' blob:"
+		# Browsers keep to HTTPS for a year once they have seen this over HTTPS (it is ignored over plain HTTP, e.g. a local test).
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 		-Server
 	}
 }

@@ -157,6 +157,7 @@ The sign-in tables have their own migration, `20261029182131_Auth`, in `Gamma.Er
 - **Server:** OpenIddict in the API. Authorization code flow with PKCE, plus refresh tokens. The client is `gamma-erp-web`, public, with redirect addresses from `Auth:RedirectUris`.
 - **Endpoints:** `/connect/authorize`, `/connect/token`, `/connect/logout`.
 - **Lifetimes:** the access token lasts 30 minutes. The sign-in cookie `gamma-erp-login` lasts 8 hours.
+- **Screens:** the tokens live in the page's memory only (`core/auth.ts`), never in browser storage. A reload signs in again, which the sign-in cookie answers at once without the password; only the PKCE verifier and state wait in session storage for the redirect.
 - **Sign-in pages:** plain HTML from the API: `/account/login`, `/account/forgot`, `/account/reset`.
 - **Passwords:** PBKDF2 hashes, at least 12 characters. 5 wrong passwords lock a user for 15 minutes. One network address gets `Auth:SignInLimitPerMinute` tries a minute, 10 by default.
 - **Keys:** PFX files from the host (`Auth:SigningCertificate`, `Auth:EncryptionCertificate`). Without them the server makes its own once, self-signed, and keeps them in the keys folder (`DataProtection:KeysFolder`, `/data/keys` in the container: `auth-signing.pfx`, `auth-encryption.pfx`), so restarts and replicas sharing the folder keep everyone signed in (`Auth/HostCertificates.cs`). Only with no keys folder at all (a local run) do the keys last just while the process runs.
@@ -212,7 +213,7 @@ The `deploy/` folder holds everything, and `deploy/README.md` is the guide.
 |---|---|
 | `Dockerfile` | Image `gamma-erp`: the API plus the migrations bundle `/app/migrate`, port 8080. |
 | `web.Dockerfile` | Image `gamma-erp-web`: the Angular build served by Caddy. |
-| `Caddyfile` | Passes `/api`, `/account`, `/connect`, `/.well-known`, `/health` to `erp`. Everything else is the screens. |
+| `Caddyfile` | Passes `/api`, `/account`, `/connect`, `/.well-known`, `/health`, `/pay`, `/mcp` to `erp`. Everything else is the screens. Sends a Content-Security-Policy (scripts only from the address, no inline script or eval; inline styles allowed; forms not limited, because the sign-in and payment pages end on other addresses), HSTS for a year, a Permissions-Policy and `X-Frame-Options DENY`. The production build does not inline critical CSS (`angular.json`), whose `onload` handler the policy would block. |
 | `entrypoint.sh` | Runs `/app/migrate` unless `MIGRATE_ON_START=false`, then starts the API. |
 | `docker-compose.yml` | `db` (PostgreSQL 16), `erp`, `web`. Only `web` and `db` publish a port, both on `127.0.0.1`. |
 | `.env.example` | The settings to copy to `.env`. `FORWARDED_HEADERS=true`: `erp` publishes no port, so `web` is the API's only way in and its `X-Forwarded-*` headers are trusted. |
