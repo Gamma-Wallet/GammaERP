@@ -1,10 +1,11 @@
 import { DateInput } from '../../ui/date-input';
-import { formatDate } from '../../ui/format';
+import { formatDate, formatNumber } from '../../ui/format';
+import { RouterLink } from '@angular/router';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { errorsOf } from '../../core/entities';
 import {
-  Fiskalizimi as FiskalizimiData, FiskalizimiApi, FiskalizimiCodes, FiskalizimiItem, FiskalizimiOperator, FiskalizimiRegisterPage, SupplierInvoiceDetail,
+  Fiskalizimi as FiskalizimiData, FiskalizimiApi, FiskalizimiCodes, FiskalizimiItem, FiskalizimiOperator, FiskalizimiRegisterPage, NotSentDocument, NotSentPage, SupplierInvoiceDetail,
   SupplierInvoiceRow, codesOf,
 } from '../../core/fiskalizimi';
 import { language, t } from '../../core/i18n';
@@ -31,7 +32,7 @@ function monthSoFar(): { from: string; to: string } {
  */
 @Component({
   selector: 'app-fiskalizimi',
-  imports: [DateInput, TranslatePipe, Button, Checkbox, Icon, Field, Input],
+  imports: [DateInput, RouterLink, TranslatePipe, Button, Checkbox, Icon, Field, Input],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head"><h1>{{ 'Fiskalizimi' | t }}</h1></div>
@@ -190,6 +191,29 @@ function monthSoFar(): { from: string; to: string } {
           }
 
           @case ('register') {
+            @if (notSent(); as ns) {
+              @if (ns.total > 0) {
+                <section class="card not-sent" role="region" [attr.aria-label]="'Posted, never sent' | t">
+                  <h2>{{ 'Posted, never sent' | t }} <span class="muted">{{ ns.total }}</span></h2>
+                  <p class="muted">{{ 'The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.' | t }}</p>
+                  <table class="grid">
+                    <thead><tr><th>{{ 'Number' | t }}</th><th>{{ 'Posting date' | t }}</th><th>{{ 'Client or supplier' | t }}</th><th class="n">{{ 'Total' | t }}</th><th></th></tr></thead>
+                    <tbody>
+                      @for (d of ns.rows; track d.id) {
+                        <tr>
+                          <td>@if (d.categoryId) { <a [routerLink]="['/documents', d.categoryId, d.id]">{{ d.code }}</a> } @else { {{ d.code }} }</td>
+                          <td>{{ day(d.postingDate) }}</td>
+                          <td>{{ d.party }}</td>
+                          <td class="n">{{ amount(d.total) }}</td>
+                          <td class="actions"><button uiButton size="small" [disabled]="busy()" (click)="sendNotSent(d)">{{ 'Send' | t }}</button></td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                  @if (ns.total > ns.rows.length) { <p class="muted">{{ 'The first {0} are shown; send them and the next ones follow.' | t: ns.rows.length }}</p> }
+                </section>
+              }
+            }
             <div class="filters">
               <ui-field [label]="'From' | t"><ui-date [value]="filter().from" (valueChange)="setFilter({ from: $event })" /></ui-field>
               <ui-field [label]="'To' | t"><ui-date [value]="filter().to" (valueChange)="setFilter({ to: $event })" /></ui-field>
@@ -331,6 +355,8 @@ function monthSoFar(): { from: string; to: string } {
     .message { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius); background: var(--critical-bg); color: var(--critical); }
     .head { display: flex; align-items: center; gap: var(--space-3); }
     .intro { max-width: 80ch; }
+    .card.not-sent { margin-bottom: var(--space-4); border-left: 3px solid var(--warning); }
+    .card.not-sent h2 { margin: 0 0 var(--space-2); font-size: var(--text-m, 1rem); }
     .tabs { display: flex; gap: var(--space-2); margin: var(--space-3) 0; border-bottom: 1px solid var(--line); }
     .tabs button { background: none; border: 0; padding: var(--space-2) var(--space-3); cursor: pointer; color: var(--ink-muted); border-bottom: 2px solid transparent; }
     .tabs button.current { color: var(--ink); border-bottom-color: var(--primary); }
@@ -411,6 +437,7 @@ export class Fiskalizimi {
 
   protected readonly filter = signal({ ...monthSoFar(), status: '', operation: '', page: 1 });
   protected readonly register = signal<FiskalizimiRegisterPage | null>(null);
+  protected readonly notSent = signal<NotSentPage | null>(null);
 
   protected readonly period = signal(monthSoFar());
   protected readonly purchases = signal<{ rows: SupplierInvoiceRow[]; page: number; more: boolean } | null>(null);
@@ -426,6 +453,14 @@ export class Fiskalizimi {
 
   protected when(value: string | null | undefined): string {
     return formatDate(value, true);
+  }
+
+  protected day(value: string | null | undefined): string {
+    return formatDate(value);
+  }
+
+  protected amount(value: number): string {
+    return formatNumber(value);
   }
 
   protected statusLabel(status: string): string {
@@ -449,6 +484,9 @@ export class Fiskalizimi {
     this.message.set(null);
     if (tab === 'register' && !this.register()) {
       void this.loadRegister();
+    }
+    if (tab === 'register') {
+      void this.loadNotSent();
     }
   }
 
@@ -569,6 +607,23 @@ export class Fiskalizimi {
 
   private async loadRegister(): Promise<void> {
     await this.act(async () => this.register.set(await this.api.register(this.filter())));
+  }
+
+  private async loadNotSent(): Promise<void> {
+    await this.act(async () => this.notSent.set(await this.api.notSent()));
+  }
+
+  protected async sendNotSent(d: NotSentDocument): Promise<void> {
+    await this.act(async () => {
+      const sent = await this.api.sendNotSent(d.id);
+      this.notSent.set(await this.api.notSent());
+      this.register.set(await this.api.register(this.filter()));
+      if (sent.status === 'Confirmed') {
+        this.toasts.good(t('Fiscalised: {0}', sent.authorityCode ?? ''));
+      } else {
+        this.message.set(sent.errors ?? t('Not fiscalised'));
+      }
+    });
   }
 
   protected async sendAgain(r: FiscalReceipt): Promise<void> {

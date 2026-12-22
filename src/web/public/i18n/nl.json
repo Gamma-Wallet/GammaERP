@@ -1588,5 +1588,8 @@
 "Waiting for you": "Wachten op u",
 "Your work": "Uw werk",
 "the month before": "de maand ervoor",
-"weighted {0}": "gewogen {0}"
+"weighted {0}": "gewogen {0}",
+"Posted, never sent": "Geboekt, nooit verzonden",
+"The first {0} are shown; send them and the next ones follow.": "De eerste {0} worden getoond; verzend ze en de volgende verschijnen.",
+"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "De server stopte nadat deze waren geboekt en voordat ze het belastingsysteem bereikten, dus ze hebben geen bon. Verzend ze een voor een: elk gaat zoals de boeking het had gedaan en kan nooit een tweede fiscale rekening maken."
 }

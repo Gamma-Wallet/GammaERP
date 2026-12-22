@@ -1588,5 +1588,8 @@
 "Waiting for you": "Vă așteaptă",
 "Your work": "Munca dvs.",
 "the month before": "luna precedentă",
-"weighted {0}": "ponderat {0}"
+"weighted {0}": "ponderat {0}",
+"Posted, never sent": "Înregistrate, netrimise",
+"The first {0} are shown; send them and the next ones follow.": "Sunt afișate primele {0}; trimiteți-le și urmează următoarele.",
+"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Serverul s-a oprit după înregistrarea lor și înainte să ajungă în sistemul fiscal, așa că nu au bon. Trimiteți-le pe rând: pleacă așa cum ar fi plecat la înregistrare și nu pot crea niciodată un al doilea bon fiscal."
 }

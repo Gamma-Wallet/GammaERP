@@ -1588,5 +1588,8 @@
 "Waiting for you": "Odottavat sinua",
 "Your work": "Työsi",
 "the month before": "edellinen kuukausi",
-"weighted {0}": "painotettu {0}"
+"weighted {0}": "painotettu {0}",
+"Posted, never sent": "Kirjattu, ei koskaan lähetetty",
+"The first {0} are shown; send them and the next ones follow.": "Ensimmäiset {0} näytetään; lähetä ne, niin seuraavat tulevat näkyviin.",
+"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Palvelin pysähtyi niiden kirjaamisen jälkeen ennen kuin ne ehtivät verojärjestelmään, joten niillä ei ole kuittia. Lähetä jokainen: se lähtee kuten kirjaus olisi sen lähettänyt, eikä se voi koskaan luoda toista verolaskua."
 }

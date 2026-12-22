@@ -1588,5 +1588,8 @@
 "Waiting for you": "Čakajo na vas",
 "Your work": "Vaše delo",
 "the month before": "prejšnji mesec",
-"weighted {0}": "uteženo {0}"
+"weighted {0}": "uteženo {0}",
+"Posted, never sent": "Knjiženo, nikoli poslano",
+"The first {0} are shown; send them and the next ones follow.": "Prikazanih je prvih {0}; pošljite jih in sledijo naslednji.",
+"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Strežnik se je ustavil po njihovem knjiženju in preden so prišli do davčnega sistema, zato nimajo računa. Pošljite vsakega: gre tako, kot bi ga poslalo knjiženje, in nikoli ne more ustvariti drugega davčnega računa."
 }

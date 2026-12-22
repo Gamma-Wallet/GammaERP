@@ -1588,5 +1588,8 @@
 "Waiting for you": "Czekają na Ciebie",
 "Your work": "Twoja praca",
 "the month before": "poprzedni miesiąc",
-"weighted {0}": "ważona {0}"
+"weighted {0}": "ważona {0}",
+"Posted, never sent": "Zaksięgowane, nigdy niewysłane",
+"The first {0} are shown; send them and the next ones follow.": "Pokazano pierwsze {0}; wyślij je, a pojawią się kolejne.",
+"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Serwer zatrzymał się po ich zaksięgowaniu, a przed dotarciem do systemu podatkowego, więc nie mają paragonu. Wyślij każdy z nich: zostanie wysłany tak, jak przy księgowaniu, i nigdy nie utworzy drugiego rachunku fiskalnego."
 }

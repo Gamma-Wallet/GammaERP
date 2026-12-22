@@ -119,6 +119,23 @@ public sealed class FiskalizimiTools(Fiskalizimi fiskalizimi, EasyPosFiscalisati
         });
 
     [Administrator]
+    [McpServerTool(Name = "fiscal_not_sent", Title = "Posted bills never sent to the tax system", ReadOnly = true)]
+    [Description("Albania only. The company's posted documents that should have gone to easyPos and have no fiscal receipt at all (the server stopped between posting and sending): bills of a type marked Fiscalise, cash moves named in the Fiskalizimi codes, reversals of a bill that has its receipt. Posted since the connection was first set, older than two minutes. Each row: id, number, posting date, client or supplier, total. Send one with fiscal_send_not_sent. Administrators only.")]
+    public Task<object> NotSentAsync([Description("Optional: the page, from 1.")] int page = 1, CancellationToken ct = default) =>
+        Erp.Run<object>(async () => await easyPos.NotSentAsync(Math.Max(page, 1), ct).ConfigureAwait(false));
+
+    [Administrator]
+    [McpServerTool(Name = "fiscal_send_not_sent", Title = "Send a posted bill to the tax system", ReadOnly = false, Destructive = false, Idempotent = true)]
+    [Description("Albania only. Sends a document listed by fiscal_not_sent to easyPos now, as its posting would have, with the document's id as docId so it can never make a second fiscal bill. Answers with the new receipt: Confirmed with its codes, or not fiscalised with easyPos's error (then fiscal_send_again). If it was sent meanwhile, shows that receipt. Administrators only. Tell the user which document and get an explicit yes; then confirm=true.")]
+    public Task<object> SendNotSentAsync([Description("True only after the user said yes.")] bool confirm, [Description("The document's id, from fiscal_not_sent.")] Guid documentId,
+        CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsYes(confirm, "the document to send to the tax system");
+            return await easyPos.SendNotSentAsync(documentId, ct).ConfigureAwait(false);
+        });
+
+    [Administrator]
     [McpServerTool(Name = "supplier_invoices", Title = "Supplier invoices from the tax system", ReadOnly = true)]
     [Description("Albania only. The invoices other businesses issued to the company, as the tax system holds them. action list (default): a period's invoices (supplier, NIPT, number, total, VAT, e-invoice or credit note, and the ERP document when already brought in). action open: one invoice by its FIC with its lines, the supplier found by NIPT (or that it will be created), and the product each line is paired with (remembered from earlier invoices). action products: the company's products whose name or code holds term, to pair lines. Then make_supplier_invoice_draft. Administrators only.")]
     public Task<object> SupplierInvoicesAsync(

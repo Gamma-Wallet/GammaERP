@@ -1588,5 +1588,8 @@
 "Waiting for you": "Laukia jūsų",
 "Your work": "Jūsų darbas",
 "the month before": "ankstesnis mėnuo",
-"weighted {0}": "svertinė {0}"
+"weighted {0}": "svertinė {0}",
+"Posted, never sent": "Užregistruoti, neišsiųsti",
+"The first {0} are shown; send them and the next ones follow.": "Rodoma pirmųjų {0}; išsiųskite juos ir bus parodyti kiti.",
+"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Serveris sustojo juos užregistravus ir prieš jiems pasiekiant mokesčių sistemą, todėl jie neturi kvito. Išsiųskite kiekvieną: jis siunčiamas taip, kaip būtų išsiųstas registruojant, ir niekada nesukurs antros fiskalinės sąskaitos."
 }

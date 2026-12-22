@@ -1588,5 +1588,8 @@
 "Waiting for you": "Venter på dig",
 "Your work": "Dit arbejde",
 "the month before": "måneden før",
-"weighted {0}": "vægtet {0}"
+"weighted {0}": "vægtet {0}",
+"Posted, never sent": "Bogført, aldrig sendt",
+"The first {0} are shown; send them and the next ones follow.": "De første {0} vises; send dem, så kommer de næste.",
+"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Serveren stoppede, efter de blev bogført og før de nåede skattesystemet, så de har ingen kvittering. Send hver enkelt: den sendes, som bogføringen ville have sendt den, og kan aldrig give en anden fiskal regning."
 }

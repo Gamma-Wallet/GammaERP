@@ -97,6 +97,23 @@ export interface FiskalizimiOperator {
   code: string;
 }
 
+/** A posted document that should have gone to the tax system and has no receipt (the server stopped between posting and sending). */
+export interface NotSentDocument {
+  id: string;
+  categoryId: string | null;
+  code: string | null;
+  postingDate: string | null;
+  party: string | null;
+  total: number;
+}
+
+export interface NotSentPage {
+  rows: NotSentDocument[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
 export interface FiskalizimiRegisterPage {
   rows: FiscalReceipt[];
   total: number;
@@ -185,6 +202,15 @@ export class FiskalizimiApi {
       }
     }
     return firstValueFrom(this.http.get<FiskalizimiRegisterPage>(`${this.base}/register`, { params }));
+  }
+
+  notSent(page = 1): Promise<NotSentPage> {
+    return firstValueFrom(this.http.get<NotSentPage>(`${this.base}/not-sent`, { params: { page: String(page) } }));
+  }
+
+  /** Sends a posted document that has no receipt yet, as its posting would have. */
+  sendNotSent(documentId: string): Promise<FiscalReceipt> {
+    return firstValueFrom(this.http.post<FiscalReceipt>(`${this.base}/documents/${documentId}/send`, {}));
   }
 
   sendAgain(id: string): Promise<FiscalReceipt> {

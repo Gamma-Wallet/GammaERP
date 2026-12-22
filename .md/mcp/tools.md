@@ -224,6 +224,8 @@ The same services as [Fiskalizimi](../currencies-and-payments/fiskalizimi.md). O
 | `fiskalizimi_taxpayers` | A business in the tax system by NIPT or name | no |
 | `fiscal_register` | Every operation sent to easyPos, by period, status and kind, 50 a page | no |
 | `fiscal_send_again` | Sends a receipt not confirmed again, with the same docId | yes |
+| `fiscal_not_sent` | Posted documents that should have gone to easyPos and have no receipt (the server stopped between posting and sending), 50 a page | no |
+| `fiscal_send_not_sent` | Sends one of them now, as its posting would have (the document id is the docId) | yes |
 | `supplier_invoices` | `list` the invoices issued to the company, `open` one with its lines and pairings, `products` to pair a line | no |
 | `make_supplier_invoice_draft` | A supplier invoice as a **draft** purchase document (never posted); an unknown supplier is created; pairings are remembered | yes |
 

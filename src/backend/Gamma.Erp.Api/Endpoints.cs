@@ -172,6 +172,8 @@ public static class Endpoints
         fiskalizimi.MapGet("/taxpayers", (Gamma.Erp.Services.Fiscalisation.Fiskalizimi s, string term, CancellationToken ct) => s.TaxpayersAsync(term, ct));
         fiskalizimi.MapGet("/register", (Gamma.Erp.Services.Fiscalisation.Fiskalizimi s, DateOnly? from, DateOnly? to, string? status, string? operation, int? page,
             CancellationToken ct) => s.RegisterAsync(new Gamma.Erp.Services.Fiscalisation.FiskalizimiRegisterQuery(from, to, status, operation, page ?? 1), ct));
+        fiskalizimi.MapGet("/not-sent", (Gamma.Erp.Services.Fiscalisation.EasyPosFiscalisation s, int? page, CancellationToken ct) => s.NotSentAsync(page ?? 1, ct));
+        fiskalizimi.MapPost("/documents/{id:guid}/send", (Gamma.Erp.Services.Fiscalisation.EasyPosFiscalisation s, Guid id, CancellationToken ct) => s.SendNotSentAsync(id, ct));
         fiskalizimi.MapPost("/receipts/{id:guid}/send-again", (Gamma.Erp.Services.Fiscalisation.EasyPosFiscalisation s, Guid id, CancellationToken ct) => s.SendAgainAsync(id, ct));
         fiskalizimi.MapGet("/receipts/{id:guid}/pdf", async (Gamma.Erp.Services.Fiscalisation.SupplierInvoices s, Guid id, string? type, int? width, string? language,
             CancellationToken ct) =>

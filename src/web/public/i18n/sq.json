@@ -1588,5 +1588,8 @@
 "Waiting for you": "Ju presin juve",
 "Your work": "Puna juaj",
 "the month before": "muajit të mëparshëm",
-"weighted {0}": "e ponderuar {0}"
+"weighted {0}": "e ponderuar {0}",
+"Posted, never sent": "Të kontabilizuara, të padërguara",
+"The first {0} are shown; send them and the next ones follow.": "Shfaqen {0} të parat; dërgojini dhe vijojnë të tjerat.",
+"The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Serveri ndaloi pasi u kontabilizuan dhe para se të arrinin në sistemin tatimor, prandaj nuk kanë kupon. Dërgojini një nga një: secila shkon si do ta kishte dërguar kontabilizimi dhe nuk mund të krijojë kurrë një faturë të dytë fiskale."
 }

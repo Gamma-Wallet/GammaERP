@@ -45,6 +45,25 @@ The company currency must be ALL.
 
 Every call made to easyPos: bills, cancellations, corrections, opening cash, deposits, withdrawals and imported supplier invoices (`payments.tbl_fiscal_receipt`). Filters: period, status (Fiscalised, Not fiscalised, Refused, Cancelled, Corrected) and kind. A row not confirmed has **Send again**. A confirmed row opens easyPos's own A4 PDF (the e-invoice PDF for an e-invoice) or its 80 mm receipt image.
 
+### Posted, never sent
+
+A bill is reported right after its posting is saved. If the server stops in between (a crash, a restart, a deploy), the bill stays posted with no receipt at all, so it never shows as Not fiscalised. The register then shows a card **Posted, never sent** above its filters, read from the database each time the tab opens. It lists the posted documents that should have gone to easyPos and have no receipt:
+
+- a document of a type marked Fiscalise;
+- a cash deposit or withdrawal named in the codes (not a payment made from a bill);
+- a reversal of a bill that has its receipt;
+
+posted since the connection was first set (by its time and its posting date), and more than two minutes ago, so a bill still on its way is not shown. Each row shows the number (it opens the document), posting date, client or supplier and total, with **Send**.
+
+**Send** reports the document as its posting would have, with the document's id as easyPos's `docId`, so it can never make a second fiscal bill. The answer lands in the register: Fiscalised, or Not fiscalised / Refused with **Send again**. If the document was sent meanwhile, its receipt is shown. Nothing is sent by itself.
+
+Refused when:
+
+- "There is no such posted document."
+- "This document has nothing to report: check the company's Fiskalizimi connection and the document's type."
+
+API: `GET /fiskalizimi/not-sent?page=`, `POST /fiskalizimi/documents/{id}/send`
+
 ### Supplier invoices
 
 The invoices other businesses issued to the company, as the tax system holds them:
@@ -61,7 +80,7 @@ The invoices other businesses issued to the company, as the tax system holds the
 
 ## Through Claude
 
-Every action of this screen is also an MCP tool for administrators: `fiskalizimi`, `save_fiskalizimi`, `switch_off_fiskalizimi`, `fiskalizimi_operators`, `fiskalizimi_taxpayers`, `fiscal_register`, `fiscal_send_again`, `supplier_invoices`, `make_supplier_invoice_draft`. See [MCP tools](../mcp/tools.md). The token is accepted only with an explicit yes and never given back.
+Every action of this screen is also an MCP tool for administrators: `fiskalizimi`, `save_fiskalizimi`, `switch_off_fiskalizimi`, `fiskalizimi_operators`, `fiskalizimi_taxpayers`, `fiscal_register`, `fiscal_send_again`, `fiscal_not_sent`, `fiscal_send_not_sent`, `supplier_invoices`, `make_supplier_invoice_draft`. See [MCP tools](../mcp/tools.md). The token is accepted only with an explicit yes and never given back.
 
 ## Trying it
 
