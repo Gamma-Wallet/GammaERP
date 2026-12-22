@@ -15,7 +15,7 @@ public sealed record WorkplaceDto(Guid Id, string? Code, string? Name, bool Chos
 
 /// <summary>Who is signed in through Claude and where they work: the same cost centres as the screen after sign-in.</summary>
 [McpServerToolType]
-public sealed class WorkplaceTools(ErpDbContext db, RequestContext request, McpWorkplaces workplaces)
+public sealed class WorkplaceTools(ErpDbContext db, RequestContext request, McpWorkplaces workplaces, IHttpContextAccessor http)
 {
     [McpServerTool(Name = "list_workplaces", Title = "List where I work", ReadOnly = true)]
     [Description("The signed-in user and the places (companies and cost centres) they may work at, marking the one chosen now. Call it first; then choose_workplace if more than one is offered and none is chosen.")]
@@ -37,8 +37,9 @@ public sealed class WorkplaceTools(ErpDbContext db, RequestContext request, McpW
             throw new ModelContextProtocol.McpException("That is not one of your workplaces: take one from list_workplaces.");
         }
 
-        workplaces.Choose(request.UserId!.Value, id);
-        return new { chosen = id, message = "Chosen. The next tools work there." };
+        var user = http.HttpContext?.User ?? throw new ModelContextProtocol.McpException("Sign in first.");
+        await workplaces.ChooseAsync(request.UserId!.Value, McpWorkplaces.SignInOf(user), id, ct).ConfigureAwait(false);
+        return new { chosen = id, message = "Chosen. The next tools of this sign-in work there; other sign-ins keep their own place." };
     }
 
     private async Task<IReadOnlyList<WorkplaceDto>> OfferedAsync(CancellationToken ct)

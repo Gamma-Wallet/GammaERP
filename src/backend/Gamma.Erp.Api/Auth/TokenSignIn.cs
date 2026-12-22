@@ -62,7 +62,7 @@ public sealed class TokenSignIn(IOptionsMonitor<AuthenticationSchemeOptions> opt
         }
 
         var identity = new ClaimsIdentity([new Claim(Claims.Subject, found.User.Id.ToString()), new Claim(AuthEndpoints.TenantClaim, found.User.TenantId.ToString()),
-            new Claim(Claims.Name, found.User.Username ?? string.Empty)], SchemeName);
+            new Claim(Claims.Name, found.User.Username ?? string.Empty), new Claim(Mcp.McpWorkplaces.TokenClaim, found.Token.Id.ToString())], SchemeName);
         return AuthenticateResult.Success(new AuthenticationTicket(new ClaimsPrincipal(identity), SchemeName));
     }
 }

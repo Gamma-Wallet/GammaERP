@@ -19,7 +19,7 @@ Lists come in pages of 25 by default, 100 at most.
 | Tool | Does | Changes |
 |---|---|---|
 | `list_workplaces` | Who is signed in, whether an administrator, and the places they may work at, marking the chosen one | no |
-| `choose_workplace` | Chooses the place to work at; refused for a place that isn't the user's | no (the choice only) |
+| `choose_workplace` | Chooses the place to work at, for this sign-in only (each Claude sign-in and each personal token keeps its own); refused for a place that isn't the user's | no (the choice only) |
 | `search_guide` | Searches this user guide; the best pages with an excerpt | no |
 | `read_guide` | One guide page by its path; `README.md` is the index | no |
 

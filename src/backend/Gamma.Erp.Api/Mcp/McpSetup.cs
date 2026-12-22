@@ -15,7 +15,7 @@ public sealed record ClientRegistration(
 /// <summary>
 /// The Gamma ERP MCP server (the founder, 2026-11-04), served by the API at /mcp: Claude works as the signed-in user, with that user's rights,
 /// signed in with a personal token (Bearer GE_…) or through the ERP's own sign-in page (OAuth with code and PKCE, the client registering itself).
-/// Requests are stateless; where the user works is kept by <see cref="McpWorkplaces"/>.
+/// Requests are stateless; where the user works is kept per sign-in by <see cref="McpWorkplaces"/>.
 /// </summary>
 public static class McpSetup
 {
@@ -34,7 +34,7 @@ public static class McpSetup
     public static void AddGammaMcp(this WebApplicationBuilder builder)
     {
         ArgumentNullException.ThrowIfNull(builder);
-        builder.Services.AddSingleton<McpWorkplaces>();
+        builder.Services.AddScoped<McpWorkplaces>();
         builder.Services.AddMcpServer(options =>
             {
                 options.ServerInfo = new() { Name = "gamma-erp", Title = "Gamma ERP", Version = "1.0.0" };

@@ -47,7 +47,7 @@ Refused when:
 
 Steps: Claude calls `list_workplaces`. With more than one place and none chosen, it asks you and calls `choose_workplace`.
 
-Result: every later tool works at that place, as on the screens after choosing a cost centre. The choice lasts until the server restarts. A script can send the `X-Gamma-Node` header instead.
+Result: every later tool of this sign-in works at that place, as on the screens after choosing a cost centre. The choice belongs to the sign-in: each Claude sign-in (Claude Code, Desktop, the phone) and each personal token keeps its own place, so two of them never move each other. It is kept in the database (`users.tbl_user_workplace`, with history), so restarts and updates keep it. A script can send the `X-Gamma-Node` header instead.
 
 ## Set up the server (operators)
 
