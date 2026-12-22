@@ -148,11 +148,12 @@ public sealed class OperationTools(ErpDbContext db, RequestContext request, Visi
     [McpServerTool(Name = "pos_shift", Title = "A till's shift", ReadOnly = false, Destructive = false)]
     [Description("A point of sale's shift and cash-up, as the till does: action current (the open shift and what it took so far), open (with the cash in the drawer), close (with the cash counted; the expected cash and the difference are shown only then; a closed shift is final), or list (every shift, newest first; needs the POS shifts screen). Open and close change something: show the user what and get an explicit yes; then confirm=true. Needs the POS screen.")]
     public Task<object> PosShiftAsync(
+        [Description("True only after the user said yes (open, close). False for a read.")] bool confirm,
         [Description("current, open, close or list.")] string action,
         [Description("The point of sale or till: id or exact code (not needed for list).")] string? pointOfSale = null,
         [Description("open: the cash in the drawer; close: the cash counted.")] decimal? cash = null,
         [Description("close: an optional note.")] string? note = null,
-        [Description("True only after the user said yes (open, close).")] bool confirm = false, CancellationToken ct = default) =>
+        CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);

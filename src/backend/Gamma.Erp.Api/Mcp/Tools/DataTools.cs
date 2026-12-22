@@ -21,6 +21,7 @@ public sealed class DataTools(ErpDbContext db, RequestContext request, Visibilit
     [McpServerTool(Name = "files", Title = "The file store", ReadOnly = false, Destructive = false)]
     [Description("The Files screen: action list (files by name, a page at a time), info (one file), read (its content as base64), upload (a new file from base64, with its name and type; answers with its link, /api/v1/files/{id}, for a File or Photo property), or remove (switches a file off). Needs the Files screen. Upload and remove need an explicit yes; then confirm=true.")]
     public Task<object> FilesAsync(
+        [Description("True only after the user said yes (upload, remove). False for a read.")] bool confirm,
         [Description("list, info, read, upload or remove.")] string action,
         [Description("info, read, remove: the file's id.")] Guid? id = null,
         [Description("list: optional, part of the name.")] string? search = null,
@@ -28,7 +29,7 @@ public sealed class DataTools(ErpDbContext db, RequestContext request, Visibilit
         [Description("upload: its content type, e.g. application/pdf or image/png.")] string? contentType = null,
         [Description("upload: the content, base64.")] string? base64 = null,
         [Description("list: page number, from 1.")] int? page = null,
-        [Description("True only after the user said yes (upload, remove).")] bool confirm = false, CancellationToken ct = default) =>
+        CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
@@ -100,11 +101,12 @@ public sealed class DataTools(ErpDbContext db, RequestContext request, Visibilit
     [McpServerTool(Name = "migration", Title = "Bring data in (Migration)", ReadOnly = false, Destructive = false)]
     [Description("The Migration menu: action steps (each step in order: what it brings in, what it waits for, its rows and last run), opening (the account the opening steps balance on and where it stands), template (a step's empty Excel template, base64), export (a step's rows now, as Excel, base64), or import (an Excel file for a step, base64: without confirm it only checks and lists every error; with confirm=true, after the user's yes, it saves all the rows or none).")]
     public Task<object> MigrationAsync(
+        [Description("import: true saves (after the user's yes); false only checks. False for a read.")] bool confirm,
         [Description("steps, opening, template, export or import.")] string action,
         [Description("template, export, import: the step's code (from steps).")] string? step = null,
         [Description("import: the file's name.")] string? fileName = null,
         [Description("import: the Excel file, base64.")] string? base64 = null,
-        [Description("import: true saves (after the user's yes); false only checks.")] bool confirm = false, CancellationToken ct = default) =>
+        CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);

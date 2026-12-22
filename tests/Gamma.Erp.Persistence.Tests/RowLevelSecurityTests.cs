@@ -57,7 +57,7 @@ public sealed class RowLevelSecurityTests : IAsyncLifetime
     }
 
     private const string TenantTables = """
-        SELECT c.table_schema || '.' || c.table_name FROM information_schema.columns c
+        SELECT quote_ident(c.table_schema) || '.' || quote_ident(c.table_name) FROM information_schema.columns c
         JOIN information_schema.tables t ON t.table_schema = c.table_schema AND t.table_name = c.table_name AND t.table_type = 'BASE TABLE'
         WHERE c.column_name = 'tenant_id' AND c.table_schema NOT IN ('pg_catalog', 'information_schema')
         """;

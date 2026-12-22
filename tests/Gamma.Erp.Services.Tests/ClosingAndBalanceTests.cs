@@ -78,6 +78,9 @@ public sealed class ClosingAndBalanceTests : IAsyncLifetime
         var client = new Partner { TypeId = (await context.Set<PartnerType>().SingleAsync(t => t.Code == "LTD", ct)).Id, Code = "C1", Name = TranslatedText.English("Client"),
             TenantId = tenantId, OwnerId = company.Corporate };
         context.Add(client);
+        // In Clients, as every client is: the pack's revaluation lines take partners by category.
+        context.Add(new InterPartnerCategory { ElementId = client.Id, CategoryId = (await context.Set<PartnerCategory>().SingleAsync(c => c.Code == "CLIENTS", ct)).Id,
+            TenantId = tenantId, OwnerId = company.Corporate });
         await context.SaveChangesAsync(ct);
         var warehouse = await context.Set<CostCenter>().SingleAsync(c => c.Code == "WH", ct);
         var income = await context.Set<Chart>().SingleAsync(c => c.Code == "705", ct);
@@ -157,9 +160,11 @@ public sealed class ClosingAndBalanceTests : IAsyncLifetime
 
         var draft = await revaluation.MakeDraftAsync(new DateOnly(2026, 12, 31), ct);
         draft.Lines.Should().Be(1);
-        (await db.Set<ChartValue>().CountAsync(v => v.DocumentId == draft.Id, ct)).Should().Be(0, "the draft is not posted by itself");
+        // The draft is a sheet: its entries are booked on the journals under it.
+        var sheetAndJournals = await db.Set<Gamma.Erp.Models.Documents.Document>().Where(d => d.Id == draft.Id || d.IdSup == draft.Id).Select(d => (Guid?)d.Id).ToListAsync(ct);
+        (await db.Set<ChartValue>().CountAsync(v => sheetAndJournals.Contains(v.DocumentId), ct)).Should().Be(0, "the draft is not posted by itself");
         await shop.Documents.PostAsync(draft.Id, ct);
-        var entries = await db.Set<ChartValue>().Where(v => v.DocumentId == draft.Id).ToListAsync(ct);
+        var entries = await db.Set<ChartValue>().Where(v => sheetAndJournals.Contains(v.DocumentId)).ToListAsync(ct);
         entries.Should().NotBeEmpty();
         entries.Sum(e => e.Debit ?? 0).Should().Be(entries.Sum(e => e.Credit ?? 0)).And.Be(120m);
 
@@ -198,7 +203,7 @@ public sealed class ClosingAndBalanceTests : IAsyncLifetime
             var own = entries.Where(e => e.DocumentId == document).ToList();
             own.Should().NotBeEmpty($"document {document} was posted");
             own.Sum(e => e.Debit ?? 0).Should().Be(own.Sum(e => e.Credit ?? 0), $"document {document} balances");
-            own.Should().AllSatisfy(e => (e.Debit is null || e.Credit is null).Should().BeTrue("an entry is a debit or a credit, not both"));
+            own.Should().AllSatisfy(e => ((e.Debit ?? 0) == 0 || (e.Credit ?? 0) == 0).Should().BeTrue("an entry is a debit or a credit, not both (the other side is 0)"));
         }
 
         // A reversal mirrors its original: together they leave every account where it was.

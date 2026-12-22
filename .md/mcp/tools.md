@@ -10,7 +10,7 @@ Each tool carries its rule as an attribute (`[Screen]`, `[Report]`, `[Administra
 
 **Where:** the server at `/mcp`. Code: `src/backend/Gamma.Erp.Api/Mcp/Tools/`, `GuideTools.cs`. **Who:** the signed-in user, with their rights.
 
-Every **changing** tool takes `confirm`. Without `confirm=true` it changes nothing and answers "Not done: show the user … and call again with confirm=true after their explicit yes." Posting and reversing are marked as final (destructive) to Claude.
+Every **changing** tool takes `confirm`, always as a required argument: a tool that also reads (an `action` such as `read`, `list`, `check`) is called with `confirm=false` for the read. Without `confirm=true` it changes nothing and answers "Not done: show the user … and call again with confirm=true after their explicit yes." Posting and reversing are marked as final (destructive) to Claude.
 
 **Every call is checked against the tool's own arguments before it runs**, at the top and inside nested objects (`McpArgumentCheck.cs`). An argument the tool does not take is refused with the list of the ones it does ("Unknown argument 'query': this tool takes …"); a required one that is missing is named; a changing tool called without `confirm` gives the same answer as `confirm=false`. Nothing is dropped without a word: a wrong key used to be ignored (`query` for `search` listed everything, `day` for `date` saved a rate on 0001-01-01). An exchange rate without its date is refused by the service as well.
 

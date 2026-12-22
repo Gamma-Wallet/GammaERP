@@ -197,10 +197,11 @@ public sealed class WorkflowTools(ErpDbContext db, RequestContext request, Visib
     [McpServerTool(Name = "year_closing", Title = "Close a fiscal year", ReadOnly = false, Destructive = true)]
     [Description("A fiscal year's closing, as its screen does: action check (the year a day falls in: its period, drafts left, debit and credit, whether closed and whether it can be closed), or close (locks the year: final; nothing more is posted in it). Needs the Year closing screen. For close, show the user the check, say it is final, and get an explicit yes; then confirm=true.")]
     public Task<object> YearClosingAsync(
+        [Description("True only after the user said yes (close). False for a read.")] bool confirm,
         [Description("check or close.")] string action,
         [Description("A day of the fiscal year.")] DateOnly day,
         [Description("close: optional, the next year's currency (id or code) when it changes.")] string? nextCurrency = null,
-        [Description("True only after the user said yes (close).")] bool confirm = false, CancellationToken ct = default) =>
+        CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);

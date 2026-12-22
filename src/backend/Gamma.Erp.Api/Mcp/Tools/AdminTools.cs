@@ -32,11 +32,12 @@ public sealed class AdminTools(ErpDbContext db, RequestContext request, Visibili
     [McpServerTool(Name = "user_sign_in", Title = "A user's sign-in name, e-mail, password and places", ReadOnly = false, Destructive = false)]
     [Description("A user's sign-in, as the Users register's Sign-in tab does: action read (sign-in name, e-mail, places), username (a new sign-in name: 3 to 64 letters, digits, dots, dashes or underscores, unique), email (a new e-mail for forgotten-password codes; empty clears it), password (a new first password the user must change at the next sign-in; never repeat it back), or places (the places the user works at: the whole list). Administrators only. Changes need the administrator's explicit yes; then confirm=true.")]
     public Task<object> UserSignInAsync(
+        [Description("True only after the administrator said yes; false for read.")] bool confirm,
         [Description("read, username, email, password or places.")] string action,
         [Description("The user: id or exact code (or name).")] string user,
         [Description("username, email, password: the new value.")] string? value = null,
         [Description("places: the cost centres (ids or exact codes), the whole list.")] IReadOnlyList<string>? places = null,
-        [Description("True only after the administrator said yes (all but read).")] bool confirm = false, CancellationToken ct = default) =>
+        CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
@@ -83,10 +84,11 @@ public sealed class AdminTools(ErpDbContext db, RequestContext request, Visibili
     [McpServerTool(Name = "my_account", Title = "My rights, menu, language and password", ReadOnly = false, Destructive = false)]
     [Description("The signed-in user's own account: action rights (whether an administrator, and the rights per entity and category), menu (the company's menu as this user sees it), language (sets the user's screen language, e.g. en, it, sq), or password (changes the user's own password: the current one and the new one; never repeat them back). Language and password need the user's explicit yes; then confirm=true.")]
     public Task<object> MyAccountAsync(
+        [Description("True only after the user said yes (language, password). False for a read.")] bool confirm,
         [Description("rights, menu, language or password.")] string action,
         [Description("language: the language code; password: the new password.")] string? value = null,
         [Description("password: the current password.")] string? current = null,
-        [Description("True only after the user said yes (language, password).")] bool confirm = false, CancellationToken ct = default) =>
+        CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
@@ -117,12 +119,13 @@ public sealed class AdminTools(ErpDbContext db, RequestContext request, Visibili
     [McpServerTool(Name = "tokens", Title = "Personal tokens", ReadOnly = false, Destructive = true)]
     [Description("Personal tokens (Claude or a script signs in with one as its user): action list (the user's tokens: name, made, last used, end date), make (a new token for the signed-in user, working 90 days unless days says otherwise; its value is shown once in the answer: hand it over and never repeat it later), or revoke (switches a token off for good). With a user, an administrator lists or revokes that user's tokens. Make and revoke need an explicit yes; then confirm=true.")]
     public Task<object> TokensAsync(
+        [Description("True only after the user said yes (make, revoke). False for a read.")] bool confirm,
         [Description("list, make or revoke.")] string action,
         [Description("make: the token's name (e.g. 'Claude on the laptop').")] string? name = null,
         [Description("make: for how many days it works (1 to 3650; default 90). 0: until it is switched off.")] int days = 90,
         [Description("revoke: the token's id.")] Guid? token = null,
         [Description("Optional, administrators: another user (id or exact code).")] string? user = null,
-        [Description("True only after the user said yes (make, revoke).")] bool confirm = false, CancellationToken ct = default) =>
+        CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
@@ -251,7 +254,7 @@ public sealed class AdminTools(ErpDbContext db, RequestContext request, Visibili
     [McpServerTool(Name = "apply_migrations", Title = "Run the missing database migrations", ReadOnly = false, Destructive = false)]
     [Description("Runs the database migrations this server lacks, as the server does when it starts: first a backup of the whole database (pg_dump to the server's backup folder; if it fails nothing is changed), then the missing migrations, then the schema check against the code and the statistics. It changes the database for every company on the server, so it runs only where the server sets MCP_MIGRATIONS=true. List them with database_migrations, tell the administrator which will run, and get an explicit yes; then confirm=true. backup=false only when the administrator says they have a backup of their own. Administrators only.")]
     public Task<object> ApplyMigrationsAsync(
-        [Description("True only after the administrator said yes to running the missing migrations.")] bool confirm = false,
+        [Description("True only after the administrator said yes to running the missing migrations.")] bool confirm,
         [Description("False only when the administrator has a backup of their own and says to skip it; true by default.")] bool backup = true,
         CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
@@ -274,13 +277,14 @@ public sealed class AdminTools(ErpDbContext db, RequestContext request, Visibili
     [McpServerTool(Name = "save_skin", Title = "Upload, read or switch off a skin", ReadOnly = false, Destructive = false)]
     [Description("The company's skins beyond list_skins and use_skin: action in-use (the skin in use for erp or pos), file (a skin's tokens, as a skin file), upload (a new skin: name, kind erp or pos, dark or not, its design tokens such as --accent: #4fb7e8), built-in (back to the built-in skin of a kind), or switch-off (a skin not in use). Administrators. Changes need an explicit yes; then confirm=true.")]
     public Task<object> SaveSkinAsync(
+        [Description("True only after the administrator said yes (upload, built-in, switch-off). False for a read.")] bool confirm,
         [Description("in-use, file, upload, built-in or switch-off.")] string action,
         [Description("file, switch-off: the skin's id.")] Guid? skin = null,
         [Description("upload: the skin's name.")] string? name = null,
         [Description("in-use, upload, built-in: erp or pos.")] string? kind = null,
         [Description("upload: true for a dark skin.")] bool dark = false,
         [Description("upload: the design tokens, token → value.")] Dictionary<string, string>? designTokens = null,
-        [Description("True only after the administrator said yes (upload, built-in, switch-off).")] bool confirm = false, CancellationToken ct = default) =>
+        CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
@@ -312,12 +316,13 @@ public sealed class AdminTools(ErpDbContext db, RequestContext request, Visibili
     [McpServerTool(Name = "group_setup", Title = "A group's books, the statutory chart and the starter packs", ReadOnly = false, Destructive = false)]
     [Description("Set-up at the group and the chart: action packs (the activity profiles, the countries with a starter pack and the pack's groups), books-needed (whether the group still needs its own books), books (gives the group its own books once, from a country's pack, optionally only some groups), link-partners (makes each company of the group a partner of the others for inter-company documents), statutory (which chart category the reports read), or set-statutory (marks a chart category statutory or not). Administrators. Changes need an explicit yes; then confirm=true.")]
     public Task<object> GroupSetupAsync(
+        [Description("True only after the administrator said yes (books, link-partners, set-statutory). False for a read.")] bool confirm,
         [Description("packs, books-needed, books, link-partners, statutory or set-statutory.")] string action,
         [Description("books: the country (ISO code).")] string? country = null,
         [Description("books: optional, only these pack groups.")] IReadOnlyList<string>? groups = null,
         [Description("set-statutory: the chart category (code, name or id).")] string? chart = null,
         [Description("set-statutory: true or false.")] bool statutoryChart = true,
-        [Description("True only after the administrator said yes (books, link-partners, set-statutory).")] bool confirm = false, CancellationToken ct = default) =>
+        CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
@@ -357,9 +362,10 @@ public sealed class AdminTools(ErpDbContext db, RequestContext request, Visibili
     [McpServerTool(Name = "document_type_settings", Title = "A document type's settings", ReadOnly = false, Destructive = false)]
     [Description("A document type's General settings, as System settings › Document types does: read them (never posted, partial reversal, is a reversal and of which type, sends to production and with which type, sells the produced product, starts a repair, can be accepted, holds or pays open items, bills by plan, needs approval, sells assets, produced on the Production screen, the one chart it posts to: ChartCategoryId, e.g. a group adjustment journal on the group chart, empty = the statutory chart mapped to the others) and who it is given to; or set them (only the settings given change). Setting needs the administrator's explicit yes; then confirm=true.")]
     public Task<object> DocumentTypeSettingsAsync(
+        [Description("True only after the administrator said yes (set). False for a read.")] bool confirm,
         [Description("The document type: id, code or name.")] string type,
         [Description("Optional: the settings to change, name → value (e.g. NeedsApproval: true, ReversedDocumentTypeId: an id).")] Dictionary<string, System.Text.Json.JsonElement>? set = null,
-        [Description("True only after the administrator said yes (set).")] bool confirm = false, CancellationToken ct = default) =>
+        CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);

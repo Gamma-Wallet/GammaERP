@@ -162,10 +162,11 @@ public sealed class PosPaymentTools(ErpDbContext db, RequestContext request, Vis
     [McpServerTool(Name = "gamma_wallet_bills", Title = "Payments' Gamma Wallet bills", ReadOnly = false, Destructive = false)]
     [Description("The Gamma Wallet bills of payments (the reward the customer claims by scanning): action list (default) gives each one's state (Waiting with its QR text, Claimed, Held while the tax authority has not confirmed, Failed with the reason); check-claim asks Gamma whether the customer claimed it; send-again sends a Held or Failed one again. Needs the POS screen. send-again: tell the user and get an explicit yes; then confirm=true.")]
     public Task<object> WalletBillsAsync(
+        [Description("send-again: true only after the user said yes. False for a read.")] bool confirm,
         [Description("list (default), check-claim or send-again.")] string action = "list",
         [Description("list: the payments' ids (pay_pos_bills answers them).")] IReadOnlyList<Guid>? payments = null,
         [Description("check-claim, send-again: the Gamma bill's id.")] Guid? walletBill = null,
-        [Description("send-again: true only after the user said yes.")] bool confirm = false, CancellationToken ct = default) =>
+        CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
