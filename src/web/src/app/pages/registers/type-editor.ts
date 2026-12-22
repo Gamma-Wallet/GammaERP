@@ -14,6 +14,7 @@ import { Select, SelectOption } from '../../ui/select';
 import { Toasts } from '../../ui/toast';
 import { TranslatedInput } from '../../ui/translated-input';
 import { ProductUnits } from './product-units';
+import { textOf } from '../../ui/events';
 
 export interface TypeEditorData {
   register: Register;
@@ -74,6 +75,7 @@ export function typeToSave(draft: TypeDraft): object {
   styleUrl: './type-editor.scss',
 })
 export class TypeEditor {
+  protected readonly textOf = textOf;
   protected readonly data = inject<TypeEditorData>(DIALOG_DATA);
   protected readonly ref = inject<DialogRef<boolean>>(DialogRef);
   private readonly api = inject(EntityApi);

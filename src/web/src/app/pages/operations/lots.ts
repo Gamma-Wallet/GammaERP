@@ -11,6 +11,7 @@ import { Column, Table } from '../../ui/table';
 import { Tab, Tabs } from '../../ui/tabs';
 import { Toasts } from '../../ui/toast';
 import { today } from './register-options';
+import { textOf } from '../../ui/events';
 
 /** The day a number of days from now, as the API reads it. */
 function daysFrom(start: string, days: number): string {
@@ -30,19 +31,19 @@ function daysFrom(start: string, days: number): string {
     <ui-tabs [tabs]="tabs" [(active)]="tab" [ariaLabel]="'Lots' | t" />
     @if (tab() === 'find') {
       <section class="form">
-        <ui-field [label]="'Search' | t" [hint]="'A lot, product or holder' | t"><input uiInput type="search" (input)="typed($any($event.target).value)" /></ui-field>
-        <ui-field [label]="'Expiring within days' | t" [hint]="'Empty: all. 0: already expired' | t"><input uiInput type="number" min="0" (input)="days.set($any($event.target).value)" /></ui-field>
+        <ui-field [label]="'Search' | t" [hint]="'A lot, product or holder' | t"><input uiInput type="search" (input)="typed(textOf($event))" /></ui-field>
+        <ui-field [label]="'Expiring within days' | t" [hint]="'Empty: all. 0: already expired' | t"><input uiInput type="number" min="0" (input)="days.set(textOf($event))" /></ui-field>
       </section>
       <ui-table [columns]="columns" [rows]="rows()" [pageSize]="100" [ariaLabel]="'Lots' | t" [emptyText]="'No lot found.' | t" />
     } @else {
       <ui-table [columns]="stockColumns" [rows]="stockRows()" [pageSize]="100" [ariaLabel]="'Stock with lots' | t" [emptyText]="'No stock of a product that tracks lots.' | t" [activeId]="stockRow()?.id ?? null"
-        (rowClick)="stockRow.set($any($event))" />
+        (rowClick)="stockRow.set($event)" />
       @if (stockRow(); as s) {
         <h2>{{ '{0} at {1}: {2} without a lot' | t: (s.product) : (s.costCenter) : (s.quantity - s.inLots) }}</h2>
         <section class="form">
-          <ui-field [label]="'Lot' | t" [required]="true"><input uiInput [value]="lot()" (input)="lot.set($any($event.target).value)" /></ui-field>
+          <ui-field [label]="'Lot' | t" [required]="true"><input uiInput [value]="lot()" (input)="lot.set(textOf($event))" /></ui-field>
           <ui-field [label]="'Expiry date' | t"><ui-date [value]="expiry()" (valueChange)="expiry.set($event)" /></ui-field>
-          <ui-field [label]="'Quantity' | t" [required]="true"><input uiInput type="number" min="0" [value]="quantity()" (input)="quantity.set($any($event.target).value)" /></ui-field>
+          <ui-field [label]="'Quantity' | t" [required]="true"><input uiInput type="number" min="0" [value]="quantity()" (input)="quantity.set(textOf($event))" /></ui-field>
           <div class="actions"><button uiButton variant="primary" [disabled]="!lot().trim() || !(+quantity() > 0) || busy()" (click)="assign(s)">{{ 'Give the lot' | t }}</button></div>
         </section>
       }
@@ -51,6 +52,7 @@ function daysFrom(start: string, days: number): string {
   styleUrl: './operations.scss',
 })
 export class Lots {
+  protected readonly textOf = textOf;
   private readonly api = inject(OperationsApi);
   private readonly toasts = inject(Toasts);
   private timer?: ReturnType<typeof setTimeout>;

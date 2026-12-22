@@ -100,8 +100,8 @@
                 <dt>{{ 'Money out' | t }}</dt><dd>{{ n(x.moneyOut) }}</dd>
               </dl>
             }
-            <label>{{ 'Counted cash' | t }}<input class="control" type="number" min="0" step="0.01" [value]="countedCash()" (input)="countedCash.set($any($event.target).value)" /></label>
-            <label>{{ 'Note' | t }}<input class="control" [value]="shiftNote()" (input)="shiftNote.set($any($event.target).value)" /></label>
+            <label>{{ 'Counted cash' | t }}<input class="control" type="number" min="0" step="0.01" [value]="countedCash()" (input)="countedCash.set(textOf($event))" /></label>
+            <label>{{ 'Note' | t }}<input class="control" [value]="shiftNote()" (input)="shiftNote.set(textOf($event))" /></label>
             <button uiButton size="touch" variant="primary" [disabled]="countedCash() === '' || busy()" (click)="closeShift()">{{ 'Close the shift' | t }}</button>
           } @else {
             <ng-container [ngTemplateOutlet]="noShift" />
@@ -247,7 +247,7 @@
                     <button type="button" [class.current]="shareCount() === k" [attr.aria-pressed]="shareCount() === k" (click)="share(k)">{{ 'Split' | t }} {{ k }}</button>
                   }
                   <input type="number" inputmode="decimal" min="0" step="0.01" [value]="part() ?? ''" [placeholder]="'Part to pay' | t" [attr.aria-label]="'Part to pay' | t"
-                    (change)="setPart($any($event.target).value)" />
+                    (change)="setPart(textOf($event))" />
                   @if (part() !== null) { <button type="button" (click)="whole()">{{ 'Whole bill' | t }}</button> }
                 </div>
                 @if (shareNote()) { <p class="muted">{{ shareNote() }}</p> }
@@ -370,7 +370,7 @@
             <h1>{{ 'Contracts' | t }}</h1>
             <span class="spacer"></span>
             <input class="control contract-search" type="search" [attr.aria-label]="'Client or contract' | t" [placeholder]="'Client or contract' | t" [value]="contractSearch()"
-              (input)="contractSearch.set($any($event.target).value)" (keyup.enter)="loadContracts()" />
+              (input)="contractSearch.set(textOf($event))" (keyup.enter)="loadContracts()" />
             <button uiButton size="small" (click)="loadContracts()">{{ 'Search' | t }}</button>
           </div>
           <table>
@@ -406,7 +406,7 @@
                   <p class="muted">{{ 'There is no one to choose.' | t }}</p>
                 }
               </div>
-              <label class="reason">{{ 'Reason' | t }} <input class="control" [value]="reason()" (input)="reason.set($any($event.target).value)" [placeholder]="'e.g. ice from the shop' | t" /></label>
+              <label class="reason">{{ 'Reason' | t }} <input class="control" [value]="reason()" (input)="reason.set(textOf($event))" [placeholder]="'e.g. ice from the shop' | t" /></label>
             } @else {
               <p class="muted">{{ 'No document type is set for money {0}.' | t: (cashKind()) }}</p>
             }
@@ -479,6 +479,6 @@
   } @else {
     <h1>{{ 'Open a shift' | t }}</h1>
   }
-  <label>{{ 'Cash in the drawer' | t }}<input class="control" type="number" min="0" step="0.01" [value]="openingCash()" (input)="openingCash.set($any($event.target).value)" /></label>
+  <label>{{ 'Cash in the drawer' | t }}<input class="control" type="number" min="0" step="0.01" [value]="openingCash()" (input)="openingCash.set(textOf($event))" /></label>
   <button uiButton size="touch" variant="primary" [disabled]="openingCash() === '' || busy()" (click)="openShift()">{{ 'Open the shift' | t }}</button>
 </ng-template>

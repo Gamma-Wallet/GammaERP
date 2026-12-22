@@ -50,11 +50,11 @@ export function changeTitle(row: Pick<ActivityRow, 'action' | 'record' | 'docume
     <ui-tabs [tabs]="tabs" [(active)]="tab" [ariaLabel]="'User activity' | t" />
     @if (tab() === 'activity') {
       <ui-table [columns]="tableColumns" [rows]="tableRows()" [pageSize]="50" [ariaLabel]="'Tables' | t" [emptyText]="'Nothing was done in this period.' | t" [activeId]="chosen()?.table ?? null"
-        (rowClick)="openTable($any($event))" />
+        (rowClick)="openTable($event)" />
       @if (chosen(); as t) {
         <h2>{{ t.label }}</h2>
         @if (rows().length >= maxRows) { <p class="who">{{ 'The latest {0} rows. Choose fewer days or one user to see the others.' | t: (maxRows) }}</p> }
-        <ui-table [columns]="rowColumns" [rows]="rows()" [pageSize]="50" [ariaLabel]="'Rows' | t" [emptyText]="'No row.' | t" [activeId]="row()?.id ?? null" (rowClick)="openRow($any($event))" />
+        <ui-table [columns]="rowColumns" [rows]="rows()" [pageSize]="50" [ariaLabel]="'Rows' | t" [emptyText]="'No row.' | t" [activeId]="row()?.id ?? null" (rowClick)="openRow($event)" />
       }
       @if (row(); as r) {
         <h2>{{ title() }}</h2>

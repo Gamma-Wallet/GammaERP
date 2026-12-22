@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 import { companyLanguage } from '../core/i18n';
+import { textOf } from './events';
 
 /** The languages a text can be written in (the EU's and the region's), by code. */
 export const LANGUAGES: Record<string, string | undefined> = {
@@ -25,10 +26,10 @@ export function languagesOf(): string[] {
           <span class="code" [title]="names[language] ?? language">{{ language }}</span>
           @if (multiline()) {
             <textarea class="control" [value]="value()?.[language] ?? ''" [disabled]="disabled()" [attr.aria-label]="label() + ' (' + (names[language] ?? language) + ')'"
-              (input)="set(language, $any($event.target).value)"></textarea>
+              (input)="set(language, textOf($event))"></textarea>
           } @else {
             <input class="control" [value]="value()?.[language] ?? ''" [disabled]="disabled()" [attr.aria-invalid]="invalid() && language === 'en' ? 'true' : null"
-              [attr.aria-label]="label() + ' (' + (names[language] ?? language) + ')'" (input)="set(language, $any($event.target).value)" />
+              [attr.aria-label]="label() + ' (' + (names[language] ?? language) + ')'" (input)="set(language, textOf($event))" />
           }
         </label>
       }
@@ -42,6 +43,7 @@ export function languagesOf(): string[] {
   `,
 })
 export class TranslatedInput {
+  protected readonly textOf = textOf;
   protected readonly names = LANGUAGES;
   readonly value = model<Record<string, string> | null>(null);
   readonly label = input('');

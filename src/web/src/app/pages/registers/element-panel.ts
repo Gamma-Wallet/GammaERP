@@ -26,6 +26,7 @@ import { TranslatedInput, languagesOf } from '../../ui/translated-input';
 import { PosSetup } from './pos-setup';
 import { OpportunityFieldsForm } from './opportunity-fields';
 import { ProductUnits } from './product-units';
+import { textOf } from '../../ui/events';
 
 /** What an element looks like before it is saved: in the category the list shows, of the type chosen there. */
 export function newElement(categoryId: string, typeId: string | null): Element {
@@ -102,6 +103,7 @@ export function vatOptionsOf(rows: readonly Record<string, unknown>[]): SelectOp
   styleUrl: './element-panel.scss',
 })
 export class ElementPanel {
+  protected readonly textOf = textOf;
   private readonly api = inject(EntityApi);
   private readonly config = inject(ConfigApi);
   private readonly rights = inject(RightsService);

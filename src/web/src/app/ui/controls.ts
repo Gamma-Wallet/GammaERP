@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, Directive, computed, inject, input, model } from '@angular/core';
 import { text } from '../core/text';
+import { checkedOf } from './events';
 
 let nextId = 0;
 
@@ -23,6 +24,7 @@ export function uniqueId(prefix: string): string {
   },
 })
 export class Button {
+  protected readonly checkedOf = checkedOf;
   readonly variant = input<'default' | 'primary' | 'quiet' | 'danger'>('default');
   readonly size = input<'medium' | 'small' | 'touch'>('medium');
   /** A square button with only an icon; give it an aria-label. */
@@ -96,7 +98,7 @@ export class Input {
   template: `
     <label>
       <input type="checkbox" [checked]="checked()" [indeterminate]="indeterminate()" [disabled]="disabled()"
-        (change)="checked.set($any($event.target).checked)" [attr.aria-label]="ariaLabel()" />
+        (change)="checked.set(checkedOf($event))" [attr.aria-label]="ariaLabel()" />
       <span class="box" aria-hidden="true"></span>
       <span class="text"><ng-content /></span>
     </label>
@@ -123,6 +125,7 @@ export class Input {
   `,
 })
 export class Checkbox {
+  protected readonly checkedOf = checkedOf;
   readonly checked = model(false);
   readonly indeterminate = input(false);
   readonly disabled = input(false);

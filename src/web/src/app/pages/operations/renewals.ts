@@ -10,6 +10,7 @@ import { Button, Field, Input } from '../../ui/controls';
 import { formatDate, formatNumber } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Toasts } from '../../ui/toast';
+import { textOf } from '../../ui/events';
 
 interface Renewal {
   contractId: string;
@@ -28,7 +29,7 @@ interface Renewal {
   template: `
     <div class="head"><h1>{{ 'Renewals' | t }}</h1></div>
     <section class="form">
-      <ui-field [label]="'Ending within (days)' | t"><input uiInput type="number" min="0" [value]="days()" (change)="choose(+$any($event.target).value)" /></ui-field>
+      <ui-field [label]="'Ending within (days)' | t"><input uiInput type="number" min="0" [value]="days()" (change)="choose(+textOf($event))" /></ui-field>
     </section>
     @if (message()) { <p class="message" role="alert"><ui-icon name="critical" [size]="16" />{{ message() }}</p> }
     @if (rows().length) {
@@ -51,6 +52,7 @@ interface Renewal {
   styleUrl: './operations.scss',
 })
 export class Renewals {
+  protected readonly textOf = textOf;
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
   private readonly toasts = inject(Toasts);

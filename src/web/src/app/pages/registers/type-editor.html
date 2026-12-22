@@ -6,16 +6,16 @@
         <ui-translated-input [label]="'Name' | t" [value]="draft().name" (valueChange)="set({ name: $event ?? {} })" />
       </ui-field>
       <ui-field [label]="'Code' | t" [error]="errors()['code'] ?? null">
-        <input uiInput [value]="draft().code ?? ''" (input)="set({ code: $any($event.target).value || null })" />
+        <input uiInput [value]="draft().code ?? ''" (input)="set({ code: textOf($event) || null })" />
       </ui-field>
       <ui-field [label]="'Under' | t" [hint]="'Empty: at the top' | t" [error]="errors()['idSup'] ?? null">
         <ui-select [options]="parents()" [value]="draft().idSup" (valueChange)="set({ idSup: $event })" />
       </ui-field>
       <ui-field [label]="'Codes from' | t" [hint]="'Rows of the type get the next code' | t">
-        <input uiInput [numeric]="true" inputmode="numeric" [value]="draft().codeStart ?? ''" (input)="set({ codeStart: number($any($event.target).value) })" />
+        <input uiInput [numeric]="true" inputmode="numeric" [value]="draft().codeStart ?? ''" (input)="set({ codeStart: number(textOf($event)) })" />
       </ui-field>
       <ui-field [label]="'Codes to' | t" [error]="errors()['codeCurrent'] ?? null">
-        <input uiInput [numeric]="true" inputmode="numeric" [value]="draft().codeEnd ?? ''" (input)="set({ codeEnd: number($any($event.target).value) })" />
+        <input uiInput [numeric]="true" inputmode="numeric" [value]="draft().codeEnd ?? ''" (input)="set({ codeEnd: number(textOf($event)) })" />
       </ui-field>
       <ui-field class="wide" [label]="'Categories' | t" [hint]="'The categories whose rows may have this type' | t" [error]="errors()['categoryIds'] ?? null">
         <ui-select [multiple]="true" [options]="categoryOptions()" [values]="draft().categoryIds" (valuesChange)="set({ categoryIds: $event })" />
@@ -60,7 +60,7 @@
               <ui-select [options]="kinds" [value]="p.kind" (valueChange)="setProperty(i, { kind: $event ?? Kind.Text })" />
             </ui-field>
             <ui-field [label]="'Code' | t" [hint]="(p.usedByErp ? 'Used by the ERP: the code stays, the name can change' : 'A key the system reads, e.g. BARCODE. Empty for most') | t">
-              <input class="control" [value]="p.code ?? ''" [readOnly]="!!p.usedByErp" (input)="setProperty(i, { code: $any($event.target).value.trim().toUpperCase() || null })" />
+              <input class="control" [value]="p.code ?? ''" [readOnly]="!!p.usedByErp" (input)="setProperty(i, { code: textOf($event).trim().toUpperCase() || null })" />
             </ui-field>
             @if (p.kind === Kind.Lookup) {
               <ui-field [label]="'Picks from' | t" [required]="true">

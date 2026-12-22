@@ -63,7 +63,7 @@
           (click)="toggleTree()"><ui-icon [name]="treeOpen() ? 'panel-close' : 'panel-open'" /></button>
         <div class="search">
           <ui-icon name="search" />
-          <input uiInput type="search" [placeholder]="'Search by code or name' | t" [attr.aria-label]="'Search' | t" [value]="search()" (input)="onSearch($any($event.target).value)" />
+          <input uiInput type="search" [placeholder]="'Search by code or name' | t" [attr.aria-label]="'Search' | t" [value]="search()" (input)="onSearch(textOf($event))" />
         </div>
         @if (typeChips().length > 1) {
           <ui-chips [chips]="typeChips()" [chosen]="typeIds()" (chosenChange)="chooseTypes($event)" [showAll]="true" [ariaLabel]="'Types' | t" />

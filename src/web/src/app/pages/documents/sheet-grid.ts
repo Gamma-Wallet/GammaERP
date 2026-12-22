@@ -7,6 +7,7 @@ import { formatNumber, textIn } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
 import { blankRow, journalOf, locationSide, rowOf, SheetRow, sheetTotals, withAmount } from './sheet-logic';
+import { textOf } from '../../ui/events';
 
 /**
  * The one grid of a sheet: each row is a journal under the sheet with its one transaction: which journal type, which
@@ -34,9 +35,9 @@ import { blankRow, journalOf, locationSide, rowOf, SheetRow, sheetTotals, withAm
                 (search)="findElement(r, $event)" (valueChange)="chooseElement(i, $event)" /></td>
               <td><ui-select [options]="locationOptions(r)" [searchable]="true" [value]="r.locationId" [disabled]="readOnly() || !hasLocation(r)" [ariaLabel]="'Where of row ' + (i + 1)"
                 (search)="findLocation(r, $event)" (valueChange)="chooseLocation(i, $event)" /></td>
-              <td><input uiInput class="num" inputmode="decimal" [attr.aria-label]="'Debit of row ' + (i + 1)" [disabled]="readOnly()" [value]="r.debit ?? ''" (change)="amount(i, 'debit', $any($event.target).value)" /></td>
-              <td><input uiInput class="num" inputmode="decimal" [attr.aria-label]="'Credit of row ' + (i + 1)" [disabled]="readOnly()" [value]="r.credit ?? ''" (change)="amount(i, 'credit', $any($event.target).value)" /></td>
-              <td><input uiInput [attr.aria-label]="'Description of row ' + (i + 1)" [disabled]="readOnly()" [value]="r.description" (change)="set(i, { description: $any($event.target).value })" /></td>
+              <td><input uiInput class="num" inputmode="decimal" [attr.aria-label]="'Debit of row ' + (i + 1)" [disabled]="readOnly()" [value]="r.debit ?? ''" (change)="amount(i, 'debit', textOf($event))" /></td>
+              <td><input uiInput class="num" inputmode="decimal" [attr.aria-label]="'Credit of row ' + (i + 1)" [disabled]="readOnly()" [value]="r.credit ?? ''" (change)="amount(i, 'credit', textOf($event))" /></td>
+              <td><input uiInput [attr.aria-label]="'Description of row ' + (i + 1)" [disabled]="readOnly()" [value]="r.description" (change)="set(i, { description: textOf($event) })" /></td>
               @if (!readOnly()) {
                 <td class="n"><button uiButton variant="quiet" size="small" [iconOnly]="true" [attr.aria-label]="'Remove row ' + (i + 1)" (click)="remove(i)"><ui-icon name="trash" [size]="14" /></button></td>
               }
@@ -73,6 +74,7 @@ import { blankRow, journalOf, locationSide, rowOf, SheetRow, sheetTotals, withAm
   `,
 })
 export class SheetGrid {
+  protected readonly textOf = textOf;
   private readonly api = inject(DocumentApi);
   private readonly entities = inject(EntityApi);
 

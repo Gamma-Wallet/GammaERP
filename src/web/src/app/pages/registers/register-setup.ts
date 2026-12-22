@@ -57,7 +57,7 @@ export function typesIn(types: readonly ElementType[], categories: readonly Cate
         <button uiButton size="small" (click)="editCategory(null)"><ui-icon name="plus" [size]="14" />{{ 'Category' | t }}</button>
       </div>
       <ui-tree-table [columns]="categoryColumns" [rows]="categoryRows()" [(expanded)]="openCategories" [ariaLabel]="'Categories' | t" [activeId]="selected()"
-        (rowClick)="select($any($event).id)">
+        (rowClick)="select($event.id)">
         <ng-template uiCell="holds" let-row>
           @if ($any(row).holds) { <ui-status kind="good">{{ 'Holds rows' | t }}</ui-status> } @else { <ui-status>{{ 'Folder' | t }}</ui-status> }
         </ng-template>
@@ -74,7 +74,7 @@ export function typesIn(types: readonly ElementType[], categories: readonly Cate
           <button uiButton size="small" (click)="editType(null)"><ui-icon name="plus" [size]="14" />{{ 'Type' | t }}</button>
         </div>
       </div>
-      <ui-tree-table [columns]="typeColumns" [rows]="typeRows()" [(expanded)]="openTypes" [ariaLabel]="'Types' | t" (rowClick)="editType($any($event).id)">
+      <ui-tree-table [columns]="typeColumns" [rows]="typeRows()" [(expanded)]="openTypes" [ariaLabel]="'Types' | t" (rowClick)="editType($event.id)">
         <ng-template uiCell="holds" let-row>
           @if ($any(row).holds) { <ui-status kind="good">{{ 'Rows' | t }}</ui-status> } @else { <ui-status>{{ 'Folder' | t }}</ui-status> }
         </ng-template>

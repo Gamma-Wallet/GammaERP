@@ -15,6 +15,7 @@ import { Button, Checkbox, Field, Input } from '../../ui/controls';
 import { Dialogs } from '../../ui/dialog';
 import { Icon } from '../../ui/icon';
 import { Toasts } from '../../ui/toast';
+import { textOf } from '../../ui/events';
 
 type Tab = 'settings' | 'register' | 'purchases';
 
@@ -64,19 +65,19 @@ function monthSoFar(): { from: string; to: string } {
             <section class="card">
               <h2>{{ 'Connection' | t }}</h2>
               <ui-field [label]="'Server' | t" [required]="true">
-                <select class="control" [value]="environment()" (change)="environment.set($any($event.target).value)">
+                <select class="control" [value]="environment()" (change)="environment.set(textOf($event))">
                   @for (e of d.choices?.environments ?? []; track e.name) { <option [value]="e.name" [selected]="e.name === environment()">{{ e.name }}</option> }
                 </select>
               </ui-field>
               <ui-field [label]="'Token' | t" [required]="!d.settings?.tokenSet" [hint]="d.settings?.tokenSet ? ('Set. Paste a new one only to replace it.' | t) : ('The device token easyPos gave. It is tested before it is saved, then never shown again.' | t)">
-                <input uiInput type="password" autocomplete="off" [value]="token()" (input)="token.set($any($event.target).value)" />
+                <input uiInput type="password" autocomplete="off" [value]="token()" (input)="token.set(textOf($event))" />
               </ui-field>
               <ui-field [label]="'Integration name' | t" [hint]="'Sent to easyPos with every call (integration-app).' | t">
-                <input uiInput [value]="integrationApp()" (input)="integrationApp.set($any($event.target).value)" />
+                <input uiInput [value]="integrationApp()" (input)="integrationApp.set(textOf($event))" />
               </ui-field>
               <ui-field [label]="'Operator' | t" [required]="true" [hint]="'The operator code every bill goes out with (one for the whole company).' | t">
                 <div class="row">
-                  <select class="control" [value]="codes().operator ?? ''" (change)="setCode({ operator: $any($event.target).value || null })">
+                  <select class="control" [value]="codes().operator ?? ''" (change)="setCode({ operator: textOf($event) || null })">
                     <option value="">—</option>
                     @if (codes().operator && !hasOperator(codes().operator!)) { <option [value]="codes().operator" selected>{{ codes().operator }}</option> }
                     @for (o of operators(); track o.code) { <option [value]="o.code" [selected]="o.code === codes().operator">{{ o.name }} · {{ o.code }}</option> }
@@ -93,7 +94,7 @@ function monthSoFar(): { from: string; to: string } {
               <div class="map">
                 @for (g of d.choices?.vatGroups ?? []; track g.id) {
                   <label>{{ g.name }} @if (g.rate !== null) { <span class="muted">({{ g.rate }}%)</span> }</label>
-                  <select class="control" [value]="codes().vat[g.id] ?? ''" (change)="setMap('vat', g.id, $any($event.target).value)">
+                  <select class="control" [value]="codes().vat[g.id] ?? ''" (change)="setMap('vat', g.id, textOf($event))">
                     <option value="">—</option>
                     @for (c of d.choices?.vatCodes ?? []; track c.code) { <option [value]="c.code" [selected]="codes().vat[g.id] === c.code">{{ c.code }} · {{ c.label }}</option> }
                   </select>
@@ -106,13 +107,13 @@ function monthSoFar(): { from: string; to: string } {
               <div class="map">
                 @for (m of d.choices?.paymentMethods ?? []; track m.id) {
                   <label>{{ m.name }}</label>
-                  <select class="control" [value]="codes().payment[m.id] ?? ''" (change)="setMap('payment', m.id, $any($event.target).value)">
+                  <select class="control" [value]="codes().payment[m.id] ?? ''" (change)="setMap('payment', m.id, textOf($event))">
                     <option value="">—</option>
                     @for (c of d.choices?.paymentTypes ?? []; track c) { <option [value]="c" [selected]="codes().payment[m.id] === c">{{ c }}</option> }
                   </select>
                 }
                 <label>{{ 'A bill not paid yet' | t }}</label>
-                <select class="control" [value]="codes().unpaidPayment ?? ''" (change)="setCode({ unpaidPayment: $any($event.target).value || null })">
+                <select class="control" [value]="codes().unpaidPayment ?? ''" (change)="setCode({ unpaidPayment: textOf($event) || null })">
                   <option value="">—</option>
                   @for (c of d.choices?.paymentTypes ?? []; track c) { <option [value]="c" [selected]="codes().unpaidPayment === c">{{ c }}</option> }
                 </select>
@@ -124,13 +125,13 @@ function monthSoFar(): { from: string; to: string } {
               <div class="map">
                 @for (u of d.choices?.units ?? []; track u.id) {
                   <label>{{ u.name }}</label>
-                  <select class="control" [value]="codes().unit[u.id] ?? ''" (change)="setMap('unit', u.id, $any($event.target).value)">
+                  <select class="control" [value]="codes().unit[u.id] ?? ''" (change)="setMap('unit', u.id, textOf($event))">
                     <option value="">—</option>
                     @for (c of d.choices?.unitCodes ?? []; track c.code) { <option [value]="c.code" [selected]="codes().unit[u.id] === c.code">{{ c.code }} · {{ c.label }}</option> }
                   </select>
                 }
                 <label>{{ 'Any other unit' | t }}</label>
-                <select class="control" [value]="codes().defaultUnit ?? ''" (change)="setCode({ defaultUnit: $any($event.target).value || null })">
+                <select class="control" [value]="codes().defaultUnit ?? ''" (change)="setCode({ defaultUnit: textOf($event) || null })">
                   <option value="">—</option>
                   @for (c of d.choices?.unitCodes ?? []; track c.code) { <option [value]="c.code" [selected]="codes().defaultUnit === c.code">{{ c.code }} · {{ c.label }}</option> }
                 </select>
@@ -143,7 +144,7 @@ function monthSoFar(): { from: string; to: string } {
               <div class="map">
                 @for (f of bankFields; track f.key) {
                   <label>{{ f.label | t }}</label>
-                  <input uiInput [value]="bankValue(f.key)" (input)="setBank(f.key, $any($event.target).value)" />
+                  <input uiInput [value]="bankValue(f.key)" (input)="setBank(f.key, textOf($event))" />
                 }
               </div>
             </section>
@@ -175,7 +176,7 @@ function monthSoFar(): { from: string; to: string } {
               <div class="map">
                 @for (f of purchaseFields; track f.key) {
                   <label>{{ f.label | t }}</label>
-                  <select class="control" [value]="purchaseValue(f.key)" (change)="setPurchase(f.key, $any($event.target).value)">
+                  <select class="control" [value]="purchaseValue(f.key)" (change)="setPurchase(f.key, textOf($event))">
                     <option value="">—</option>
                     @for (x of purchaseChoices(f.key); track x.id) { <option [value]="x.id" [selected]="purchaseValue(f.key) === x.id">{{ x.name }}@if (typeNote(x); as n) { ({{ n }}) }</option> }
                   </select>
@@ -218,12 +219,12 @@ function monthSoFar(): { from: string; to: string } {
               <ui-field [label]="'From' | t"><ui-date [value]="filter().from" (valueChange)="setFilter({ from: $event })" /></ui-field>
               <ui-field [label]="'To' | t"><ui-date [value]="filter().to" (valueChange)="setFilter({ to: $event })" /></ui-field>
               <ui-field [label]="'Status' | t">
-                <select class="control" [value]="filter().status" (change)="setFilter({ status: $any($event.target).value })">
+                <select class="control" [value]="filter().status" (change)="setFilter({ status: textOf($event) })">
                   @for (x of statuses; track x.id) { <option [value]="x.id" [selected]="filter().status === x.id">{{ x.label | t }}</option> }
                 </select>
               </ui-field>
               <ui-field [label]="'Kind' | t">
-                <select class="control" [value]="filter().operation" (change)="setFilter({ operation: $any($event.target).value })">
+                <select class="control" [value]="filter().operation" (change)="setFilter({ operation: textOf($event) })">
                   @for (x of operations; track x.id) { <option [value]="x.id" [selected]="filter().operation === x.id">{{ x.label | t }}</option> }
                 </select>
               </ui-field>
@@ -317,8 +318,8 @@ function monthSoFar(): { from: string; to: string } {
                           @if (l.productId) { {{ l.productName }} }
                           @else {
                             <div class="pick">
-                              <input class="control" [placeholder]="'Search a product' | t" [attr.aria-label]="'Search a product' | t" (input)="search(l.index, $any($event.target).value)" />
-                              <select class="control" [attr.aria-label]="'Product' | t" (change)="pick(l.index, $any($event.target).value)">
+                              <input class="control" [placeholder]="'Search a product' | t" [attr.aria-label]="'Search a product' | t" (input)="search(l.index, textOf($event))" />
+                              <select class="control" [attr.aria-label]="'Product' | t" (change)="pick(l.index, textOf($event))">
                                 <option value="">—</option>
                                 @for (o of found()[l.index] ?? []; track o.id) { <option [value]="o.id" [selected]="picked()[l.index] === o.id">{{ o.name }} @if (o.code) { ({{ o.code }}) }</option> }
                               </select>
@@ -382,6 +383,7 @@ function monthSoFar(): { from: string; to: string } {
   `,
 })
 export class Fiskalizimi {
+  protected readonly textOf = textOf;
   private readonly api = inject(FiskalizimiApi);
   private readonly toasts = inject(Toasts);
   private readonly dialogs = inject(Dialogs);

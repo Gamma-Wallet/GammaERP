@@ -6,6 +6,7 @@ import { Line } from '../../core/documents';
 import { Button, Checkbox, Field, Input } from '../../ui/controls';
 import { DialogFrame } from '../../ui/dialog';
 import { formatNumber } from '../../ui/format';
+import { textOf } from '../../ui/events';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -60,7 +61,7 @@ export function changedQuantities(lines: readonly Line[], typed: Record<string, 
                     <td class="num figures">{{ chosenOf(line).length }}</td>
                   } @else {
                     <td class="num"><input class="control number" inputmode="decimal" [attr.aria-label]="'Reverse quantity of ' + (line.elementName ?? '')"
-                      [value]="typed()[line.id!] ?? line.quantity" (input)="type(line.id!, $any($event.target).value)" /></td>
+                      [value]="typed()[line.id!] ?? line.quantity" (input)="type(line.id!, textOf($event))" /></td>
                   }
                 </tr>
                 @if (line.serials?.length) {
@@ -94,6 +95,7 @@ export function changedQuantities(lines: readonly Line[], typed: Record<string, 
   `,
 })
 export class ReverseDialog {
+  protected readonly textOf = textOf;
   protected readonly data = inject<ReverseData>(DIALOG_DATA);
   protected readonly ref = inject<DialogRef<ReverseResult>>(DialogRef);
   protected readonly date = signal(today());
@@ -147,10 +149,10 @@ export function addressesOf(typed: string): string[] {
     <ui-dialog [title]="'E-mail ' + data" width="520px">
       <div class="grid">
         <ui-field [label]="'Recipient' | t" [required]="true" [hint]="'Several addresses: separate them with commas' | t">
-          <input uiInput type="email" multiple [value]="to()" (input)="to.set($any($event.target).value)" />
+          <input uiInput type="email" multiple [value]="to()" (input)="to.set(textOf($event))" />
         </ui-field>
-        <ui-field [label]="'Subject' | t"><input uiInput [value]="subject()" (input)="subject.set($any($event.target).value)" /></ui-field>
-        <ui-field [label]="'Message' | t"><textarea uiInput [value]="message()" (input)="message.set($any($event.target).value)"></textarea></ui-field>
+        <ui-field [label]="'Subject' | t"><input uiInput [value]="subject()" (input)="subject.set(textOf($event))" /></ui-field>
+        <ui-field [label]="'Message' | t"><textarea uiInput [value]="message()" (input)="message.set(textOf($event))"></textarea></ui-field>
         <p class="muted">{{ 'The document goes as a PDF attachment.' | t }}</p>
       </div>
       <ng-container dialog-footer>
@@ -162,6 +164,7 @@ export function addressesOf(typed: string): string[] {
   styles: `.grid { display: grid; gap: var(--space-4); } p { margin: 0; }`,
 })
 export class EmailDialog {
+  protected readonly textOf = textOf;
   protected readonly data = inject<string>(DIALOG_DATA);
   protected readonly ref = inject<DialogRef<EmailResult>>(DialogRef);
   protected readonly to = signal('');

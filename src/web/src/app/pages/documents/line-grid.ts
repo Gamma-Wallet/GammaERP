@@ -13,6 +13,7 @@ import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
 import { SerialDialog, SerialDialogData } from './serial-dialog';
 import { Toasts } from '../../ui/toast';
+import { textOf } from '../../ui/events';
 
 /** A line on the screen: the API's line, a key to track it, and the names its pickers show. */
 export interface LineDraft extends Line {
@@ -118,7 +119,7 @@ export function draftOf(line: Line): LineDraft {
                     @if (line.tracksLot) {
                       <span class="lot">
                         <input class="control" [attr.list]="'lots-' + i" [attr.aria-label]="'Lot' | t" [placeholder]="'Lot' | t" [value]="line.lot ?? ''" [disabled]="readOnly()"
-                          (focus)="loadLots(i)" (input)="set(i, { lot: $any($event.target).value.trim() || null })" />
+                          (focus)="loadLots(i)" (input)="set(i, { lot: textOf($event).trim() || null })" />
                         <datalist [id]="'lots-' + i">
                           @for (l of heldLots()[line.elementId!] ?? []; track l.id) { <option [value]="l.lot">{{ l.quantity }}{{ l.expiryDate ? ' · ' + l.expiryDate : '' }}</option> }
                         </datalist>
@@ -133,7 +134,7 @@ export function draftOf(line: Line): LineDraft {
               }
               @if (form().paysOpenItems) {
                 <td><input class="control" [attr.aria-label]="'Invoice number' | t" [value]="line.referenceNumber ?? ''" [disabled]="readOnly()"
-                  (input)="set(i, { referenceNumber: $any($event.target).value.trim() || null })" />
+                  (input)="set(i, { referenceNumber: textOf($event).trim() || null })" />
                   @if (line.exchangeGainLcu) { <small class="exchange">{{ 'Exchange gain' | t }} {{ line.exchangeGainLcu.toFixed(2) }}</small> }
                   @if (line.exchangeLossLcu) { <small class="exchange">{{ 'Exchange loss' | t }} {{ line.exchangeLossLcu.toFixed(2) }}</small> }
                 </td>
@@ -152,19 +153,19 @@ export function draftOf(line: Line): LineDraft {
               @if (cols().has('quantity')) {
                 <td>@if (uses(kindOf(line)?.fill ?? null, 'quantity')) {
                   <input class="control number" inputmode="decimal" [attr.aria-label]="'Quantity' | t" [value]="line.quantity ?? ''" [disabled]="readOnly()"
-                    [attr.aria-invalid]="cellError(i, 'quantity') ? 'true' : null" (input)="setNumber(i, 'quantity', $any($event.target).value)" />
+                    [attr.aria-invalid]="cellError(i, 'quantity') ? 'true' : null" (input)="setNumber(i, 'quantity', textOf($event))" />
                 }</td>
               }
               @if (cols().has('unitPrice')) {
                 <td>@if (uses(kindOf(line)?.fill ?? null, 'unitPrice')) {
                   <input class="control number" inputmode="decimal" [attr.aria-label]="'Price' | t" [value]="line.price ?? ''" [disabled]="readOnly()"
-                    [attr.aria-invalid]="cellError(i, 'price') ? 'true' : null" (input)="setNumber(i, 'price', $any($event.target).value)" />
+                    [attr.aria-invalid]="cellError(i, 'price') ? 'true' : null" (input)="setNumber(i, 'price', textOf($event))" />
                 }</td>
               }
               @if (cols().has('discount')) {
                 <td>@if (uses(kindOf(line)?.fill ?? null, 'discount')) {
                   <input class="control number" inputmode="decimal" [attr.aria-label]="'Discount per unit' | t" [value]="line.discount ?? ''" [disabled]="readOnly()"
-                    (input)="setNumber(i, 'discount', $any($event.target).value)" />
+                    (input)="setNumber(i, 'discount', textOf($event))" />
                 }</td>
               }
               @if (cols().has('vatGroup')) {
@@ -238,6 +239,7 @@ export function draftOf(line: Line): LineDraft {
   `,
 })
 export class LineGrid {
+  protected readonly textOf = textOf;
   private readonly api = inject(DocumentApi);
   private readonly entities = inject(EntityApi);
   private readonly dialogs = inject(Dialogs);

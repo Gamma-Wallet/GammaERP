@@ -13,6 +13,7 @@ import { Select, SelectOption } from '../../ui/select';
 import { Tab, Tabs } from '../../ui/tabs';
 import { Toasts } from '../../ui/toast';
 import { registerOptions, today } from './register-options';
+import { textOf } from '../../ui/events';
 
 /** Whether a line's place lacks what it needs (held is known and below the quantity, which already counts the waste). */
 export function short(line: ProductionLine): boolean {
@@ -37,7 +38,7 @@ export function short(line: ProductionLine): boolean {
         <section class="form">
           <ui-field [label]="'Product' | t" [required]="true"><ui-select [options]="products()" [searchable]="true" [value]="product()" (valueChange)="chooseProduct($event)" /></ui-field>
           <ui-field [label]="'Unit' | t" [required]="true"><ui-select [options]="units()" [searchable]="true" [value]="unit()" (valueChange)="unit.set($event)" /></ui-field>
-          <ui-field [label]="'Quantity' | t" [required]="true"><input uiInput [numeric]="true" inputmode="decimal" [value]="quantity()" (input)="quantity.set($any($event.target).value)" /></ui-field>
+          <ui-field [label]="'Quantity' | t" [required]="true"><input uiInput [numeric]="true" inputmode="decimal" [value]="quantity()" (input)="quantity.set(textOf($event))" /></ui-field>
           <ui-field [label]="'Made at' | t" [required]="true"><ui-select [options]="places()" [searchable]="true" [value]="place()" (valueChange)="place.set($event)" /></ui-field>
           <ui-field [label]="'Date' | t"><ui-date [value]="date()" (valueChange)="date.set($event)" /></ui-field>
           @if (produceTypes().length > 1) {
@@ -52,8 +53,8 @@ export function short(line: ProductionLine): boolean {
               @for (line of list; track line.productId; let i = $index) {
                 <tr [class.short]="short(line)">
                   <td>{{ line.name }} @if (short(line)) { <span class="flag">{{ 'short' | t }}</span> }</td>
-                  <td class="num"><input class="control number" inputmode="decimal" [attr.aria-label]="'Quantity of ' + line.name" [value]="line.quantity" (input)="setLine(i, 'quantity', $any($event.target).value)" /></td>
-                  <td class="num"><input class="control number" inputmode="decimal" [attr.aria-label]="'Waste of ' + line.name" [value]="line.wasteQuantity" (input)="setLine(i, 'wasteQuantity', $any($event.target).value)" /></td>
+                  <td class="num"><input class="control number" inputmode="decimal" [attr.aria-label]="'Quantity of ' + line.name" [value]="line.quantity" (input)="setLine(i, 'quantity', textOf($event))" /></td>
+                  <td class="num"><input class="control number" inputmode="decimal" [attr.aria-label]="'Waste of ' + line.name" [value]="line.wasteQuantity" (input)="setLine(i, 'wasteQuantity', textOf($event))" /></td>
                   <td class="num figures">{{ line.held === null ? '—' : format(line.held) }}</td>
                   <td><button uiButton variant="quiet" size="small" [iconOnly]="true" [attr.aria-label]="'Remove ingredient' | t" (click)="removeLine(i)"><ui-icon name="trash" [size]="14" /></button></td>
                 </tr>
@@ -65,7 +66,7 @@ export function short(line: ProductionLine): boolean {
           <section class="form">
             <ui-field [label]="'Ingredient' | t"><ui-select [options]="products()" [searchable]="true" [value]="newProduct()" (valueChange)="newProduct.set($event)" /></ui-field>
             <ui-field [label]="'Unit' | t"><ui-select [options]="units()" [searchable]="true" [value]="newUnit()" (valueChange)="newUnit.set($event)" /></ui-field>
-            <ui-field [label]="'Quantity' | t"><input uiInput [numeric]="true" inputmode="decimal" [value]="newQuantity()" (input)="newQuantity.set($any($event.target).value)" /></ui-field>
+            <ui-field [label]="'Quantity' | t"><input uiInput [numeric]="true" inputmode="decimal" [value]="newQuantity()" (input)="newQuantity.set(textOf($event))" /></ui-field>
             <div class="actions"><button uiButton [disabled]="!newProduct() || !newUnit() || !(+newQuantity() > 0)" (click)="addLine()"><ui-icon name="plus" [size]="14" />{{ 'Add ingredient' | t }}</button></div>
           </section>
           <div><button uiButton variant="primary" [disabled]="busy() || list.length === 0" (click)="produce()">{{ 'Produce' | t }}</button></div>
@@ -75,7 +76,7 @@ export function short(line: ProductionLine): boolean {
         <section class="form">
           <ui-field [label]="'Product' | t" [required]="true"><ui-select [options]="products()" [searchable]="true" [value]="product()" (valueChange)="chooseProduct($event)" /></ui-field>
           <ui-field [label]="'Unit' | t" [required]="true"><ui-select [options]="units()" [searchable]="true" [value]="unit()" (valueChange)="unit.set($event)" /></ui-field>
-          <ui-field [label]="'Quantity' | t" [required]="true"><input uiInput [numeric]="true" inputmode="decimal" [value]="quantity()" (input)="quantity.set($any($event.target).value)" /></ui-field>
+          <ui-field [label]="'Quantity' | t" [required]="true"><input uiInput [numeric]="true" inputmode="decimal" [value]="quantity()" (input)="quantity.set(textOf($event))" /></ui-field>
           <ui-field [label]="'Taken apart at' | t" [required]="true"><ui-select [options]="places()" [searchable]="true" [value]="place()" (valueChange)="place.set($event)" /></ui-field>
           <ui-field [label]="'Date' | t"><ui-date [value]="date()" (valueChange)="date.set($event)" /></ui-field>
           @if (disassemblyTypes().length > 1) {
@@ -91,8 +92,8 @@ export function short(line: ProductionLine): boolean {
               @for (line of list; track line.productId; let i = $index) {
                 <tr>
                   <td>{{ line.name }}</td>
-                  <td class="num"><input class="control number" inputmode="decimal" [attr.aria-label]="'Comes back of ' + line.name" [value]="line.recovered" (input)="setPart(i, 'recovered', $any($event.target).value)" /></td>
-                  <td class="num"><input class="control number" inputmode="decimal" [attr.aria-label]="'Lost of ' + line.name" [value]="line.lost" (input)="setPart(i, 'lost', $any($event.target).value)" /></td>
+                  <td class="num"><input class="control number" inputmode="decimal" [attr.aria-label]="'Comes back of ' + line.name" [value]="line.recovered" (input)="setPart(i, 'recovered', textOf($event))" /></td>
+                  <td class="num"><input class="control number" inputmode="decimal" [attr.aria-label]="'Lost of ' + line.name" [value]="line.lost" (input)="setPart(i, 'lost', textOf($event))" /></td>
                   <td class="num figures">{{ line.held === null ? '—' : format(line.held) }}</td>
                 </tr>
               } @empty {
@@ -127,6 +128,7 @@ export function short(line: ProductionLine): boolean {
   styleUrl: './operations.scss',
 })
 export class Production {
+  protected readonly textOf = textOf;
   private readonly api = inject(OperationsApi);
   private readonly entities = inject(EntityApi);
   private readonly documents = inject(DocumentApi);

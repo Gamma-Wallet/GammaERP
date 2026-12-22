@@ -7,6 +7,7 @@ import { TranslatePipe } from '../../core/t.pipe';
 import { Button, Field, Input } from '../../ui/controls';
 import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
+import { textOf } from '../../ui/events';
 
 interface Stage {
   id: string;
@@ -60,11 +61,11 @@ interface Made {
     <div class="head"><h1>{{ 'Repair board' | t }}</h1></div>
     @if (message()) { <p class="message" role="alert"><ui-icon name="critical" [size]="16" />{{ message() }}</p> }
     <section class="form">
-      <ui-field [label]="'Find a client' | t" [hint]="'By name or phone' | t"><input uiInput type="search" [value]="search()" (input)="find($any($event.target).value)" /></ui-field>
+      <ui-field [label]="'Find a client' | t" [hint]="'By name or phone' | t"><input uiInput type="search" [value]="search()" (input)="find(textOf($event))" /></ui-field>
       @for (c of clients(); track c.id) { <button uiButton [variant]="client()?.id === c.id ? 'primary' : 'default'" (click)="client.set(c)">{{ c.name }}</button> }
       @if (!client()) {
-        <ui-field [label]="'Name' | t"><input uiInput [value]="name()" (input)="name.set($any($event.target).value)" /></ui-field>
-        <ui-field [label]="'Phone' | t"><input uiInput [value]="phone()" (input)="phone.set($any($event.target).value)" /></ui-field>
+        <ui-field [label]="'Name' | t"><input uiInput [value]="name()" (input)="name.set(textOf($event))" /></ui-field>
+        <ui-field [label]="'Phone' | t"><input uiInput [value]="phone()" (input)="phone.set(textOf($event))" /></ui-field>
       }
       <ui-field [label]="'Technician' | t"><ui-select [options]="technicians()" [value]="technician()" (valueChange)="technician.set($event)" /></ui-field>
       <div class="actions"><button uiButton variant="primary" [disabled]="busy() || (!client() && !name().trim() && !phone().trim())" (click)="newJob()">{{ 'New job' | t }}</button></div>
@@ -118,6 +119,7 @@ interface Made {
   `,
 })
 export class Repairs {
+  protected readonly textOf = textOf;
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
   private readonly base = '/api/v1/repairs';

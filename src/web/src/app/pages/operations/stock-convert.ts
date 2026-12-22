@@ -13,6 +13,7 @@ import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
 import { Toasts } from '../../ui/toast';
 import { registerOptions, today } from './register-options';
+import { textOf } from '../../ui/events';
 
 /**
  * Stock conversion: a quantity of a product at a place turned from one unit into another by the conversion's
@@ -30,7 +31,7 @@ import { registerOptions, today } from './register-options';
       <ui-field [label]="'Product' | t" [required]="true"><ui-select [options]="products()" [searchable]="true" [value]="product()" (valueChange)="product.set($event)" /></ui-field>
       <ui-field [label]="'From unit' | t" [required]="true"><ui-select [options]="unitChoices()" [searchable]="true" [value]="from()" (valueChange)="from.set($event)" /></ui-field>
       <ui-field [label]="'To unit' | t" [required]="true"><ui-select [options]="unitChoices()" [searchable]="true" [value]="to()" (valueChange)="to.set($event)" /></ui-field>
-      <ui-field [label]="'Quantity' | t" [required]="true"><input uiInput [numeric]="true" inputmode="decimal" [value]="quantity()" (input)="quantity.set($any($event.target).value)" /></ui-field>
+      <ui-field [label]="'Quantity' | t" [required]="true"><input uiInput [numeric]="true" inputmode="decimal" [value]="quantity()" (input)="quantity.set(textOf($event))" /></ui-field>
       <ui-field [label]="'Date' | t"><ui-date [value]="date()" (valueChange)="date.set($event)" /></ui-field>
       @if (splitTypes().length > 1) {
         <ui-field [label]="'Document type' | t" [required]="true"><ui-select [options]="splitTypes()" [value]="splitType()" (valueChange)="splitType.set($event)" /></ui-field>
@@ -52,6 +53,7 @@ import { registerOptions, today } from './register-options';
   styles: `.preview { font-size: var(--text-l); }`,
 })
 export class StockConvert {
+  protected readonly textOf = textOf;
   private readonly api = inject(OperationsApi);
   private readonly entities = inject(EntityApi);
   private readonly router = inject(Router);

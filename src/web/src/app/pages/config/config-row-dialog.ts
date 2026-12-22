@@ -11,6 +11,7 @@ import { Select, SelectOption } from '../../ui/select';
 import { Toasts } from '../../ui/toast';
 import { TranslatedInput } from '../../ui/translated-input';
 import { CODED, MODEL_NAMES, columnLabel } from './labels';
+import { textOf } from '../../ui/events';
 
 export interface ConfigRowData {
   model: string;
@@ -69,27 +70,27 @@ export function distinctChoices<T extends { value: string; label: string; hint?:
                   <ui-checkbox [checked]="!!value(column)" [disabled]="data.readOnly" (checkedChange)="set(column, $event)">{{ label(column) }}</ui-checkbox>
                 }
                 @case ('number') {
-                  <input uiInput [numeric]="true" inputmode="decimal" [value]="text(column)" [disabled]="data.readOnly" (input)="set(column, numberOf($any($event.target).value))" />
+                  <input uiInput [numeric]="true" inputmode="decimal" [value]="text(column)" [disabled]="data.readOnly" (input)="set(column, numberOf(textOf($event)))" />
                 }
                 @case ('integer') {
-                  <input uiInput [numeric]="true" inputmode="numeric" [value]="text(column)" [disabled]="data.readOnly" (input)="set(column, numberOf($any($event.target).value))" />
+                  <input uiInput [numeric]="true" inputmode="numeric" [value]="text(column)" [disabled]="data.readOnly" (input)="set(column, numberOf(textOf($event)))" />
                 }
                 @case ('date') {
                   <ui-date [value]="text(column)" [disabled]="data.readOnly" (valueChange)="set(column, $event || null)" />
                 }
                 @case ('time') {
-                  <input uiInput type="time" [value]="text(column).slice(0, 5)" [disabled]="data.readOnly" (input)="set(column, $any($event.target).value || null)" />
+                  <input uiInput type="time" [value]="text(column).slice(0, 5)" [disabled]="data.readOnly" (input)="set(column, textOf($event) || null)" />
                 }
                 @case ('id') {
                   @if (column.isLink) {
                     <ui-select [options]="choices()[column.name] ?? []" [searchable]="true" [value]="$any(value(column))" [disabled]="data.readOnly"
                       (search)="loadChoices(column, $event)" (valueChange)="set(column, $event)" />
                   } @else {
-                    <input uiInput [value]="text(column)" [disabled]="data.readOnly" (input)="set(column, $any($event.target).value || null)" />
+                    <input uiInput [value]="text(column)" [disabled]="data.readOnly" (input)="set(column, textOf($event) || null)" />
                   }
                 }
                 @default {
-                  <input uiInput [value]="text(column)" [disabled]="data.readOnly" (input)="set(column, $any($event.target).value || null)" />
+                  <input uiInput [value]="text(column)" [disabled]="data.readOnly" (input)="set(column, textOf($event) || null)" />
                 }
               }
             }
@@ -112,6 +113,7 @@ export function distinctChoices<T extends { value: string; label: string; hint?:
   `,
 })
 export class ConfigRowDialog {
+  protected readonly textOf = textOf;
   protected readonly data = inject<ConfigRowData>(DIALOG_DATA);
   protected readonly ref = inject<DialogRef<boolean>>(DialogRef);
   private readonly api = inject(ConfigApi);

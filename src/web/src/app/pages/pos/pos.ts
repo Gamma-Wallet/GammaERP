@@ -20,6 +20,7 @@ import {
   OrderLine, POSITION_X, POSITION_Y, ProductTerms, SETTING_NAMES, addToOrder, billOf, cashMoveOf, changeDue, changeQuantity, hallsOf, keypad,
   layoutTables, menuCategories, orderTotal, scanned, scopesOf, withVat,
 } from './pos-logic';
+import { textOf } from '../../ui/events';
 
 type View = 'floor' | 'order' | 'shop' | 'events' | 'stays' | 'pay' | 'unpaid' | 'contracts' | 'cash' | 'shift';
 
@@ -47,6 +48,7 @@ interface Writes {
   styleUrl: './pos.scss',
 })
 export class Pos {
+  protected readonly textOf = textOf;
   private readonly api = inject(PosApi);
   private readonly documents = inject(DocumentApi);
   private readonly entities = inject(EntityApi);

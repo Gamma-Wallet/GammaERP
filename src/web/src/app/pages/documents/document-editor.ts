@@ -32,6 +32,7 @@ import { Toasts } from '../../ui/toast';
 import { EmailDialog, EmailResult, RepeatDialog, RepeatResult, ReverseData, ReverseDialog, ReverseResult } from './document-dialogs';
 import { LineDraft, LineGrid, draftOf, totalsOf } from './line-grid';
 import { SheetGrid } from './sheet-grid';
+import { textOf } from '../../ui/events';
 
 /** The document as the API takes it: its lines without the screen's own fields. */
 export function documentToSave(document: DocumentData, lines: readonly LineDraft[]): Partial<DocumentData> {
@@ -52,6 +53,7 @@ export function documentToSave(document: DocumentData, lines: readonly LineDraft
   host: { '[class.read-only]': 'readOnly()', '(window:beforeunload)': 'beforeUnload($event)', '(document:keydown)': 'shortcut($event)' },
 })
 export class DocumentEditor {
+  protected readonly textOf = textOf;
   protected readonly t = t;
   protected asSide(value: unknown): 'from' | 'to' { return value === 'to' ? 'to' : 'from'; }
   private readonly api = inject(DocumentApi);

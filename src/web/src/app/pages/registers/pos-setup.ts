@@ -10,6 +10,7 @@ import { textIn } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
 import { Toasts } from '../../ui/toast';
+import { textOf } from '../../ui/events';
 
 const MODEL = 'point-of-sale-settings';
 
@@ -107,7 +108,7 @@ export function typesUnder(types: readonly ElementType[], parentType: string | n
       <div class="row">
         <ui-select class="under" [options]="parents()" [value]="under()" [ariaLabel]="'Under' | t" (valueChange)="chooseUnder($event)" />
         <ui-select class="kind" [options]="addable()" [value]="addType()" [placeholder]="'Nothing goes here' | t" [ariaLabel]="'Kind of place' | t" (valueChange)="addType.set($event)" />
-        <input uiInput [attr.aria-label]="'Name of the place' | t" [placeholder]="'Name' | t" [value]="addName()" (input)="addName.set($any($event.target).value)" />
+        <input uiInput [attr.aria-label]="'Name of the place' | t" [placeholder]="'Name' | t" [value]="addName()" (input)="addName.set(textOf($event))" />
         <button uiButton [disabled]="!addType() || !addName().trim() || saving()" (click)="addPlace()"><ui-icon name="plus" />{{ 'Add' | t }}</button>
       </div>
     }
@@ -131,6 +132,7 @@ export function typesUnder(types: readonly ElementType[], parentType: string | n
   `,
 })
 export class PosSetup {
+  protected readonly textOf = textOf;
   private readonly config = inject(ConfigApi);
   private readonly pos = inject(PosApi);
   private readonly entities = inject(EntityApi);

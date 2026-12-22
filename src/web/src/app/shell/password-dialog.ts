@@ -7,6 +7,7 @@ import { errorsOf } from '../core/entities';
 import { Button, Field, Input } from '../ui/controls';
 import { DialogFrame } from '../ui/dialog';
 import { Toasts } from '../ui/toast';
+import { textOf } from '../ui/events';
 
 /** The signed-in user's own new password, after the current one (only its hash is kept). */
 @Component({
@@ -17,13 +18,13 @@ import { Toasts } from '../ui/toast';
     <ui-dialog [title]="'Change password' | t" width="420px">
       <div class="grid">
         <ui-field [label]="'Current password' | t" [error]="errors()['current'] ?? null">
-          <input uiInput type="password" autocomplete="current-password" (input)="current.set($any($event.target).value)" />
+          <input uiInput type="password" autocomplete="current-password" (input)="current.set(textOf($event))" />
         </ui-field>
         <ui-field [label]="'New password' | t" [hint]="'At least 12 characters' | t" [error]="errors()['new'] ?? null">
-          <input uiInput type="password" autocomplete="new-password" (input)="next.set($any($event.target).value)" />
+          <input uiInput type="password" autocomplete="new-password" (input)="next.set(textOf($event))" />
         </ui-field>
         <ui-field [label]="'New password again' | t" [error]="mismatch() ? 'The two new passwords differ.' : null">
-          <input uiInput type="password" autocomplete="new-password" (input)="again.set($any($event.target).value)" />
+          <input uiInput type="password" autocomplete="new-password" (input)="again.set(textOf($event))" />
         </ui-field>
       </div>
       <ng-container dialog-footer>
@@ -35,6 +36,7 @@ import { Toasts } from '../ui/toast';
   styles: `.grid { display: grid; gap: var(--space-4); }`,
 })
 export class PasswordDialog {
+  protected readonly textOf = textOf;
   protected readonly ref = inject(DialogRef);
   private readonly api = inject(ConfigApi);
   private readonly toasts = inject(Toasts);

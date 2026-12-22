@@ -7,6 +7,7 @@ import { TranslatePipe } from '../../core/t.pipe';
 import { Dialogs } from '../../ui/dialog';
 import { Icon } from '../../ui/icon';
 import { Toasts } from '../../ui/toast';
+import { textOf } from '../../ui/events';
 
 /**
  * Currencies and payments › Card payments (the founder, 2026-11-19: card payments are not open banking, so they have their own page): the
@@ -34,19 +35,19 @@ import { Toasts } from '../../ui/toast';
       <section class="card">
         <h2>{{ card() ? ('Change it' | t) : ('Set it' | t) }}</h2>
         <ui-field [label]="'API user' | t" [required]="true" [hint]="'The merchant API user JCC gave (login-api).' | t">
-          <input uiInput [value]="model().apiUser" (input)="set({ apiUser: $any($event.target).value })" />
+          <input uiInput [value]="model().apiUser" (input)="set({ apiUser: textOf($event) })" />
         </ui-field>
         <ui-field [label]="'Password' | t" [required]="!card()?.passwordSet" [hint]="card()?.passwordSet ? ('Set. Type a new one only to replace it.' | t) : ''">
-          <input uiInput type="password" autocomplete="off" [value]="model().password" (input)="set({ password: $any($event.target).value })" />
+          <input uiInput type="password" autocomplete="off" [value]="model().password" (input)="set({ password: textOf($event) })" />
         </ui-field>
         <ui-field [label]="'Callback key' | t" [hint]="'The key JCC signs its callbacks with (checksum).' | t">
-          <input uiInput type="password" autocomplete="off" [value]="model().callbackKey" (input)="set({ callbackKey: $any($event.target).value })" />
+          <input uiInput type="password" autocomplete="off" [value]="model().callbackKey" (input)="set({ callbackKey: textOf($event) })" />
         </ui-field>
         <ui-field [label]="'Return address' | t" [required]="true" [hint]="'Where JCC sends the payer back: the ERP address and /pay/card-return.' | t">
-          <input uiInput [value]="model().returnUrl" (input)="set({ returnUrl: $any($event.target).value })" />
+          <input uiInput [value]="model().returnUrl" (input)="set({ returnUrl: textOf($event) })" />
         </ui-field>
         <ui-field [label]="'API address' | t" [hint]="'Empty: JCC test gateway. Another https address only for a copy of the gateway (e.g. a test simulator).' | t">
-          <input uiInput [value]="model().apiBase" (input)="set({ apiBase: $any($event.target).value })" />
+          <input uiInput [value]="model().apiBase" (input)="set({ apiBase: textOf($event) })" />
         </ui-field>
         <footer>
           @if (card()) { <button uiButton variant="quiet" [disabled]="busy()" (click)="switchOff()">{{ 'Switch off…' | t }}</button> }
@@ -71,6 +72,7 @@ import { Toasts } from '../../ui/toast';
   `,
 })
 export class CardPayments {
+  protected readonly textOf = textOf;
   private readonly api = inject(BankingApi);
   private readonly toasts = inject(Toasts);
   private readonly dialogs = inject(Dialogs);

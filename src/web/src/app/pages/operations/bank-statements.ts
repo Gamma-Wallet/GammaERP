@@ -13,6 +13,7 @@ import { Dialogs } from '../../ui/dialog';
 import { Toasts } from '../../ui/toast';
 import { BankAccounts } from './bank-accounts';
 import { BankConnection, BankConnectionsApi, BankFetch } from '../../core/banking';
+import { inputOf } from '../../ui/events';
 
 interface Option {
   id: string;
@@ -154,7 +155,7 @@ interface BankImport {
       <div class="form">
         <ui-field [label]="'Bank' | t" [required]="true"><ui-select [options]="banks()" [value]="bank()" (valueChange)="bank.set($event)" /></ui-field>
         <ui-field [label]="'File format' | t" [required]="true"><ui-select [options]="formats()" [value]="format()" (valueChange)="format.set($event)" /></ui-field>
-        <ui-field [label]="'Upload statement' | t"><input class="control" type="file" accept=".csv,.txt,text/csv" [disabled]="busy()" (change)="upload($any($event.target))" /></ui-field>
+        <ui-field [label]="'Upload statement' | t"><input class="control" type="file" accept=".csv,.txt,text/csv" [disabled]="busy()" (change)="upload(inputOf($event))" /></ui-field>
       </div>
       @if (statements().length) {
         <table>
@@ -177,6 +178,7 @@ interface BankImport {
   styleUrl: './operations.scss',
 })
 export class BankStatements {
+  protected readonly inputOf = inputOf;
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
   private readonly toasts = inject(Toasts);

@@ -5,6 +5,7 @@ import { LineSerial } from '../../core/documents';
 import { SerialRow, OperationsApi } from '../../core/operations';
 import { Button, Checkbox, Input } from '../../ui/controls';
 import { DialogFrame } from '../../ui/dialog';
+import { textOf } from '../../ui/events';
 
 export interface SerialDialogData {
   product: string;
@@ -42,9 +43,9 @@ export function serialsText(serials: readonly LineSerial[]): string {
         @if (data.readOnly) {
           <ul>@for (s of data.serials; track s.serial) { <li>{{ s.serial }}@if (s.partNumber) { <span class="muted"> · {{ s.partNumber }}</span> }</li> }</ul>
         } @else if (data.mode === 'type') {
-          <textarea uiInput rows="10" [attr.aria-label]="'Serial numbers' | t" [placeholder]="'One per line; a part number after a comma' | t" [value]="text()" (input)="text.set($any($event.target).value)"></textarea>
+          <textarea uiInput rows="10" [attr.aria-label]="'Serial numbers' | t" [placeholder]="'One per line; a part number after a comma' | t" [value]="text()" (input)="text.set(textOf($event))"></textarea>
         } @else {
-          <input uiInput type="search" [placeholder]="'Search' | t" [attr.aria-label]="'Search serial numbers' | t" (input)="search.set($any($event.target).value)" />
+          <input uiInput type="search" [placeholder]="'Search' | t" [attr.aria-label]="'Search serial numbers' | t" (input)="search.set(textOf($event))" />
           <div class="list">
             @for (s of shown(); track s.id) {
               <ui-checkbox [checked]="isChosen(s.serial)" (checkedChange)="toggle(s, $event)">{{ s.serial }}@if (s.partNumber) { <span class="muted"> · {{ s.partNumber }}</span> }</ui-checkbox>
@@ -67,6 +68,7 @@ export function serialsText(serials: readonly LineSerial[]): string {
   `,
 })
 export class SerialDialog {
+  protected readonly textOf = textOf;
   protected readonly data = inject<SerialDialogData>(DIALOG_DATA);
   protected readonly ref = inject<DialogRef<LineSerial[]>>(DialogRef);
   private readonly api = inject(OperationsApi);

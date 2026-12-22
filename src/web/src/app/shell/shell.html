@@ -30,7 +30,7 @@
       <ui-icon name="building" [size]="16" /><span class="hide-md">{{ session.place()?.companyName ?? session.place()?.name }}</span><ui-icon name="chevron-down" [size]="14" />
     </a>
     @if (session.languages().length > 1) {
-      <select class="language tb-hide-sm" [attr.aria-label]="text.shell.language" [title]="text.shell.language" (change)="chooseLanguage($any($event.target).value)">
+      <select class="language tb-hide-sm" [attr.aria-label]="text.shell.language" [title]="text.shell.language" (change)="chooseLanguage(textOf($event))">
         @for (code of session.languages(); track code) {
           <option class="language-option" [value]="code" [selected]="code === language()">{{ languageName(code) }}</option>
         }

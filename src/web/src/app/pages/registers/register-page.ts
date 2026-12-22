@@ -20,6 +20,7 @@ import { Column, Sort, Table, TreeTable, parentIds } from '../../ui/table';
 import { ElementPanel } from './element-panel';
 import { TREE_LIMIT, TreeListNode, TreeListRow, elementTree, nests } from './element-tree';
 import { RegisterSetup } from './register-setup';
+import { textOf } from '../../ui/events';
 
 /** The categories a person sees in the tree: those they may read, and the folders above them. */
 export function readableTree(tree: TreeRow<Category>[], canRead: (id: string) => boolean): TreeRow<Category>[] {
@@ -52,6 +53,7 @@ const TREE_PAGE = 500;
   styleUrl: './register-page.scss',
 })
 export class RegisterPage {
+  protected readonly textOf = textOf;
   private readonly api = inject(EntityApi);
   protected readonly rights = inject(RightsService);
   private readonly session = inject(SessionService);

@@ -4,14 +4,14 @@
       @case (Kind.Text) {
         @if (languages().length === 1) {
           <input uiInput [value]="textOf(p, languages()[0])" [disabled]="disabled()"
-            (input)="setText(p, languages()[0], $any($event.target).value)" (blur)="touch(p)" />
+            (input)="setText(p, languages()[0], eventText($event))" (blur)="touch(p)" />
         } @else {
           <div class="languages">
             @for (language of languages(); track language) {
               <label class="language">
                 <span>{{ language }}</span>
                 <input class="control" [value]="textOf(p, language)" [disabled]="disabled()"
-                  [attr.aria-label]="nameOf(p) + ' (' + language + ')'" (input)="setText(p, language, $any($event.target).value)"
+                  [attr.aria-label]="nameOf(p) + ' (' + language + ')'" (input)="setText(p, language, eventText($event))"
                   (blur)="touch(p)" />
               </label>
             }
@@ -20,14 +20,14 @@
       }
       @case (Kind.Number) {
         <input uiInput [numeric]="true" inputmode="decimal" [value]="raw(p)" [disabled]="disabled()"
-          (input)="set(p, $any($event.target).value)" (blur)="touch(p)" />
+          (input)="set(p, eventText($event))" (blur)="touch(p)" />
       }
       @case (Kind.Date) {
         <ui-date [value]="raw(p)" [disabled]="disabled()" (valueChange)="set(p, $event)" (touched)="touch(p)" />
       }
       @case (Kind.DateTime) {
         <input uiInput type="datetime-local" [value]="toLocalInput(values()[p.id])" [disabled]="disabled()"
-          (input)="set(p, $any($event.target).value)" (blur)="touch(p)" />
+          (input)="set(p, eventText($event))" (blur)="touch(p)" />
       }
       @case (Kind.List) {
         <ui-select [options]="choicesOf(p)" [value]="one(p)" [disabled]="disabled()"
@@ -53,10 +53,10 @@
       @case (Kind.Location) {
         <div class="pair">
           <input class="control number" inputmode="decimal" [placeholder]="text.ui.latitude" [attr.aria-label]="text.ui.latitude"
-            [value]="part(p, 'lat')" [disabled]="disabled()" (input)="setLocation(p, 'lat', $any($event.target).value)"
+            [value]="part(p, 'lat')" [disabled]="disabled()" (input)="setLocation(p, 'lat', eventText($event))"
             (blur)="touch(p)" />
           <input class="control number" inputmode="decimal" [placeholder]="text.ui.longitude" [attr.aria-label]="text.ui.longitude"
-            [value]="part(p, 'lng')" [disabled]="disabled()" (input)="setLocation(p, 'lng', $any($event.target).value)"
+            [value]="part(p, 'lng')" [disabled]="disabled()" (input)="setLocation(p, 'lng', eventText($event))"
             (blur)="touch(p)" />
         </div>
       }
@@ -65,7 +65,7 @@
           @for (item of texts(p); track $index; let i = $index) {
             <div class="row">
               <input class="control" [value]="itemText(item)" [disabled]="disabled()" [attr.aria-label]="nameOf(p) + ' ' + (i + 1)"
-                (input)="setTextAt(p, i, $any($event.target).value)" (blur)="touch(p)" />
+                (input)="setTextAt(p, i, eventText($event))" (blur)="touch(p)" />
               <button uiButton variant="quiet" [iconOnly]="true" [disabled]="disabled()" [attr.aria-label]="text.ui.remove"
                 (click)="removeText(p, i)"><ui-icon name="trash" /></button>
             </div>

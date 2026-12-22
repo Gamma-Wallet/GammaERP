@@ -11,6 +11,7 @@ import { textIn } from '../../ui/format';
 import { Select, SelectOption } from '../../ui/select';
 import { Toasts } from '../../ui/toast';
 import { TranslatedInput } from '../../ui/translated-input';
+import { textOf } from '../../ui/events';
 
 export interface CategoryEditorData {
   register: Register;
@@ -32,7 +33,7 @@ export interface CategoryEditorData {
           <ui-translated-input [label]="'Name' | t" [value]="draft().name" (valueChange)="set({ name: $event ?? {} })" />
         </ui-field>
         <ui-field [label]="'Code' | t" [error]="errors()['code'] ?? null">
-          <input uiInput [value]="draft().code ?? ''" (input)="set({ code: $any($event.target).value || null })" />
+          <input uiInput [value]="draft().code ?? ''" (input)="set({ code: textOf($event) || null })" />
         </ui-field>
         <ui-field [label]="'Under' | t" [hint]="'Empty: at the top' | t" [error]="errors()['idSup'] ?? null">
           <ui-select [options]="parents()" [value]="draft().idSup" (valueChange)="set({ idSup: $event })" />
@@ -57,6 +58,7 @@ export interface CategoryEditorData {
   `,
 })
 export class CategoryEditor {
+  protected readonly textOf = textOf;
   protected readonly data = inject<CategoryEditorData>(DIALOG_DATA);
   protected readonly ref = inject<DialogRef<boolean>>(DialogRef);
   private readonly api = inject(EntityApi);

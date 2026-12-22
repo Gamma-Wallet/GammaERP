@@ -9,6 +9,7 @@ import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
 import { Dialogs } from '../../ui/dialog';
 import { COUNTRY_NAMES } from '../setup/setup-parts';
+import { textOf } from '../../ui/events';
 
 /** What the person is doing with one account: typing its IBAN, or choosing the bank to connect it at. */
 type Editing = { bankId: string; kind: 'account'; iban: string; bic: string; holder: string } | { bankId: string; kind: 'connect'; country: string; aspsp: string | null; psu: string };
@@ -65,9 +66,9 @@ type Editing = { bankId: string; kind: 'account'; iban: string; bic: string; hol
                   <td colspan="5">
                     @if (e.kind === 'account') {
                       <div class="form">
-                        <ui-field [label]="'IBAN' | t"><input uiInput [value]="e.iban" (input)="edit({ iban: $any($event.target).value })" /></ui-field>
-                        <ui-field [label]="'BIC' | t"><input uiInput [value]="e.bic" (input)="edit({ bic: $any($event.target).value })" /></ui-field>
-                        <ui-field [label]="'Holder' | t" [hint]="'As the bank knows it; a payer sees it.' | t"><input uiInput [value]="e.holder" (input)="edit({ holder: $any($event.target).value })" /></ui-field>
+                        <ui-field [label]="'IBAN' | t"><input uiInput [value]="e.iban" (input)="edit({ iban: textOf($event) })" /></ui-field>
+                        <ui-field [label]="'BIC' | t"><input uiInput [value]="e.bic" (input)="edit({ bic: textOf($event) })" /></ui-field>
+                        <ui-field [label]="'Holder' | t" [hint]="'As the bank knows it; a payer sees it.' | t"><input uiInput [value]="e.holder" (input)="edit({ holder: textOf($event) })" /></ui-field>
                       </div>
                       <button uiButton variant="primary" size="small" [disabled]="busy()" (click)="saveAccount(e)">{{ 'Save' | t }}</button>
                     } @else {
@@ -92,6 +93,7 @@ type Editing = { bankId: string; kind: 'account'; iban: string; bic: string; hol
   styleUrl: './operations.scss',
 })
 export class BankAccounts {
+  protected readonly textOf = textOf;
   private readonly api = inject(BankConnectionsApi);
   private readonly dialogs = inject(Dialogs);
 

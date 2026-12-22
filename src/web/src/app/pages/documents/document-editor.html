@@ -130,7 +130,7 @@
           </ui-field>
           @if (foreign()) {
             <ui-field [label]="'Rate' | t" [hint]="noRate() ? ('No rate for this day: type one, or set it under Currencies' | t) : ('1 unit in the own currency' | t)">
-              <input uiInput [numeric]="true" inputmode="decimal" [value]="rate()" [disabled]="readOnly()" (input)="typeRate($any($event.target).value)" />
+              <input uiInput [numeric]="true" inputmode="decimal" [value]="rate()" [disabled]="readOnly()" (input)="typeRate(textOf($event))" />
             </ui-field>
           }
           <ui-field [label]="'Posting date' | t" [required]="true" [error]="errors()['postingDate'] ?? null">
@@ -145,7 +145,7 @@
             </ui-field>
           }
           <ui-field [label]="'Their number' | t" [error]="errors()['externalNumber'] ?? null">
-            <input uiInput [value]="d.externalNumber ?? ''" [placeholder]="readOnly() ? '' : ('Optional' | t)" [disabled]="readOnly()" (input)="update({ externalNumber: $any($event.target).value || null })" />
+            <input uiInput [value]="d.externalNumber ?? ''" [placeholder]="readOnly() ? '' : ('Optional' | t)" [disabled]="readOnly()" (input)="update({ externalNumber: textOf($event) || null })" />
           </ui-field>
           <ng-container *ngTemplateOutlet="sideField; context: { $implicit: secondSide() }" />
           @if (form()?.neverPosted) {

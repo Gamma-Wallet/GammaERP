@@ -8,6 +8,7 @@ import {
   Location, Property, PropertyKind, PropertyValues, Translated, shownProperties, toLocalInput, validateProperties, valuesToSave,
 } from './property-form.logic';
 import { Select, SelectOption } from './select';
+import { textOf as eventText } from './events';
 
 export interface PropertyFile {
   property: Property;
@@ -45,6 +46,7 @@ export interface LookupSearch {
   `,
 })
 export class PropertyForm {
+  protected readonly eventText = eventText;
   protected readonly text = text;
   protected readonly Kind = PropertyKind;
   protected readonly toLocalInput = toLocalInput;

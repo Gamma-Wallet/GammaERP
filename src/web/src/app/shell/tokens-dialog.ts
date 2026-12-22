@@ -10,6 +10,7 @@ import { DialogFrame } from '../ui/dialog';
 import { formatDate } from '../ui/format';
 import { Icon } from '../ui/icon';
 import { Toasts } from '../ui/toast';
+import { textOf } from '../ui/events';
 
 interface UserToken {
   id: string;
@@ -42,10 +43,10 @@ interface UserToken {
         }
         <div class="new">
           <ui-field [label]="'Name of a new token' | t" [error]="error()">
-            <input uiInput [placeholder]="'e.g. Claude Desktop' | t" [value]="name()" (input)="name.set($any($event.target).value)" />
+            <input uiInput [placeholder]="'e.g. Claude Desktop' | t" [value]="name()" (input)="name.set(textOf($event))" />
           </ui-field>
           <ui-field [label]="'Valid for' | t">
-            <select class="control" [value]="days()" (change)="days.set($any($event.target).value)">
+            <select class="control" [value]="days()" (change)="days.set(textOf($event))">
               <option value="30">{{ '30 days' | t }}</option>
               <option value="90">{{ '90 days' | t }}</option>
               <option value="365">{{ '1 year' | t }}</option>
@@ -86,6 +87,7 @@ interface UserToken {
   `,
 })
 export class TokensDialog {
+  protected readonly textOf = textOf;
   protected readonly ref = inject(DialogRef);
   private readonly http = inject(HttpClient);
   private readonly toasts = inject(Toasts);

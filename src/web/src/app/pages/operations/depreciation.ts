@@ -17,6 +17,7 @@ import { CellTemplate, Column, Table } from '../../ui/table';
 import { Tab, Tabs } from '../../ui/tabs';
 import { Toasts } from '../../ui/toast';
 import { registerOptions, today } from './register-options';
+import { textOf } from '../../ui/events';
 
 /** The run's total and the book values before and after it. */
 export function runTotals(lines: readonly DepreciationLine[]): { amount: number; before: number; after: number } {
@@ -54,28 +55,28 @@ export function undoMessage(run: Pick<DepreciationRun, 'date' | 'document' | 'po
       @switch (tab()) {
         @case ('assets') {
           <ui-table [columns]="assetColumns" [rows]="assetRows()" [pageSize]="100" [ariaLabel]="'Assets' | t" [emptyText]="'No asset on this book yet.' | t" [activeId]="chosenAsset()?.assetValueId ?? null"
-            (rowClick)="openAsset($any($event))" />
+            (rowClick)="openAsset($event)" />
           @if (chosenAsset(); as a) {
             <h2>{{ '{0}: its depreciation' | t: (a.product) }}</h2>
             @if (!a.sold) {
               <div class="actions"><button uiButton [disabled]="busy()" (click)="setDisposed(a, !a.disposed)">{{ (a.disposed ? 'Back in use' : 'Mark disposed') | t }}</button></div>
             }
-            <ui-table [columns]="historyColumns" [rows]="historyRows()" [pageSize]="100" [ariaLabel]="'Asset history' | t" [emptyText]="'Not depreciated yet.' | t" (rowClick)="openJournal($any($event).documentId)" />
+            <ui-table [columns]="historyColumns" [rows]="historyRows()" [pageSize]="100" [ariaLabel]="'Asset history' | t" [emptyText]="'Not depreciated yet.' | t" (rowClick)="openJournal($event.documentId)" />
           }
           <h2>{{ 'Register an asset' | t }}</h2>
           <section class="form">
             <ui-field [label]="'Asset (product)' | t" [required]="true"><ui-select [options]="products()" [searchable]="true" [value]="asset()" (valueChange)="asset.set($event)" /></ui-field>
             <ui-field [label]="'Unit' | t" [required]="true"><ui-select [options]="units()" [searchable]="true" [value]="unit()" (valueChange)="unit.set($event)" /></ui-field>
-            <ui-field [label]="'Initial value' | t" [required]="true"><input uiInput [numeric]="true" inputmode="decimal" [value]="value()" (input)="value.set($any($event.target).value)" /></ui-field>
+            <ui-field [label]="'Initial value' | t" [required]="true"><input uiInput [numeric]="true" inputmode="decimal" [value]="value()" (input)="value.set(textOf($event))" /></ui-field>
             <ui-field [label]="'Start date' | t" [required]="true"><ui-date [value]="start()" (valueChange)="start.set($event)" /></ui-field>
             <ui-field [label]="'Depreciation cost centre' | t" [hint]="'Empty: the place that holds it. Choose one for assets kept at clients' | t"><ui-select [options]="costCenters()" [searchable]="true" [value]="costCenter()" (valueChange)="costCenter.set($event)" /></ui-field>
-            <ui-field [label]="'Months' | t" [hint]="'Empty: the book\\'s rate for the asset\\'s category' | t"><input uiInput [numeric]="true" inputmode="numeric" [value]="months()" (input)="months.set($any($event.target).value)" /></ui-field>
+            <ui-field [label]="'Months' | t" [hint]="'Empty: the book\\'s rate for the asset\\'s category' | t"><input uiInput [numeric]="true" inputmode="numeric" [value]="months()" (input)="months.set(textOf($event))" /></ui-field>
             <div class="actions"><button uiButton variant="primary" [disabled]="!asset() || !unit() || !(+value() > 0) || busy()" (click)="register()">{{ 'Register' | t }}</button></div>
           </section>
         }
         @case ('runs') {
           <ui-table [columns]="runColumns" [rows]="runRows()" [pageSize]="100" [ariaLabel]="'Past runs' | t" [emptyText]="'No run on this book yet.' | t" [activeId]="chosenRun()"
-            (rowClick)="openRun($any($event).date)">
+            (rowClick)="openRun($event.date)">
             <ng-template uiCell="actions" let-row>
               @if ($any(row).documentId) { <button uiButton variant="quiet" size="small" (click)="$event.stopPropagation(); openJournal($any(row).documentId)">{{ 'Open journal' | t }}</button> }
               @if ($any(row).latest) { <button uiButton variant="quiet" size="small" [disabled]="busy()" (click)="$event.stopPropagation(); undo($any(row))">{{ 'Undo' | t }}</button> }
@@ -115,6 +116,7 @@ export function undoMessage(run: Pick<DepreciationRun, 'date' | 'document' | 'po
   styles: `.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-4); }`,
 })
 export class Depreciation {
+  protected readonly textOf = textOf;
   private readonly api = inject(OperationsApi);
   private readonly entities = inject(EntityApi);
   private readonly documents = inject(DocumentApi);

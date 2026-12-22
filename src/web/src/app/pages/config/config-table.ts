@@ -12,6 +12,7 @@ import { Icon } from '../../ui/icon';
 import { Column, Table, TreeTable } from '../../ui/table';
 import { ConfigRowData, ConfigRowDialog } from './config-row-dialog';
 import { codedText, columnLabel } from './labels';
+import { textOf } from '../../ui/events';
 
 /** A row as the table shows it: every column as text, links by the name of what they point at. */
 export interface ShownRow {
@@ -67,7 +68,7 @@ export function cellOf(model: string, schema: ConfigSchema, column: string, valu
     <div class="bar">
       <div class="search">
         <ui-icon name="search" />
-        <input uiInput type="search" [placeholder]="'Search' | t" [attr.aria-label]="'Search' | t" (input)="search.set($any($event.target).value)" />
+        <input uiInput type="search" [placeholder]="'Search' | t" [attr.aria-label]="'Search' | t" (input)="search.set(textOf($event))" />
       </div>
       <span class="muted figures">{{ '{0} rows' | t: (shown().length) }}</span>
       <span class="spacer"></span>
@@ -77,9 +78,9 @@ export function cellOf(model: string, schema: ConfigSchema, column: string, valu
     </div>
     @if (message()) { <p class="message" role="alert">{{ message() }}</p> }
     @if (isTree()) {
-      <ui-tree-table [columns]="columns()" [rows]="tree()" [(expanded)]="expanded" [loading]="loading()" (rowClick)="open($any($event))" />
+      <ui-tree-table [columns]="columns()" [rows]="tree()" [(expanded)]="expanded" [loading]="loading()" (rowClick)="open($event)" />
     } @else {
-      <ui-table [columns]="columns()" [rows]="shown()" [pageSize]="100" [loading]="loading()" (rowClick)="open($any($event))" [emptyText]="'No rows yet.' | t" />
+      <ui-table [columns]="columns()" [rows]="shown()" [pageSize]="100" [loading]="loading()" (rowClick)="open($event)" [emptyText]="'No rows yet.' | t" />
     }
   `,
   styles: `
@@ -93,6 +94,7 @@ export function cellOf(model: string, schema: ConfigSchema, column: string, valu
   `,
 })
 export class ConfigTable {
+  protected readonly textOf = textOf;
   private readonly api = inject(ConfigApi);
   private readonly dialogs = inject(Dialogs);
   private readonly rights = inject(RightsService);

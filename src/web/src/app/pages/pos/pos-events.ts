@@ -7,6 +7,7 @@ import { Button } from '../../ui/controls';
 import { formatDate, formatNumber } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { seatRows } from './pos-reserve-logic';
+import { textOf } from '../../ui/events';
 
 /**
  * A cinema or theatre (the founder, 2026-10-31): the shows to come, each show's seats, and the seats chosen booked on one bill that is paid at
@@ -46,9 +47,9 @@ import { seatRows } from './pos-reserve-logic';
         </div>
       } @else {
         <div class="foot">
-          <input class="guest" type="text" [attr.aria-label]="'Guest' | t" [placeholder]="'Guest (optional)' | t" [value]="guest()" (input)="guest.set($any($event.target).value)" />
+          <input class="guest" type="text" [attr.aria-label]="'Guest' | t" [placeholder]="'Guest (optional)' | t" [value]="guest()" (input)="guest.set(textOf($event))" />
           <!-- The bill is issued (and fiscalised) at booking: with the method the guest pays by. -->
-          <select class="guest" [attr.aria-label]="'Payment method' | t" [value]="method() ?? ''" (change)="methodId.set($any($event.target).value || null)">
+          <select class="guest" [attr.aria-label]="'Payment method' | t" [value]="method() ?? ''" (change)="methodId.set(textOf($event) || null)">
             @for (m of methods(); track m.id) { <option [value]="m.id" [selected]="m.id === method()">{{ m.name }}</option> }
           </select>
           <span>{{ '{0} seat(s)' | t: (chosen().size) }}</span><span class="spacer"></span>
@@ -92,6 +93,7 @@ import { seatRows } from './pos-reserve-logic';
   `,
 })
 export class PosEvents {
+  protected readonly textOf = textOf;
   private readonly api = inject(PosApi);
 
   readonly pointOfSale = input.required<string>();

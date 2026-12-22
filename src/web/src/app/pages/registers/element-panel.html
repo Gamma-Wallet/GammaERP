@@ -19,7 +19,7 @@
       @case ('details') {
         <div class="grid">
           <ui-field [label]="'Code' | t" [error]="errors()['code'] ?? null" [hint]="'Empty: the type\'s next code' | t">
-            <input uiInput [value]="e.code ?? ''" [disabled]="!canWrite()" (input)="update({ code: $any($event.target).value || null })" />
+            <input uiInput [value]="e.code ?? ''" [disabled]="!canWrite()" (input)="update({ code: textOf($event) || null })" />
           </ui-field>
           <ui-field [label]="'Type' | t" [required]="true" [error]="errors()['typeId'] ?? null">
             <ui-select [options]="typeOptions()" [value]="e.typeId || null" [disabled]="!canWrite()" (valueChange)="changeType($event)" />
@@ -50,7 +50,7 @@
           }
           @if (register().key === 'partners') {
             <ui-field [label]="'Payment days' | t" [hint]="'An invoice falls due this long after its date' | t">
-              <input uiInput type="number" min="0" [value]="e.paymentDays ?? ''" [disabled]="!canWrite()" (input)="update({ paymentDays: $any($event.target).value === '' ? null : +$any($event.target).value })" />
+              <input uiInput type="number" min="0" [value]="e.paymentDays ?? ''" [disabled]="!canWrite()" (input)="update({ paymentDays: textOf($event) === '' ? null : +textOf($event) })" />
             </ui-field>
           }
         </div>
@@ -123,19 +123,19 @@
         <div class="grid">
           <ui-field class="wide" [label]="'User name' | t" hint="3 to 64 letters, digits, dots, dashes or underscores; unique" [error]="errors()['username'] || null">
             <div class="inline">
-              <input uiInput autocomplete="off" [value]="username()" (input)="username.set($any($event.target).value)" />
+              <input uiInput autocomplete="off" [value]="username()" (input)="username.set(textOf($event))" />
               <button uiButton [disabled]="!username().trim()" (click)="setUsername()">{{ 'Set' | t }}</button>
             </div>
           </ui-field>
           <ui-field class="wide" [label]="'E-mail address' | t" [hint]="'Where a forgotten password\'s code goes' | t" [error]="errors()['email'] || null">
             <div class="inline">
-              <input uiInput type="email" autocomplete="off" [value]="email()" (input)="email.set($any($event.target).value)" />
+              <input uiInput type="email" autocomplete="off" [value]="email()" (input)="email.set(textOf($event))" />
               <button uiButton (click)="setEmail()">{{ 'Set' | t }}</button>
             </div>
           </ui-field>
           <ui-field class="wide" [label]="'New password' | t" [hint]="'At least 12 characters; only its hash is kept' | t" [error]="errors()['new'] || null">
             <div class="inline">
-              <input uiInput type="password" autocomplete="new-password" [value]="password()" (input)="password.set($any($event.target).value)" />
+              <input uiInput type="password" autocomplete="new-password" [value]="password()" (input)="password.set(textOf($event))" />
               <button uiButton [disabled]="!password()" (click)="setPassword()">{{ 'Set' | t }}</button>
             </div>
           </ui-field>

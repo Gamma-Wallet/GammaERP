@@ -12,6 +12,7 @@ import { Column, Table } from '../../ui/table';
 import { Tab, Tabs } from '../../ui/tabs';
 import { Toasts } from '../../ui/toast';
 import { parseSerials } from '../documents/serial-dialog';
+import { textOf } from '../../ui/events';
 
 /** How many units of a place's stock still have no serial number. */
 export function withoutSerial(row: Pick<SerialStock, 'quantity' | 'serials'>): number {
@@ -32,22 +33,22 @@ export function withoutSerial(row: Pick<SerialStock, 'quantity' | 'serials'>): n
     <ui-tabs [tabs]="tabs" [(active)]="tab" [ariaLabel]="'Serial numbers' | t" />
     @if (tab() === 'find') {
       <section class="form">
-        <ui-field [label]="'Search' | t" [hint]="'A serial or part number' | t"><input uiInput type="search" (input)="typed($any($event.target).value)" /></ui-field>
+        <ui-field [label]="'Search' | t" [hint]="'A serial or part number' | t"><input uiInput type="search" (input)="typed(textOf($event))" /></ui-field>
       </section>
       <ui-table [columns]="columns" [rows]="rows()" [pageSize]="100" [ariaLabel]="'Serial numbers' | t" [emptyText]="'No serial number found.' | t" [activeId]="chosen()?.id ?? null"
-        (rowClick)="open($any($event))" />
+        (rowClick)="open($event)" />
       @if (chosen(); as s) {
         <h2>{{ '{0}: its moves' | t: (s.serial) }}</h2>
-        <ui-table [columns]="moveColumns" [rows]="moveRows()" [pageSize]="100" [ariaLabel]="'Moves' | t" [emptyText]="'Given to stock already held: no move yet.' | t" (rowClick)="openDocument($any($event).documentId)" />
+        <ui-table [columns]="moveColumns" [rows]="moveRows()" [pageSize]="100" [ariaLabel]="'Moves' | t" [emptyText]="'Given to stock already held: no move yet.' | t" (rowClick)="openDocument($event.documentId)" />
       }
     } @else {
       <ui-table [columns]="stockColumns" [rows]="stockRows()" [pageSize]="100" [ariaLabel]="'Tracked stock' | t" [emptyText]="'No stock of a product that tracks serial numbers.' | t" [activeId]="stockRow()?.id ?? null"
-        (rowClick)="stockRow.set($any($event))" />
+        (rowClick)="stockRow.set($event)" />
       @if (stockRow(); as s) {
         <h2>{{ '{0} at {1}: {2} without a number' | t: (s.product) : (s.costCenter) : (left(s)) }}</h2>
         <section class="form">
           <ui-field [label]="'Serial numbers' | t" [hint]="'One per line; a part number after a comma' | t" [required]="true">
-            <textarea uiInput rows="6" [value]="text()" (input)="text.set($any($event.target).value)"></textarea>
+            <textarea uiInput rows="6" [value]="text()" (input)="text.set(textOf($event))"></textarea>
           </ui-field>
           <div class="actions"><button uiButton variant="primary" [disabled]="!count() || count() > left(s)" (click)="assign(s)">{{ 'Assign {0}' | t: (count()) }}</button></div>
         </section>
@@ -58,6 +59,7 @@ export function withoutSerial(row: Pick<SerialStock, 'quantity' | 'serials'>): n
   styles: `textarea { width: 100%; height: auto; padding: var(--space-2); font-family: inherit; }`,
 })
 export class Serials {
+  protected readonly textOf = textOf;
   private readonly api = inject(OperationsApi);
   private readonly documents = inject(DocumentApi);
   private readonly router = inject(Router);

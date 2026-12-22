@@ -10,6 +10,7 @@ import { Dialogs } from '../../ui/dialog';
 import { formatDate } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { addDays, dayRange, roomsOf, stayOn } from './pos-reserve-logic';
+import { textOf } from '../../ui/events';
 
 const DAYS = 14;
 
@@ -67,9 +68,9 @@ const DAYS = 14;
     @if (room(); as r) {
       <div class="foot">
         <strong>{{ r.name ?? r.code }}</strong><span>{{ 'from {0}' | t: (date(day())) }}</span>
-        <label>{{ 'Nights' | t }} <input class="nights" type="number" min="1" [value]="nights()" (input)="nights.set(+$any($event.target).value)" /></label>
-        <input class="text" type="text" [attr.aria-label]="'Guest' | t" [placeholder]="'Guest' | t" [value]="guest()" (input)="guest.set($any($event.target).value)" />
-        <input class="text" type="number" min="0" [attr.aria-label]="'Price per night' | t" [placeholder]="'Price per night' | t" [value]="price()" (input)="price.set($any($event.target).value)" />
+        <label>{{ 'Nights' | t }} <input class="nights" type="number" min="1" [value]="nights()" (input)="nights.set(+textOf($event))" /></label>
+        <input class="text" type="text" [attr.aria-label]="'Guest' | t" [placeholder]="'Guest' | t" [value]="guest()" (input)="guest.set(textOf($event))" />
+        <input class="text" type="number" min="0" [attr.aria-label]="'Price per night' | t" [placeholder]="'Price per night' | t" [value]="price()" (input)="price.set(textOf($event))" />
         <span class="spacer"></span>
         <button uiButton size="touch" (click)="room.set(null)">{{ 'Close' | t }}</button>
         <button uiButton size="touch" variant="primary" [disabled]="nights() < 1 || busy()" (click)="book(r)">{{ 'Book the stay' | t }}</button>
@@ -97,6 +98,7 @@ const DAYS = 14;
   `,
 })
 export class PosStays {
+  protected readonly textOf = textOf;
   private readonly api = inject(PosApi);
   private readonly dialogs = inject(Dialogs);
 

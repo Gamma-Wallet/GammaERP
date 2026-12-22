@@ -13,6 +13,7 @@ import { Status } from '../../ui/status';
 import { Column, Table } from '../../ui/table';
 import { Toasts } from '../../ui/toast';
 import { today } from './register-options';
+import { textOf } from '../../ui/events';
 
 /** The rates as a line over their dates, oldest first; none with fewer than two. */
 export function rateChart(rates: readonly ExchangeRate[], code: string): ChartSpec | null {
@@ -45,8 +46,8 @@ export function validCode(code: string): boolean {
     @if (message()) { <p class="message" role="alert"><ui-icon name="critical" [size]="16" />{{ message() }}</p> }
     @if (adding()) {
       <section class="form">
-        <ui-field [label]="'Code' | t" [required]="true" [hint]="'Three letters, such as EUR' | t"><input uiInput [value]="newCode()" (input)="newCode.set($any($event.target).value)" /></ui-field>
-        <ui-field [label]="'Name' | t"><input uiInput [value]="newName()" (input)="newName.set($any($event.target).value)" /></ui-field>
+        <ui-field [label]="'Code' | t" [required]="true" [hint]="'Three letters, such as EUR' | t"><input uiInput [value]="newCode()" (input)="newCode.set(textOf($event))" /></ui-field>
+        <ui-field [label]="'Name' | t"><input uiInput [value]="newName()" (input)="newName.set(textOf($event))" /></ui-field>
         <div class="actions"><button uiButton variant="primary" [disabled]="!validCode(newCode())" (click)="add()">{{ 'Add' | t }}</button></div>
       </section>
     }
@@ -63,7 +64,7 @@ export function validCode(code: string): boolean {
         @if (currency(); as c) {
           @if (admin()) {
             <section class="form">
-              <ui-field [label]="'Name' | t"><input uiInput [value]="name()" (input)="name.set($any($event.target).value)" /></ui-field>
+              <ui-field [label]="'Name' | t"><input uiInput [value]="name()" (input)="name.set(textOf($event))" /></ui-field>
               <div class="actions">
                 <button uiButton [disabled]="!name().trim() || name() === c.name" (click)="rename()">{{ 'Rename' | t }}</button>
                 @if (!c.isBase) { <button uiButton (click)="switchOff()">{{ 'Switch off' | t }}</button> }
@@ -83,7 +84,7 @@ export function validCode(code: string): boolean {
               <section class="form">
                 <ui-field [label]="'Day' | t" [required]="true"><ui-date [value]="day()" (valueChange)="day.set($event)" /></ui-field>
                 <ui-field [label]="'Rate' | t" [required]="true" [hint]="'1 ' + c.code + ' in the own currency'">
-                  <input uiInput [numeric]="true" inputmode="decimal" [value]="rate()" (input)="rate.set($any($event.target).value)" />
+                  <input uiInput [numeric]="true" inputmode="decimal" [value]="rate()" (input)="rate.set(textOf($event))" />
                 </ui-field>
                 <div class="actions"><button uiButton variant="primary" [disabled]="!(+rate() > 0) || !day()" (click)="setRate()">{{ 'Set rate' | t }}</button></div>
               </section>
@@ -98,6 +99,7 @@ export function validCode(code: string): boolean {
   styleUrl: './operations.scss',
 })
 export class Currencies {
+  protected readonly textOf = textOf;
   private readonly api = inject(OperationsApi);
   private readonly toasts = inject(Toasts);
   private readonly rights = inject(RightsService);

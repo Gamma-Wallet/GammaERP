@@ -11,6 +11,7 @@ import { Button, Field, Input } from './controls';
 import { DialogFrame, Dialogs } from './dialog';
 import { Icon } from './icon';
 import { Toasts } from './toast';
+import { checkedOf, textOf } from './events';
 
 /** A saved view as the API gives it. */
 export interface SavedView {
@@ -38,9 +39,9 @@ interface SaveAnswer { name: string; shared: boolean }
     <ui-dialog [title]="'Save the current view' | t" width="420px">
       <form id="save-view" (submit)="$event.preventDefault(); done()">
         <ui-field [label]="'Name' | t" [required]="true">
-          <input uiInput [value]="name()" maxlength="200" (input)="name.set($any($event.target).value)" />
+          <input uiInput [value]="name()" maxlength="200" (input)="name.set(textOf($event))" />
         </ui-field>
-        <label class="shared"><input type="checkbox" [checked]="shared()" (change)="shared.set($any($event.target).checked)" />
+        <label class="shared"><input type="checkbox" [checked]="shared()" (change)="shared.set(checkedOf($event))" />
           {{ 'Share it with the company\\'s users' | t }}</label>
         <p class="hint">{{ 'A view keeps the filters, the sort, the grouping and the columns shown. A view of the same name is replaced.' | t }}</p>
       </form>
@@ -58,6 +59,8 @@ interface SaveAnswer { name: string; shared: boolean }
   `,
 })
 export class SaveViewDialog {
+  protected readonly checkedOf = checkedOf;
+  protected readonly textOf = textOf;
   protected readonly ref = inject<DialogRef<SaveAnswer>>(DialogRef);
   private readonly data = inject<{ name: string }>(DIALOG_DATA);
   protected readonly name = signal(this.data.name);

@@ -7,6 +7,7 @@ import { TranslatePipe } from '../../core/t.pipe';
 import { Field, Input } from '../../ui/controls';
 import { Select, SelectOption } from '../../ui/select';
 import { registerOptions } from '../operations/register-options';
+import { textOf } from '../../ui/events';
 
 /** An opportunity's own fields on its register's panel: client, stage, amount, currency, expected close and owner. */
 @Component({
@@ -20,7 +21,7 @@ import { registerOptions } from '../operations/register-options';
     <ui-field [label]="'Stage' | t" [required]="true">
       <ui-select [options]="stages()" [value]="value()?.stageId ?? null" [disabled]="disabled()" (valueChange)="set({ stageId: $event })" />
     </ui-field>
-    <ui-field [label]="'Amount' | t"><input uiInput type="number" [value]="value()?.amount ?? ''" [disabled]="disabled()" (input)="set({ amount: $any($event.target).value === '' ? null : +$any($event.target).value })" /></ui-field>
+    <ui-field [label]="'Amount' | t"><input uiInput type="number" [value]="value()?.amount ?? ''" [disabled]="disabled()" (input)="set({ amount: textOf($event) === '' ? null : +textOf($event) })" /></ui-field>
     <ui-field [label]="'Currency' | t">
       <ui-select [options]="currencies()" [value]="value()?.currencyId ?? null" [disabled]="disabled()" (valueChange)="set({ currencyId: $event })" />
     </ui-field>
@@ -30,13 +31,14 @@ import { registerOptions } from '../operations/register-options';
     </ui-field>
     @if (lost()) {
       <ui-field class="wide" [label]="'Reason it was lost' | t" [required]="true">
-        <input uiInput [value]="value()?.lostReason ?? ''" [disabled]="disabled()" (input)="set({ lostReason: $any($event.target).value })" />
+        <input uiInput [value]="value()?.lostReason ?? ''" [disabled]="disabled()" (input)="set({ lostReason: textOf($event) })" />
       </ui-field>
     }
   `,
   styles: `:host { display: contents; }`,
 })
 export class OpportunityFieldsForm {
+  protected readonly textOf = textOf;
   private readonly http = inject(HttpClient);
   private readonly entities = inject(EntityApi);
 

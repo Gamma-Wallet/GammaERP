@@ -30,8 +30,8 @@
           </ui-field>
         }
         @case (1) {
-          <ui-field [label]="'Company name' | t" [required]="true"><input uiInput [value]="model().name" (input)="set({ name: $any($event.target).value })" /></ui-field>
-          <ui-field [label]="'Short code' | t" [hint]="'Empty: made from the name; unique in the group' | t"><input uiInput [value]="model().code" (input)="set({ code: $any($event.target).value })" /></ui-field>
+          <ui-field [label]="'Company name' | t" [required]="true"><input uiInput [value]="model().name" (input)="set({ name: textOf($event) })" /></ui-field>
+          <ui-field [label]="'Short code' | t" [hint]="'Empty: made from the name; unique in the group' | t"><input uiInput [value]="model().code" (input)="set({ code: textOf($event) })" /></ui-field>
         }
         @case (2) {
           <app-activity-picker [catalogue]="catalogue()" [value]="model().activity" (valueChange)="set({ activity: $event })" />

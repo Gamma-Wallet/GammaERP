@@ -9,6 +9,7 @@ import { Dialogs } from '../../ui/dialog';
 import { Icon } from '../../ui/icon';
 import { Toasts } from '../../ui/toast';
 import { BankProviderFields } from '../setup/bank-provider-fields';
+import { textOf } from '../../ui/events';
 
 /**
  * Currencies and payments › Open banking (the founder, 2026-11-14): the company's own open banking provider, set when the company was made or here.
@@ -62,10 +63,10 @@ import { BankProviderFields } from '../setup/bank-provider-fields';
           </dl>
         }
         <ui-field [label]="'Integration token' | t" [required]="!wallet()?.tokenSet" [hint]="wallet()?.tokenSet ? ('Set. Type a new one only to replace it.' | t) : ('GWINT_ and the rest, from Gamma Business, Integrations.' | t)">
-          <input uiInput type="password" autocomplete="off" [value]="walletToken()" (input)="walletToken.set($any($event.target).value)" />
+          <input uiInput type="password" autocomplete="off" [value]="walletToken()" (input)="walletToken.set(textOf($event))" />
         </ui-field>
         <ui-field [label]="'API address' | t" [hint]="'Empty: Gamma Wallet itself.' | t">
-          <input uiInput [value]="walletApi()" (input)="walletApi.set($any($event.target).value)" />
+          <input uiInput [value]="walletApi()" (input)="walletApi.set(textOf($event))" />
         </ui-field>
         <footer>
           <span class="spacer"></span>
@@ -89,6 +90,7 @@ import { BankProviderFields } from '../setup/bank-provider-fields';
   `,
 })
 export class OpenBanking {
+  protected readonly textOf = textOf;
   private readonly api = inject(BankingApi);
   private readonly toasts = inject(Toasts);
   private readonly dialogs = inject(Dialogs);

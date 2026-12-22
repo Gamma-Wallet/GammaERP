@@ -11,6 +11,7 @@ import { EntityApi } from '../core/entities';
 import { TranslatePipe } from '../core/t.pipe';
 import { formatNumber } from '../ui/format';
 import { Icon } from '../ui/icon';
+import { textOf } from '../ui/events';
 
 interface Found {
   documentId?: string;
@@ -40,7 +41,7 @@ interface DocumentFound {
         <ui-icon name="search" [size]="18" />
         <input #box type="text" role="combobox" aria-expanded="true" aria-controls="palette-results" [attr.aria-activedescendant]="'palette-row-' + active()"
           [attr.aria-label]="'Search' | t" [placeholder]="'Search menus, actions and documents… (/ menus · # documents · @ partners)' | t"
-          [value]="query()" (input)="type($any($event.target).value)" (keydown)="key($event)" autocomplete="off" spellcheck="false" />
+          [value]="query()" (input)="type(textOf($event))" (keydown)="key($event)" autocomplete="off" spellcheck="false" />
         <kbd>Esc</kbd>
       </div>
       <div class="res" id="palette-results" role="listbox">
@@ -79,6 +80,7 @@ interface DocumentFound {
   `,
 })
 export class Palette {
+  protected readonly textOf = textOf;
   private readonly ref = inject(DialogRef);
   private readonly router = inject(Router);
   private readonly http = inject(HttpClient);

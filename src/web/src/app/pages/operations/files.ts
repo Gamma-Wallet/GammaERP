@@ -9,6 +9,7 @@ import { Button, Input } from '../../ui/controls';
 import { Icon } from '../../ui/icon';
 import { CellTemplate, Column, Table } from '../../ui/table';
 import { Toasts } from '../../ui/toast';
+import { textOf } from '../../ui/events';
 
 /** A size people read: bytes, KB, MB. */
 export function sizeText(bytes: number): string {
@@ -26,7 +27,7 @@ export function sizeText(bytes: number): string {
     </div>
     @if (message()) { <p class="message" role="alert"><ui-icon name="critical" [size]="16" />{{ message() }}</p> }
     <section class="form">
-      <input uiInput type="search" [placeholder]="'Search by name' | t" [attr.aria-label]="'Search' | t" (input)="typed($any($event.target).value)" />
+      <input uiInput type="search" [placeholder]="'Search by name' | t" [attr.aria-label]="'Search' | t" (input)="typed(textOf($event))" />
       <div class="actions">
         <button uiButton variant="primary" [disabled]="busy()" (click)="picker.click()"><ui-icon name="plus" />{{ 'Upload' | t }}</button>
         <input #picker type="file" hidden (change)="upload(picker)" />
@@ -43,6 +44,7 @@ export function sizeText(bytes: number): string {
   styleUrl: './operations.scss',
 })
 export class Files {
+  protected readonly textOf = textOf;
   private readonly api = inject(OperationsApi);
   private readonly toasts = inject(Toasts);
   private readonly dialogs = inject(Dialogs);

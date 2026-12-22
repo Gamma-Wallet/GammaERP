@@ -259,6 +259,8 @@ The API describes itself in OpenAPI (`/openapi/v1.json`, and the Scalar referenc
 
 After changing an API record or route: build the API, run `npm run api:types`, and commit both files. CI fails when either file differs from what the code describes. The Docker image build skips writing the description (`-p:OpenApiGenerateDocuments=false`).
 
+Templates read DOM events through the typed helpers in `ui/events.ts` (`textOf($event)`, `checkedOf($event)`, `inputOf($event)`, `selectOf($event)`), never `$any($event.target)`; a component exposes the ones it uses as `protected readonly textOf = textOf;`. Table row clicks are typed by the table's rows, so they need no cast.
+
 ## Screens: the newest load wins
 
 A screen that loads again when a filter, row or date changes keeps only the answer of its newest call (`core/latest.ts`): `const current = this.loads.start()` before the call, and nothing is set once `current()` is false. A slow earlier answer never overwrites a newer one, so a list, a form or a payment QR always shows what was asked last. The document editor also gives back a hold taken by a call that was overtaken, and the record panel fills its form only from the row clicked last.

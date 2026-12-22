@@ -6,6 +6,7 @@ import { TranslatePipe } from '../../core/t.pipe';
 import { Button } from '../../ui/controls';
 import { Icon } from '../../ui/icon';
 import { Toasts } from '../../ui/toast';
+import { inputOf } from '../../ui/events';
 
 /** The file name a skin downloads as: its name in lowercase with hyphens, and its kind. */
 export function fileNameOf(skin: Pick<Skin, 'name' | 'kind'>): string {
@@ -39,7 +40,7 @@ export function skinFileOf(text: string): SkinFile | string {
   template: `
     <div class="head">
       <h1>{{ 'Skins' | t }}</h1>
-      <input #picker class="picker" type="file" accept="application/json,.json" [attr.aria-label]="'Skin file' | t" (change)="upload($any($event.target))" />
+      <input #picker class="picker" type="file" accept="application/json,.json" [attr.aria-label]="'Skin file' | t" (change)="upload(inputOf($event))" />
       <button uiButton variant="primary" [disabled]="busy()" (click)="picker.click()"><ui-icon name="upload" [size]="16" />{{ 'Upload a skin' | t }}</button>
     </div>
     <p class="muted intro">{{ intro }}</p>
@@ -108,6 +109,7 @@ export function skinFileOf(text: string): SkinFile | string {
   `,
 })
 export class Skins implements OnDestroy {
+  protected readonly inputOf = inputOf;
   private readonly api = inject(SkinApi);
   private readonly toasts = inject(Toasts);
 

@@ -8,6 +8,7 @@ import { t } from '../../core/i18n';
 import { TranslatePipe } from '../../core/t.pipe';
 import { Button, Field, Input } from '../../ui/controls';
 import { Toasts } from '../../ui/toast';
+import { textOf } from '../../ui/events';
 
 /** A saved contract's billing plan: every so many months from a next date; empty stops the billing. */
 @Component({
@@ -16,7 +17,7 @@ import { Toasts } from '../../ui/toast';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="billing" [attr.aria-label]="'Billing plan' | t">
-      <ui-field [label]="'Every (months)' | t"><input uiInput type="number" min="1" max="60" [value]="every() ?? ''" (input)="changed = true; every.set($any($event.target).value === '' ? null : +$any($event.target).value)" /></ui-field>
+      <ui-field [label]="'Every (months)' | t"><input uiInput type="number" min="1" max="60" [value]="every() ?? ''" (input)="changed = true; every.set(textOf($event) === '' ? null : +textOf($event))" /></ui-field>
       <ui-field [label]="'Next date' | t"><ui-date [value]="next() ?? ''" (valueChange)="changed = true; next.set($event || null)" /></ui-field>
       <button uiButton (click)="save()">{{ 'Save the billing plan' | t }}</button>
       @if (message()) { <span class="message" role="alert">{{ message() }}</span> }
@@ -25,6 +26,7 @@ import { Toasts } from '../../ui/toast';
   styles: `.billing { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); margin: var(--space-4) 0; } .message { color: var(--critical); }`,
 })
 export class ContractBillingPlan {
+  protected readonly textOf = textOf;
   private readonly http = inject(HttpClient);
   private readonly toasts = inject(Toasts);
 

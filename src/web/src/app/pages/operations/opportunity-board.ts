@@ -8,6 +8,7 @@ import { formatDate, formatNumber } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Button } from '../../ui/controls';
 import { t } from '../../core/i18n';
+import { selectOf, textOf } from '../../ui/events';
 
 interface Stage {
   id: string;
@@ -77,11 +78,11 @@ export function sumsOf(cards: readonly { amount: number; currency: string | null
               <span class="figures">{{ n(card.amount) }} {{ card.currency }}</span>
               @if (card.expectedClose) { <span class="muted">{{ date(card.expectedClose) }}</span> }
               <a class="docs" [routerLink]="['/entities', 'opportunities']" [queryParams]="{ element: card.id }">{{ '{0} documents' | t: card.documents }}@if (card.invoiced) { · {{ 'invoiced {0}' | t: n(card.invoiced) }} }</a>
-              <select class="control stage" [attr.aria-label]="'Move to' | t" [value]="card.stageId" (change)="move(card, $any($event.target))">
+              <select class="control stage" [attr.aria-label]="'Move to' | t" [value]="card.stageId" (change)="move(card, selectOf($event))">
                 @for (s of stages(); track s.id) { <option [value]="s.id" [selected]="s.id === card.stageId">{{ s.name }}</option> }
               </select>
               @if (asking() === card.id) {
-                <input [attr.aria-label]="'Reason it was lost' | t" [placeholder]="'Reason it was lost' | t" (change)="lost(card, $any($event.target).value)" />
+                <input [attr.aria-label]="'Reason it was lost' | t" [placeholder]="'Reason it was lost' | t" (change)="lost(card, textOf($event))" />
               }
             </article>
           } @empty {
@@ -121,6 +122,8 @@ export function sumsOf(cards: readonly { amount: number; currency: string | null
   `,
 })
 export class OpportunityBoard {
+  protected readonly selectOf = selectOf;
+  protected readonly textOf = textOf;
   private readonly http = inject(HttpClient);
 
   protected readonly n = formatNumber;

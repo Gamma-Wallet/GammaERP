@@ -7,6 +7,7 @@ import { SessionService } from '../../core/session';
 import { TranslatePipe } from '../../core/t.pipe';
 import { Icon } from '../../ui/icon';
 import { Toasts } from '../../ui/toast';
+import { textOf } from '../../ui/events';
 
 interface Entry {
   key: string;
@@ -41,7 +42,7 @@ interface Heading {
     <label class="filter">
       <ui-icon name="search" [size]="16" />
       <input type="search" [placeholder]="t('Filter {0} items, e.g. reversal, VAT', total())" [attr.aria-label]="'Filter the menus' | t"
-        [value]="query()" (input)="query.set($any($event.target).value)" />
+        [value]="query()" (input)="query.set(textOf($event))" />
     </label>
     <div class="allm">
       @for (module of shown(); track module.node.id) {
@@ -91,6 +92,7 @@ interface Heading {
   `,
 })
 export class AllMenus {
+  protected readonly textOf = textOf;
   protected readonly t = t;
   protected readonly favourites = inject(FavouriteStore);
   private readonly session = inject(SessionService);

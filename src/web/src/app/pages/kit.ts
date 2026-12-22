@@ -13,6 +13,7 @@ import { Kpi, Status, StatusKind } from '../ui/status';
 import { CellTemplate, Column, Sort, Table, TreeTable } from '../ui/table';
 import { Tab, Tabs } from '../ui/tabs';
 import { Toasts } from '../ui/toast';
+import { textOf } from '../ui/events';
 
 // Made-up sample data only.
 interface SampleDocument {
@@ -91,6 +92,7 @@ const STATE_NAME: Record<SampleDocument['state'], string> = { posted: 'Posted', 
   styleUrl: './kit.scss',
 })
 export class Kit {
+  protected readonly textOf = textOf;
   private readonly dialogs = inject(Dialogs);
   private readonly toasts = inject(Toasts);
   protected readonly formatNumber = formatNumber;

@@ -57,7 +57,7 @@
       <input uiInput [numeric]="true" inputmode="decimal" value="1500.50" />
     </ui-field>
     <ui-field label="Note" class="wide">
-      <textarea uiInput [value]="note()" (input)="note.set($any($event.target).value)"></textarea>
+      <textarea uiInput [value]="note()" (input)="note.set(textOf($event))"></textarea>
     </ui-field>
     <ui-checkbox [(checked)]="remember">Remember this partner</ui-checkbox>
   </div>

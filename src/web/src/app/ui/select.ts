@@ -5,6 +5,7 @@ import {
 import { text } from '../core/text';
 import { Field, uniqueId } from './controls';
 import { Icon } from './icon';
+import { textOf } from './events';
 
 export interface SelectOption<T = string> {
   value: T;
@@ -55,7 +56,7 @@ const BELOW: ConnectedPosition[] = [
         @if (hasSearch()) {
           <input #searchBox class="control search" type="search" [placeholder]="text.ui.search" [value]="query()"
             role="combobox" aria-autocomplete="list" [attr.aria-controls]="listId" [attr.aria-activedescendant]="activeId()"
-            [attr.aria-label]="text.ui.search" (input)="onSearch($any($event.target).value)" (keydown)="onKey($event)" />
+            [attr.aria-label]="text.ui.search" (input)="onSearch(textOf($event))" (keydown)="onKey($event)" />
         }
         <ul role="listbox" [id]="listId" [attr.aria-multiselectable]="multiple() || null">
           @for (option of shownOptions(); track $index; let i = $index) {
@@ -92,6 +93,7 @@ const BELOW: ConnectedPosition[] = [
   `,
 })
 export class Select<T = string> {
+  protected readonly textOf = textOf;
   protected readonly text = text;
   protected readonly field = inject(Field, { optional: true });
   private readonly injector = inject(Injector);

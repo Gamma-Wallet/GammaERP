@@ -23,6 +23,7 @@ import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
 import { Status } from '../../ui/status';
 import { CellTemplate, Column, Sort, Table } from '../../ui/table';
+import { textOf } from '../../ui/events';
 
 /** The list's columns by the API's sort keys (DocumentQuery.SortColumns); the others are not sortable. */
 export const SORT_KEYS: Record<string, string> = { code: 'code', postingDate: 'postingDate', fromName: 'from', toName: 'to', externalNumber: 'externalNumber', total: 'total' };
@@ -126,19 +127,19 @@ export function paramsOf(change: Partial<DocumentFilter>): Record<string, string
         (hiddenChange)="setView({ hide: $event.join(',') || null })" />
     </div>
     <div class="filters fields">
-      <ui-field [label]="'Search' | t"><input uiInput type="search" [placeholder]="'Number or name' | t" [value]="query().search ?? ''" (input)="typed({ search: $any($event.target).value })" /></ui-field>
-      <ui-field [label]="'From (party)' | t"><input uiInput [value]="query().from ?? ''" (input)="typed({ from: $any($event.target).value })" /></ui-field>
-      <ui-field [label]="'To (party)' | t"><input uiInput [value]="query().to ?? ''" (input)="typed({ to: $any($event.target).value })" /></ui-field>
+      <ui-field [label]="'Search' | t"><input uiInput type="search" [placeholder]="'Number or name' | t" [value]="query().search ?? ''" (input)="typed({ search: textOf($event) })" /></ui-field>
+      <ui-field [label]="'From (party)' | t"><input uiInput [value]="query().from ?? ''" (input)="typed({ from: textOf($event) })" /></ui-field>
+      <ui-field [label]="'To (party)' | t"><input uiInput [value]="query().to ?? ''" (input)="typed({ to: textOf($event) })" /></ui-field>
       <ui-field [label]="'Posting date from' | t"><ui-date [value]="query().postedFrom ?? ''" (valueChange)="set({ postedFrom: $event })" /></ui-field>
       <ui-field [label]="'Posting date to' | t"><ui-date [value]="query().postedTo ?? ''" (valueChange)="set({ postedTo: $event })" /></ui-field>
     </div>
     <div class="filters fields" [style.display]="more() ? null : 'none'">
-      <ui-field [label]="'Number' | t"><input uiInput [value]="query().code ?? ''" (input)="typed({ code: $any($event.target).value })" /></ui-field>
-      <ui-field [label]="'Their number' | t"><input uiInput [value]="query().externalNumber ?? ''" (input)="typed({ externalNumber: $any($event.target).value })" /></ui-field>
+      <ui-field [label]="'Number' | t"><input uiInput [value]="query().code ?? ''" (input)="typed({ code: textOf($event) })" /></ui-field>
+      <ui-field [label]="'Their number' | t"><input uiInput [value]="query().externalNumber ?? ''" (input)="typed({ externalNumber: textOf($event) })" /></ui-field>
       <ui-field [label]="'Dated from' | t"><ui-date [value]="query().datedFrom ?? ''" (valueChange)="set({ datedFrom: $event })" /></ui-field>
       <ui-field [label]="'Dated to' | t"><ui-date [value]="query().datedTo ?? ''" (valueChange)="set({ datedTo: $event })" /></ui-field>
-      <ui-field [label]="'Total from' | t"><input uiInput type="number" [value]="query().totalFrom ?? ''" (input)="typed({ totalFrom: $any($event.target).value })" /></ui-field>
-      <ui-field [label]="'Total to' | t"><input uiInput type="number" [value]="query().totalTo ?? ''" (input)="typed({ totalTo: $any($event.target).value })" /></ui-field>
+      <ui-field [label]="'Total from' | t"><input uiInput type="number" [value]="query().totalFrom ?? ''" (input)="typed({ totalFrom: textOf($event) })" /></ui-field>
+      <ui-field [label]="'Total to' | t"><input uiInput type="number" [value]="query().totalTo ?? ''" (input)="typed({ totalTo: textOf($event) })" /></ui-field>
       <ui-field [label]="'Written by' | t"><ui-select [options]="users()" [searchable]="true" [value]="query().createdBy ?? null" (valueChange)="set({ createdBy: $event })" /></ui-field>
     </div>
 
@@ -189,6 +190,7 @@ export function paramsOf(change: Partial<DocumentFilter>): Record<string, string
   `,
 })
 export class DocumentList {
+  protected readonly textOf = textOf;
   private readonly api = inject(DocumentApi);
   private readonly entities = inject(EntityApi);
   private readonly session = inject(SessionService);

@@ -14,6 +14,7 @@ import { Toasts } from '../../ui/toast';
 import { Activity, ActivityPicker, COUNTRY_NAMES, GROUP_NAMES, GroupsPicker, PackGroup, SetupApi, SetupCountry, pathOf } from './setup-parts';
 import { BankProviderChoices, BankProviderModel, BankingApi, bankProviderInputOf, bankProviderProblem, emptyBankProvider } from '../../core/banking';
 import { BankProviderFields } from './bank-provider-fields';
+import { textOf } from '../../ui/events';
 
 // No cash desks or banks here: they are cost centres, set up in the cost-centre register (the founder, 2026-10-31).
 // Open banking is asked for every new company and may be left for later (the founder, 2026-11-14); it is never copied from another company.
@@ -69,6 +70,7 @@ export function companyRequestOf(m: CompanyModel): object {
   styleUrl: './setup.scss',
 })
 export class NewCompany {
+  protected readonly textOf = textOf;
   private readonly api = inject(SetupApi);
   private readonly banking = inject(BankingApi);
   private readonly http = inject(HttpClient);

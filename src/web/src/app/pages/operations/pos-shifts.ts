@@ -15,7 +15,7 @@ import { Column, Table } from '../../ui/table';
   template: `
     <div class="head"><h1>{{ 'Shifts' | t }}</h1></div>
     @if (message()) { <p class="message" role="alert"><ui-icon name="critical" [size]="16" />{{ message() }}</p> }
-    <ui-table [columns]="columns" [rows]="shifts()" [pageSize]="100" [ariaLabel]="'Shifts' | t" [emptyText]="'No shift yet.' | t" [activeId]="chosen()?.shift?.id ?? null" (rowClick)="open($any($event))" />
+    <ui-table [columns]="columns" [rows]="shifts()" [pageSize]="100" [ariaLabel]="'Shifts' | t" [emptyText]="'No shift yet.' | t" [activeId]="chosen()?.shift?.id ?? null" (rowClick)="open($event)" />
     @if (chosen(); as c) {
       <h2>{{ c.shift.pointOfSale }}</h2>
       <table>

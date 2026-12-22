@@ -21,6 +21,7 @@ import { Launcher } from './launcher';
 import { Palette } from './palette';
 import { PasswordDialog } from './password-dialog';
 import { TokensDialog } from './tokens-dialog';
+import { textOf } from '../ui/events';
 
 const MORE_OPEN = 'gamma-erp.more-types';
 
@@ -39,6 +40,7 @@ const MORE_OPEN = 'gamma-erp.more-types';
   host: { '(document:keydown)': 'shortcut($event)' },
 })
 export class Shell {
+  protected readonly textOf = textOf;
   protected readonly text = text;
   protected readonly t = t;
   protected readonly helpUrl = HELP_URL;
