@@ -98,14 +98,9 @@ public sealed partial class DocumentService
             OpportunityId = contract.OpportunityId,
             Transactions = [.. lines.OrderBy(Line).Select(t => ToDto(t) with { FromId = t.FromId ?? contract.FromId, FromName = t.FromId is null ? contract.FromName : t.FromName })],
         };
-        _tillSource = contractId;
-        try
+        using (Within(_mode with { TillSource = contractId }))
         {
             return await MakeFromAsync(source, billType, contract, ct).ConfigureAwait(false);
-        }
-        finally
-        {
-            _tillSource = null;
         }
     }
 
@@ -164,7 +159,7 @@ public sealed partial class DocumentService
 
     private async Task<string?> RefusedAsync(Document source, DocumentTypeFlow flow, CancellationToken ct)
     {
-        if (await new Approvals(db, request, visibility, clock).RefusalAsync(source, ct).ConfigureAwait(false) is { } waits)
+        if (await ApprovalsHere.RefusalAsync(source, ct).ConfigureAwait(false) is { } waits)
         {
             return waits;
         }

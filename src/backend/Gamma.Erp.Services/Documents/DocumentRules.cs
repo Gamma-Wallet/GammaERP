@@ -32,9 +32,9 @@ public sealed partial class DocumentService
         if (isNew)
         {
             (document.CompanyId, document.Posted) = (_company, false);
-            (document.ReversedDocumentId, document.ReversedDocumentCode) = (_reversing?.Id, _reversing?.Code);
-            document.GroupSaleId = _groupSale;
-            document.RemapsChartCategoryId = _remaps;
+            (document.ReversedDocumentId, document.ReversedDocumentCode) = (_mode.Reversing?.Id, _mode.Reversing?.Code);
+            document.GroupSaleId = _mode.GroupSale;
+            document.RemapsChartCategoryId = _mode.Remaps;
         }
 
         (document.PostingDate, document.DocumentDate, document.FromId, document.FromName, document.ToId, document.ToName) =
@@ -162,7 +162,7 @@ public sealed partial class DocumentService
             }
 
             var conf = dto.TypeConfId;
-            if (conf is { } c ? !confs[dto.TypeId].Contains(c) : confs[dto.TypeId].Count() > 1 && _groupSale is null)
+            if (conf is { } c ? !confs[dto.TypeId].Contains(c) : confs[dto.TypeId].Count() > 1 && _mode.GroupSale is null)
             {
                 errors[$"{at}.typeConfId"] = conf is null ? "The transaction type has several configurations: choose one."
                     : $"{ErrorCodes.NotConfiguredError}: the configuration is not one of the transaction type's.";
@@ -207,7 +207,7 @@ public sealed partial class DocumentService
             var fill = fillOf.GetValueOrDefault(dto.TypeId);
             var (quantity, discount) = (dto.Quantity ?? fill?.DefaultQuantity, dto.Discount ?? fill?.DefaultDiscount);
             CheckFill(errors, at, i, fill, dto, quantity, discount, located);
-            if (_groupSale is not null)
+            if (_mode.GroupSale is not null)
             {
                 foreach (var open in (string[])["element", "unit", "location", "vatGroup", "exchangeRate"])
                 {
@@ -236,13 +236,13 @@ public sealed partial class DocumentService
                 ElementId = dto.ElementId, ElementName = dto.ElementName, ElementTypeId = dto.ElementTypeId,
                 CurrencyId = currency?.Id, CurrencyName = currency?.Name?.In(TranslatedText.DefaultLanguage) ?? currency?.Code, VatGroupId = dto.VatGroupId,
                 UnitId = dto.UnitId, UnitName = dto.UnitName ?? (dto.UnitId is { } u && units.TryGetValue(u, out var unit) ? unit.In(TranslatedText.DefaultLanguage) : null),
-                Price = price, Discount = discount ?? 0, Quantity = quantity ?? 0, Value = value, Vat = vat, ValueVat = value + vat, ExchangeRate = _groupSale is null ? x1 : exchange,
+                Price = price, Discount = discount ?? 0, Quantity = quantity ?? 0, Value = value, Vat = vat, ValueVat = value + vat, ExchangeRate = _mode.GroupSale is null ? x1 : exchange,
                 DiscountLcu = (discount ?? 0) * x1, ValueLcu = value * x1, VatLcu = vat * x1, ValueVatLcu = (value + vat) * x1, Debit = dto.Debit, Credit = dto.Credit,
                 ReferenceNumber = string.IsNullOrWhiteSpace(dto.ReferenceNumber) ? null : dto.ReferenceNumber.Trim(), ReferenceDocumentTypeId = dto.ReferenceDocumentTypeId,
                 Lot = string.IsNullOrWhiteSpace(dto.Lot) ? null : dto.Lot.Trim(), LotExpiryDate = dto.LotExpiryDate,
                 // Set by posting a payment; a reversal carries its original's, so its mirrored scenarios take them back.
-                CoveredAmount = _reversing is null ? null : dto.CoveredAmount,
-                ExchangeGainLcu = _reversing is null ? null : dto.ExchangeGainLcu, ExchangeLossLcu = _reversing is null ? null : dto.ExchangeLossLcu,
+                CoveredAmount = _mode.Reversing is null ? null : dto.CoveredAmount,
+                ExchangeGainLcu = _mode.Reversing is null ? null : dto.ExchangeGainLcu, ExchangeLossLcu = _mode.Reversing is null ? null : dto.ExchangeLossLcu,
             });
         }
 

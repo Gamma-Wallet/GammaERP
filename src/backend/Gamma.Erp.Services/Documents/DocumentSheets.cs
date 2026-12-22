@@ -107,34 +107,24 @@ public sealed partial class DocumentService
         await using var transaction = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct).ConfigureAwait(false) : null;
         // The sheet, its journals and everything their postings touch are held at once, before the first journal posts (PostingLocks).
         await Posting.PostingLocks.HoldForPostingsAsync(db, [id, .. journals], ct).ConfigureAwait(false);
-        _sheetTotals = (0, 0);
-        try
+        using (Within(_mode with { SheetTotals = (0, 0) }))
         {
             foreach (var journal in journals)
             {
                 await PostOneAsync(journal, ct).ConfigureAwait(false);
             }
 
-            if (_sheetTotals is var (debit, credit) && debit != credit)
+            if (_mode.SheetTotals is var (debit, credit) && debit != credit)
             {
                 throw ValidationException.For("entries", $"{ErrorCodes.UnbalancedError}: debit {debit:0.00} ≠ credit {credit:0.00}.");
             }
         }
-        finally
-        {
-            _sheetTotals = null;
-        }
 
         // The sheet's closed period is its journals': each was checked on the charts its type writes to (a group adjustment on the group chart).
-        _journalsChecked = id;
         DocumentDto posted;
-        try
+        using (Within(_mode with { JournalsChecked = id }))
         {
             posted = await PostOneAsync(id, ct).ConfigureAwait(false);
-        }
-        finally
-        {
-            _journalsChecked = null;
         }
 
         if (transaction is not null)
@@ -167,28 +157,18 @@ public sealed partial class DocumentService
         var categories = await db.Set<InterDocumentTypeCategory>().AsNoTracking().Where(l => l.TypeId == reversalType).Select(l => l.CategoryId).ToListAsync(ct).ConfigureAwait(false);
         await using var transaction = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct).ConfigureAwait(false) : null;
         DocumentDto reversal;
-        _reversing = original;
-        try
+        using (Within(_mode with { Reversing = original }))
         {
             reversal = await SaveAsync(new DocumentDto { TypeId = reversalType, CategoryIds = categories, DocumentDate = postingDate, PostingDate = postingDate, CreatedFromIds = [id] }, ct)
                 .ConfigureAwait(false);
         }
-        finally
-        {
-            _reversing = null;
-        }
 
-        _reversalUnder = reversal.Id;
-        try
+        using (Within(_mode with { ReversalUnder = reversal.Id }))
         {
             foreach (var journal in journals)
             {
                 await ReverseAsync(journal, null, postingDate, ct).ConfigureAwait(false);
             }
-        }
-        finally
-        {
-            _reversalUnder = null;
         }
 
         var posted = await PostAsync(reversal.Id!.Value, ct).ConfigureAwait(false);

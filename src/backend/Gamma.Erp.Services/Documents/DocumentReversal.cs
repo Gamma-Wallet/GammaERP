@@ -38,7 +38,7 @@ public sealed partial class DocumentService
         await using var transaction = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct).ConfigureAwait(false) : null;
         await PostingLocks.HoldDocumentAsync(db, id, ct).ConfigureAwait(false);
         await CheckLatestRunAsync(id, ct).ConfigureAwait(false);
-        if (_reversalUnder is null && await db.Set<Document>().AsNoTracking().AnyAsync(d => d.IdSup == id, ct).ConfigureAwait(false))
+        if (_mode.ReversalUnder is null && await db.Set<Document>().AsNoTracking().AnyAsync(d => d.IdSup == id, ct).ConfigureAwait(false))
         {
             var sheet = await ReverseSheetAsync(id, postingDate, ct).ConfigureAwait(false);
             if (transaction is not null)
@@ -132,22 +132,17 @@ public sealed partial class DocumentService
 
         var categories = await db.Set<InterDocumentTypeCategory>().AsNoTracking().Where(l => l.TypeId == reversalType).Select(l => l.CategoryId).ToListAsync(ct).ConfigureAwait(false);
         DocumentDto reversal;
-        _reversing = original;
-        try
+        using (Within(_mode with { Reversing = original }))
         {
             reversal = await SaveAsync(new DocumentDto
             {
-                TypeId = reversalType, IdSup = _reversalUnder, CategoryIds = categories, DocumentDate = postingDate, PostingDate = postingDate,
+                TypeId = reversalType, IdSup = _mode.ReversalUnder, CategoryIds = categories, DocumentDate = postingDate, PostingDate = postingDate,
                 FromId = original.ToId, FromName = original.ToName, ToId = original.FromId, ToName = original.FromName, CreatedFromIds = [original.Id], Transactions = copies,
             }, ct).ConfigureAwait(false);
         }
-        finally
-        {
-            _reversing = null;
-        }
 
         await CancelRunAsync(id, ct).ConfigureAwait(false);
-        if (_reversalUnder is not null)
+        if (_mode.ReversalUnder is not null)
         {
             return reversal;
         }

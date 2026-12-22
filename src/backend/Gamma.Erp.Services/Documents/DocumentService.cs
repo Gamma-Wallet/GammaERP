@@ -55,24 +55,45 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
     private DocumentEntities? _entities;
     private Guid _company;
 
-    // The document a reversal is being made from, while ReverseAsync saves it (the only way a reversal is made).
-    private Document? _reversing;
+    // The mode a save or a posting runs in (audit item 20): one record, set for the duration of one call by Within(...), which always puts the
+    // previous mode back, so no mode is left behind by an error or carried into the next call.
+    private SaveMode _mode = new();
 
-    // The group's sale a company's draft is being made from, while SaveForCompanyAsync saves it: lines may stay open for the company to fill in.
-    private Guid? _groupSale;
-    private Guid? _remaps;
+    /// <summary>
+    /// The mode of one save or posting.
+    /// <list type="bullet">
+    /// <item>Reversing: the document a reversal is being made from (ReverseAsync is the only way a reversal is made).</item>
+    /// <item>GroupSale: the group's sale a company's draft is made from (SaveForCompanyAsync): its lines may stay open for the company to fill in.</item>
+    /// <item>Remaps: the chart a re-map of a period brings to today's mapping (SaveRemapAsync).</item>
+    /// <item>SheetTotals: debit and credit of a sheet's journals so far, while the sheet posts them: each may be one-sided, the sheet balances.</item>
+    /// <item>JournalsChecked: a sheet whose journals were just posted, each checked against the closed periods of its own charts.</item>
+    /// <item>ReversalUnder: the reversal sheet a journal's reversal is made under (ReverseSheetAsync): it posts them together.</item>
+    /// <item>TillSource: the contract a till bill is made from (MakeAtTillAsync): the till checked it, the cashier may not see it.</item>
+    /// </list>
+    /// </summary>
+    private sealed record SaveMode(Document? Reversing = null, Guid? GroupSale = null, Guid? Remaps = null, (decimal Debit, decimal Credit)? SheetTotals = null,
+        Guid? JournalsChecked = null, Guid? ReversalUnder = null, Guid? TillSource = null);
 
-    // Debit and credit of a sheet's journals so far, while the sheet posts them: each may be one-sided, the sheet balances.
-    private (decimal Debit, decimal Credit)? _sheetTotals;
+    /// <summary>Runs in <paramref name="mode"/> until the returned scope is disposed, then puts the previous mode back.</summary>
+    private ModeScope Within(SaveMode mode)
+    {
+        var previous = _mode;
+        _mode = mode;
+        return new ModeScope(this, previous);
+    }
 
-    // A sheet whose journals were just posted, each checked against the closed periods of its own charts.
-    private Guid? _journalsChecked;
+    private readonly struct ModeScope(DocumentService owner, SaveMode previous) : IDisposable
+    {
+        public void Dispose() => owner._mode = previous;
+    }
 
-    // The reversal sheet a journal's reversal is being made under, while ReverseSheetAsync makes them: it posts them together.
-    private Guid? _reversalUnder;
+    private Approvals? _approvals;
 
-    // The contract a till bill is being made from, while MakeAtTillAsync saves it: the till checked it (a contract of its shop), the cashier may not see it.
-    private Guid? _tillSource;
+    /// <summary>
+    /// The approvals as this service's own request and company see them (a group's sale writes in another company: injecting the request's
+    /// would ask the wrong company), made once.
+    /// </summary>
+    private Approvals ApprovalsHere => _approvals ??= new(db, request, visibility, clock);
 
     /// <summary>The categories, types and lists of documents, as for every entity.</summary>
     public DocumentEntities Entities => _entities ??= new(db, request, visibility) { CodeMakesUnique = true, Fill = FillDocument };
@@ -179,7 +200,7 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
         var type = await AllowedTypeAsync(dto.TypeId, ct).ConfigureAwait(false);
         // A reversal is made only by reversing the document it reverses (the founder's rule, 2026-10-30): a document of a reversal type is
         // never saved on its own, nor changed afterwards.
-        if (_reversing is null && await db.Set<DocumentType>().AsNoTracking().AnyAsync(t => t.Id == dto.TypeId && t.IsReversal, ct).ConfigureAwait(false))
+        if (_mode.Reversing is null && await db.Set<DocumentType>().AsNoTracking().AnyAsync(t => t.Id == dto.TypeId && t.IsReversal, ct).ConfigureAwait(false))
         {
             throw ValidationException.For("typeId", $"{ErrorCodes.ReversalError}: a reversal is made only by reversing the document it reverses.");
         }
@@ -236,7 +257,7 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
         }
         foreach (var source in dto.CreatedFromIds)
         {
-            if (source == dto.Id || (source != _tillSource && await Entities.ElementAsync(source, ct).ConfigureAwait(false) is null))
+            if (source == dto.Id || (source != _mode.TillSource && await Entities.ElementAsync(source, ct).ConfigureAwait(false) is null))
             {
                 throw ValidationException.For("createdFromIds", "A document it was created from does not exist.");
             }
@@ -302,28 +323,18 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
     /// </summary>
     internal async Task<DocumentDto> SaveForCompanyAsync(DocumentDto dto, Guid groupSale, CancellationToken ct)
     {
-        _groupSale = groupSale;
-        try
+        using (Within(_mode with { GroupSale = groupSale }))
         {
             return await SaveAsync(dto, ct).ConfigureAwait(false);
-        }
-        finally
-        {
-            _groupSale = null;
         }
     }
 
     /// <summary>Saves a re-map of a period (<see cref="Posting.ChartRemap"/>): the sheet and its rows carry the chart they bring to today's mapping.</summary>
     internal async Task<SheetDto> SaveRemapAsync(SheetDto dto, Guid chartCategory, CancellationToken ct)
     {
-        _remaps = chartCategory;
-        try
+        using (Within(_mode with { Remaps = chartCategory }))
         {
             return await SaveSheetAsync(dto, ct).ConfigureAwait(false);
-        }
-        finally
-        {
-            _remaps = null;
         }
     }
 
@@ -405,7 +416,7 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
             throw ValidationException.For("postingDate", "A document is posted on its posting date: it has none.");
         }
 
-        var closed = _journalsChecked == document.Id ? null : await PostingLocks.ClosedUntilAsync(db, document.CompanyId, document.TypeId, ct).ConfigureAwait(false);
+        var closed = _mode.JournalsChecked == document.Id ? null : await PostingLocks.ClosedUntilAsync(db, document.CompanyId, document.TypeId, ct).ConfigureAwait(false);
         if (closed is { } until && document.PostingDate <= until)
         {
             throw ValidationException.For("postingDate", $"{ErrorCodes.PeriodClosedError}: the period is closed up to {until:yyyy-MM-dd}.");
@@ -419,7 +430,7 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
                 throw ValidationException.For("typeId", "A point-of-sale order is billed at the till, not posted.");
             }
 
-            if (await new Approvals(db, request, visibility, clock).RefusalAsync(document, ct).ConfigureAwait(false) is { } waiting)
+            if (await ApprovalsHere.RefusalAsync(document, ct).ConfigureAwait(false) is { } waiting)
             {
                 throw ValidationException.For("approval", $"{ErrorCodes.NotAllowedError}: {waiting}");
             }
@@ -449,7 +460,7 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
         }
 
         // The founder (2026-11-03): a document over its writer's approval limit is not posted either, not only kept from making the next one.
-        if (await new Approvals(db, request, visibility, clock).RefusalAsync(document, ct).ConfigureAwait(false) is { } waits)
+        if (await ApprovalsHere.RefusalAsync(document, ct).ConfigureAwait(false) is { } waits)
         {
             throw ValidationException.For("approval", $"{ErrorCodes.NotAllowedError}: {waits}");
         }
@@ -489,10 +500,10 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
         var assets = new Depreciation.AssetSale(db);
         await assets.FillAsync(document, lines, ct).ConfigureAwait(false);
         var posting = new PostingService(db);
-        var entries = await posting.EntriesAsync(document, lines, ct, balanced: _sheetTotals is null).ConfigureAwait(false);
-        if (_sheetTotals is var (sheetDebit, sheetCredit))
+        var entries = await posting.EntriesAsync(document, lines, ct, balanced: _mode.SheetTotals is null).ConfigureAwait(false);
+        if (_mode.SheetTotals is var (sheetDebit, sheetCredit))
         {
-            _sheetTotals = (sheetDebit + entries.Sum(e => e.Debit), sheetCredit + entries.Sum(e => e.Credit));
+            _mode = _mode with { SheetTotals = (sheetDebit + entries.Sum(e => e.Debit), sheetCredit + entries.Sum(e => e.Credit)) };
         }
 
         posting.Write(document, entries);
