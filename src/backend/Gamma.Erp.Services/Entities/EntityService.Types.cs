@@ -28,9 +28,23 @@ public sealed partial class EntityService<TCategory, TType, TTypeCategory, TType
         return [.. types.Select(t => ToDto(t, links[t.Id], properties[t.Id], choices))];
     }
 
+    /// <summary>All or nothing: the type, its categories, its properties and their choices are saved one after another, so a property refused
+    /// half-way must not leave the ones before it saved.</summary>
     public async Task<ElementTypeDto> SaveTypeAsync(ElementTypeDto dto, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(dto);
+        await using var transaction = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct).ConfigureAwait(false) : null;
+        var saved = await SaveTypeCoreAsync(dto, ct).ConfigureAwait(false);
+        if (transaction is not null)
+        {
+            await transaction.CommitAsync(ct).ConfigureAwait(false);
+        }
+
+        return saved;
+    }
+
+    private async Task<ElementTypeDto> SaveTypeCoreAsync(ElementTypeDto dto, CancellationToken ct)
+    {
         var name = Text(dto.Name) ?? throw ValidationException.For("name", "A name is required.");
         var all = await db.Set<TType>().ToListAsync(ct).ConfigureAwait(false);
         var type = dto.Id is { } id ? await VisibleAsync(all.FirstOrDefault(t => t.Id == id), ct).ConfigureAwait(false) : null;
@@ -222,6 +236,19 @@ public sealed partial class EntityService<TCategory, TType, TTypeCategory, TType
     /// already has (by name) is left as it is. Saved through <see cref="SaveTypeAsync"/>, so the type's rules apply.
     /// </summary>
     public async Task<ElementTypeDto> CopyPropertiesAsync(Guid typeId, Guid fromTypeId, IReadOnlyList<Guid>? propertyIds, CancellationToken ct)
+    {
+        // Two saves (the properties, then the lists' choices they are shown for): both or neither.
+        await using var transaction = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct).ConfigureAwait(false) : null;
+        var copied = await CopyPropertiesCoreAsync(typeId, fromTypeId, propertyIds, ct).ConfigureAwait(false);
+        if (transaction is not null)
+        {
+            await transaction.CommitAsync(ct).ConfigureAwait(false);
+        }
+
+        return copied;
+    }
+
+    private async Task<ElementTypeDto> CopyPropertiesCoreAsync(Guid typeId, Guid fromTypeId, IReadOnlyList<Guid>? propertyIds, CancellationToken ct)
     {
         var types = await TypesAsync(ct).ConfigureAwait(false);
         var target = types.FirstOrDefault(t => t.Id == typeId) ?? throw ValidationException.For("id", "The type does not exist.");
