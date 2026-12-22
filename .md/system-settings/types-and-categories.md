@@ -79,7 +79,7 @@ API: `GET /{register}/types`, `POST /{register}/types`
 
 ### Add a property to a type
 
-A property is a field rows of the type have (`tbl_*_type_info`).
+A property is a field rows of the type have (`tbl_*_type_info`). Document types have properties too, edited from System settings › Document types › Properties: see [Document types](document-types.md#set-the-properties-tab).
 
 Steps:
 

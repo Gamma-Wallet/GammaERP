@@ -1592,5 +1592,8 @@
 "Posted, never sent": "Осчетоводени, неизпратени",
 "The first {0} are shown; send them and the next ones follow.": "Показани са първите {0}; изпратете ги и ще се покажат следващите.",
 "The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Сървърът спря след осчетоводяването им и преди да достигнат до данъчната система, затова нямат касова бележка. Изпратете всеки: изпраща се както при осчетоводяването и никога не може да създаде втора фискална сметка.",
-"Part of this screen could not be loaded: {0}": "Част от този екран не можа да се зареди: {0}"
+"Part of this screen could not be loaded: {0}": "Част от този екран не можа да се зареди: {0}",
+"Edit the properties": "Редактиране на свойствата",
+"This type has no properties.": "Този тип няма свойства.",
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Допълнителни полета, попълвани в документите от този тип в редактора на документи. Не се отпечатват и не се изискват на касата."
 }

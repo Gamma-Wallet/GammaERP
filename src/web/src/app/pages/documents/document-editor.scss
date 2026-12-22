@@ -269,8 +269,7 @@ kbd {
   }
 }
 
-.properties ui-property-form {
-  display: block;
+ui-property-form.properties {
   padding: var(--space-4) var(--space-5);
 }
 
@@ -367,3 +366,6 @@ p {
     display: none;
   }
 }
+
+.head-tabs { flex: 1; margin: calc(-1 * var(--space-3)) 0; }
+.off { display: none !important; }

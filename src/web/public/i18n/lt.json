@@ -1592,5 +1592,8 @@
 "Posted, never sent": "Užregistruoti, neišsiųsti",
 "The first {0} are shown; send them and the next ones follow.": "Rodoma pirmųjų {0}; išsiųskite juos ir bus parodyti kiti.",
 "The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Serveris sustojo juos užregistravus ir prieš jiems pasiekiant mokesčių sistemą, todėl jie neturi kvito. Išsiųskite kiekvieną: jis siunčiamas taip, kaip būtų išsiųstas registruojant, ir niekada nesukurs antros fiskalinės sąskaitos.",
-"Part of this screen could not be loaded: {0}": "Dalies šio ekrano nepavyko įkelti: {0}"
+"Part of this screen could not be loaded: {0}": "Dalies šio ekrano nepavyko įkelti: {0}",
+"Edit the properties": "Redaguoti savybes",
+"This type has no properties.": "Šis tipas neturi savybių.",
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Papildomi laukai, pildomi šio tipo dokumentuose dokumentų rengyklėje. Jie nespausdinami ir neprašomi kasoje."
 }

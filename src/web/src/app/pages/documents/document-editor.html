@@ -117,8 +117,15 @@
       }
 
       <section class="card">
-        <div class="card-h"><h2>{{ 'Header' | t }}</h2>@if (!d.code) { <span class="hint">{{ 'The number is given on saving' | t }}</span> }</div>
-        <div class="header">
+        <div class="card-h">
+          @if (properties().length) {
+            <ui-tabs class="head-tabs" [tabs]="headTabs()" [(active)]="headTab" [ariaLabel]="'Header' | t" />
+          } @else {
+            <h2>{{ 'Header' | t }}</h2>
+          }
+          @if (!d.code) { <span class="hint">{{ 'The number is given on saving' | t }}</span> }
+        </div>
+        <div class="header" [class.off]="properties().length && headTab() === 'properties'">
           <ng-container *ngTemplateOutlet="sideField; context: { $implicit: firstSide() }" />
           @if (form()?.paymentMethods?.length) {
             <ui-field [label]="'Payment method' | t" [error]="errors()['paymentMethodId'] ?? null">
@@ -154,6 +161,11 @@
             </ui-field>
           }
         </div>
+        @if (properties().length) {
+          <!-- Kept in the page while hidden, so a required property is still checked on saving. -->
+          <ui-property-form class="properties" [class.off]="headTab() !== 'properties'" [properties]="properties()" [values]="d.values" [lookupOptions]="lookups()"
+            [disabled]="readOnly()" (valuesChange)="update({ values: $event })" (lookupSearch)="onLookupSearch($event)" (fileChosen)="onFile($event)" />
+        }
       </section>
 
       <ng-template #sideField let-raw>
@@ -169,13 +181,6 @@
 
       @if (form()?.billsByPlan && d.id) {
         <app-contract-billing [contractId]="d.id" />
-      }
-      @if (properties().length) {
-        <section class="card properties" [attr.aria-label]="'Properties' | t">
-          <div class="card-h"><h2>{{ 'Properties' | t }}</h2></div>
-          <ui-property-form [properties]="properties()" [values]="d.values" [lookupOptions]="lookups()" [disabled]="readOnly()" (valuesChange)="update({ values: $event })"
-            (lookupSearch)="onLookupSearch($event)" (fileChosen)="onFile($event)" />
-        </section>
       }
 
       @if (isNew() && bankLine()) { <p class="muted">{{ 'Bank statement line: {0}' | t : bankLine() }}</p> }

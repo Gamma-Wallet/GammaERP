@@ -1592,5 +1592,8 @@
 "Posted, never sent": "Kirjendatud, saatmata",
 "The first {0} are shown; send them and the next ones follow.": "Näidatakse esimest {0}; saatke need ja järgmised tulevad nähtavale.",
 "The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Server peatus pärast nende kirjendamist ja enne, kui need maksusüsteemi jõudsid, seega pole neil kviitungit. Saatke igaüks: see läheb nii, nagu kirjendamine oleks selle saatnud, ega saa kunagi teha teist fiskaalarvet.",
-"Part of this screen could not be loaded: {0}": "Osa sellest vaatest ei õnnestunud laadida: {0}"
+"Part of this screen could not be loaded: {0}": "Osa sellest vaatest ei õnnestunud laadida: {0}",
+"Edit the properties": "Muuda omadusi",
+"This type has no properties.": "Sellel tüübil pole omadusi.",
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Lisaväljad, mis täidetakse seda tüüpi dokumentidel dokumendiredaktoris. Neid ei prindita ega küsita kassas."
 }

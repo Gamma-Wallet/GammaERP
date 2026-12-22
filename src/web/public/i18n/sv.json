@@ -1592,5 +1592,8 @@
 "Posted, never sent": "Bokförda, aldrig skickade",
 "The first {0} are shown; send them and the next ones follow.": "De första {0} visas; skicka dem så följer nästa.",
 "The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Servern stannade efter att de bokförts och innan de nådde skattesystemet, så de saknar kvitto. Skicka var och en: den går som bokföringen skulle ha skickat den och kan aldrig skapa en andra fiskal nota.",
-"Part of this screen could not be loaded: {0}": "En del av den här vyn kunde inte läsas in: {0}"
+"Part of this screen could not be loaded: {0}": "En del av den här vyn kunde inte läsas in: {0}",
+"Edit the properties": "Redigera egenskaperna",
+"This type has no properties.": "Den här typen har inga egenskaper.",
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Extra fält som fylls i på dokument av den här typen i dokumentredigeraren. De skrivs inte ut och efterfrågas inte i kassan."
 }

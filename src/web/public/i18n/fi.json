@@ -1592,5 +1592,8 @@
 "Posted, never sent": "Kirjattu, ei koskaan lähetetty",
 "The first {0} are shown; send them and the next ones follow.": "Ensimmäiset {0} näytetään; lähetä ne, niin seuraavat tulevat näkyviin.",
 "The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Palvelin pysähtyi niiden kirjaamisen jälkeen ennen kuin ne ehtivät verojärjestelmään, joten niillä ei ole kuittia. Lähetä jokainen: se lähtee kuten kirjaus olisi sen lähettänyt, eikä se voi koskaan luoda toista verolaskua.",
-"Part of this screen could not be loaded: {0}": "Osaa tästä näkymästä ei voitu ladata: {0}"
+"Part of this screen could not be loaded: {0}": "Osaa tästä näkymästä ei voitu ladata: {0}",
+"Edit the properties": "Muokkaa ominaisuuksia",
+"This type has no properties.": "Tällä tyypillä ei ole ominaisuuksia.",
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Lisäkentät, jotka täytetään tämän tyypin asiakirjoihin asiakirjaeditorissa. Niitä ei tulosteta eikä kysytä kassalla."
 }

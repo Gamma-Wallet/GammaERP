@@ -1592,5 +1592,8 @@
 "Posted, never sent": "Gebucht, nie gesendet",
 "The first {0} are shown; send them and the next ones follow.": "Die ersten {0} werden angezeigt; senden Sie sie, dann folgen die nächsten.",
 "The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Der Server hielt an, nachdem diese gebucht wurden und bevor sie das Steuersystem erreichten, daher haben sie keinen Beleg. Senden Sie jeden einzeln: Er geht so hinaus, wie es seine Buchung getan hätte, und kann nie eine zweite Fiskalrechnung erzeugen.",
-"Part of this screen could not be loaded: {0}": "Ein Teil dieser Ansicht konnte nicht geladen werden: {0}"
+"Part of this screen could not be loaded: {0}": "Ein Teil dieser Ansicht konnte nicht geladen werden: {0}",
+"Edit the properties": "Eigenschaften bearbeiten",
+"This type has no properties.": "Dieser Typ hat keine Eigenschaften.",
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Zusätzliche Felder, die bei Belegen dieses Typs im Belegeditor ausgefüllt werden. Sie werden nicht gedruckt und an der Kasse nicht abgefragt."
 }

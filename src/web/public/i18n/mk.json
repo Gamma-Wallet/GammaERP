@@ -1592,5 +1592,8 @@
 "Posted, never sent": "Книжени, никогаш испратени",
 "The first {0} are shown; send them and the next ones follow.": "Прикажани се првите {0}; испратете ги и ќе следат следните.",
 "The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Серверот запре откако беа книжени, а пред да стигнат до даночниот систем, па немаат сметка. Испратете ја секоја: оди како што би отишла при книжењето и никогаш не може да направи втора фискална сметка.",
-"Part of this screen could not be loaded: {0}": "Дел од овој екран не можеше да се вчита: {0}"
+"Part of this screen could not be loaded: {0}": "Дел од овој екран не можеше да се вчита: {0}",
+"Edit the properties": "Уреди ги својствата",
+"This type has no properties.": "Овој тип нема својства.",
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Дополнителни полиња што се пополнуваат во документите од овој тип, во уредувачот на документи. Не се печатат и не се бараат на касата."
 }

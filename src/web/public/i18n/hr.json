@@ -1592,5 +1592,8 @@
 "Posted, never sent": "Proknjiženo, nikad poslano",
 "The first {0} are shown; send them and the next ones follow.": "Prikazano je prvih {0}; pošaljite ih i slijede sljedeći.",
 "The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Poslužitelj je stao nakon što su proknjiženi, a prije nego što su stigli u porezni sustav, pa nemaju račun. Pošaljite svaki: ide onako kako bi ga poslalo knjiženje i nikad ne može stvoriti drugi fiskalni račun.",
-"Part of this screen could not be loaded: {0}": "Dio ovog zaslona nije se mogao učitati: {0}"
+"Part of this screen could not be loaded: {0}": "Dio ovog zaslona nije se mogao učitati: {0}",
+"Edit the properties": "Uredi svojstva",
+"This type has no properties.": "Ova vrsta nema svojstava.",
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Dodatna polja koja se popunjavaju na dokumentima ove vrste, u uređivaču dokumenata. Ne ispisuju se i ne traže se na blagajni."
 }

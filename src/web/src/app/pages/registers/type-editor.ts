@@ -24,6 +24,8 @@ export interface TypeEditorData {
   scopes: LookupScope[];
   /** Null: a new type. */
   type: ElementType | null;
+  /** Only the properties: the type's other settings have their own screen (document types). */
+  propertiesOnly?: boolean;
 }
 
 type PropertyDraft = Property & Partial<Row> & { id: string };

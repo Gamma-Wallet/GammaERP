@@ -1592,5 +1592,8 @@
 "Posted, never sent": "Contabilizados, nunca enviados",
 "The first {0} are shown; send them and the next ones follow.": "Se muestran los primeros {0}; envíelos y aparecerán los siguientes.",
 "The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "El servidor se detuvo después de contabilizarlos y antes de que llegaran al sistema fiscal, así que no tienen recibo. Envíe cada uno: sale como lo habría hecho al contabilizarse y nunca puede crear una segunda factura fiscal.",
-"Part of this screen could not be loaded: {0}": "No se pudo cargar una parte de esta pantalla: {0}"
+"Part of this screen could not be loaded: {0}": "No se pudo cargar una parte de esta pantalla: {0}",
+"Edit the properties": "Editar las propiedades",
+"This type has no properties.": "Este tipo no tiene propiedades.",
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Campos adicionales que se rellenan en los documentos de este tipo, en el editor de documentos. No se imprimen ni se piden en el punto de venta."
 }

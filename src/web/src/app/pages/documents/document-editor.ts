@@ -172,6 +172,9 @@ export class DocumentEditor {
   protected readonly properties = signal<Property[]>([]);
   protected readonly lookups = signal<Record<string, SelectOption[]>>({});
   private readonly propertyForm = viewChild(PropertyForm);
+  /** The header card's tabs when the type has properties: the header's fields, or the type's own fields. */
+  protected readonly headTab = signal<string | null>('header');
+  protected readonly headTabs = computed<Tab[]>(() => [{ id: 'header', label: t('Header') }, { id: 'properties', label: t('Properties'), count: this.properties().length }]);
   /** A posted document that is not itself a reversal is reversed; the rest of reversal is unchanged. */
   protected readonly canReverse = computed(() => !!this.document()?.posted && !this.form()?.isReversal && this.form()?.hasReversal !== false);
   /** What this document may make, and what was made from it. */
@@ -752,6 +755,7 @@ export class DocumentEditor {
     }
     const properties = this.propertyForm();
     if (properties && !properties.validate()) {
+      this.headTab.set('properties');
       this.message.set(t('Some fields need attention.'));
       return false;
     }

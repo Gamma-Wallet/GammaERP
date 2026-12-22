@@ -118,7 +118,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
 
     [ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights")]
     [McpServerTool(Name = "get_document", Title = "Read a document", ReadOnly = true)]
-    [Description("Reads one document: header (type, number, dates, from, to, payment method, state), its lines (kind, product or account, unit, quantity, price, VAT, amounts), totals per currency with LCU, the documents it was made from and those made from it. For a posted document also the quantities still reversible per line.")]
+    [Description("Reads one document: header (type, number, dates, from, to, payment method, state, the type's property values by code), its lines (kind, product or account, unit, quantity, price, VAT, amounts), totals per currency with LCU, the documents it was made from and those made from it. For a posted document also the quantities still reversible per line.")]
     public Task<object> GetDocumentAsync([Description("The document's id (from list_documents).")] Guid id, CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
@@ -655,7 +655,10 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
     private async Task<object> ShowAsync(DocumentDto d, bool full, CancellationToken ct)
     {
         var types = await documents.Entities.TypesAsync(ct).ConfigureAwait(false);
-        var typeName = Registers.Name(types.FirstOrDefault(t => t.Id == d.TypeId)?.Name);
+        var docType = types.FirstOrDefault(t => t.Id == d.TypeId);
+        var typeName = Registers.Name(docType?.Name);
+        var values = docType?.Properties.Where(p => p.Id is not null && d.Values.ContainsKey(p.Id.Value))
+            .ToDictionary(p => p.Code ?? Registers.Name(p.Name) ?? p.Id.ToString()!, p => d.Values[p.Id!.Value]);
         var lineTypes = d.Transactions.Select(t => t.TypeId).Distinct().ToList();
         var kinds = (await db.Set<Transactions.TransactionType>().AsNoTracking().Where(t => lineTypes.Contains(t.Id)).ToListAsync(ct).ConfigureAwait(false))
             .ToDictionary(t => t.Id, t => t.Name.In(Registers.English));
@@ -700,6 +703,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
         {
             d.Id, number = d.Code, type = typeName, typeId = d.TypeId, state = d.Posted ? "posted" : "draft", d.PostingDate, d.DocumentDate, d.DueDate, d.ExternalNumber,
             from = d.FromName, fromId = d.FromId, to = d.ToName, toId = d.ToId, d.PaymentMethodId, d.OpportunityId,
+            values = values is { Count: > 0 } ? values : null,
             reverses = d.ReversedDocumentCode,
             lines = d.Transactions.Select((t, i) => new
             {

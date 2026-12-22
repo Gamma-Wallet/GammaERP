@@ -1592,5 +1592,8 @@
 "Posted, never sent": "Zaúčtováno, neodesláno",
 "The first {0} are shown; send them and the next ones follow.": "Zobrazeno je prvních {0}; odešlete je a zobrazí se další.",
 "The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Server se zastavil po jejich zaúčtování a před odesláním do daňového systému, proto nemají účtenku. Odešlete každý z nich: odejde tak, jako by odešel při zaúčtování, a nikdy nevytvoří druhý fiskální doklad.",
-"Part of this screen could not be loaded: {0}": "Část této obrazovky se nepodařilo načíst: {0}"
+"Part of this screen could not be loaded: {0}": "Část této obrazovky se nepodařilo načíst: {0}",
+"Edit the properties": "Upravit vlastnosti",
+"This type has no properties.": "Tento typ nemá žádné vlastnosti.",
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Další pole vyplňovaná u dokladů tohoto typu v editoru dokladů. Netisknou se a na pokladně se nevyžadují."
 }

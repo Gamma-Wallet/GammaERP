@@ -1592,5 +1592,8 @@
 "Posted, never sent": "Geboekt, nooit verzonden",
 "The first {0} are shown; send them and the next ones follow.": "De eerste {0} worden getoond; verzend ze en de volgende verschijnen.",
 "The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "De server stopte nadat deze waren geboekt en voordat ze het belastingsysteem bereikten, dus ze hebben geen bon. Verzend ze een voor een: elk gaat zoals de boeking het had gedaan en kan nooit een tweede fiscale rekening maken.",
-"Part of this screen could not be loaded: {0}": "Een deel van dit scherm kon niet worden geladen: {0}"
+"Part of this screen could not be loaded: {0}": "Een deel van dit scherm kon niet worden geladen: {0}",
+"Edit the properties": "Eigenschappen bewerken",
+"This type has no properties.": "Dit type heeft geen eigenschappen.",
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Extra velden die op documenten van dit type worden ingevuld, in de documenteditor. Ze worden niet afgedrukt en niet gevraagd aan de kassa."
 }

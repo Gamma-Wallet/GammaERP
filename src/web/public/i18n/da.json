@@ -1592,5 +1592,8 @@
 "Posted, never sent": "Bogført, aldrig sendt",
 "The first {0} are shown; send them and the next ones follow.": "De første {0} vises; send dem, så kommer de næste.",
 "The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Serveren stoppede, efter de blev bogført og før de nåede skattesystemet, så de har ingen kvittering. Send hver enkelt: den sendes, som bogføringen ville have sendt den, og kan aldrig give en anden fiskal regning.",
-"Part of this screen could not be loaded: {0}": "En del af denne skærm kunne ikke indlæses: {0}"
+"Part of this screen could not be loaded: {0}": "En del af denne skærm kunne ikke indlæses: {0}",
+"Edit the properties": "Rediger egenskaberne",
+"This type has no properties.": "Denne type har ingen egenskaber.",
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Ekstra felter, der udfyldes på dokumenter af denne type i dokumenteditoren. De udskrives ikke og spørges ikke om ved kassen."
 }

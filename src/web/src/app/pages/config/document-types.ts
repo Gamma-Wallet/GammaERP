@@ -3,7 +3,10 @@ import { t } from '../../core/i18n';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ConfigApi, ConfigRow, DocumentTypeSettings } from '../../core/config';
 import { DocumentApi } from '../../core/documents';
-import { Category, ElementType, EntityApi, REGISTERS, RightsService, errorsOf } from '../../core/entities';
+import { Category, ElementType, EntityApi, REGISTERS, Register, RightsService, errorsOf } from '../../core/entities';
+import { Dialogs } from '../../ui/dialog';
+import { KINDS, TypeEditor, TypeEditorData } from '../registers/type-editor';
+import { firstValueFrom } from 'rxjs';
 import { Button, Checkbox, Field } from '../../ui/controls';
 import { textIn } from '../../ui/format';
 import { Select, SelectOption } from '../../ui/select';
@@ -12,6 +15,9 @@ import { Toasts } from '../../ui/toast';
 import { MigrationFile } from '../operations/migration-file';
 import { ConfigTable } from './config-table';
 import { orElse } from '../../core/async';
+
+/** The document types as a register: the type editor saves and copies their properties through /documents/types. */
+const DOCUMENTS: Register = { key: 'documents', api: '/api/v1/documents', table: 'tbl_document', hasElements: false };
 
 interface TypeGroup {
   category: Category;
@@ -134,6 +140,22 @@ export function groupTypes(categories: readonly Category[], types: readonly Elem
             }
             @case ('vat') { <app-config-table model="document-type-vat-groups" [fixed]="{ documentTypeId: t.id! }" /> }
             @case ('payments') { <app-config-table model="payment-method-document-types" [fixed]="{ documentTypeId: t.id! }" /> }
+            @case ('properties') {
+              <p class="muted">{{ 'Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.' | t }}</p>
+              @if (t.properties.length) {
+                <table class="properties">
+                  <thead><tr><th>{{ 'Name' | t }}</th><th>{{ 'Kind' | t }}</th><th>{{ 'Code' | t }}</th><th>{{ 'Required' | t }}</th></tr></thead>
+                  <tbody>
+                    @for (p of t.properties; track p.id) {
+                      <tr><td>{{ name(p) }}</td><td>{{ kindName(p.kind) | t }}</td><td class="code">{{ p.code ?? '' }}</td><td>{{ (p.required ? 'Yes' : 'No') | t }}</td></tr>
+                    }
+                  </tbody>
+                </table>
+              } @else {
+                <p class="muted">{{ 'This type has no properties.' | t }}</p>
+              }
+              @if (admin()) { <div><button uiButton variant="primary" (click)="editProperties(t)">{{ 'Edit the properties' | t }}</button></div> }
+            }
           }
         } @else {
           <p class="muted">{{ 'Choose a document type.' | t }}</p>
@@ -161,6 +183,9 @@ export function groupTypes(categories: readonly Category[], types: readonly Elem
     .panel { display: grid; align-content: start; gap: var(--space-4); min-width: 0; padding: var(--space-4) var(--space-6); overflow-y: auto; }
     .form { display: grid; gap: var(--space-4); max-width: 560px; }
     .form p { margin: 0; }
+    .properties { width: 100%; max-width: 760px; border-collapse: collapse; }
+    .properties th { color: var(--ink-2); font-size: var(--text-xs); font-weight: 600; text-align: left; }
+    .properties th, .properties td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); }
   `,
 })
 export class DocumentTypes {
@@ -169,6 +194,7 @@ export class DocumentTypes {
   private readonly config = inject(ConfigApi);
   private readonly rights = inject(RightsService);
   private readonly toasts = inject(Toasts);
+  private readonly dialogs = inject(Dialogs);
 
   protected readonly admin = this.rights.isAdministrator;
   protected readonly message = signal<string | null>(null);
@@ -186,7 +212,7 @@ export class DocumentTypes {
   protected readonly kindId = signal<string | null>(null);
   protected readonly tabs: Tab[] = [
     { id: 'general', label: t('General') }, { id: 'users', label: t('Users') }, { id: 'sides', label: t('From / To') }, { id: 'lines', label: t('Transaction types') },
-    { id: 'vat', label: t('VAT groups') }, { id: 'payments', label: t('Payment methods') },
+    { id: 'vat', label: t('VAT groups') }, { id: 'payments', label: t('Payment methods') }, { id: 'properties', label: t('Properties') },
   ];
 
   protected readonly groups = computed(() => groupTypes(this.categories(), this.types()));
@@ -234,6 +260,24 @@ export class DocumentTypes {
 
   protected name(row: { name: Record<string, string> }): string {
     return textIn(row.name);
+  }
+
+  protected kindName(kind: number): string {
+    return KINDS.find(k => k.value === kind)?.label ?? String(kind);
+  }
+
+  /** The type editor with the properties only: the type's other settings are this screen's other tabs. */
+  protected async editProperties(type: ElementType): Promise<void> {
+    try {
+      const scopes = await this.entities.lookupScopes().catch(orElse([]));
+      const data: TypeEditorData = { register: DOCUMENTS, types: this.allTypes(), categories: this.categories(), scopes, type, propertiesOnly: true };
+      const ref = this.dialogs.open<boolean, TypeEditorData, TypeEditor>(TypeEditor, data);
+      if (await firstValueFrom(ref.closed)) {
+        await this.load();
+      }
+    } catch (error) {
+      this.message.set(errorsOf(error).message);
+    }
   }
 
   protected async choose(type: ElementType): Promise<void> {

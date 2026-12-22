@@ -54,6 +54,8 @@ public static partial class Endpoints
         documents.MapPost("/categories", (DocumentService s, CategoryDto dto, CancellationToken ct) => s.Entities.SaveCategoryAsync(dto, ct)).RequireScreen("document-types");
         documents.MapGet("/types", (DocumentService s, CancellationToken ct) => s.Entities.TypesAsync(ct)).AnyUser("the names of the document types, which every screen's lists show");
         documents.MapPost("/types", (DocumentService s, ElementTypeDto dto, CancellationToken ct) => s.Entities.SaveTypeAsync(dto, ct)).RequireScreen("document-types");
+        documents.MapPost("/types/{id:guid}/properties/copy", (DocumentService s, Guid id, CopyPropertiesRequest body, CancellationToken ct) =>
+            s.Entities.CopyPropertiesAsync(id, body.FromTypeId, body.PropertyIds, ct)).RequireScreen("document-types");
         documents.MapGet("/types/allowed", (DocumentService s, Guid? category, CancellationToken ct) => s.AllowedTypesAsync(category, ct)).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
         documents.MapPut("/types/{id:guid}/users", async (DocumentService s, Guid id, DocumentTypeUsersRequest body, CancellationToken ct) =>
         {

@@ -1,6 +1,7 @@
 <ui-dialog [title]="data.type ? 'Type ' + (name() || '') : 'New type'" width="880px">
   <div class="layout">
     @if (message()) { <p class="message" role="alert">{{ message() }}</p> }
+    @if (!data.propertiesOnly) {
     <div class="grid">
       <ui-field class="wide" [label]="'Name' | t" [required]="true" [error]="errors()['name'] ?? null">
         <ui-translated-input [label]="'Name' | t" [value]="draft().name" (valueChange)="set({ name: $event ?? {} })" />
@@ -37,6 +38,7 @@
       }
       <ui-checkbox class="wide" [checked]="draft().isElement" (checkedChange)="set({ isElement: $event })">{{ 'Rows can have this type (otherwise a folder of types)' | t }}</ui-checkbox>
     </div>
+    }
 
     <div class="properties-head">
       <h3>{{ 'Properties' | t }}</h3>
@@ -106,7 +108,7 @@
     }
   </div>
   <ng-container dialog-footer>
-    @if (data.type) { <button uiButton variant="danger" (click)="switchOff()">{{ 'Switch off…' | t }}</button> }
+    @if (data.type && !data.propertiesOnly) { <button uiButton variant="danger" (click)="switchOff()">{{ 'Switch off…' | t }}</button> }
     <span class="spacer"></span>
     <button uiButton variant="quiet" (click)="ref.close(false)">{{ 'Cancel' | t }}</button>
     <button uiButton variant="primary" [disabled]="saving()" (click)="save()">{{ 'Save' | t }}</button>

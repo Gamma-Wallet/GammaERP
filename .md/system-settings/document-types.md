@@ -1,6 +1,6 @@
 # Document types
 
-The configuration of each kind of document: whether it posts, its reversal, who may use it, its sides, its lines, its VAT groups and its payment methods. Everything on this screen is the company's configuration rows.
+The configuration of each kind of document: whether it posts, its reversal, who may use it, its sides, its lines, its VAT groups, its payment methods and its properties. Everything on this screen is the company's configuration rows.
 
 **Where:** System settings › Document types. **Who:** anyone with it in their menu reads. Only an administrator changes anything: the fields stay off for others.
 
@@ -10,7 +10,7 @@ Choose a type, then a tab:
 
 | Tab | Page |
 |---|---|
-| General, Users | This page |
+| General, Users, Properties | This page |
 | From / To | [Document type sides](document-type-sides.md) |
 | Transaction types, VAT groups, Payment methods | [Document type transactions](document-type-transactions.md) |
 
@@ -88,6 +88,24 @@ Result: the type is given to exactly these. A new type shows in their menu with 
 Refused when: "Only an administrator gives document types to users." (403), or "The document type does not exist."
 
 API: `GET /documents/types/{id}/users`, `PUT /documents/types/{id}/users` with `userIds` and `roleIds`. `GET /documents/types/allowed?category=` gives the signed-in user's types.
+
+### Set the Properties tab
+
+The type's own fields, filled on each document of the type in the document editor: a delivery address, a delivery date, a contract number. They work like the properties of a register's type ([Add a property to a type](types-and-categories.md#add-a-property-to-a-type)): the same eleven kinds, each with its own control (a text box for text, a number box for a number, a date picker for a date, a drop-down for a list…), required or not, with choices and fields that show for a choice.
+
+They are **not printed** on the document's PDF and **not asked at the point of sale**: they show in the document editor only, on the **Properties** tab of the header card (next to **Header**; the tab shows only when the type has properties). Saving with a required one empty opens that tab and marks the field.
+
+1. Choose the type and open **Properties**. The table lists its properties: name, kind, code and whether required. "This type has no properties." when there are none.
+2. Click **Edit the properties** (administrators only). The type's properties open in the type editor, without the type's other settings, which are this screen's other tabs.
+3. Add, change or remove properties, or copy them from another document type (**Copy from a type…**), then **Save**.
+
+Result: the editor's property card shows the fields on every document of the type, new and draft. A required property must be filled before the document saves. Values are saved per document (`tbl_document_info`).
+
+Refused when: the errors of [Add a property to a type](types-and-categories.md#add-a-property-to-a-type); without the Document types screen: `NotAllowedError: this screen is not in your menu.`
+
+API: `POST /documents/types` with `properties`; `POST /documents/types/{id}/properties/copy` with `fromTypeId` and optional `propertyIds`.
+
+Through Claude: `save_register_type` and `copy_type_properties` with `register: documents`; `document_types` lists a type's properties; `save_draft_document` fills them with `properties` (property code → value) and `get_document` returns them under `values`.
 
 ### Numbering
 

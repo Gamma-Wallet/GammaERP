@@ -1592,5 +1592,8 @@
 "Posted, never sent": "Grāmatoti, nekad nav nosūtīti",
 "The first {0} are shown; send them and the next ones follow.": "Parādīti pirmie {0}; nosūtiet tos, un sekos nākamie.",
 "The server stopped after these were posted and before they reached the tax system, so they have no receipt. Send each one: it goes as its posting would have, and can never make a second fiscal bill.": "Serveris apstājās pēc to grāmatošanas un pirms tie sasniedza nodokļu sistēmu, tāpēc tiem nav čeka. Nosūtiet katru: tas tiek nosūtīts tā, kā to būtu darījusi grāmatošana, un nekad nevar izveidot otru fiskālo rēķinu.",
-"Part of this screen could not be loaded: {0}": "Daļu šī ekrāna neizdevās ielādēt: {0}"
+"Part of this screen could not be loaded: {0}": "Daļu šī ekrāna neizdevās ielādēt: {0}",
+"Edit the properties": "Rediģēt īpašības",
+"This type has no properties.": "Šim tipam nav īpašību.",
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Papildu lauki, ko aizpilda šā tipa dokumentiem dokumentu redaktorā. Tie netiek drukāti un netiek prasīti kasē."
 }

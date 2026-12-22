@@ -1142,6 +1142,46 @@
         }
       }
     },
+    "/api/v1/documents/types/{id}/properties/copy": {
+      "post": {
+        "tags": [
+          "documents"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopyPropertiesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ElementTypeDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/documents/types/allowed": {
       "get": {
         "tags": [
