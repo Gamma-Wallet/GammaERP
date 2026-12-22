@@ -94,7 +94,7 @@ Not covered: serial numbers on a reversal (whole or by quantity only); on a shee
 | `add_company_to_group` | A new company in the group, from its country's pack (as **New company**); refused for a single company with no group |
 | `set_company_details` | The company's properties by their codes (TRADE_NAME, TAX_NUMBER, ADDRESS, PHONE, EMAIL…); an unknown code is refused with the list of the company type's properties |
 | `add_cost_center` | A warehouse, cash desk, bank, point of sale, or a place under one (a till, a table): type, parent, name, category, property values |
-| `add_user` | A user with user name, e-mail, places, roles and a first password, which they must change at their first sign-in; all in one transaction |
+| `add_user` | A user with user name, e-mail, places, roles and a first password, which they must change at their first sign-in; all in one transaction. The answer reminds Claude that the administrator passes the sign-in name and first password on themselves |
 | `set_user_access` | Replaces a user's places and/or roles |
 
 All five are changing tools. Opening balances and stock still come in on the Migration screen, which needs a file. A new organisation is made only on the server (`create-company`).

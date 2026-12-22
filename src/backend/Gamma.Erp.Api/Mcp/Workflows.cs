@@ -26,7 +26,9 @@ public static class Workflows
            A brand-new organisation can't be made here: it is made on the server (create-company).
         2. The company's details for the printed documents: set_company_details (trade name, tax number, address, phone, e-mail).
         3. Its places: warehouses, cash desks, banks, points of sale and their tables or tills (add_cost_center). Check what exists first (find_cost_centers).
-        4. Users: add_user for each person, with the places they work at and their roles; each changes the first password at their first sign-in.
+           A new company has none: at least one cash desk is needed (the point of sale reports "Still to set: the cash desk" until one is set in its
+           settings), and a warehouse when it holds stock.
+        4. Users: add_user for each person, with the places they work at and their roles; each changes the first password at their first sign-in, so remind me to pass on the sign-in name and first password myself.
         5. Payment methods per place and where their money goes; point-of-sale settings (read_configuration, then save_configuration_row).
         6. The skin (list_skins, use_skin) if I want another look.
         7. Opening balances and stock: read system-settings/migration.md, then use the migration tool step by step: migration action=steps shows

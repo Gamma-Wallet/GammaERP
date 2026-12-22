@@ -249,7 +249,11 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
             await access.SetCostCentersAsync(id, placeIds, ct).ConfigureAwait(false);
             await access.ResetPasswordAsync(id, new PasswordReset(password), ct).ConfigureAwait(false);
             await transaction.CommitAsync(ct).ConfigureAwait(false);
-            return await UserAsync(id, ct).ConfigureAwait(false);
+            return new
+            {
+                user = await UserAsync(id, ct).ConfigureAwait(false),
+                tellTheUser = "Pass the sign-in name and the first password to the new user yourself, outside this chat; they must change the password at their first sign-in.",
+            };
         });
 
     [Administrator]
