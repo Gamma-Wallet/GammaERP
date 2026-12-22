@@ -47,6 +47,8 @@ Result: it is no longer offered at upload.
 
 API: `DELETE /config/bank-statement-formats/{id}`.
 
+Existing companies get the CAMT.053 format from the update **2026-12-21-camt-statements** (System settings › Configuration updates, see [configuration-updates.md](../system-settings/configuration-updates.md)).
+
 ## Related
 
 - [payment-methods.md](payment-methods.md)

@@ -63,7 +63,7 @@ Steps:
 4. Add its properties, below.
 5. Press **Save**.
 
-Result: the type and its properties are saved.
+Result: the type and its properties are saved together: when one of them is refused, nothing is saved.
 
 Refused when:
 
@@ -154,7 +154,7 @@ Steps:
 1. In a saved type's editor choose **Copy from a type...**
 2. Press **Copy**.
 
-Result: the other type's properties come over, with their choices and links. A property the type already has, by name, is left as it is.
+Result: the other type's properties come over, with their choices and links. A property the type already has, by name, is left as it is. The copy is all or nothing: when one property is refused, none comes over.
 
 Refused when: "The type to copy from does not exist.", "A property is not one of the type to copy from."
 

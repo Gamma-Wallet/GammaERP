@@ -46,6 +46,8 @@ When the client refuses the offer, **Bill the diagnosis** on the card makes a dr
 
 Payment is the normal money document made in the Cash desk or Bank documents. A repair shop's settings set no shift, and this board has no pay screen.
 
+Existing companies get the Diagnosis service and its point-of-sale setting from the update **2026-12-21-repair-diagnosis** (System settings › Configuration updates, see [configuration-updates.md](../system-settings/configuration-updates.md)).
+
 ## Related
 
 - [offer.md](offer.md)

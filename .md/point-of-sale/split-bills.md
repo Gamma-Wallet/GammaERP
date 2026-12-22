@@ -58,7 +58,9 @@ When the pay list holds one bill.
 
 ## Example (Split check (AL), 2026-12-21)
 
-Bar Tirana, order PPSH0: 4 espressos (120 each with VAT) and 2 pizzas (960). Guest A's items, 2 espressos and 1 pizza, became bill PSH0 (1,200), paid in two parts: 600 in cash (MAP0) and 600 by card (MAP1). The order was left with 2 espressos and 1 pizza (1,200); billing the rest made PSH1 (1,200), the order closed, and PSH1 was paid 400, then the open 800.
+Bar Tirana, order PPOS0: 4 espressos (120 each with VAT) and 2 pizzas (960). Guest A's items, 2 espressos and 1 pizza, became bill FPOS0 (1,200), paid in two parts: 600 in cash (MAP0) and 600 by card (MAP1). The order was left with 2 espressos and 1 pizza (1,200); billing the rest made FPOS1 (1,200), the order closed, and FPOS1 was paid 400, then the open 800.
+
+Existing companies get Split bills switched on for the restaurant / café kind from the update **2026-12-21-split-bills** (System settings › Configuration updates, see [configuration-updates.md](../system-settings/configuration-updates.md)).
 
 ## Related
 - [Paying and unpaid bills](paying.md)

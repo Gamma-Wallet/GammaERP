@@ -38,6 +38,8 @@ A posted re-map is corrected by a [reversal](../documents/reversing.md); the nex
 
 API: `GET /chart-remap?chartCategoryId=&from=&to=` (preview), `POST /chart-remap/draft` with `chartCategoryId`, `from`, `to`, `journalTypeId`. MCP: `remap_preview`, `remap_make_draft`.
 
+Existing companies get the Re-map a period menu item from the update **2026-12-21-chart-remap** (System settings › Configuration updates, see [configuration-updates.md](../system-settings/configuration-updates.md)).
+
 ## Related
 
 - [Account mapping](account-mapping.md)

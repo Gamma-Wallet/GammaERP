@@ -59,6 +59,8 @@ No rule in code. A document type revalues foreign currency when its line types s
 
 The draft picks the line type whose scope takes the partner (by category, type or record) and whose Revalues receivables matches the invoice.
 
+Existing companies get the exchange gain and loss accounts, the revaluation scenarios and menu items from the update **2026-12-21-exchange-and-revaluation** (System settings › Configuration updates, see [configuration-updates.md](../system-settings/configuration-updates.md)).
+
 ## Open points
 
 - The Revaluation sheet has no reversal type in the packs yet.

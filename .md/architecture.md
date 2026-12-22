@@ -11,7 +11,7 @@ How Gamma ERP is built: its projects, its data pattern, and how a request and a 
     v
  Gamma.Erp.Api
     ErrorMiddleware > Authentication (OpenIddict) > RateLimiter > RequestContextMiddleware
-    Endpoints.cs, LookupEndpoints.cs, Auth/, Setup/
+    Endpoints.cs + Endpoints.<Area>.cs (routes by area), LookupEndpoints.cs, Auth/, Setup/
     |
     v
  Gamma.Erp.Services   rules: Entities, Documents, Posting, Configuration, Migration, Pos, Stock, Reports...
