@@ -489,5 +489,6 @@
  "Choose which group adjustment journal takes the re-map: {0}.": "Vælg, hvilken kassekladde til koncernreguleringer der tager gentilknytningen: {0}.",
  "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} kræver præcis én linjeart, den for kontoplanens konti.",
  "The period starts after it ends.": "Perioden starter, efter den slutter.",
- "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "den lovpligtige kontoplan indeholder selve posteringerne; vælg en kontoplan, de er tilknyttet."
+ "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "den lovpligtige kontoplan indeholder selve posteringerne; vælg en kontoplan, de er tilknyttet.",
+  "only an administrator does this.": "kun en administrator kan gøre dette."
 }

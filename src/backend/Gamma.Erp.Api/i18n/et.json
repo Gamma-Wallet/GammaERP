@@ -489,5 +489,6 @@
 "Choose which group adjustment journal takes the re-map: {0}.": "Valige, milline grupi korrigeerimispäevik võtab uuesti vastendamise: {0}.",
 "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} vajab täpselt ühte rea liiki – seda, mis on kontoplaani kontode jaoks.",
 "The period starts after it ends.": "Periood algab pärast selle lõppu.",
-"the statutory chart holds the entries themselves; choose a chart they are mapped to.": "seadusjärgses kontoplaanis on kanded ise; valige kontoplaan, millesse need on vastendatud."
+"the statutory chart holds the entries themselves; choose a chart they are mapped to.": "seadusjärgses kontoplaanis on kanded ise; valige kontoplaan, millesse need on vastendatud.",
+  "only an administrator does this.": "seda saab teha ainult administraator."
 }

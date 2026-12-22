@@ -33,6 +33,7 @@ public sealed class RegisterTools(ErpDbContext db, RequestContext request, Visib
     private const string RegisterHelp = "The register: partners (clients and suppliers), products (products and services), accounts (the chart of accounts), units, cost-centres, employees or opportunities; for categories and types only, also documents (document types) and transactions (line types).";
     private const string LanguageHelp = "Optional: the language of the name and description given (e.g. it); English when left out.";
 
+    [ServiceChecks("EntityService: the register's read and write rights per category (Rights › Registers)")]
     [McpServerTool(Name = "register_setup", Title = "A register's categories, types and properties", ReadOnly = true)]
     [Description("Reads a register's set-up: its categories (holdsRows: rows can be put in it), its types with their categories and properties (code, kind, required, choices), and for products the VAT groups and units there are (and a type's units when one type is asked). Read it before save_register_row, to know the type, the category and the property codes to give.")]
     public Task<object> RegisterSetupAsync([Description(RegisterHelp)] string register,
@@ -84,6 +85,7 @@ public sealed class RegisterTools(ErpDbContext db, RequestContext request, Visib
             };
         });
 
+    [ServiceChecks("EntityService: the register's read and write rights per category (Rights › Registers)")]
     [McpServerTool(Name = "save_register_row", Title = "Add or change a row of a register", ReadOnly = false, Destructive = false)]
     [Description("Adds or changes a row of a register, as its screen does: a client or supplier (partners), a product or service, an account, a unit or a cost centre. A new row needs its name and type (and the category when the type is in several); a change names the row and only what is given changes. Property values go by their codes (register_setup lists them; a type's required ones must be there). Partners also take paymentDays; products the default VAT group, whether it is made of others (composite) and its units in order, the first the default. Show the user what will be saved and get an explicit yes; then confirm=true. Returns the saved row.")]
     public Task<object> SaveRegisterRowAsync(
@@ -185,6 +187,7 @@ public sealed class RegisterTools(ErpDbContext db, RequestContext request, Visib
             };
         });
 
+    [ServiceChecks("EntityService: the register's read and write rights per category (Rights › Registers)")]
     [McpServerTool(Name = "switch_off_register_row", Title = "Switch off a row of a register", ReadOnly = false, Destructive = true)]
     [Description("Switches off a row of a register (a partner, product, account, unit or cost centre), as the screen's delete does: nothing is deleted, history stays, and it is no longer offered. Refused while active rows sit under it, and for the company's general client. Show the user the row and get an explicit yes; then confirm=true.")]
     public Task<object> SwitchOffRegisterRowAsync(
@@ -203,6 +206,7 @@ public sealed class RegisterTools(ErpDbContext db, RequestContext request, Visib
             return new { switchedOff = true, element.Id, element.Code, name = Registers.Name(element.Name) };
         });
 
+    [ChecksInside("The tool checks the screen or administrator rule itself: it depends on the arguments.")]
     [McpServerTool(Name = "save_register_category", Title = "Add or change a register's category", ReadOnly = false, Destructive = false)]
     [Description("Adds or changes a category of a register, as its Set up screen does (e.g. a \"Gelato\" category of products). A category that holds rows (holdsRows) takes rows; otherwise it only groups other categories. Needs the register's Set up screen. Show the user what will be saved and get an explicit yes; then confirm=true.")]
     public Task<object> SaveRegisterCategoryAsync(
@@ -240,6 +244,7 @@ public sealed class RegisterTools(ErpDbContext db, RequestContext request, Visib
             return new { saved.Id, saved.Code, name = Registers.Name(saved.Name), parentId = saved.IdSup, holdsRows = saved.IsElement, saved.Active };
         });
 
+    [ChecksInside("The tool checks the screen or administrator rule itself: it depends on the arguments.")]
     [McpServerTool(Name = "save_register_type", Title = "Add or change a register's type", ReadOnly = false, Destructive = false)]
     [Description("Adds or changes a type of a register, as its Set up screen does: name, code, the type above it, its categories, whether it is a folder of types, its properties (each given one is added, or changes the type's property with that code or name; the others stay; a property the ERP reads, usedByErp in register_setup, keeps its code and is never switched off), and its code range. Product types also take the VAT group, lots, serial numbers, fixed asset and their units; cost-centre types whether they take bank statements or are production points. Needs the register's Set up screen (a product type's units: an administrator). Show the user what will be saved and get an explicit yes; then confirm=true.")]
     public Task<object> SaveRegisterTypeAsync(
@@ -332,6 +337,7 @@ public sealed class RegisterTools(ErpDbContext db, RequestContext request, Visib
             };
         });
 
+    [ChecksInside("The tool checks the screen or administrator rule itself: it depends on the arguments.")]
     [McpServerTool(Name = "copy_type_properties", Title = "Copy properties from another type", ReadOnly = false, Destructive = false)]
     [Description("Copies properties of another type of the same register onto a type, with their choices (a preset such as brand / model / serial number shared by several product types): all of them, or those named by code or name. A property the type already has (by name) is left as it is. Needs the register's Set up screen. Show the user what will be copied and get an explicit yes; then confirm=true.")]
     public Task<object> CopyTypePropertiesAsync(
@@ -366,6 +372,7 @@ public sealed class RegisterTools(ErpDbContext db, RequestContext request, Visib
             return new { saved.Id, saved.Code, name = Registers.Name(saved.Name), properties = Registers.Properties(saved) };
         });
 
+    [ServiceChecks("EntityService: the register's read and write rights per category (Rights › Registers)")]
     [McpServerTool(Name = "get_register_row", Title = "Read one row of a register", ReadOnly = true)]
     [Description("Reads one row of a register in full: type, categories, parent, property values by code, who may see it, and for partners the payment days, for products the VAT group, composite and units, for opportunities their client, stage, amount and close date. With history=true, also its earlier versions (who changed what, when).")]
     public Task<object> GetRegisterRowAsync([Description(RegisterHelp)] string register,

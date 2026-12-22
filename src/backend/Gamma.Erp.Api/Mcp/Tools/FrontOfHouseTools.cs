@@ -22,6 +22,7 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
 
     // ---------- Hotel stays ----------
 
+    [Screen("pos")]
     [McpServerTool(Name = "stays", Title = "A hotel's rooms and stays", ReadOnly = true)]
     [Description("A hotel's stays between two days, as its rooms grid shows them: each with room, guest, first day, the day it is left, price per night, checked in and checked out. Needs the POS screen.")]
     public Task<object> StaysAsync([Description(PointHelp)] string pointOfSale,
@@ -30,12 +31,12 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
             var point = await PlaceAsync(pointOfSale, ct).ConfigureAwait(false);
             var first = from ?? DateOnly.FromDateTime(DateTime.Today);
             return await reservations.StaysAsync(point, first, to ?? first.AddDays(14), ct).ConfigureAwait(false);
         });
 
+    [Screen("pos")]
     [McpServerTool(Name = "stay", Title = "Book, check in, extend, check out or cancel a stay", ReadOnly = false, Destructive = true)]
     [Description("A hotel stay, as the rooms grid does it: action book (a room from a first day to the day it is left, optional guest and price per night without VAT; holds the room, bills nothing), check-in (from its first day on, records today), extend (a later day it is left), check-out (ends the stay today, or at its planned end, and posts one bill for the nights slept (its line at the hotel, the room as the bill's place), to the walk-in client under the guest's name: final; the bill is then paid with pay_pos_bills; needs an open shift when the hotel asks for one), or cancel (a stay not yet checked out). Needs the POS screen. Show the user the change and get an explicit yes; then confirm=true.")]
     public Task<object> StayAsync(
@@ -52,7 +53,6 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
         {
             Erp.NeedsYes(confirm, "the stay and what happens to it (a check-out posts its bill: final)");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
             Guid Stay() => stay ?? throw new McpException("Give the stay's id (stays lists them).");
             switch (action.Trim().ToUpperInvariant())
             {
@@ -79,6 +79,7 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
 
     // ---------- Cinema / theatre: shows and seats ----------
 
+    [Screen("pos")]
     [McpServerTool(Name = "shows", Title = "Shows and taken seats", ReadOnly = true)]
     [Description("A cinema's or theatre's shows from a day on (name, auditorium, day, time, product, price, free seats), or with a show's id the seats taken at it (seat, guest, bill). Shows are set up as configuration rows (model pos-shows). Needs the POS screen.")]
     public Task<object> ShowsAsync([Description(PointHelp)] string pointOfSale,
@@ -87,7 +88,6 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
             if (show is { } id)
             {
                 return await reservations.TakenAsync(id, ct).ConfigureAwait(false);
@@ -96,6 +96,7 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
             return await reservations.ShowsAsync(await PlaceAsync(pointOfSale, ct).ConfigureAwait(false), from, Registers.English, ct).ConfigureAwait(false);
         });
 
+    [Screen("pos")]
     [McpServerTool(Name = "book_seats", Title = "Book or cancel seats at a show", ReadOnly = false, Destructive = true)]
     [Description("Seats at a show, as the seat plan does it: action book (all the seats or none, one posted bill with the seats as the quantity of the show's product, to the walk-in client, optional guest name; final; then paid with pay_pos_bills; needs an open shift when the point of sale asks for one), or cancel (by the bill: the bill is reversed whole, its payments' lines too, and all its seats are free again). Needs the POS screen. Show the user the seats and the amount and get an explicit yes; then confirm=true.")]
     public Task<object> BookSeatsAsync(
@@ -110,7 +111,6 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
         {
             Erp.NeedsYes(confirm, "the seats, the show and the amount (posted at once: final)");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
             switch (action.Trim().ToUpperInvariant())
             {
                 case "BOOK":
@@ -136,6 +136,7 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
 
     // ---------- Restaurant: orders sent by waiters ----------
 
+    [Screen("pos")]
     [McpServerTool(Name = "pos_orders", Title = "Open orders of a restaurant", ReadOnly = true)]
     [Description("The orders sent by the waiters and not yet billed in full, of a point of sale's order type (from its settings), optionally at one table: each with table, client and what is left to bill; with items=true, the order lines still to bill instead (line id, product, quantity left, one unit with VAT), what a split by items chooses from. Orders themselves are written with save_draft_document (the order type) and post_document. Needs the POS screen.")]
     public Task<object> PosOrdersAsync([Description(PointHelp)] string pointOfSale,
@@ -144,7 +145,6 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
             var point = await PlaceAsync(pointOfSale, ct).ConfigureAwait(false);
             var settings = await pos.SettingsAsync(point, Registers.English, ct).ConfigureAwait(false);
             var orderType = settings.OrderTypeId ?? throw new McpException("This point of sale sends no orders: its bill is written at once.");
@@ -152,6 +152,7 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
             return items ? await orders.ItemsAsync(orderType, tableId, ct).ConfigureAwait(false) : await orders.OpenAsync(orderType, tableId, ct).ConfigureAwait(false);
         });
 
+    [Screen("pos")]
     [McpServerTool(Name = "bill_pos_orders", Title = "Bill or cancel waiters' orders", ReadOnly = false, Destructive = true)]
     [Description("Waiters' orders, as the till does it: action bill (the named orders, or all of a table's, become one posted bill of the point of sale's bill type: final; then paid with pay_pos_bills; with items, only those order lines and quantities: a split by items, where the point of sale's settings allow split bills; pos_orders items=true lists them), or cancel (an order not billed is switched off). Needs the POS screen. Show the user the orders and the total and get an explicit yes; then confirm=true.")]
     public Task<object> BillPosOrdersAsync(
@@ -166,7 +167,6 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
         {
             Erp.NeedsYes(confirm, "the orders to bill or cancel (a bill is posted at once: final)");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
             var point = await PlaceAsync(pointOfSale, ct).ConfigureAwait(false);
             switch (action.Trim().ToUpperInvariant())
             {
@@ -188,13 +188,13 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
 
     // ---------- Production points (kitchen, bar) ----------
 
+    [Screen("production-display")]
     [McpServerTool(Name = "production_display", Title = "What a kitchen or bar has to make", ReadOnly = true)]
     [Description("The production points' display: with nothing given, the company's production points (kitchen, bar…) and the products no route sends anywhere; with a point, its board: the order lines to make, oldest first, and what it made last. Needs the Production display screen.")]
     public Task<object> ProductionDisplayAsync([Description("Optional: the production point (id or exact code).")] string? point = null, CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "production-display", ct).ConfigureAwait(false);
             if (point is null)
             {
                 return new
@@ -207,6 +207,7 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
             return await display.BoardAsync(await PlaceAsync(point, ct).ConfigureAwait(false), Registers.English, ct).ConfigureAwait(false);
         });
 
+    [Screen("production-display")]
     [McpServerTool(Name = "mark_produced", Title = "Mark order lines made", ReadOnly = false, Destructive = true)]
     [Description("Says order lines were made at a production point, as its display does: for a product with a recipe this makes and posts the production the order's type names (final, not reversed). With undo=true, takes back lines marked by mistake (only those that made nothing). Needs the Production display screen. Show the user the lines and get an explicit yes; then confirm=true.")]
     public Task<object> MarkProducedAsync(
@@ -218,7 +219,6 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
         {
             Erp.NeedsYes(confirm, "the lines made (a production is posted at once: final)");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "production-display", ct).ConfigureAwait(false);
             var pointId = await PlaceAsync(point, ct).ConfigureAwait(false);
             if (undo)
             {
@@ -234,6 +234,7 @@ public sealed class FrontOfHouseTools(ErpDbContext db, RequestContext request, V
 
     // ---------- What a point of sale works with ----------
 
+    [ChecksInside("The tool checks the screen or administrator rule itself: it depends on the arguments.")]
     [McpServerTool(Name = "pos_info", Title = "A point of sale's settings, places, menus and barcodes", ReadOnly = true)]
     [Description("What a point of sale works with: what=settings (bill, order, money in/out types, cash desk, walk-in client, payment method, night product, whether it needs a shift, what is missing), places (its floor plan: tables, rooms, seats, with their properties and open bills), menus (the sale menus open at a time, with categories, products and prices), barcodes (the products' barcodes), or methods (the payment methods offered at a cost centre). Menus and barcodes need the POS screen.")]
     public Task<object> PosInfoAsync([Description("settings, places, menus, barcodes or methods.")] string what,

@@ -17,6 +17,7 @@ namespace Gamma.Erp.Api.Mcp.Tools;
 [McpServerToolType]
 public sealed class LookupTools(ErpDbContext db, RequestContext request, Visibility visibility, CurrencyService currencies, LotService lots, PosShifts shifts)
 {
+    [AnyUser("a currency's rate on a day, as the document editor proposes it")]
     [McpServerTool(Name = "exchange_rate_on", Title = "The rate a document of a day takes", ReadOnly = true)]
     [Description("The exchange rate a document of a day takes for a currency: the latest saved rate on or before that day (one unit in the company's own currency); null when none is saved.")]
     public Task<object> RateOnAsync([Description("The currency's id (list_currencies).")] Guid currency, [Description("The day (yyyy-mm-dd).")] DateOnly date,
@@ -27,6 +28,7 @@ public sealed class LookupTools(ErpDbContext db, RequestContext request, Visibil
             return new { currency, date, rate = await currencies.RateAsync(currency, date, ct).ConfigureAwait(false) };
         });
 
+    [AnyUser("which lots a place holds, as the document editor offers them on a line")]
     [McpServerTool(Name = "lots_held", Title = "Lots a place holds of a product", ReadOnly = true)]
     [Description("The lots a place holds of a product (with quantity, expiry, and expired: true when it expired and its type refuses expired lots, so a bill to a client is refused), to choose lots on a document line; left out the product, the ids of the products tracked by lots.")]
     public Task<object> LotsHeldAsync([Description("Optional: the product (id, code or name).")] string? product = null, [Description("With product: the place, the holder (id, code or name).")] string? holder = null,
@@ -48,16 +50,17 @@ public sealed class LookupTools(ErpDbContext db, RequestContext request, Visibil
             return await lots.HeldAsync(p, h, u, ct).ConfigureAwait(false);
         });
 
+    [Screen("pos")]
     [McpServerTool(Name = "pos_shift_detail", Title = "One shift's summary", ReadOnly = true)]
     [Description("One till shift's summary by its id (pos_shift list gives the ids): opened and closed by and when, the opening cash, what it took by payment method and, for a closed shift, the counted cash and the difference. Needs the POS screen.")]
     public Task<object> ShiftAsync([Description("The shift's id.")] Guid shift, CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
             return await shifts.SummaryAsync(shift, Registers.English, ct).ConfigureAwait(false);
         });
 
+    [AnyUser("which till a place sells from")]
     [McpServerTool(Name = "point_of_sale_of", Title = "The point of sale a place works as", ReadOnly = true)]
     [Description("The point of sale a place works as (a till works as its shop); null when it is none.")]
     public Task<object> PointOfSaleOfAsync([Description("The place's (cost centre's) id.")] Guid place, CancellationToken ct = default) =>

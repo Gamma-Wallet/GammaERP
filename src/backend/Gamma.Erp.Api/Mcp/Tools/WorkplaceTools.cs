@@ -17,6 +17,7 @@ public sealed record WorkplaceDto(Guid Id, string? Code, string? Name, bool Chos
 [McpServerToolType]
 public sealed class WorkplaceTools(ErpDbContext db, RequestContext request, McpWorkplaces workplaces, IHttpContextAccessor http)
 {
+    [AnyUser("only the places the user works at")]
     [McpServerTool(Name = "list_workplaces", Title = "List where I work", ReadOnly = true)]
     [Description("The signed-in user and the places (companies and cost centres) they may work at, marking the one chosen now. Call it first; then choose_workplace if more than one is offered and none is chosen.")]
     public async Task<object> ListWorkplacesAsync(CancellationToken ct)
@@ -26,6 +27,7 @@ public sealed class WorkplaceTools(ErpDbContext db, RequestContext request, McpW
         return new { user = user?.Username, administrator = request.IsAdministrator, workplaces = offered };
     }
 
+    [AnyUser("only among the places the user works at")]
     [McpServerTool(Name = "choose_workplace", Title = "Choose where I work", Idempotent = true)]
     [Description("Chooses the place to work at, by its id from list_workplaces. Everything after works there, as on the screens after choosing a cost centre.")]
     public async Task<object> ChooseWorkplaceAsync([Description("The workplace's id, from list_workplaces.")] Guid id, CancellationToken ct)

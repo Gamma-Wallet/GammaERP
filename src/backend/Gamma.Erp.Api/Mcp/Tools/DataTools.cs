@@ -17,6 +17,7 @@ namespace Gamma.Erp.Api.Mcp.Tools;
 [McpServerToolType]
 public sealed class DataTools(ErpDbContext db, RequestContext request, Visibility visibility, FileService files, BankStatements statements, MigrationService migration)
 {
+    [Screen("files")]
     [McpServerTool(Name = "files", Title = "The file store", ReadOnly = false, Destructive = false)]
     [Description("The Files screen: action list (files by name, a page at a time), info (one file), read (its content as base64), upload (a new file from base64, with its name and type; answers with its link, /api/v1/files/{id}, for a File or Photo property), or remove (switches a file off). Needs the Files screen. Upload and remove need an explicit yes; then confirm=true.")]
     public Task<object> FilesAsync(
@@ -31,7 +32,6 @@ public sealed class DataTools(ErpDbContext db, RequestContext request, Visibilit
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "files", ct).ConfigureAwait(false);
             switch (action.Trim().ToUpperInvariant())
             {
                 case "LIST":
@@ -57,6 +57,7 @@ public sealed class DataTools(ErpDbContext db, RequestContext request, Visibilit
             }
         });
 
+    [Screen("bank-statements")]
     [McpServerTool(Name = "import_bank_statement", Title = "Import a bank statement", ReadOnly = false, Destructive = false)]
     [Description("Imports a bank statement file (base64) for a bank account in one of the company's statement formats, as the Bank statements screen does: its lines come in undecided, then are matched, ignored or cleared with decide_statement_line. Lines already imported are skipped. A format of kind camt053 reads a CAMT.053 (ISO 20022) XML file; the result then carries the statement's opening and closing balance, the ledger's balance on the closing day, the difference, and a warning when the opening balance is not the ledger's on the day before (nothing is refused for it). bank_statements lists the banks and formats with what=banks or formats. Needs the Bank statements screen. Show the user the bank, format and file and get an explicit yes; then confirm=true.")]
     public Task<object> ImportBankStatementAsync(
@@ -69,7 +70,6 @@ public sealed class DataTools(ErpDbContext db, RequestContext request, Visibilit
         {
             Erp.NeedsYes(confirm, "the bank, format and statement file to import");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "bank-statements", ct).ConfigureAwait(false);
             var bankId = await Registers.ElementAsync(s => Registers.CostCenters(db, request, visibility).LookupAsync(null, null, s, Registers.English, 1, Registers.MaxPage, ct), bank, "bank")
                 .ConfigureAwait(false);
             var bytes = Bytes(base64);
@@ -82,13 +82,13 @@ public sealed class DataTools(ErpDbContext db, RequestContext request, Visibilit
             return await statements.ImportAsync(content, fileName, bankId, format, ct).ConfigureAwait(false);
         });
 
+    [Screen("bank-statements")]
     [McpServerTool(Name = "bank_statement_options", Title = "Banks and statement formats", ReadOnly = true)]
     [Description("The bank accounts that take statements and the company's statement formats, for import_bank_statement. Needs the Bank statements screen.")]
     public Task<object> BankStatementOptionsAsync(CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "bank-statements", ct).ConfigureAwait(false);
             return new
             {
                 banks = await statements.BanksAsync(Registers.English, ct).ConfigureAwait(false),
@@ -96,6 +96,7 @@ public sealed class DataTools(ErpDbContext db, RequestContext request, Visibilit
             };
         });
 
+    [ServiceChecks("MigrationService: the Migration screen")]
     [McpServerTool(Name = "migration", Title = "Bring data in (Migration)", ReadOnly = false, Destructive = false)]
     [Description("The Migration menu: action steps (each step in order: what it brings in, what it waits for, its rows and last run), opening (the account the opening steps balance on and where it stands), template (a step's empty Excel template, base64), export (a step's rows now, as Excel, base64), or import (an Excel file for a step, base64: without confirm it only checks and lists every error; with confirm=true, after the user's yes, it saves all the rows or none).")]
     public Task<object> MigrationAsync(

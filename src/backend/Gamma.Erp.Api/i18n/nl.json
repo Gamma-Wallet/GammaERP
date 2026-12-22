@@ -489,5 +489,6 @@
  "Choose which group adjustment journal takes the re-map: {0}.": "Kies welk groepscorrectiejournaal de herkoppeling krijgt: {0}.",
  "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} vereist precies één regelsoort, die voor de rekeningen van het schema.",
  "The period starts after it ends.": "De periode begint nadat ze eindigt.",
- "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "het wettelijke schema bevat de boekingen zelf; kies een schema waaraan ze zijn gekoppeld."
+ "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "het wettelijke schema bevat de boekingen zelf; kies een schema waaraan ze zijn gekoppeld.",
+  "only an administrator does this.": "alleen een beheerder mag dit doen."
 }

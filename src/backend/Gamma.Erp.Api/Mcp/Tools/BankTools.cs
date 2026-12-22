@@ -12,8 +12,9 @@ namespace Gamma.Erp.Api.Mcp.Tools;
 /// carry no browser of the person, so the bank may count them as background reads (about four a day).
 /// </summary>
 [McpServerToolType]
-public sealed class BankTools(RequestContext request, Visibility visibility, BankConnections connections, BankFeeds feeds)
+public sealed class BankTools(RequestContext request, BankConnections connections, BankFeeds feeds)
 {
+    [Screen("bank-statements")]
     [McpServerTool(Name = "bank_accounts", Title = "Bank accounts and their connections", ReadOnly = true)]
     [Description("Lists the company's bank accounts (cost centres that take bank statements) with their IBAN, BIC, holder, currency, and connection to the bank: connected (at which bank, until when, last day fetched), waiting for the sign-in, or several accounts to choose from. With country: the banks the company's open banking provider reaches there. Needs the Bank statements screen.")]
     public Task<object> BankAccountsAsync(
@@ -21,11 +22,11 @@ public sealed class BankTools(RequestContext request, Visibility visibility, Ban
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "bank-statements", ct).ConfigureAwait(false);
             return string.IsNullOrWhiteSpace(country) ? await connections.ListAsync(Registers.English, ct).ConfigureAwait(false)
                 : await connections.AspspsAsync(country, ct).ConfigureAwait(false);
         });
 
+    [Screen("bank-statements")]
     [McpServerTool(Name = "set_bank_account_iban", Title = "Set a bank account's IBAN", ReadOnly = false, Destructive = false, Idempotent = true)]
     [Description("Sets a bank account's IBAN, BIC and holder by hand (enough for a payment QR code without a connection). The IBAN is checked and one account's only. A connected account keeps the IBAN its bank gave. Needs the Bank statements screen. Show the user the values and get an explicit yes; then confirm=true.")]
     public Task<object> SetBankAccountIbanAsync(
@@ -38,10 +39,10 @@ public sealed class BankTools(RequestContext request, Visibility visibility, Ban
         {
             Erp.NeedsYes(confirm, "the bank account's IBAN, BIC and holder");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "bank-statements", ct).ConfigureAwait(false);
             return await connections.SetAccountAsync(bankId, new BankAccountInput(iban, bic, holderName), Registers.English, ct).ConfigureAwait(false);
         });
 
+    [Screen("bank-statements")]
     [McpServerTool(Name = "connect_bank_account", Title = "Start connecting a bank account", ReadOnly = false, Destructive = false)]
     [Description("Starts connecting a bank account to its bank through the company's open banking provider. Returns a link: give it to the user, who opens it in their browser, signs in at the bank and approves; the bank then sends them back to the ERP, which finishes the connection. Claude never signs in at a bank. Choose the bank with bank_accounts and a country first. Needs the Bank statements screen. Show the user the account and the bank and get an explicit yes; then confirm=true.")]
     public Task<object> ConnectBankAccountAsync(
@@ -54,11 +55,11 @@ public sealed class BankTools(RequestContext request, Visibility visibility, Ban
         {
             Erp.NeedsYes(confirm, "the account to connect and its bank");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "bank-statements", ct).ConfigureAwait(false);
             var link = await connections.StartAsync(bankId, new BankConnectStart(aspspName, country, psuType), Registers.English, ct).ConfigureAwait(false);
             return new { link.Url, next = "Give the user this link to open in their own browser and sign in at the bank. The ERP finishes the connection when the bank sends them back." };
         });
 
+    [Screen("bank-statements")]
     [McpServerTool(Name = "fetch_bank_statement", Title = "Fetch a bank statement from the bank", ReadOnly = false, Destructive = false)]
     [Description("Fetches a connected bank account's booked lines from its bank into a new bank statement, like an uploaded file: lines already held are skipped, pending ones come with a later fetch, and every line is then decided by hand (bank_statements, decide_statement_line). Returns the statement id, lines added and skipped, and the bank's balance next to the ledger's. Default period: from the last day fetched (or 30 days back) to today. Needs the Bank statements screen. Tell the user the account and period and get an explicit yes; then confirm=true.")]
     public Task<object> FetchBankStatementAsync(
@@ -70,10 +71,10 @@ public sealed class BankTools(RequestContext request, Visibility visibility, Ban
         {
             Erp.NeedsYes(confirm, "the account and the period to fetch");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "bank-statements", ct).ConfigureAwait(false);
             return await feeds.FetchAsync(bankId, from, to, new PsuPresence(null, null), ct).ConfigureAwait(false);
         });
 
+    [Screen("bank-statements")]
     [McpServerTool(Name = "pick_bank_account", Title = "Pick the account of a bank connection", ReadOnly = false, Destructive = false, Idempotent = true)]
     [Description("When the bank gave several accounts for one connection, sets which one this bank account cost centre reads (its uid, as bank_accounts shows the connection's accounts). Needs the Bank statements screen. Show the user the account and get an explicit yes; then confirm=true.")]
     public Task<object> PickBankAccountAsync([Description("True only after the user said yes.")] bool confirm,
@@ -82,10 +83,10 @@ public sealed class BankTools(RequestContext request, Visibility visibility, Ban
         {
             Erp.NeedsYes(confirm, "the bank account to read");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "bank-statements", ct).ConfigureAwait(false);
             return await connections.PickAsync(bankId, accountUid, Registers.English, ct).ConfigureAwait(false);
         });
 
+    [Screen("bank-statements")]
     [McpServerTool(Name = "disconnect_bank_account", Title = "Disconnect a bank account", ReadOnly = false, Destructive = true, Idempotent = true)]
     [Description("Ends a bank account's connection to its bank: the ERP no longer reads it until it is connected again. Statements already fetched stay. Needs the Bank statements screen. Tell the user and get an explicit yes; then confirm=true.")]
     public Task<object> DisconnectBankAccountAsync([Description("True only after the user said yes.")] bool confirm,
@@ -94,10 +95,10 @@ public sealed class BankTools(RequestContext request, Visibility visibility, Ban
         {
             Erp.NeedsYes(confirm, "disconnecting the bank account");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "bank-statements", ct).ConfigureAwait(false);
             return await connections.DisconnectAsync(bankId, Registers.English, ct).ConfigureAwait(false);
         });
 
+    [Screen("bank-statements")]
     [McpServerTool(Name = "bank_ledger_balance", Title = "A bank account's balance in the books", ReadOnly = true)]
     [Description("The bank account's balance in the ERP's books up to a day, to compare with the balance the bank shows. Needs the Bank statements screen.")]
     public Task<object> LedgerBalanceAsync([Description("The bank account cost centre's id.")] Guid bankId, [Description("Up to this day (yyyy-mm-dd).")] DateOnly until,
@@ -105,7 +106,6 @@ public sealed class BankTools(RequestContext request, Visibility visibility, Ban
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "bank-statements", ct).ConfigureAwait(false);
             return new { until, balance = await feeds.LedgerBalanceAsync(bankId, until, ct).ConfigureAwait(false) };
         });
 }

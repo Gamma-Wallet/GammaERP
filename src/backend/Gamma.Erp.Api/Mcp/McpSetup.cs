@@ -42,7 +42,7 @@ public static class McpSetup
             })
             .WithHttpTransport(options => options.Stateless = true)
             .WithToolsFromAssembly(typeof(McpSetup).Assembly)
-            .WithRequestFilters(filters => filters.AddCallToolFilter(McpArgumentCheck.Filter))
+            .WithRequestFilters(filters => filters.AddCallToolFilter(McpArgumentCheck.Filter).AddCallToolFilter(McpRights.Filter))
             .WithPromptsFromAssembly(typeof(McpSetup).Assembly)
             .WithResources(GuideTools.Resources());
     }

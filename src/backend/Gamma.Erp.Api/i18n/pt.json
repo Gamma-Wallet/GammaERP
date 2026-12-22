@@ -489,5 +489,6 @@
  "Choose which group adjustment journal takes the re-map: {0}.": "Escolha que diário de ajustamentos do grupo recebe o remapeamento: {0}.",
  "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} precisa de exatamente um tipo de linha, o das contas do plano.",
  "The period starts after it ends.": "O período começa depois de terminar.",
- "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "o plano oficial contém os próprios movimentos; escolha um plano para o qual sejam mapeados."
+ "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "o plano oficial contém os próprios movimentos; escolha um plano para o qual sejam mapeados.",
+  "only an administrator does this.": "apenas um administrador pode fazer isto."
 }

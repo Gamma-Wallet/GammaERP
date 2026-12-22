@@ -489,5 +489,6 @@
  "Choose which group adjustment journal takes the re-map: {0}.": "Välj vilken koncernjusteringsjournal som tar ommappningen: {0}.",
  "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} behöver exakt en radtyp, den för kontoplanens konton.",
  "The period starts after it ends.": "Perioden börjar efter att den slutar.",
- "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "den lagstadgade kontoplanen innehåller själva posterna; välj en kontoplan som de mappas till."
+ "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "den lagstadgade kontoplanen innehåller själva posterna; välj en kontoplan som de mappas till.",
+  "only an administrator does this.": "endast en administratör kan göra detta."
 }

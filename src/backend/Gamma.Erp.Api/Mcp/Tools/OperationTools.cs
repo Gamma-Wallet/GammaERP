@@ -29,6 +29,7 @@ public sealed record IngredientLine(
 public sealed class OperationTools(ErpDbContext db, RequestContext request, Visibility visibility, ProductionService production, UnitConversionService conversion,
     PosShifts shifts, PosService pos, ProductUnitService productUnits)
 {
+    [Screen("production")]
     [McpServerTool(Name = "calculate_production", Title = "What a production run takes", ReadOnly = true)]
     [Description("Works out what making a quantity of a product takes, by its recipe: each ingredient with the quantity that goes out (waste included), the waste, and what the place holds now. With disassemble=true, what taking it apart gives back and what is lost. Needs the Production screen. Read it and show it to the user before produce.")]
     public Task<object> CalculateProductionAsync(
@@ -40,7 +41,6 @@ public sealed class OperationTools(ErpDbContext db, RequestContext request, Visi
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "production", ct).ConfigureAwait(false);
             var productId = await ProductAsync(product, ct).ConfigureAwait(false);
             var unitId = await UnitAsync(productId, unit, ct).ConfigureAwait(false);
             var placeId = place is null ? (Guid?)null : await PlaceAsync(place, ct).ConfigureAwait(false);
@@ -54,6 +54,7 @@ public sealed class OperationTools(ErpDbContext db, RequestContext request, Visi
             return new { disassemble = false, lines = lines.Select(l => new { l.ProductId, l.Name, unit = l.UnitId, l.Quantity, waste = l.WasteQuantity, held = l.Held }) };
         });
 
+    [Screen("production")]
     [McpServerTool(Name = "produce", Title = "Produce, or take a product apart", ReadOnly = false, Destructive = true)]
     [Description("Makes a quantity of a product at a place, as the Production screen does: a Production document takes the ingredients out (by the recipe, or as given in lines), puts the product in at what they cost and is posted at once, so it is final (a production is not reversed). With an order id, produces what is left of that customer order. With disassemble=true, takes the product apart instead (the recipe backwards; what is not recovered is waste). Needs the Production screen. Show the user calculate_production's lines, say it is final, and get an explicit yes; then confirm=true.")]
     public Task<object> ProduceAsync(
@@ -73,7 +74,6 @@ public sealed class OperationTools(ErpDbContext db, RequestContext request, Visi
         {
             Erp.NeedsYes(confirm, "what the run takes and makes, and that it is posted at once (final)");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "production", ct).ConfigureAwait(false);
             var placeId = await PlaceAsync(place, ct).ConfigureAwait(false);
             if (order is { } orderId && product is null)
             {
@@ -118,6 +118,7 @@ public sealed class OperationTools(ErpDbContext db, RequestContext request, Visi
             return Shown(document);
         });
 
+    [Screen("stock-convert")]
     [McpServerTool(Name = "convert_stock", Title = "Split stock into another unit", ReadOnly = false, Destructive = true)]
     [Description("Moves a quantity of a product held at a place from one unit to another (1 kg tub into 10 cups of 100 g, a box into pieces), as the Stock convert screen does: a Unit split document, posted at once, so it is final; the value does not change. Needs the company's conversion between the two units. Needs the Stock convert screen. Show the user what will move, say it is final, and get an explicit yes; then confirm=true.")]
     public Task<object> ConvertStockAsync(
@@ -134,7 +135,6 @@ public sealed class OperationTools(ErpDbContext db, RequestContext request, Visi
         {
             Erp.NeedsYes(confirm, "what moves into which unit, and that it is posted at once (final)");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "stock-convert", ct).ConfigureAwait(false);
             var placeId = await PlaceAsync(place, ct).ConfigureAwait(false);
             var productId = await ProductAsync(product, ct).ConfigureAwait(false);
             var from = await UnitAsync(productId, fromUnit, ct).ConfigureAwait(false);
@@ -144,6 +144,7 @@ public sealed class OperationTools(ErpDbContext db, RequestContext request, Visi
             return Shown(document);
         });
 
+    [ChecksInside("The tool checks the screen or administrator rule itself: it depends on the arguments.")]
     [McpServerTool(Name = "pos_shift", Title = "A till's shift", ReadOnly = false, Destructive = false)]
     [Description("A point of sale's shift and cash-up, as the till does: action current (the open shift and what it took so far), open (with the cash in the drawer), close (with the cash counted; the expected cash and the difference are shown only then; a closed shift is final), or list (every shift, newest first; needs the POS shifts screen). Open and close change something: show the user what and get an explicit yes; then confirm=true. Needs the POS screen.")]
     public Task<object> PosShiftAsync(
@@ -182,6 +183,7 @@ public sealed class OperationTools(ErpDbContext db, RequestContext request, Visi
             }
         });
 
+    [Screen("pos")]
     [McpServerTool(Name = "unpaid_pos_bills", Title = "A till's open bills", ReadOnly = true)]
     [Description("The bills of a point of sale (its bill type, from its settings) not yet paid: each with its table, client, total, paid and open amount; and the point of sale's settings (bill and payment types, cash desk, walk-in client, payment method, what is still missing). Needs the POS screen.")]
     public Task<object> UnpaidPosBillsAsync(
@@ -190,7 +192,6 @@ public sealed class OperationTools(ErpDbContext db, RequestContext request, Visi
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
             var point = await PlaceAsync(pointOfSale, ct).ConfigureAwait(false);
             var settings = await pos.SettingsAsync(point, Registers.English, ct).ConfigureAwait(false);
             var tableId = table is null ? (Guid?)null : await PlaceAsync(table, ct).ConfigureAwait(false);
@@ -198,6 +199,7 @@ public sealed class OperationTools(ErpDbContext db, RequestContext request, Visi
             return new { settings, bills };
         });
 
+    [Screen("pos")]
     [McpServerTool(Name = "pos_contracts", Title = "A till's contracts", ReadOnly = true)]
     [Description("The running contracts a point of sale takes payments for (a point-of-sale contract, say a monthly plan): posted, written from its shop, not past their end date; each with its client, what one bill comes to, its end date and the date it was last paid. A cashier sees her shop's contracts whoever wrote them. Needs the POS screen.")]
     public Task<object> PosContractsAsync(
@@ -206,10 +208,10 @@ public sealed class OperationTools(ErpDbContext db, RequestContext request, Visi
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
             return await pos.ContractsAsync(await PlaceAsync(pointOfSale, ct).ConfigureAwait(false), search, ct).ConfigureAwait(false);
         });
 
+    [Screen("pos")]
     [McpServerTool(Name = "bill_pos_contract", Title = "Bill a contract at the till", ReadOnly = false, Destructive = true)]
     [Description("Makes this period's bill of a running contract at a point of sale, as the till's Take payment does: the bill is made from the contract as the cashier and posted at once, then it is an open bill to pay with pay_pos_bills. Needs the POS screen and an open shift. Show the user the contract, the client and the amount, say the bill is posted at once, and get an explicit yes; then confirm=true.")]
     public Task<object> BillPosContractAsync(
@@ -220,10 +222,10 @@ public sealed class OperationTools(ErpDbContext db, RequestContext request, Visi
         {
             Erp.NeedsYes(confirm, "the contract, the client and the amount, and that the bill is posted at once");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
             return await pos.BillContractAsync(contract, await PlaceAsync(pointOfSale, ct).ConfigureAwait(false), ct).ConfigureAwait(false);
         });
 
+    [Screen("pos")]
     [McpServerTool(Name = "pay_pos_bills", Title = "Pay a till's open bills", ReadOnly = false, Destructive = true)]
     [Description("Pays open bills of a point of sale, as the till's Pay does: the named bills, a table's, or all of them, with one money document per client (the point of sale's payment type, into its cash desk, or where the payment method's link sends it), linked to the bills it pays and posted at once, so it is final. With amount, a part of one bill (split bills, where the point of sale's settings allow them): the bill stays open until its parts add up. Needs the POS screen. Show the user the bills and the amount, say it is final, and get an explicit yes; then confirm=true.")]
     public Task<object> PayPosBillsAsync(
@@ -239,7 +241,6 @@ public sealed class OperationTools(ErpDbContext db, RequestContext request, Visi
         {
             Erp.NeedsYes(confirm, "the bills to pay, the amount and the method, and that the payment is posted at once (final)");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
             var point = await PlaceAsync(pointOfSale, ct).ConfigureAwait(false);
             var settings = await pos.SettingsAsync(point, Registers.English, ct).ConfigureAwait(false);
             if (settings.BillTypeId is not { } billType || settings.MoneyInTypeId is not { } moneyIn || settings.CashDeskId is not { } desk)

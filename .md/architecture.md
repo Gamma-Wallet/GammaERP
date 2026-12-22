@@ -168,11 +168,24 @@ Access has four layers:
 | Menu screen | Rights › Menu | `RequireScreen`, `RequireReport`, `Visibility.OpensScreenAsync` |
 | Entity and category | Rights › Registers | `Visibility.RightsAsync` |
 | Document type | Document types › Users | `DocumentService` |
+| Administrator | A role with `IsAdministrator` | `RequireAdministrator`, `[Administrator]`, `Administrator()` checks in services |
 
 Changing a row or a document needs the write right where it is now as well as where it goes (`EntityService.SaveElementAsync`, `DocumentService.SaveAsync`), as posting does.
-| Administrator | A role with `IsAdministrator` | `Administrator()` checks in services |
 
 The menu is the rule on the server too: a route that needs a screen answers 403 when that screen is not in the user's menu. An administrator passes every screen check, but still sees only at their node and below.
+
+**One rule per action, declared once (`Rights.cs`).** Every web route and every MCP tool names its rule, and the server refuses to start if one has none (`Rights.CheckEveryRoute`, `Rights.CheckEveryTool`, listing what is missing):
+
+| Rule | Route | MCP tool | Meaning |
+|---|---|---|---|
+| Screen | `RequireScreen(...)`, `RequireScreenWith(screens, parameters)` | `[Screen(...)]` | the screen is in the user's menu |
+| Report | `RequireReport(...)` | `[Report(...)]` | the report is in the user's menu |
+| Administrator | `RequireAdministrator()` | `[Administrator]` | only administrators |
+| Service checks | `ServiceChecks("where")` | `[ServiceChecks("where")]` | the named service checks (document type, register rights, administrator), named so a reader can find it |
+| Checks inside | `ChecksInside("how")` | `[ChecksInside("how")]` | the rule depends on the arguments (which register, which report), so the handler checks it |
+| Any user | `AnyUser("why")` | `[AnyUser("why")]` | signed in is enough: the user's own data, or the same for everyone |
+
+The web routes and the tools apply the same rule object: a route filter for the web, a call filter for MCP (`Mcp/McpRights.cs`, which also asks Claude to choose a workplace first). A screen or report tool answers `rights: …` with `IsError` when refused. The nearest rule wins, so a route's own rule overrides its group's.
 
 ## Languages
 

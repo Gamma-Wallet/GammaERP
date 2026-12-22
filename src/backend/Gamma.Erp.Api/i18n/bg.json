@@ -489,5 +489,6 @@
  "Choose which group adjustment journal takes the re-map: {0}.": "Изберете кой журнал за групови корекции да приеме повторното съпоставяне: {0}.",
  "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} изисква точно един вид ред — този за сметките на сметкоплана.",
  "The period starts after it ends.": "Периодът започва след края си.",
- "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "задължителният сметкоплан съдържа самите записвания; изберете сметкоплан, към който те са съпоставени."
+ "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "задължителният сметкоплан съдържа самите записвания; изберете сметкоплан, към който те са съпоставени.",
+  "only an administrator does this.": "само администратор прави това."
 }

@@ -489,5 +489,6 @@
  "Choose which group adjustment journal takes the re-map: {0}.": "Pasirinkite, kuris grupės koregavimo žurnalas priima pakartotinį susiejimą: {0}.",
  "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} reikia lygiai vienos eilutės rūšies – tos, kuri skirta sąskaitų plano sąskaitoms.",
  "The period starts after it ends.": "Laikotarpis prasideda vėliau nei baigiasi.",
- "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "įstatyminiame sąskaitų plane yra patys įrašai; pasirinkite planą, į kurį jie susiejami."
+ "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "įstatyminiame sąskaitų plane yra patys įrašai; pasirinkite planą, į kurį jie susiejami.",
+  "only an administrator does this.": "tai gali padaryti tik administratorius."
 }

@@ -489,5 +489,6 @@
  "Choose which group adjustment journal takes the re-map: {0}.": "Επιλέξτε ποιο ημερολόγιο προσαρμογών ομίλου δέχεται την επαναντιστοίχιση: {0}.",
  "{0} needs exactly one kind of line, the one for the chart's accounts.": "Το {0} χρειάζεται ακριβώς ένα είδος γραμμής, αυτό για τους λογαριασμούς του λογιστικού σχεδίου.",
  "The period starts after it ends.": "Η περίοδος ξεκινά αφού λήξει.",
- "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "το νόμιμο λογιστικό σχέδιο περιέχει τις ίδιες τις εγγραφές· επιλέξτε λογιστικό σχέδιο στο οποίο αντιστοιχίζονται."
+ "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "το νόμιμο λογιστικό σχέδιο περιέχει τις ίδιες τις εγγραφές· επιλέξτε λογιστικό σχέδιο στο οποίο αντιστοιχίζονται.",
+  "only an administrator does this.": "μόνο ένας διαχειριστής μπορεί να το κάνει αυτό."
 }

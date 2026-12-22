@@ -489,5 +489,6 @@
  "Choose which group adjustment journal takes the re-map: {0}.": "Wählen Sie, welches Konzernanpassungsjournal die Neuzuordnung aufnimmt: {0}.",
  "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} benötigt genau eine Zeilenart, die für die Konten des Kontenplans.",
  "The period starts after it ends.": "Der Zeitraum beginnt, nachdem er endet.",
- "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "der gesetzliche Kontenplan enthält die Buchungen selbst; wählen Sie einen Kontenplan, auf den sie abgebildet werden."
+ "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "der gesetzliche Kontenplan enthält die Buchungen selbst; wählen Sie einen Kontenplan, auf den sie abgebildet werden.",
+  "only an administrator does this.": "nur ein Administrator darf das tun."
 }

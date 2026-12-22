@@ -54,6 +54,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
 {
     // ---------- Reading ----------
 
+    [ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights")]
     [McpServerTool(Name = "list_documents", Title = "List documents", ReadOnly = true)]
     [Description("Lists the documents of one category (e.g. sales invoices, purchases, offers, payments) that the user may see, newest first: id, number, type, from, to, dates, posted or draft, total in LCU. Filter by type, posting period, state or a search text. Use document_types to see the categories.")]
     public Task<object> ListDocumentsAsync(
@@ -85,6 +86,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
             };
         });
 
+    [ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights")]
     [McpServerTool(Name = "get_document", Title = "Read a document", ReadOnly = true)]
     [Description("Reads one document: header (type, number, dates, from, to, payment method, state), its lines (kind, product or account, unit, quantity, price, VAT, amounts), totals per currency with LCU, the documents it was made from and those made from it. For a posted document also the quantities still reversible per line.")]
     public Task<object> GetDocumentAsync([Description("The document's id (from list_documents).")] Guid id, CancellationToken ct = default) =>
@@ -95,6 +97,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
             return await ShowAsync(document, true, ct).ConfigureAwait(false);
         });
 
+    [ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights")]
     [McpServerTool(Name = "document_types", Title = "Document types I may write", ReadOnly = true)]
     [Description("The document categories and the types the user may write in each. Give a category to also get each type's form basics: its from and to sides (what they pick: partner, warehouse, cash desk…), its kinds of lines with what they hold, payment methods, VAT groups and currencies, and its properties. Use it before save_draft_document.")]
     public Task<object> DocumentTypesAsync(
@@ -130,6 +133,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
             return forms;
         });
 
+    [ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights")]
     [McpServerTool(Name = "next_documents", Title = "What a document can make", ReadOnly = true)]
     [Description("What a document can generate (its Generate menu): the document types its flows allow, each with the reason it can't be made now if so, and the documents already made from it. Use make_next_document to make one.")]
     public Task<object> NextDocumentsAsync([Description("The document's id.")] Guid id, CancellationToken ct = default) =>
@@ -147,6 +151,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
 
     // ---------- Changing ----------
 
+    [ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights")]
     [McpServerTool(Name = "save_draft_document", Title = "Make or change a draft document", ReadOnly = false, Destructive = false)]
     [Description("Makes a new draft document, or changes a draft (with its id): type, dates, from and to sides, lines. What is left out of a line is proposed as the document editor proposes it (unit, price, VAT group, kind of line). Nothing is booked: a draft is posted only with post_document. First show the user the document as it will be saved (sides, lines, amounts) and get an explicit yes; then call with confirm=true. Returns the saved draft.")]
     public Task<object> SaveDraftDocumentAsync(
@@ -223,6 +228,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
             return await ShowAsync(saved, false, ct).ConfigureAwait(false);
         });
 
+    [ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights")]
     [McpServerTool(Name = "make_next_document", Title = "Make the next document", ReadOnly = false, Destructive = false)]
     [Description("Makes a document from another along one of its flows (offer to contract, order to invoice…), as the Generate menu does: an unposted copy of its lines, linked to it, for the user to check and post. First tell the user what will be made from which document and get an explicit yes; then confirm=true. Returns the new draft.")]
     public Task<object> MakeNextDocumentAsync(
@@ -243,6 +249,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
             return await ShowAsync(made, false, ct).ConfigureAwait(false);
         });
 
+    [ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights")]
     [McpServerTool(Name = "post_document", Title = "Post a document", ReadOnly = false, Destructive = true)]
     [Description("Posts a draft document: it becomes final and books what its type books (stock, accounts, open items; offers, contracts and orders book nothing but become final). It can then only be corrected by a reversal. First show the user the document and say that posting is final; get an explicit yes; then confirm=true. Returns the posted document.")]
     public Task<object> PostDocumentAsync([Description("True only after the user said yes.")] bool confirm, [Description("The draft's id.")] Guid id, CancellationToken ct = default) =>
@@ -254,6 +261,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
             return await ShowAsync(posted, false, ct).ConfigureAwait(false);
         });
 
+    [ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights")]
     [McpServerTool(Name = "reverse_document", Title = "Reverse a posted document", ReadOnly = false, Destructive = true)]
     [Description("Reverses a posted document, wholly or (when its type allows) only some quantities of its lines: a reversal document is made and posted. get_document shows each line's id and the quantity still reversible. First show the user what will be reversed and say it is final; get an explicit yes; then confirm=true. Returns the reversal.")]
     public Task<object> ReverseDocumentAsync(
@@ -271,6 +279,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
             return await ShowAsync(reversal, false, ct).ConfigureAwait(false);
         });
 
+    [ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights")]
     [McpServerTool(Name = "save_journal_sheet", Title = "Make or change a draft journal sheet", ReadOnly = false, Destructive = false)]
     [Description("Makes a new draft journal sheet (a general journal, a recurring journal or any type whose rows are journals), or changes a draft sheet (with its id), as the sheet's grid on the screen does: each row is one journal under the sheet, an account with a debit or a credit, its place and description. Debit = credit is checked over the whole sheet when it is posted. Nothing is booked: post it with post_document (the sheet posts with all its rows). Use document_types to find the sheet type; this tool says which row types it takes. First show the user the sheet as it will be saved (rows with accounts, debit, credit, places) and get an explicit yes; then call with confirm=true. Returns the saved sheet with its rows.")]
     public Task<object> SaveJournalSheetAsync(
@@ -384,6 +393,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
             return await ShowAsync(saved.Sheet, false, ct).ConfigureAwait(false);
         });
 
+    [ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights")]
     [McpServerTool(Name = "repeat_document", Title = "Repeat a document on another day", ReadOnly = false, Destructive = true)]
     [Description("Does a document again for another day, as the Repeat button on the document screen does (e.g. a recurring journal sheet each month: wages, rent): a copy of the document, and of a sheet's rows, dated that day and linked to the original. With post=true the copy is posted at once, which is final; with post=false it stays a draft for the user to check and change. Nothing repeats by itself: this is done each time a person asks. A reversal is not repeated. First tell the user which document will be repeated on which date, and whether it will be posted (final); get an explicit yes; then confirm=true. Returns the copy.")]
     public Task<object> RepeatDocumentAsync(

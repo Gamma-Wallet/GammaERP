@@ -489,5 +489,6 @@
 "Choose which group adjustment journal takes the re-map: {0}.": "Válassza ki, melyik csoportszintű helyesbítő napló kapja az újraleképezést: {0}.",
 "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0}: pontosan egy sorfajta kell, a számlatükör főkönyvi számláihoz tartozó.",
 "The period starts after it ends.": "Az időszak később kezdődik, mint ahogy véget ér.",
-"the statutory chart holds the entries themselves; choose a chart they are mapped to.": "a törvényi számlatükör magukat a tételeket tartalmazza; válasszon olyan számlatükröt, amelyre le vannak képezve."
+"the statutory chart holds the entries themselves; choose a chart they are mapped to.": "a törvényi számlatükör magukat a tételeket tartalmazza; válasszon olyan számlatükröt, amelyre le vannak képezve.",
+  "only an administrator does this.": "ezt csak rendszergazda teheti meg."
 }

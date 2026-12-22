@@ -96,14 +96,14 @@ public static class Endpoints
         app.MapPost("/api/card-callbacks/{providerId:guid}", CardCallback).AllowAnonymous().DisableAntiforgery().WithTags("open banking");
 
         // What a new company of a group is started from: the activity catalogue, the countries with a pack, the pack groups. A new customer is made on the server only.
-        api.MapGet("/setup/activities", () => Seed.ActivityCatalogue.All).WithTags("setup");
-        api.MapGet("/setup/countries", () => SetupService.Countries()).WithTags("setup");
-        api.MapGet("/setup/groups", () => Seed.StarterPacks.Groups.Select(g => new { name = g.Key, requires = g.Value.Requires })).WithTags("setup");
+        api.MapGet("/setup/activities", () => Seed.ActivityCatalogue.All).AnyUser("the starter catalogue, the same for everyone").WithTags("setup");
+        api.MapGet("/setup/countries", () => SetupService.Countries()).AnyUser("the starter catalogue, the same for everyone").WithTags("setup");
+        api.MapGet("/setup/groups", () => Seed.StarterPacks.Groups.Select(g => new { name = g.Key, requires = g.Value.Requires })).AnyUser("the starter catalogue, the same for everyone").WithTags("setup");
         api.MapGet("/setup/bank-providers", () => new
         {
             kinds = Gamma.Erp.Services.Banking.BankProviders.Kinds, environments = Gamma.Erp.Services.Banking.BankProviders.Environments,
             maxAccessDays = Gamma.Erp.Services.Banking.BankProviders.MaxAccessDays,
-        }).WithTags("setup");
+        }).AnyUser("the list of bank adapters the server has").WithTags("setup");
 
         // The company's open banking provider (the founder, 2026-11-14): administrators only; the key is written, never read back.
         var openBanking = api.MapGroup("/open-banking").WithTags("open banking").RequireAdministrator();
@@ -139,16 +139,16 @@ public static class Endpoints
             s.SaveAsync(input, ct));
         einvoiceSetup.MapPost("/provider/test", (Gamma.Erp.Services.Banking.EInvoiceProviders s, CancellationToken ct) => s.TestAsync(ct));
         var einvoicing = api.MapGroup("/einvoicing").WithTags("e-invoicing");
-        einvoicing.MapGet("/partners/{partnerId:guid}", (Gamma.Erp.Services.Banking.EInvoiceProviders s, Guid partnerId, CancellationToken ct) => s.PartnerAsync(partnerId, ct));
+        einvoicing.MapGet("/partners/{partnerId:guid}", (Gamma.Erp.Services.Banking.EInvoiceProviders s, Guid partnerId, CancellationToken ct) => s.PartnerAsync(partnerId, ct)).RequireScreen("documents");
         einvoicing.MapGet("/documents/{documentId:guid}", (Gamma.Erp.Services.Banking.EInvoices s, Guid documentId, CancellationToken ct) =>
-            s.OfDocumentAsync(documentId, ct));
-        einvoicing.MapPost("/documents/{documentId:guid}/send", (Gamma.Erp.Services.Banking.EInvoices s, Guid documentId, CancellationToken ct) => s.SendAsync(documentId, ct));
-        einvoicing.MapPost("/documents/{documentId:guid}/check", (Gamma.Erp.Services.Banking.EInvoices s, Guid documentId, CancellationToken ct) => s.CheckAsync(documentId, ct));
-        einvoicing.MapGet("/received", (Gamma.Erp.Services.Banking.EInvoices s, CancellationToken ct) => s.ReceivedAsync(ct));
-        einvoicing.MapPost("/received/{linkId:guid}/approve", (Gamma.Erp.Services.Banking.EInvoices s, Guid linkId, CancellationToken ct) => s.ApproveAsync(linkId, ct));
+            s.OfDocumentAsync(documentId, ct)).RequireScreen("documents");
+        einvoicing.MapPost("/documents/{documentId:guid}/send", (Gamma.Erp.Services.Banking.EInvoices s, Guid documentId, CancellationToken ct) => s.SendAsync(documentId, ct)).RequireScreen("documents");
+        einvoicing.MapPost("/documents/{documentId:guid}/check", (Gamma.Erp.Services.Banking.EInvoices s, Guid documentId, CancellationToken ct) => s.CheckAsync(documentId, ct)).RequireScreen("documents");
+        einvoicing.MapGet("/received", (Gamma.Erp.Services.Banking.EInvoices s, CancellationToken ct) => s.ReceivedAsync(ct)).RequireScreen("documents");
+        einvoicing.MapPost("/received/{linkId:guid}/approve", (Gamma.Erp.Services.Banking.EInvoices s, Guid linkId, CancellationToken ct) => s.ApproveAsync(linkId, ct)).RequireScreen("documents");
         einvoicing.MapPost("/received/{linkId:guid}/reject", (Gamma.Erp.Services.Banking.EInvoices s, Guid linkId, Gamma.Erp.Services.Banking.EInvoiceRejectRequest body, CancellationToken ct) =>
-            s.RejectAsync(linkId, body?.Reason, ct));
-        einvoicing.MapPost("/received/{linkId:guid}/enter", (Gamma.Erp.Services.Banking.EInvoices s, Guid linkId, CancellationToken ct) => s.EnterAsync(linkId, ct));
+            s.RejectAsync(linkId, body?.Reason, ct)).RequireScreen("documents");
+        einvoicing.MapPost("/received/{linkId:guid}/enter", (Gamma.Erp.Services.Banking.EInvoices s, Guid linkId, CancellationToken ct) => s.EnterAsync(linkId, ct)).RequireScreen("documents");
 
         // The company's tax authority connection (plan 4.3c): administrators only; the certificate is written, never read back.
         var fiscal = api.MapGroup("/fiscal").WithTags("fiscal").RequireAdministrator();
@@ -223,88 +223,88 @@ public static class Endpoints
         LookupEndpoints.MapLookups(api);
 
         // The signed-in user's menu: the company's tree, the nodes given to the user or their roles, each documents item with its types.
-        api.MapGet("/menu", (MenuService s, string? language, CancellationToken ct) => s.MenuAsync(language ?? "en", ct)).WithTags("menu");
+        api.MapGet("/menu", (MenuService s, string? language, CancellationToken ct) => s.MenuAsync(language ?? "en", ct)).AnyUser("the signed-in user's own menu").WithTags("menu");
 
         // Documents: their categories and types as every entity's; the documents themselves through the document service.
         var documents = api.MapGroup("/documents").WithTags("documents");
-        documents.MapGet("/categories", (DocumentService s, CancellationToken ct) => s.Entities.CategoriesAsync(ct));
+        documents.MapGet("/categories", (DocumentService s, CancellationToken ct) => s.Entities.CategoriesAsync(ct)).AnyUser("the names of the document categories, which every screen's lists show");
         documents.MapPost("/categories", (DocumentService s, CategoryDto dto, CancellationToken ct) => s.Entities.SaveCategoryAsync(dto, ct)).RequireScreen("document-types");
-        documents.MapGet("/types", (DocumentService s, CancellationToken ct) => s.Entities.TypesAsync(ct));
+        documents.MapGet("/types", (DocumentService s, CancellationToken ct) => s.Entities.TypesAsync(ct)).AnyUser("the names of the document types, which every screen's lists show");
         documents.MapPost("/types", (DocumentService s, ElementTypeDto dto, CancellationToken ct) => s.Entities.SaveTypeAsync(dto, ct)).RequireScreen("document-types");
-        documents.MapGet("/types/allowed", (DocumentService s, Guid? category, CancellationToken ct) => s.AllowedTypesAsync(category, ct));
+        documents.MapGet("/types/allowed", (DocumentService s, Guid? category, CancellationToken ct) => s.AllowedTypesAsync(category, ct)).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
         documents.MapPut("/types/{id:guid}/users", async (DocumentService s, Guid id, DocumentTypeUsersRequest body, CancellationToken ct) =>
         {
             await s.SaveTypeUsersAsync(id, body.UserIds ?? [], body.RoleIds ?? [], ct);
             return Results.NoContent();
-        });
-        documents.MapGet("/", (DocumentService s, [AsParameters] DocumentListParameters p, CancellationToken ct) => s.ListAsync(p.Query(), ct));
+        }).ServiceChecks("DocumentService: administrators only");
+        documents.MapGet("/", (DocumentService s, [AsParameters] DocumentListParameters p, CancellationToken ct) => s.ListAsync(p.Query(), ct)).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
         // What the document editor needs: a type's form, and a line's units and proposed price once its product is picked.
-        documents.MapGet("/types/{id:guid}/form", (DocumentService s, Guid id, string? language, CancellationToken ct) => s.FormAsync(id, language ?? "en", ct));
-        documents.MapGet("/payment-methods", (Gamma.Erp.Services.Pos.PosService s, Guid costCenter, CancellationToken ct) => s.MethodsAtAsync(costCenter, ct));
+        documents.MapGet("/types/{id:guid}/form", (DocumentService s, Guid id, string? language, CancellationToken ct) => s.FormAsync(id, language ?? "en", ct)).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
+        documents.MapGet("/payment-methods", (Gamma.Erp.Services.Pos.PosService s, Guid costCenter, CancellationToken ct) => s.MethodsAtAsync(costCenter, ct)).AnyUser("the payment methods a place offers, which the document editor proposes");
         documents.MapGet("/line-proposal", (DocumentService s, Guid documentType, Guid product, Guid? partner, Guid? unit, Guid? currency, DateOnly? date, string? language,
-            CancellationToken ct) => s.LineProposalAsync(documentType, product, partner, unit, currency, language ?? "en", ct, date));
+            CancellationToken ct) => s.LineProposalAsync(documentType, product, partner, unit, currency, language ?? "en", ct, date)).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
         documents.MapPost("/{id:guid}/repeat", async (DocumentService s, Guid id, RepeatRequest body, CancellationToken ct) =>
-            await s.RepeatAsync(id, body.Date, body.Post, ct) is { } d ? Results.Ok(d) : Results.NotFound());
+            await s.RepeatAsync(id, body.Date, body.Post, ct) is { } d ? Results.Ok(d) : Results.NotFound()).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
         documents.MapGet("/{id:guid}/neighbours", async (DocumentService s, Guid id, CancellationToken ct) =>
-            await s.NeighboursAsync(id, ct) is { } n ? Results.Ok(n) : Results.NotFound());
+            await s.NeighboursAsync(id, ct) is { } n ? Results.Ok(n) : Results.NotFound()).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
         documents.MapGet("/{id:guid}/posting-preview", async (DocumentService s, Guid id, CancellationToken ct) =>
-            await s.PostingPreviewAsync(id, ct) is { } rows ? Results.Ok(rows) : Results.NotFound());
-        documents.MapGet("/{id:guid}", async (DocumentService s, Guid id, CancellationToken ct) => await s.DocumentAsync(id, ct) is { } d ? Results.Ok(d) : Results.NotFound());
-        documents.MapPost("/", (DocumentService s, DocumentDto dto, CancellationToken ct) => s.SaveAsync(dto, ct));
-        documents.MapDelete("/{id:guid}", async (DocumentService s, Guid id, CancellationToken ct) => { await s.DeleteAsync(id, ct); return Results.NoContent(); });
-        documents.MapGet("/{id:guid}/flows", (DocumentService s, Guid id, string? language, CancellationToken ct) => s.FlowsAsync(id, language ?? "en", ct));
-        documents.MapGet("/{id:guid}/made", (DocumentService s, Guid id, string? language, CancellationToken ct) => s.MadeFromAsync(id, language ?? "en", ct));
-        documents.MapGet("/{id:guid}/sources", (DocumentService s, Guid id, string? language, CancellationToken ct) => s.SourcesAsync(id, language ?? "en", ct));
-        documents.MapPost("/{id:guid}/make/{type:guid}", (DocumentService s, Guid id, Guid type, CancellationToken ct) => s.MakeAsync(id, type, ct));
-        documents.MapGet("/{id:guid}/journals", (DocumentService s, Guid id, CancellationToken ct) => s.JournalsAsync(id, ct));
-        documents.MapPost("/sheet", (DocumentService s, SheetDto sheet, CancellationToken ct) => s.SaveSheetAsync(sheet, ct));
-        documents.MapPost("/{id:guid}/post", (DocumentService s, Guid id, CancellationToken ct) => s.PostAsync(id, ct));
-        documents.MapGet("/{id:guid}/reversible", (DocumentService s, Guid id, CancellationToken ct) => s.ReversibleAsync(id, ct));
-        documents.MapPost("/{id:guid}/reverse", (DocumentService s, Guid id, ReverseRequest body, CancellationToken ct) => s.ReverseAsync(id, body.Quantities, body.Serials, body.PostingDate, ct));
-        documents.MapPost("/{id:guid}/hold", async (DocumentService s, Guid id, CancellationToken ct) => { await s.HoldAsync(id, ct); return Results.NoContent(); });
-        documents.MapPost("/{id:guid}/release", async (DocumentService s, Guid id, CancellationToken ct) => { await s.ReleaseAsync(id, ct); return Results.NoContent(); });
+            await s.PostingPreviewAsync(id, ct) is { } rows ? Results.Ok(rows) : Results.NotFound()).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
+        documents.MapGet("/{id:guid}", async (DocumentService s, Guid id, CancellationToken ct) => await s.DocumentAsync(id, ct) is { } d ? Results.Ok(d) : Results.NotFound()).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
+        documents.MapPost("/", (DocumentService s, DocumentDto dto, CancellationToken ct) => s.SaveAsync(dto, ct)).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
+        documents.MapDelete("/{id:guid}", async (DocumentService s, Guid id, CancellationToken ct) => { await s.DeleteAsync(id, ct); return Results.NoContent(); }).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
+        documents.MapGet("/{id:guid}/flows", (DocumentService s, Guid id, string? language, CancellationToken ct) => s.FlowsAsync(id, language ?? "en", ct)).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
+        documents.MapGet("/{id:guid}/made", (DocumentService s, Guid id, string? language, CancellationToken ct) => s.MadeFromAsync(id, language ?? "en", ct)).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
+        documents.MapGet("/{id:guid}/sources", (DocumentService s, Guid id, string? language, CancellationToken ct) => s.SourcesAsync(id, language ?? "en", ct)).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
+        documents.MapPost("/{id:guid}/make/{type:guid}", (DocumentService s, Guid id, Guid type, CancellationToken ct) => s.MakeAsync(id, type, ct)).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
+        documents.MapGet("/{id:guid}/journals", (DocumentService s, Guid id, CancellationToken ct) => s.JournalsAsync(id, ct)).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
+        documents.MapPost("/sheet", (DocumentService s, SheetDto sheet, CancellationToken ct) => s.SaveSheetAsync(sheet, ct)).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
+        documents.MapPost("/{id:guid}/post", (DocumentService s, Guid id, CancellationToken ct) => s.PostAsync(id, ct)).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
+        documents.MapGet("/{id:guid}/reversible", (DocumentService s, Guid id, CancellationToken ct) => s.ReversibleAsync(id, ct)).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
+        documents.MapPost("/{id:guid}/reverse", (DocumentService s, Guid id, ReverseRequest body, CancellationToken ct) => s.ReverseAsync(id, body.Quantities, body.Serials, body.PostingDate, ct)).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
+        documents.MapPost("/{id:guid}/hold", async (DocumentService s, Guid id, CancellationToken ct) => { await s.HoldAsync(id, ct); return Results.NoContent(); }).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
+        documents.MapPost("/{id:guid}/release", async (DocumentService s, Guid id, CancellationToken ct) => { await s.ReleaseAsync(id, ct); return Results.NoContent(); }).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
         // On sign-out: every draft the user holds is let go.
-        documents.MapPost("/release-all", async (DocumentService s, CancellationToken ct) => { await s.ReleaseAllAsync(ct); return Results.NoContent(); });
-        documents.MapGet("/{id:guid}/holder", async (DocumentService s, Guid id, CancellationToken ct) => Results.Ok(new { holder = await s.HolderAsync(id, ct) }));
+        documents.MapPost("/release-all", async (DocumentService s, CancellationToken ct) => { await s.ReleaseAllAsync(ct); return Results.NoContent(); }).AnyUser("releases only the user's own holds");
+        documents.MapGet("/{id:guid}/holder", async (DocumentService s, Guid id, CancellationToken ct) => Results.Ok(new { holder = await s.HolderAsync(id, ct) })).AnyUser("only who is editing a document, so that two people don't change it at once");
         documents.MapGet("/{id:guid}/pdf", async (Gamma.Erp.Services.Printing.PrintService s, Guid id, string? language, CancellationToken ct) =>
-            await s.DocumentAsync(id, language ?? "en", ct) is { } pdf ? Results.File(pdf.Content, "application/pdf", pdf.FileName) : Results.NotFound());
+            await s.DocumentAsync(id, language ?? "en", ct) is { } pdf ? Results.File(pdf.Content, "application/pdf", pdf.FileName) : Results.NotFound()).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
         documents.MapPost("/{id:guid}/email", async (Gamma.Erp.Services.Mail.MailService s, Guid id, Gamma.Erp.Services.Mail.SendDocumentRequest body, CancellationToken ct) =>
-            await s.SendDocumentAsync(id, body, ct) is { } sent ? Results.Ok(new { messageId = sent }) : Results.NotFound());
-        documents.MapGet("/{id:guid}/history", (DocumentService s, Guid id, CancellationToken ct) => s.Entities.HistoryAsync(id, ct));
+            await s.SendDocumentAsync(id, body, ct) is { } sent ? Results.Ok(new { messageId = sent }) : Results.NotFound()).ServiceChecks("MailService: only a document the user may see (DocumentService)");
+        documents.MapGet("/{id:guid}/history", (DocumentService s, Guid id, CancellationToken ct) => s.Entities.HistoryAsync(id, ct)).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
 
         // Posting configuration: the company's scenarios that cannot balance.
         // A further company of a group, from its country's pack or copied from another company of the group.
         // A group's own books (the founder, 2026-10-31: a group behaves as a company): whether it still needs them, and setting them up once.
         // Personal tokens (the founder, 2026-11-04): Claude or a script signs in with one as its user. Each user handles their own; an administrator anyone's.
-        api.MapGet("/account/tokens", (Gamma.Erp.Api.Auth.TokenService s, CancellationToken ct) => s.MineAsync(ct)).WithTags("account");
-        api.MapPost("/account/tokens", (Gamma.Erp.Api.Auth.TokenService s, Gamma.Erp.Api.Auth.NewUserToken made, CancellationToken ct) => s.MakeAsync(made, ct)).WithTags("account");
+        api.MapGet("/account/tokens", (Gamma.Erp.Api.Auth.TokenService s, CancellationToken ct) => s.MineAsync(ct)).AnyUser("the signed-in user's own tokens").WithTags("account");
+        api.MapPost("/account/tokens", (Gamma.Erp.Api.Auth.TokenService s, Gamma.Erp.Api.Auth.NewUserToken made, CancellationToken ct) => s.MakeAsync(made, ct)).ServiceChecks("TokenService: administrators only").WithTags("account");
         api.MapDelete("/account/tokens/{id:guid}", async (Gamma.Erp.Api.Auth.TokenService s, Guid id, CancellationToken ct) => { await s.RevokeMineAsync(id, ct); return Results.NoContent(); })
-            .WithTags("account");
-        api.MapGet("/users/{userId:guid}/tokens", (Gamma.Erp.Api.Auth.TokenService s, Guid userId, CancellationToken ct) => s.OfUserAsync(userId, ct)).WithTags("access");
+            .AnyUser("the signed-in user's own tokens").WithTags("account");
+        api.MapGet("/users/{userId:guid}/tokens", (Gamma.Erp.Api.Auth.TokenService s, Guid userId, CancellationToken ct) => s.OfUserAsync(userId, ct)).ServiceChecks("TokenService: administrators only").WithTags("access");
         api.MapDelete("/users/{userId:guid}/tokens/{id:guid}", async (Gamma.Erp.Api.Auth.TokenService s, Guid userId, Guid id, CancellationToken ct) =>
         {
             await s.RevokeOfUserAsync(userId, id, ct);
             return Results.NoContent();
-        }).WithTags("access");
+        }).ServiceChecks("TokenService: administrators only").WithTags("access");
 
         // Skins (the founder, 2026-11-04): the one in use is read by everyone signed in; listing, uploading and choosing are for administrators.
         var skins = api.MapGroup("/skins").WithTags("skins");
-        skins.MapGet("/in-use", (Gamma.Erp.Services.Platform.SkinService s, string? kind, CancellationToken ct) => s.InUseAsync(kind ?? "erp", ct));
-        skins.MapGet("/", (Gamma.Erp.Services.Platform.SkinService s, CancellationToken ct) => s.ListAsync(ct));
-        skins.MapGet("/{id:guid}/file", (Gamma.Erp.Services.Platform.SkinService s, Guid id, CancellationToken ct) => s.FileAsync(id, ct));
-        skins.MapPost("/", (Gamma.Erp.Services.Platform.SkinService s, Gamma.Erp.Services.Platform.SkinFile file, CancellationToken ct) => s.UploadAsync(file, ct));
-        skins.MapPost("/{id:guid}/use", (Gamma.Erp.Services.Platform.SkinService s, Guid id, CancellationToken ct) => s.UseAsync(id, ct));
-        skins.MapPost("/built-in", async (Gamma.Erp.Services.Platform.SkinService s, string kind, CancellationToken ct) => { await s.UseBuiltInAsync(kind, ct); return Results.NoContent(); });
-        skins.MapDelete("/{id:guid}", async (Gamma.Erp.Services.Platform.SkinService s, Guid id, CancellationToken ct) => { await s.DeleteAsync(id, ct); return Results.NoContent(); });
+        skins.MapGet("/in-use", (Gamma.Erp.Services.Platform.SkinService s, string? kind, CancellationToken ct) => s.InUseAsync(kind ?? "erp", ct)).AnyUser("the skins in use, which every user's screens are drawn with");
+        skins.MapGet("/", (Gamma.Erp.Services.Platform.SkinService s, CancellationToken ct) => s.ListAsync(ct)).AnyUser("the skins in use, which every user's screens are drawn with");
+        skins.MapGet("/{id:guid}/file", (Gamma.Erp.Services.Platform.SkinService s, Guid id, CancellationToken ct) => s.FileAsync(id, ct)).AnyUser("the skins in use, which every user's screens are drawn with");
+        skins.MapPost("/", (Gamma.Erp.Services.Platform.SkinService s, Gamma.Erp.Services.Platform.SkinFile file, CancellationToken ct) => s.UploadAsync(file, ct)).ServiceChecks("SkinService: administrators only");
+        skins.MapPost("/{id:guid}/use", (Gamma.Erp.Services.Platform.SkinService s, Guid id, CancellationToken ct) => s.UseAsync(id, ct)).ServiceChecks("SkinService: administrators only");
+        skins.MapPost("/built-in", async (Gamma.Erp.Services.Platform.SkinService s, string kind, CancellationToken ct) => { await s.UseBuiltInAsync(kind, ct); return Results.NoContent(); }).ServiceChecks("SkinService: administrators only");
+        skins.MapDelete("/{id:guid}", async (Gamma.Erp.Services.Platform.SkinService s, Guid id, CancellationToken ct) => { await s.DeleteAsync(id, ct); return Results.NoContent(); }).ServiceChecks("SkinService: administrators only");
 
         api.MapGet("/group-books", async (SetupService s, RequestContext context, CancellationToken ct) =>
-            Results.Ok(new { needed = await s.GroupBooksNeededAsync(context, ct) })).WithTags("setup");
+            Results.Ok(new { needed = await s.GroupBooksNeededAsync(context, ct) })).AnyUser("only says whether the group books are still to be set up").WithTags("setup");
         api.MapPost("/group-books", async (SetupService s, RequestContext context, GroupBooksRequest request, CancellationToken ct) =>
-            Results.Ok(new { rows = await s.SetUpGroupBooksAsync(request, context, ct) })).WithTags("setup");
+            Results.Ok(new { rows = await s.SetUpGroupBooksAsync(request, context, ct) })).ServiceChecks("SetupService: an administrator working at the group").WithTags("setup");
         api.MapPost("/group-books/partners", async (SetupService s, RequestContext context, CancellationToken ct) =>
-            Results.Ok(new { rows = await s.LinkGroupPartnersAsync(context, ct) })).WithTags("setup");
+            Results.Ok(new { rows = await s.LinkGroupPartnersAsync(context, ct) })).ServiceChecks("SetupService: an administrator working at the group").WithTags("setup");
         api.MapPost("/companies", async (SetupService s, RequestContext context, CompanyRequest request, CancellationToken ct) =>
-            Results.Created("/api/v1/cost-centers", await s.AddCompanyAsync(request, context, ct))).WithTags("setup");
+            Results.Created("/api/v1/cost-centers", await s.AddCompanyAsync(request, context, ct))).ServiceChecks("SetupService: an administrator working at the corporate").WithTags("setup");
 
         api.MapGet("/posting/unbalanced-scenarios", async (PostingService s, Visibility v, string? language, CancellationToken ct) =>
             await s.UnbalancedListAsync(await v.CompanyAsync(ct), language ?? "en", ct)).WithTags("posting").RequireReport("unbalanced-scenarios");
@@ -340,7 +340,7 @@ public static class Endpoints
             CancellationToken ct) => Pdf(await s.VatReturnAsync(output, input, from, to, language ?? "en", ct))).RequireReport("vat-return");
 
         api.MapGet("/cost-centers/{id:guid}/balance", async (Gamma.Erp.Services.Reports.ReportService s, Guid id, DateOnly? until, CancellationToken ct) =>
-            await s.CostCenterBalanceAsync(id, until, ct) is { } b ? Results.Ok(b) : Results.NotFound()).WithTags("cost-centers");
+            await s.CostCenterBalanceAsync(id, until, ct) is { } b ? Results.Ok(b) : Results.NotFound()).ServiceChecks("ReportService: only cost centres the user sees").WithTags("cost-centers");
         api.MapGet("/employees/{id:guid}/ledger", async (Gamma.Erp.Services.Reports.ReportService s, Guid id, DateOnly from, DateOnly to, CancellationToken ct) =>
             await s.EmployeeLedgerAsync(id, from, to, ct) is { } l ? Results.Ok(l) : Results.NotFound()).WithTags("employees").RequireReport("staff-ledger");
         api.MapGet("/cost-centers/{id:guid}/ledger", async (Gamma.Erp.Services.Reports.ReportService s, Guid id, DateOnly from, DateOnly to, CancellationToken ct) =>
@@ -358,92 +358,92 @@ public static class Endpoints
         packUpdates.MapPost("/{name}/apply", (Gamma.Erp.Api.Setup.PackUpdateService s, string name, CancellationToken ct) => s.ApplyAsync(name, ct));
 
         var config = api.MapGroup("/config").WithTags("configuration");
-        config.MapGet("/", () => Gamma.Erp.Services.Configuration.ConfigurationService.Models.Keys.Order());
+        config.MapGet("/", () => Gamma.Erp.Services.Configuration.ConfigurationService.Models.Keys.Order()).AnyUser("only the names of the configuration models");
         config.MapGet("/{model}", (Gamma.Erp.Services.Configuration.ConfigurationService s, HttpContext http, string model, CancellationToken ct) =>
-            s.ListAsync(model, http.Request.Query.Where(q => q.Key != "language").ToDictionary(q => q.Key, q => q.Value.ToString(), StringComparer.OrdinalIgnoreCase), ct));
+            s.ListAsync(model, http.Request.Query.Where(q => q.Key != "language").ToDictionary(q => q.Key, q => q.Value.ToString(), StringComparer.OrdinalIgnoreCase), ct)).ServiceChecks("ConfigurationService: only the company's configuration rows; the menu's rows for administrators only");
         // What a screen needs to edit a model (B6): its columns, and the rows a link column may point at.
-        config.MapGet("/{model}/schema", (Gamma.Erp.Services.Configuration.ConfigurationService s, string model) => s.Schema(model));
+        config.MapGet("/{model}/schema", (Gamma.Erp.Services.Configuration.ConfigurationService s, string model) => s.Schema(model)).AnyUser("only the columns of a configuration model, no rows");
         // all=true: every row, not the first 200 (a table naming its cells); ids=a,b: only those rows (a form naming its current value).
         config.MapGet("/{model}/choices/{column}", (Gamma.Erp.Services.Configuration.ConfigurationService s, string model, string column, string? search,
             string? language, bool? all, string? ids, CancellationToken ct) => s.ChoicesAsync(model, column, search, language ?? "en", ct, all ?? false,
-            ids is null ? null : [.. ids.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(i => Guid.TryParse(i, out var g) ? g : Guid.Empty).Where(g => g != Guid.Empty)]));
+            ids is null ? null : [.. ids.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(i => Guid.TryParse(i, out var g) ? g : Guid.Empty).Where(g => g != Guid.Empty)])).ServiceChecks("ConfigurationSchema: only rows of the company's configuration nodes (and its group's charts for posting group lines)");
         config.MapGet("/{model}/{id:guid}", async (Gamma.Erp.Services.Configuration.ConfigurationService s, string model, Guid id, CancellationToken ct) =>
-            await s.RowAsync(model, id, ct) is { } row ? Results.Ok(row) : Results.NotFound());
+            await s.RowAsync(model, id, ct) is { } row ? Results.Ok(row) : Results.NotFound()).ServiceChecks("ConfigurationService: only the company's configuration rows; the menu's rows for administrators only");
         config.MapPost("/{model}", (Gamma.Erp.Services.Configuration.ConfigurationService s, string model, System.Text.Json.Nodes.JsonObject row, CancellationToken ct) =>
-            s.SaveAsync(model, row, ct));
+            s.SaveAsync(model, row, ct)).ServiceChecks("ConfigurationService: administrators only");
         config.MapDelete("/{model}/{id:guid}", async (Gamma.Erp.Services.Configuration.ConfigurationService s, string model, Guid id, CancellationToken ct) =>
-            await s.DeleteAsync(model, id, ct) ? Results.NoContent() : Results.NotFound());
+            await s.DeleteAsync(model, id, ct) ? Results.NoContent() : Results.NotFound()).ServiceChecks("ConfigurationService: administrators only");
         documents.MapGet("/types/{id:guid}/settings", async (Gamma.Erp.Services.Configuration.ConfigurationService s, Guid id, CancellationToken ct) =>
-            await s.DocumentTypeAsync(id, ct) is { } settings ? Results.Ok(settings) : Results.NotFound());
-        documents.MapGet("/types/{id:guid}/users", (Gamma.Erp.Services.Configuration.ConfigurationService s, Guid id, CancellationToken ct) => s.DocumentTypeUsersAsync(id, ct));
+            await s.DocumentTypeAsync(id, ct) is { } settings ? Results.Ok(settings) : Results.NotFound()).RequireScreen("document-types");
+        documents.MapGet("/types/{id:guid}/users", (Gamma.Erp.Services.Configuration.ConfigurationService s, Guid id, CancellationToken ct) => s.DocumentTypeUsersAsync(id, ct)).RequireScreen("document-types");
         documents.MapPut("/types/{id:guid}/settings", (Gamma.Erp.Services.Configuration.ConfigurationService s, Guid id,
-            Gamma.Erp.Services.Configuration.DocumentTypeSettings settings, CancellationToken ct) => s.SetDocumentTypeAsync(id, settings, ct));
+            Gamma.Erp.Services.Configuration.DocumentTypeSettings settings, CancellationToken ct) => s.SetDocumentTypeAsync(id, settings, ct)).ServiceChecks("ConfigurationService: administrators only");
         documents.MapPost("/types/group-journal", (Gamma.Erp.Services.Configuration.GroupJournals s, Gamma.Erp.Services.Configuration.GroupJournalInput input,
-            CancellationToken ct) => s.MakeAsync(input, ct));
+            CancellationToken ct) => s.MakeAsync(input, ct)).ServiceChecks("GroupJournals: administrators only");
 
         // Who may do what: rights per user or role, where a user works, passwords.
         // The whole menu and what a user or role was given of it: for administrators only.
-        api.MapGet("/users/{id:guid}/menu", (MenuRightsService s, Guid id, string? language, CancellationToken ct) => s.RightsAsync(id, null, language ?? "en", ct)).WithTags("access");
+        api.MapGet("/users/{id:guid}/menu", (MenuRightsService s, Guid id, string? language, CancellationToken ct) => s.RightsAsync(id, null, language ?? "en", ct)).ServiceChecks("MenuRightsService: administrators only").WithTags("access");
         api.MapPut("/users/{id:guid}/menu", async (MenuRightsService s, Guid id, Guid[] menu, CancellationToken ct) =>
         {
             await s.SetAsync(id, null, menu, ct);
             return Results.NoContent();
-        }).WithTags("access");
-        api.MapGet("/roles/{id:guid}/menu", (MenuRightsService s, Guid id, string? language, CancellationToken ct) => s.RightsAsync(null, id, language ?? "en", ct)).WithTags("access");
+        }).ServiceChecks("MenuRightsService: administrators only").WithTags("access");
+        api.MapGet("/roles/{id:guid}/menu", (MenuRightsService s, Guid id, string? language, CancellationToken ct) => s.RightsAsync(null, id, language ?? "en", ct)).ServiceChecks("MenuRightsService: administrators only").WithTags("access");
         api.MapPut("/roles/{id:guid}/menu", async (MenuRightsService s, Guid id, Guid[] menu, CancellationToken ct) =>
         {
             await s.SetAsync(null, id, menu, ct);
             return Results.NoContent();
-        }).WithTags("access");
-        api.MapGet("/users/{id:guid}/rights", (Gamma.Erp.Api.Auth.AccessService s, Guid id, CancellationToken ct) => s.RightsAsync(id, null, ct)).WithTags("access");
+        }).ServiceChecks("MenuRightsService: administrators only").WithTags("access");
+        api.MapGet("/users/{id:guid}/rights", (Gamma.Erp.Api.Auth.AccessService s, Guid id, CancellationToken ct) => s.RightsAsync(id, null, ct)).RequireAdministrator().WithTags("access");
         api.MapPut("/users/{id:guid}/rights", (Gamma.Erp.Api.Auth.AccessService s, Guid id, Gamma.Erp.Api.Auth.RightDto[] rights, CancellationToken ct) =>
-            s.SetRightsAsync(id, null, rights, ct)).WithTags("access");
-        api.MapGet("/roles/{id:guid}/rights", (Gamma.Erp.Api.Auth.AccessService s, Guid id, CancellationToken ct) => s.RightsAsync(null, id, ct)).WithTags("access");
+            s.SetRightsAsync(id, null, rights, ct)).ServiceChecks("AccessService: administrators only").WithTags("access");
+        api.MapGet("/roles/{id:guid}/rights", (Gamma.Erp.Api.Auth.AccessService s, Guid id, CancellationToken ct) => s.RightsAsync(null, id, ct)).RequireAdministrator().WithTags("access");
         api.MapPut("/roles/{id:guid}/rights", (Gamma.Erp.Api.Auth.AccessService s, Guid id, Gamma.Erp.Api.Auth.RightDto[] rights, CancellationToken ct) =>
-            s.SetRightsAsync(null, id, rights, ct)).WithTags("access");
-        api.MapGet("/users/{id:guid}/cost-centers", (Gamma.Erp.Api.Auth.AccessService s, Guid id, CancellationToken ct) => s.CostCentersAsync(id, ct)).WithTags("access");
+            s.SetRightsAsync(null, id, rights, ct)).ServiceChecks("AccessService: administrators only").WithTags("access");
+        api.MapGet("/users/{id:guid}/cost-centers", (Gamma.Erp.Api.Auth.AccessService s, Guid id, CancellationToken ct) => s.CostCentersAsync(id, ct)).RequireAdministrator().WithTags("access");
         api.MapPut("/users/{id:guid}/cost-centers", (Gamma.Erp.Api.Auth.AccessService s, Guid id, Guid[] costCenters, CancellationToken ct) =>
-            s.SetCostCentersAsync(id, costCenters, ct)).WithTags("access");
+            s.SetCostCentersAsync(id, costCenters, ct)).ServiceChecks("AccessService: administrators only").WithTags("access");
         api.MapPost("/account/password", async (Gamma.Erp.Api.Auth.AccessService s, Gamma.Erp.Api.Auth.PasswordChange change, CancellationToken ct) =>
         {
             await s.ChangePasswordAsync(change, ct);
             return Results.NoContent();
-        }).WithTags("access");
+        }).AnyUser("the signed-in user's own password").WithTags("access");
         api.MapPut("/account/language", async (Gamma.Erp.Api.Auth.AccessService s, Gamma.Erp.Api.Auth.LanguageChoice choice, CancellationToken ct) =>
         {
             await s.SetLanguageAsync(choice, ct);
             return Results.NoContent();
-        }).WithTags("access");
-        api.MapGet("/account/rights", (Gamma.Erp.Api.Auth.AccessService s, CancellationToken ct) => s.MyRightsAsync(ct)).WithTags("access");
+        }).AnyUser("the signed-in user's own language").WithTags("access");
+        api.MapGet("/account/rights", (Gamma.Erp.Api.Auth.AccessService s, CancellationToken ct) => s.MyRightsAsync(ct)).AnyUser("the signed-in user's own rights").WithTags("access");
         api.MapPut("/users/{id:guid}/username", async (Gamma.Erp.Api.Auth.AccessService s, Guid id, Gamma.Erp.Api.Auth.UsernameChange change, CancellationToken ct) =>
         {
             await s.SetUsernameAsync(id, change, ct);
             return Results.NoContent();
-        }).WithTags("access");
-        api.MapGet("/users/{id:guid}/email", (Gamma.Erp.Api.Auth.AccessService s, Guid id, CancellationToken ct) => s.EmailAsync(id, ct)).WithTags("access");
-        api.MapGet("/users/{id:guid}/sign-in", (Gamma.Erp.Api.Auth.AccessService s, Guid id, CancellationToken ct) => s.SignInAsync(id, ct)).WithTags("access");
+        }).ServiceChecks("AccessService: administrators only").WithTags("access");
+        api.MapGet("/users/{id:guid}/email", (Gamma.Erp.Api.Auth.AccessService s, Guid id, CancellationToken ct) => s.EmailAsync(id, ct)).ServiceChecks("AccessService: administrators only").WithTags("access");
+        api.MapGet("/users/{id:guid}/sign-in", (Gamma.Erp.Api.Auth.AccessService s, Guid id, CancellationToken ct) => s.SignInAsync(id, ct)).ServiceChecks("AccessService: administrators only").WithTags("access");
         api.MapPut("/users/{id:guid}/email", async (Gamma.Erp.Api.Auth.AccessService s, Guid id, Gamma.Erp.Api.Auth.UserEmail change, CancellationToken ct) =>
         {
             await s.SetEmailAsync(id, change, ct);
             return Results.NoContent();
-        }).WithTags("access");
+        }).ServiceChecks("AccessService: administrators only").WithTags("access");
         api.MapPost("/users/{id:guid}/password", async (Gamma.Erp.Api.Auth.AccessService s, Guid id, Gamma.Erp.Api.Auth.PasswordReset reset, CancellationToken ct) =>
         {
             await s.ResetPasswordAsync(id, reset, ct);
             return Results.NoContent();
-        }).WithTags("access");
+        }).ServiceChecks("AccessService: administrators only").WithTags("access");
 
         // The pipeline: what a form offers, the board, moving by hand, the forecast.
         var pipeline = api.MapGroup("/opportunities").WithTags("opportunities");
-        pipeline.MapGet("/form", (Gamma.Erp.Services.Opportunities.OpportunityService s, string? language, CancellationToken ct) => s.FormAsync(language ?? "en", ct));
+        pipeline.MapGet("/form", (Gamma.Erp.Services.Opportunities.OpportunityService s, string? language, CancellationToken ct) => s.FormAsync(language ?? "en", ct)).AnyUser("the stages and lists the opportunity form offers");
         pipeline.MapGet("/board", (Gamma.Erp.Services.Opportunities.OpportunityService s, string? language, CancellationToken ct) => s.BoardAsync(language ?? "en", ct)).RequireScreen("opportunity-board");
         pipeline.MapPut("/{id:guid}/stage", async (Gamma.Erp.Services.Opportunities.OpportunityService s, Guid id, OpportunityMove move, CancellationToken ct) =>
         {
             await s.MoveAsync(id, move.StageId, move.LostReason, ct);
             return Results.NoContent();
-        }).RequireScreen("opportunity-board");
+        }).RequireScreen("opportunity-board").RequireScreen("opportunity-board");
         pipeline.MapGet("/{id:guid}/documents", async (Gamma.Erp.Services.Opportunities.OpportunityService s, DocumentService documents, Guid id, string? language, CancellationToken ct) =>
-            await s.SeesAsync(id, ct) ? Results.Ok(await documents.OpportunityDocumentsAsync(id, language ?? "en", ct)) : Results.NotFound());
+            await s.SeesAsync(id, ct) ? Results.Ok(await documents.OpportunityDocumentsAsync(id, language ?? "en", ct)) : Results.NotFound()).ServiceChecks("OpportunityService: only an opportunity the user sees");
         pipeline.MapGet("/documents-report", (Gamma.Erp.Services.Opportunities.OpportunityService s, DateOnly? from, DateOnly? to, Guid? stage, string? language, CancellationToken ct) =>
             s.DocumentsReportAsync(from, to, stage, language ?? "en", ct)).RequireReport("opportunity-documents");
         pipeline.MapGet("/documents-report/xlsx", async (Gamma.Erp.Services.Opportunities.OpportunityService s, DateOnly? from, DateOnly? to, Guid? stage, string? language, CancellationToken ct) =>
@@ -554,7 +554,7 @@ public static class Endpoints
         {
             await s.SetPlanAsync(id, plan.EveryMonths, plan.NextDate, ct);
             return Results.NoContent();
-        }).RequireScreen("documents");
+        }).RequireScreen("documents").RequireScreen("documents");
 
         // Closing a fiscal year: its state, and locking it.
         api.MapGet("/year-closing", (Gamma.Erp.Services.Reports.YearClosing s, DateOnly day, CancellationToken ct) => s.CheckAsync(day, ct)).WithTags("reports").RequireScreen("year-closing");
@@ -570,15 +570,15 @@ public static class Endpoints
             s.StockAsync(costCenter, productCategory, holder ?? Gamma.Erp.Services.Reports.StockReportService.PlaceHolder, language ?? "en", ct)).RequireReport("stock");
         // The dashboard: the company's configured cards and charts, for whoever has the screen in their menu.
         api.MapGet("/dashboard", (Gamma.Erp.Services.Reports.DashboardService s, DateOnly from, DateOnly to, Guid? costCenter, string? language, CancellationToken ct) =>
-            s.DashboardAsync(from, to, costCenter, language ?? "en", ct)).WithTags("reports");
+            s.DashboardAsync(from, to, costCenter, language ?? "en", ct)).ServiceChecks("DashboardService: the dashboard screen").WithTags("reports");
         // The Migration menu: each step's export, template and import. An import without confirm only checks.
         var migration = api.MapGroup("/migration").WithTags("migration");
-        migration.MapGet("/", (Gamma.Erp.Services.Migration.MigrationService s, string? language, CancellationToken ct) => s.StepsAsync(language ?? "en", ct));
-        migration.MapGet("/opening", (Gamma.Erp.Services.Migration.MigrationService s, string? language, CancellationToken ct) => s.OpeningAsync(language ?? "en", ct));
+        migration.MapGet("/", (Gamma.Erp.Services.Migration.MigrationService s, string? language, CancellationToken ct) => s.StepsAsync(language ?? "en", ct)).ServiceChecks("MigrationService: the Migration screen");
+        migration.MapGet("/opening", (Gamma.Erp.Services.Migration.MigrationService s, string? language, CancellationToken ct) => s.OpeningAsync(language ?? "en", ct)).ServiceChecks("MigrationService: the Migration screen");
         migration.MapGet("/{code}/export", async (Gamma.Erp.Services.Migration.MigrationService s, string code, CancellationToken ct) =>
-            Results.File(await s.ExportAsync(code, ct), Gamma.Erp.Services.Migration.MigrationService.ContentType, $"{code}.xlsx"));
+            Results.File(await s.ExportAsync(code, ct), Gamma.Erp.Services.Migration.MigrationService.ContentType, $"{code}.xlsx")).ServiceChecks("MigrationService: the Migration screen");
         migration.MapGet("/{code}/template", async (Gamma.Erp.Services.Migration.MigrationService s, string code, CancellationToken ct) =>
-            Results.File(await s.TemplateAsync(code, ct), Gamma.Erp.Services.Migration.MigrationService.ContentType, $"{code}-template.xlsx"));
+            Results.File(await s.TemplateAsync(code, ct), Gamma.Erp.Services.Migration.MigrationService.ContentType, $"{code}-template.xlsx")).ServiceChecks("MigrationService: the Migration screen");
         migration.MapPost("/{code}/import", async (Gamma.Erp.Services.Migration.MigrationService s, string code, IFormFile file, bool? confirm, CancellationToken ct) =>
         {
             if (file.Length > Gamma.Erp.Services.Migration.MigrationService.MaxBytes)
@@ -588,16 +588,16 @@ public static class Endpoints
 
             await using var content = file.OpenReadStream();
             return await s.ImportAsync(code, content, file.FileName, confirm ?? false, ct);
-        }).DisableAntiforgery();
+        }).DisableAntiforgery().ServiceChecks("MigrationService: the Migration screen");
 
         // Who did what: for whoever has the User activity screen in their menu.
         var audit = api.MapGroup("/audit").WithTags("audit");
-        audit.MapGet("/users", (Gamma.Erp.Services.Audit.AuditService s, CancellationToken ct) => s.UsersAsync(ct));
-        audit.MapGet("/sign-ins", (Gamma.Erp.Services.Audit.AuditService s, DateOnly from, DateOnly to, Guid? user, CancellationToken ct) => s.SignInsAsync(from, to, user, ct));
-        audit.MapGet("/activity", (Gamma.Erp.Services.Audit.AuditService s, DateOnly from, DateOnly to, Guid? user, CancellationToken ct) => s.ActivityAsync(from, to, user, ct));
+        audit.MapGet("/users", (Gamma.Erp.Services.Audit.AuditService s, CancellationToken ct) => s.UsersAsync(ct)).ServiceChecks("AuditService: the Audit screen");
+        audit.MapGet("/sign-ins", (Gamma.Erp.Services.Audit.AuditService s, DateOnly from, DateOnly to, Guid? user, CancellationToken ct) => s.SignInsAsync(from, to, user, ct)).ServiceChecks("AuditService: the Audit screen");
+        audit.MapGet("/activity", (Gamma.Erp.Services.Audit.AuditService s, DateOnly from, DateOnly to, Guid? user, CancellationToken ct) => s.ActivityAsync(from, to, user, ct)).ServiceChecks("AuditService: the Audit screen");
         audit.MapGet("/activity/{table}", (Gamma.Erp.Services.Audit.AuditService s, string table, DateOnly from, DateOnly to, Guid? user, string? language, CancellationToken ct) =>
-            s.RowsAsync(table, from, to, user, language ?? "en", ct));
-        audit.MapGet("/activity/{table}/{id:guid}", (Gamma.Erp.Services.Audit.AuditService s, string table, Guid id, string? language, CancellationToken ct) => s.ChangeAsync(table, id, language ?? "en", ct));
+            s.RowsAsync(table, from, to, user, language ?? "en", ct)).ServiceChecks("AuditService: the Audit screen");
+        audit.MapGet("/activity/{table}/{id:guid}", (Gamma.Erp.Services.Audit.AuditService s, string table, Guid id, string? language, CancellationToken ct) => s.ChangeAsync(table, id, language ?? "en", ct)).ServiceChecks("AuditService: the Audit screen");
         // Lots. A point of sale reads what it needs without the Lots screen.
         var lots = api.MapGroup("/lots").WithTags("serials");
         lots.MapGet("/", (Gamma.Erp.Services.Stock.LotService s, string? search, DateOnly? expiresBy, string? language, CancellationToken ct) => s.ListAsync(search, expiresBy, language ?? "en", ct)).RequireScreen("lots");
@@ -606,12 +606,12 @@ public static class Endpoints
         {
             await s.AssignAsync(body, ct);
             return Results.NoContent();
-        }).RequireScreen("lots");
-        lots.MapGet("/held", (Gamma.Erp.Services.Stock.LotService s, Guid product, Guid holder, Guid? unit, CancellationToken ct) => s.HeldAsync(product, holder, unit, ct));
-        lots.MapGet("/tracked", (Gamma.Erp.Services.Stock.LotService s, CancellationToken ct) => s.TrackedAsync(ct));
+        }).RequireScreen("lots").RequireScreen("lots");
+        lots.MapGet("/held", (Gamma.Erp.Services.Stock.LotService s, Guid product, Guid holder, Guid? unit, CancellationToken ct) => s.HeldAsync(product, holder, unit, ct)).AnyUser("which lots a place holds, as the document editor offers them on a line");
+        lots.MapGet("/tracked", (Gamma.Erp.Services.Stock.LotService s, CancellationToken ct) => s.TrackedAsync(ct)).AnyUser("which products track lots, for the document editor");
 
         var serials = api.MapGroup("/serials").WithTags("serials");
-        serials.MapGet("/", (Gamma.Erp.Services.Stock.SerialService s, Guid? product, Guid? holder, string? search, string? language, CancellationToken ct) => s.SerialsAsync(product, holder, search, language ?? "en", ct));
+        serials.MapGet("/", (Gamma.Erp.Services.Stock.SerialService s, Guid? product, Guid? holder, string? search, string? language, CancellationToken ct) => s.SerialsAsync(product, holder, search, language ?? "en", ct)).AnyUser("the serial numbers a place holds, as the document editor offers them on a line");
         serials.MapGet("/stock", (Gamma.Erp.Services.Stock.SerialService s, string? language, CancellationToken ct) => s.StockAsync(language ?? "en", ct)).RequireScreen("serials");
         serials.MapGet("/{id:guid}/moves", (Gamma.Erp.Services.Stock.SerialService s, Guid id, string? language, CancellationToken ct) => s.MovesAsync(id, language ?? "en", ct)).RequireScreen("serials");
         serials.MapPost("/assign", (Gamma.Erp.Services.Stock.SerialService s, Gamma.Erp.Services.Stock.AssignSerialsRequest body, string? language, CancellationToken ct) => s.AssignAsync(body, language ?? "en", ct)).RequireScreen("serials");
@@ -642,7 +642,7 @@ public static class Endpoints
             var vat = await s.VatReturnAsync(output, input, from, to, language ?? "en", ct);
             return Xlsx(vat.Output.Select(v => new VatReturnRow("Output", v.VatGroup, v.Rate, v.Base, v.Vat))
                 .Concat(vat.Input.Select(v => new VatReturnRow("Input", v.VatGroup, v.Rate, v.Base, v.Vat))), "vat-return");
-        }).RequireReport("vat-return");
+        }).RequireReport("vat-return").RequireReport("vat-return");
         // B9 (C3 phase 6): the stock reports as PDF.
         reports.MapGet("/stock/pdf", async (Gamma.Erp.Services.Printing.PrintService s, Guid? costCenter, Guid? productCategory, string? holder, string? language, CancellationToken ct) =>
             Pdf(await s.StockAsync(costCenter, productCategory, holder ?? Gamma.Erp.Services.Reports.StockReportService.PlaceHolder, language ?? "en", ct))).RequireReport("stock");
@@ -665,17 +665,17 @@ public static class Endpoints
             }
 
             return Xlsx(rows, "documents");
-        });
+        }).ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights");
 
         // A product's units and a product type's (the founder, 2026-10-31): the list in order, the first the default.
         api.MapGet("/products/{id:guid}/units", async (Gamma.Erp.Services.Stock.ProductUnitService s, Guid id, string? language, CancellationToken ct) =>
-            await s.ProductAsync(id, language ?? "en", ct) is { } units ? Results.Ok(units) : Results.NotFound()).WithTags("products");
+            await s.ProductAsync(id, language ?? "en", ct) is { } units ? Results.Ok(units) : Results.NotFound()).AnyUser("the units a product is sold in; saving needs the product's write right").WithTags("products");
         api.MapPut("/products/{id:guid}/units", (Gamma.Erp.Services.Stock.ProductUnitService s, Guid id, Guid[] unitIds, string? language, CancellationToken ct) =>
-            s.SaveProductAsync(id, unitIds, language ?? "en", ct)).WithTags("products");
+            s.SaveProductAsync(id, unitIds, language ?? "en", ct)).ServiceChecks("ProductUnitService: the product's write right").WithTags("products");
         api.MapGet("/products/types/{id:guid}/units", async (Gamma.Erp.Services.Stock.ProductUnitService s, Guid id, string? language, CancellationToken ct) =>
-            await s.TypeAsync(id, language ?? "en", ct) is { } units ? Results.Ok(units) : Results.NotFound()).WithTags("products");
+            await s.TypeAsync(id, language ?? "en", ct) is { } units ? Results.Ok(units) : Results.NotFound()).AnyUser("the units a product type offers; saving is administrators only").WithTags("products");
         api.MapPut("/products/types/{id:guid}/units", (Gamma.Erp.Services.Stock.ProductUnitService s, Guid id, Guid[] unitIds, string? language, CancellationToken ct) =>
-            s.SaveTypeAsync(id, unitIds, language ?? "en", ct)).WithTags("products");
+            s.SaveTypeAsync(id, unitIds, language ?? "en", ct)).ServiceChecks("ProductUnitService: administrators only").WithTags("products");
 
         // The point of sale: the menus open now, the bills not yet paid, paying them.
         var pos = api.MapGroup("/pos").WithTags("pos").RequireScreen("pos");
@@ -707,7 +707,7 @@ public static class Endpoints
         });
         // The point of sale a place works as (a till works as its shop): null when it is none.
         api.MapGet("/pos/point-of-sale-of", async (Gamma.Erp.Persistence.ErpDbContext db, Guid place, CancellationToken ct) =>
-            Results.Ok(new { pointOfSaleId = await Gamma.Erp.Services.Pos.PosPlaces.PointOfSaleOfAsync(db, place, ct) })).WithTags("pos");
+            Results.Ok(new { pointOfSaleId = await Gamma.Erp.Services.Pos.PosPlaces.PointOfSaleOfAsync(db, place, ct) })).AnyUser("which point of sale a place belongs to").WithTags("pos");
         pos.MapGet("/barcodes", (Gamma.Erp.Services.Pos.PosService s, string? language, CancellationToken ct) => s.BarcodesAsync(language ?? "en", ct));
         // A point of sale's settings and places: its register's setup reads them too, so not only the point of sale's own screen.
         // The production point display: produced is said by hand.
@@ -748,9 +748,9 @@ public static class Endpoints
 
         var posSetup = api.MapGroup("/pos").WithTags("pos");
         posSetup.MapGet("/settings", (Gamma.Erp.Services.Pos.PosService s, Guid? pointOfSale, string? language, CancellationToken ct) =>
-            s.SettingsAsync(pointOfSale, language ?? "en", ct));
+            s.SettingsAsync(pointOfSale, language ?? "en", ct)).AnyUser("the settings a till works with, for the till and the document editor");
         posSetup.MapGet("/places", (Gamma.Erp.Services.Pos.PosService s, Guid pointOfSale, string? language, CancellationToken ct) =>
-            s.PlacesAsync(pointOfSale, language ?? "en", ct));
+            s.PlacesAsync(pointOfSale, language ?? "en", ct)).AnyUser("the places a till sells from");
         pos.MapGet("/payment-methods", (Gamma.Erp.Services.Pos.PosService s, Guid costCenter, CancellationToken ct) => s.MethodsAtAsync(costCenter, ct));
 
         // Pay by bank (the founder, 2026-11-14): the QR code for the bank the method's link names, Check bank (one read, by the cashier), and Paid on the
@@ -846,7 +846,7 @@ public static class Endpoints
         api.MapPost("/exchange-rates", (Gamma.Erp.Services.Currencies.CurrencyService s, Gamma.Erp.Services.Currencies.SetRateRequest rate, CancellationToken ct) =>
             s.SetRateAsync(rate, ct)).WithTags("currencies").RequireScreen("currencies").RequireAdministrator();
         api.MapGet("/exchange-rates/rate", async (Gamma.Erp.Services.Currencies.CurrencyService s, Guid currency, DateOnly date, CancellationToken ct) =>
-            Results.Ok(new { rate = await s.RateAsync(currency, date, ct) })).WithTags("currencies");
+            Results.Ok(new { rate = await s.RateAsync(currency, date, ct) })).AnyUser("an exchange rate, the same for everyone in the company").WithTags("currencies");
         // Foreign-currency revaluation: the open invoices in another currency at a day's rate, and the draft that posts the differences.
         api.MapGet("/currency-revaluation", (Gamma.Erp.Services.Currencies.CurrencyRevaluation s, DateOnly date, CancellationToken ct) => s.PreviewAsync(date, ct))
             .WithTags("currencies").RequireScreen("currency-revaluation");
@@ -937,7 +937,7 @@ public static class Endpoints
                 }
 
                 return await next(context);
-            });
+            }).ChecksInside("the filter above: the partner register, the Client statistics report, or a documents screen");
         api.MapGet("/partners/{id:guid}/ledger", (PartnerStatisticsService s, Guid id, DateOnly from, DateOnly to, CancellationToken ct) => s.LedgerAsync(id, from, to, ct))
             .WithTags("statistics").RequireReport("partner-ledger");
         api.MapGet("/statistics/partners", (PartnerStatisticsService s, Guid category, DateOnly? from, DateOnly? to, int? page, int? pageSize, CancellationToken ct) =>
@@ -995,9 +995,9 @@ public static class Endpoints
         var group = api.MapGroup($"/{name}").WithTags(name);
         // Types and categories are changed from the register's Set up screen (transaction types from their own register); reading them stays open to the screens that use them.
         string[] setup = name == "transactions" ? ["entities"] : ["setup"];
-        group.MapGet("/categories", (HttpContext http, CancellationToken ct) => Service(http).CategoriesAsync(ct));
+        group.MapGet("/categories", (HttpContext http, CancellationToken ct) => Service(http).CategoriesAsync(ct)).ServiceChecks("EntityService: the register's read and write rights per category (Rights › Registers)");
         group.MapPost("/categories", (HttpContext http, CategoryDto dto, CancellationToken ct) => Service(http).SaveCategoryAsync(dto, ct)).RequireScreenWith(setup, [name]);
-        group.MapGet("/types", (HttpContext http, CancellationToken ct) => Service(http).TypesAsync(ct));
+        group.MapGet("/types", (HttpContext http, CancellationToken ct) => Service(http).TypesAsync(ct)).ServiceChecks("EntityService: the register's read and write rights per category (Rights › Registers)");
         group.MapPost("/types", (HttpContext http, ElementTypeDto dto, CancellationToken ct) => Service(http).SaveTypeAsync(dto, ct)).RequireScreenWith(setup, [name]);
         group.MapPost("/types/{id:guid}/properties/copy", (HttpContext http, Guid id, CopyPropertiesRequest body, CancellationToken ct) =>
             Service(http).CopyPropertiesAsync(id, body.FromTypeId, body.PropertyIds, ct)).RequireScreenWith(setup, [name]);
@@ -1012,12 +1012,12 @@ public static class Endpoints
                 Guid.TryParse(http.Request.Query["within"], out var within) ? within : null));
 
         group.MapGet("/", (HttpContext http, Guid category, Guid? type, string? search, int? page, int? pageSize, CancellationToken ct) =>
-            Service(http).ElementsAsync(category, type, search, page ?? 1, pageSize ?? 50, ct));
-        group.MapGet("/without-category", (HttpContext http, CancellationToken ct) => Service(http).WithoutCategoryAsync(ct));
-        group.MapGet("/{id:guid}", async (HttpContext http, Guid id, CancellationToken ct) => await Service(http).ElementAsync(id, ct) is { } e ? Results.Ok(e) : Results.NotFound());
-        group.MapPost("/", (HttpContext http, ElementDto dto, CancellationToken ct) => Service(http).SaveElementAsync(dto, ct));
-        group.MapDelete("/{id:guid}", async (HttpContext http, Guid id, CancellationToken ct) => { await Service(http).DeleteElementAsync(id, ct); return Results.NoContent(); });
-        group.MapGet("/{id:guid}/history", (HttpContext http, Guid id, CancellationToken ct) => Service(http).HistoryAsync(id, ct));
+            Service(http).ElementsAsync(category, type, search, page ?? 1, pageSize ?? 50, ct)).ServiceChecks("EntityService: the register's read and write rights per category (Rights › Registers)");
+        group.MapGet("/without-category", (HttpContext http, CancellationToken ct) => Service(http).WithoutCategoryAsync(ct)).ServiceChecks("EntityService: the register's read and write rights per category (Rights › Registers)");
+        group.MapGet("/{id:guid}", async (HttpContext http, Guid id, CancellationToken ct) => await Service(http).ElementAsync(id, ct) is { } e ? Results.Ok(e) : Results.NotFound()).ServiceChecks("EntityService: the register's read and write rights per category (Rights › Registers)");
+        group.MapPost("/", (HttpContext http, ElementDto dto, CancellationToken ct) => Service(http).SaveElementAsync(dto, ct)).ServiceChecks("EntityService: the register's read and write rights per category (Rights › Registers)");
+        group.MapDelete("/{id:guid}", async (HttpContext http, Guid id, CancellationToken ct) => { await Service(http).DeleteElementAsync(id, ct); return Results.NoContent(); }).ServiceChecks("EntityService: the register's read and write rights per category (Rights › Registers)");
+        group.MapGet("/{id:guid}/history", (HttpContext http, Guid id, CancellationToken ct) => Service(http).HistoryAsync(id, ct)).ServiceChecks("EntityService: the register's read and write rights per category (Rights › Registers)");
     }
 
     /// <summary>The person in front of the screen, sent with a read of the bank.</summary>

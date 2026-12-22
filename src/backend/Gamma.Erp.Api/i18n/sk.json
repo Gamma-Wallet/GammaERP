@@ -489,5 +489,6 @@
 "Choose which group adjustment journal takes the re-map: {0}.": "Vyberte, ktorý denník skupinových úprav prijme premapovanie: {0}.",
 "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} potrebuje presne jeden druh riadku, ten pre účty účtového rozvrhu.",
 "The period starts after it ends.": "Obdobie začína po svojom skončení.",
-"the statutory chart holds the entries themselves; choose a chart they are mapped to.": "štatutárny účtový rozvrh obsahuje samotné zápisy; vyberte rozvrh, do ktorého sú mapované."
+"the statutory chart holds the entries themselves; choose a chart they are mapped to.": "štatutárny účtový rozvrh obsahuje samotné zápisy; vyberte rozvrh, do ktorého sú mapované.",
+  "only an administrator does this.": "toto môže urobiť iba administrátor."
 }

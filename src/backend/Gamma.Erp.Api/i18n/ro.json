@@ -489,5 +489,6 @@
  "Choose which group adjustment journal takes the re-map: {0}.": "Alegeți ce jurnal de ajustări de grup preia remaparea: {0}.",
  "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} necesită exact un tip de linie, cel pentru conturile planului.",
  "The period starts after it ends.": "Perioada începe după ce se încheie.",
- "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "planul statutar conține înregistrările însele; alegeți un plan la care sunt mapate."
+ "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "planul statutar conține înregistrările însele; alegeți un plan la care sunt mapate.",
+  "only an administrator does this.": "doar un administrator poate face acest lucru."
 }

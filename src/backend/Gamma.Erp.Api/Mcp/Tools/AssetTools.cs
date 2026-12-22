@@ -21,6 +21,7 @@ public sealed class AssetTools(ErpDbContext db, RequestContext request, Visibili
 {
     // ---------- Depreciation ----------
 
+    [ChecksInside("The tool checks the screen or administrator rule itself: it depends on the arguments.")]
     [McpServerTool(Name = "depreciation", Title = "Depreciation books, assets and runs", ReadOnly = true)]
     [Description("Reads depreciation as its screen shows it: what=books (the company's books with their method and whether they post), products (the fixed-asset products), assets (a book's assets with value and book value), calculate (what a book's run on a date would depreciate, saving nothing), runs (a book's runs), run-lines (one run's lines), history (one asset value's runs). Needs the Depreciation screen.")]
     public Task<object> DepreciationAsync(
@@ -59,6 +60,7 @@ public sealed class AssetTools(ErpDbContext db, RequestContext request, Visibili
             }
         });
 
+    [Screen("depreciation")]
     [McpServerTool(Name = "run_depreciation", Title = "Register an asset or run depreciation", ReadOnly = false, Destructive = true)]
     [Description("Does depreciation work by hand, as its screen does: action register (an asset in a book: product, unit, book, initial value, start date, optional months, method, percentages, document and cost centre), run (saves a book's run on a date; show depreciation what=calculate first), journal (makes the run's journal of a document type and category; posted when the book posts, so final), undo (undoes a book's latest run; a posted journal is reversed), dispose (marks an asset value disposed, or back in use with disposed=false). Needs the Depreciation screen. Show the user what will be done and get an explicit yes; then confirm=true.")]
     public Task<object> RunDepreciationAsync(
@@ -83,7 +85,6 @@ public sealed class AssetTools(ErpDbContext db, RequestContext request, Visibili
         {
             Erp.NeedsYes(confirm, "the depreciation work to do (and that a posted journal is final)");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "depreciation", ct).ConfigureAwait(false);
             switch (action.Trim().ToUpperInvariant())
             {
                 case "REGISTER":
@@ -121,6 +122,7 @@ public sealed class AssetTools(ErpDbContext db, RequestContext request, Visibili
 
     // ---------- Lots and serial numbers ----------
 
+    [ChecksInside("The tool checks the screen or administrator rule itself: it depends on the arguments.")]
     [McpServerTool(Name = "lots_and_serials", Title = "Lots and serial numbers", ReadOnly = true)]
     [Description("Reads lots and serial numbers as their screens show them: kind=lot with what=list (lots, by search or expiring by a day) or stock (what each place holds per lot; needs Lots); kind=serial with what=list (serial numbers, by product, holder or search), stock (needs Serials) or moves (one serial's moves; needs Serials).")]
     public Task<object> LotsAndSerialsAsync(
@@ -163,6 +165,7 @@ public sealed class AssetTools(ErpDbContext db, RequestContext request, Visibili
             };
         });
 
+    [ChecksInside("The tool checks the screen or administrator rule itself: it depends on the arguments.")]
     [McpServerTool(Name = "assign_lots_serials", Title = "Give stock a lot or serial numbers", ReadOnly = false, Destructive = false)]
     [Description("Gives stock already held at a place a lot (with its expiry date and quantity) or serial numbers, as the Lots and Serials screens' Assign does (stock that came in before the product was tracked). Needs the Lots or Serials screen. Show the user what will be assigned and get an explicit yes; then confirm=true.")]
     public Task<object> AssignLotsSerialsAsync(
@@ -201,6 +204,7 @@ public sealed class AssetTools(ErpDbContext db, RequestContext request, Visibili
 
     // ---------- Bank statements ----------
 
+    [Screen("bank-statements")]
     [McpServerTool(Name = "bank_statements", Title = "Bank statements and their lines", ReadOnly = true)]
     [Description("Reads bank statements as their screen shows them: with nothing given, the imported statements; with a statement id, its lines (date, text, reference, amount, the document matched or ignored); with a line id, what it can be matched to (open documents) and the document types a new one could be. Statements are imported as a file on the Bank statements screen. Needs the Bank statements screen.")]
     public Task<object> BankStatementsAsync(
@@ -209,7 +213,6 @@ public sealed class AssetTools(ErpDbContext db, RequestContext request, Visibili
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "bank-statements", ct).ConfigureAwait(false);
             if (line is { } l)
             {
                 return await statements.ChoicesAsync(l, Registers.English, ct).ConfigureAwait(false);
@@ -218,6 +221,7 @@ public sealed class AssetTools(ErpDbContext db, RequestContext request, Visibili
             return statement is { } s ? await statements.LinesAsync(s, ct).ConfigureAwait(false) : await statements.ListAsync(Registers.English, ct).ConfigureAwait(false);
         });
 
+    [Screen("bank-statements")]
     [McpServerTool(Name = "decide_statement_line", Title = "Match, ignore or clear a statement line", ReadOnly = false, Destructive = false)]
     [Description("Decides a bank statement line by hand, as the screen does: action match (to a posted money document, by its id; bank_statements with the line lists them), ignore (nothing to book), clear (undo the decision), or remove (switches the whole statement off, by its id). Needs the Bank statements screen. Show the user the line and the decision and get an explicit yes; then confirm=true.")]
     public Task<object> DecideStatementLineAsync(
@@ -229,7 +233,6 @@ public sealed class AssetTools(ErpDbContext db, RequestContext request, Visibili
         {
             Erp.NeedsYes(confirm, "the decision on the statement line");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "bank-statements", ct).ConfigureAwait(false);
             switch (action.Trim().ToUpperInvariant())
             {
                 case "MATCH":
@@ -253,16 +256,17 @@ public sealed class AssetTools(ErpDbContext db, RequestContext request, Visibili
 
     // ---------- Repairs ----------
 
+    [Screen("repairs")]
     [McpServerTool(Name = "repairs", Title = "The repairs board", ReadOnly = true)]
     [Description("The repairs board as its screen shows it: the stages, the cards (intake, client, item, technician, stage) and the technicians. Needs the Repairs screen.")]
     public Task<object> RepairsAsync(CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "repairs", ct).ConfigureAwait(false);
             return await repairs.BoardAsync(Registers.English, ct).ConfigureAwait(false);
         });
 
+    [Screen("repairs")]
     [McpServerTool(Name = "repair", Title = "Work on a repair", ReadOnly = false, Destructive = false)]
     [Description("Works a repair as the board does: action new (an intake for a client, by partner or by name and phone, optionally with a technician; returns the intake's id and cardId, the card's id the other actions take), move (to a stage), technician (assign one, or none), offer (makes the offer for the client), bill (makes the bill from the accepted offer, which must be posted first with post_document: posting an offer books nothing), decide (the client accepted the offer or not). Needs the Repairs screen. Show the user the change and get an explicit yes; then confirm=true.")]
     public Task<object> RepairAsync(
@@ -279,7 +283,6 @@ public sealed class AssetTools(ErpDbContext db, RequestContext request, Visibili
         {
             Erp.NeedsYes(confirm, "the change to the repair");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "repairs", ct).ConfigureAwait(false);
             var board = await repairs.BoardAsync(Registers.English, ct).ConfigureAwait(false);
             Guid? TechnicianOf(string? given) => string.IsNullOrWhiteSpace(given) ? null
                 : board.Technicians.FirstOrDefault(t => Registers.Is(t.Id, given.Trim()) || string.Equals(t.Name, given.Trim(), StringComparison.OrdinalIgnoreCase))?.Id
@@ -313,6 +316,7 @@ public sealed class AssetTools(ErpDbContext db, RequestContext request, Visibili
             }
         });
 
+    [Screen("repairs")]
     [McpServerTool(Name = "repair_bill_diagnosis", Title = "Bill the diagnosis of a refused repair", ReadOnly = false, Destructive = false, Idempotent = false)]
     [Description("When the client refused a repair's offer: makes a DRAFT invoice (never posted) for the diagnosis, to the offer's client, with the repair point's diagnosis service (Point-of-sale settings › Diagnosis service) at its proposed price, linked to the offer so the board shows it as the job's invoice. Refused when the offer is not refused, already has an invoice, or no diagnosis service is set. Post it with post_document after checking the price. Needs the Repairs screen. Show the user the card and get an explicit yes; then confirm=true.")]
     public Task<object> RepairBillDiagnosisAsync(
@@ -322,7 +326,6 @@ public sealed class AssetTools(ErpDbContext db, RequestContext request, Visibili
         {
             Erp.NeedsYes(confirm, "billing the diagnosis of that repair");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "repairs", ct).ConfigureAwait(false);
             var made = await repairs.BillDiagnosisAsync(Card(id), Registers.English, ct).ConfigureAwait(false);
             return new { made.Id, made.CategoryId, posted = false };
         });

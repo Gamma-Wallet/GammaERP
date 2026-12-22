@@ -52,6 +52,12 @@ public sealed partial class DocumentService
 
     private async Task<IReadOnlyList<MadeDocumentDto>> LinkedAsync(Guid id, bool sources, string language, CancellationToken ct)
     {
+        // Only for a document the user may see, as its flows (the 2026-12-22 review, item 9).
+        if (await Entities.ElementAsync(id, ct).ConfigureAwait(false) is null)
+        {
+            return [];
+        }
+
         var links = db.Set<InterDocumentDocument>().AsNoTracking();
         var ids = sources ? links.Where(l => l.Document2Id == id).Select(l => l.Document1Id) : links.Where(l => l.Document1Id == id).Select(l => l.Document2Id);
         var made = await (from d in db.Set<Document>().AsNoTracking() join t in db.Set<DocumentType>().AsNoTracking() on d.TypeId equals t.Id

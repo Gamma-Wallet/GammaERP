@@ -30,13 +30,13 @@ public sealed class AccessTools(ErpDbContext db, RequestContext request, Visibil
     private const string RoleHelp = "The role (user category): code, name or id. Give either a role or a user.";
     private const string UserHelp = "Or one user: id or exact code (or name).";
 
+    [Administrator]
     [McpServerTool(Name = "role_access", Title = "A role's screens and rights", ReadOnly = true)]
     [Description("Reads what a role or a user was given: the whole menu the company offers (each node with code, name, parent and given: true when held; a node gives everything under it) and the rights per entity and category (read all, read own, write, forward). Administrators only.")]
     public Task<object> RoleAccessAsync([Description(RoleHelp)] string? role = null, [Description(UserHelp)] string? user = null, CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            Registers.Administrator(request);
             var (userId, roleId) = await WhoAsync(role, user, ct).ConfigureAwait(false);
             var menu = await menus.RightsAsync(userId, roleId, Registers.English, ct).ConfigureAwait(false);
             var rights = await access.RightsAsync(userId, roleId, ct).ConfigureAwait(false);
@@ -50,6 +50,7 @@ public sealed class AccessTools(ErpDbContext db, RequestContext request, Visibil
             return new { menu = menu.Select(m => new { m.Id, m.Code, m.Name, parentId = m.ParentId, isScreen = m.IsElement, m.Given }), rights = named };
         });
 
+    [Administrator]
     [McpServerTool(Name = "set_role_access", Title = "Set a role's screens and rights", ReadOnly = false, Destructive = false, Idempotent = true)]
     [Description("Sets what a role or a user is given, as the Users register's Menu and Rights tabs do: menu (the menu nodes, by code, name or id, that they hold: the whole list, others are taken away; a node gives everything under it) and/or rights (per entity and category: read all, read own, write, forward: the whole list, others are switched off). Leave one out to keep it as it is. Administrators only. Read role_access first; show the user the new lists and get an explicit yes; then confirm=true.")]
     public Task<object> SetRoleAccessAsync(
@@ -62,7 +63,6 @@ public sealed class AccessTools(ErpDbContext db, RequestContext request, Visibil
         {
             Erp.NeedsYes(confirm, "the new menu and rights of the role or user");
             Erp.NeedsPlace(request);
-            Registers.Administrator(request);
             if (menu is null && rights is null)
             {
                 throw new McpException("Give the menu, the rights, or both.");

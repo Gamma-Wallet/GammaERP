@@ -17,6 +17,7 @@ namespace Gamma.Erp.Api.Mcp.Tools;
 public sealed class MoreReportTools(ReportService reports, StockReportService stock, OpenItems openItems, PartnerStatisticsService partners, OpportunityService opportunities,
     PostingService posting, DocumentService documents, ErpDbContext db, RequestContext request, Visibility visibility)
 {
+    [ChecksInside("The tool checks the screen or administrator rule itself: it depends on the arguments.")]
     [McpServerTool(Name = "report", Title = "More reports", ReadOnly = true)]
     [Description("""
         The other reports of the Reports menu, by name:

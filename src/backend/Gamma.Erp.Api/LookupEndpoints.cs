@@ -42,7 +42,7 @@ public static class LookupEndpoints
                 .Select(e => new LookupScopeDto(e.Id, e.Table!, e.CategoryId, e.TypeId, e.Name?.In(language ?? "en") ?? ""))
                 .OrderBy(e => e.Table, StringComparer.Ordinal).ThenBy(e => e.CategoryId is not null).ThenBy(e => e.Name, StringComparer.CurrentCulture)
                 .ToList();
-        });
+        }).ServiceChecks("EntityService: the register's read rights per category");
 
         lookups.MapGet("/{id:guid}", async (HttpContext http, ErpDbContext db, Guid id, string? search, string? language, int? page, int? pageSize,
             CancellationToken ct) =>
@@ -54,7 +54,7 @@ public static class LookupEndpoints
             }
 
             return Results.Ok(await lister(http, scope.CategoryId, scope.TypeId, search, language ?? "en", page ?? 1, pageSize ?? 50, ct).ConfigureAwait(false));
-        });
+        }).ServiceChecks("EntityService: the register's read rights per category");
     }
 
     /// <summary>The listable tables by their name in the database: every registered entity, and currencies.</summary>

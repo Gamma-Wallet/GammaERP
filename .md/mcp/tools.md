@@ -6,6 +6,8 @@ Every tool of the Gamma ERP MCP server. Each one does what its screen does, thro
 
 The services check the rest: categories, document types, approval limits, places. A refusal reaches Claude in the ERP's own words.
 
+Each tool carries its rule as an attribute (`[Screen]`, `[Report]`, `[Administrator]`, `[ServiceChecks]`, `[ChecksInside]`, `[AnyUser]`), the same rule its web route has. The call filter (`McpRights.cs`) applies it before the tool runs and answers `rights: …`; a screen or report tool called before a workplace is chosen answers "Choose where to work first: list_workplaces, then choose_workplace." The server does not start if a tool has no rule. See [Architecture](../architecture.md) › Access.
+
 **Where:** the server at `/mcp`. Code: `src/backend/Gamma.Erp.Api/Mcp/Tools/`, `GuideTools.cs`. **Who:** the signed-in user, with their rights.
 
 Every **changing** tool takes `confirm`. Without `confirm=true` it changes nothing and answers "Not done: show the user … and call again with confirm=true after their explicit yes." Posting and reversing are marked as final (destructive) to Claude.

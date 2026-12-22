@@ -489,5 +489,6 @@
 "Choose which group adjustment journal takes the re-map: {0}.": "Odaberite koja temeljnica grupnih usklada preuzima ponovno mapiranje: {0}.",
 "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} treba točno jednu vrstu stavke, onu za konta kontnog plana.",
 "The period starts after it ends.": "Razdoblje počinje nakon što završava.",
-"the statutory chart holds the entries themselves; choose a chart they are mapped to.": "zakonski kontni plan sadrži same knjigovodstvene zapise; odaberite kontni plan na koji su mapirani."
+"the statutory chart holds the entries themselves; choose a chart they are mapped to.": "zakonski kontni plan sadrži same knjigovodstvene zapise; odaberite kontni plan na koji su mapirani.",
+  "only an administrator does this.": "to može učiniti samo administrator."
 }

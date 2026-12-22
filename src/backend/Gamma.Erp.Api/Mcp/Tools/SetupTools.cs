@@ -26,6 +26,7 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
 {
     // ---------- Configuration ----------
 
+    [ServiceChecks("BankProviders: administrators only")]
     [McpServerTool(Name = "open_banking_status", Title = "Show the company's open banking provider", ReadOnly = true)]
     [Description("Shows the open banking provider of the company the user works in: the provider, environment (Sandbox or Production), application id, redirect address, how long a bank connection asks for, and whether a private key is set (its fingerprint) and still readable. Never the key itself. Administrators only. The provider and its key are set by an administrator on the screen Currencies and payments › Open banking, or when the company is made; not through Claude.")]
     public Task<object> OpenBankingStatusAsync(CancellationToken ct = default) =>
@@ -36,6 +37,7 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
                 ?? new { provider = (string?)null, note = "The company has no open banking provider. An administrator sets it under Currencies and payments › Open banking." };
         });
 
+    [ChecksInside("The tool checks the screen or administrator rule itself: it depends on the arguments.")]
     [McpServerTool(Name = "read_configuration", Title = "Read configuration rows", ReadOnly = true)]
     [Description("Reads a configuration model's rows (the rules the engine reads: payment methods and their cash desks, point-of-sale settings, VAT groups, scenarios, document type flows, sale prices…), optionally filtered by column = value. Without a model: the list of models. withSchema adds the model's columns, as needed to write a row. For administrators and users with that configuration screen in their menu.")]
     public Task<object> ReadConfigurationAsync(
@@ -58,6 +60,7 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
             return new { model = key, count = rows.Count, page = p, pageSize = size, rows = rows.Skip((p - 1) * size).Take(size), schema = withSchema ? configuration.Schema(key) : null };
         });
 
+    [ChecksInside("The tool checks the screen or administrator rule itself: it depends on the arguments.")]
     [McpServerTool(Name = "configuration_choices", Title = "What a configuration link can point at", ReadOnly = true, Idempotent = true)]
     [Description("The rows a link column of a configuration model can point at, as the screen offers them: id, code and name. E.g. model scenario-lines, column chartCategoryId: the charts a posting group line can write, the company's and its group's (the group's are marked ▲); column chartId: the accounts, the group's with ▲ and their chart's code. Use the id in save_configuration_row. For administrators and users with that configuration screen in their menu.")]
     public Task<object> ConfigurationChoicesAsync(
@@ -72,6 +75,7 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
             return await configuration.ChoicesAsync(key, column.Trim(), search, Registers.English, ct).ConfigureAwait(false);
         });
 
+    [ServiceChecks("ConfigurationService: administrators only")]
     [McpServerTool(Name = "save_configuration_row", Title = "Save a configuration row", ReadOnly = false, Destructive = false)]
     [Description("Adds a row to a configuration model (no id) or changes one (with its id; the columns given change, the old row is kept as history). Covers e.g. payment methods by cost centre and point-of-sale settings. Administrators only. Read the model with read_configuration (withSchema) first. Show the user the row as it will be saved and get an explicit yes; then confirm=true. Returns the saved row.")]
     public Task<object> SaveConfigurationRowAsync(
@@ -90,6 +94,7 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
             return await configuration.SaveAsync(model.Trim(), input, ct).ConfigureAwait(false);
         });
 
+    [ServiceChecks("ConfigurationService: administrators only")]
     [McpServerTool(Name = "switch_off_configuration_row", Title = "Switch a configuration row off", ReadOnly = false, Destructive = true, Idempotent = true)]
     [Description("Switches a configuration row off (nothing is deleted; it stays as history), e.g. a payment method no longer offered at a cost centre. Administrators only. Read the row with read_configuration first, show it to the user and get an explicit yes; then confirm=true.")]
     public Task<object> SwitchOffConfigurationRowAsync([Description("True only after the user said yes to this row.")] bool confirm,
@@ -104,6 +109,7 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
 
     // ---------- Skins ----------
 
+    [AnyUser("the skins, which every user's screens are drawn with")]
     [McpServerTool(Name = "list_skins", Title = "Skins", ReadOnly = true)]
     [Description("The company's skins (looks of the screens), which one is in use for each kind, dark or light. Administrators only.")]
     public Task<object> ListSkinsAsync(CancellationToken ct = default) =>
@@ -113,6 +119,7 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
             return (await skins.ListAsync(ct).ConfigureAwait(false)).Select(s => new { s.Id, s.Name, s.Kind, s.Dark, s.InUse });
         });
 
+    [ServiceChecks("SkinService: administrators only")]
     [McpServerTool(Name = "use_skin", Title = "Put a skin in use", ReadOnly = false, Destructive = false, Idempotent = true)]
     [Description("Puts a skin in use for its kind; the one in use before no longer is. Everyone of the company sees it. Administrators only. Tell the user which skin will be used and get an explicit yes; then confirm=true.")]
     public Task<object> UseSkinAsync([Description("True only after the user said yes.")] bool confirm, [Description("The skin: id or name, from list_skins.")] string skin,
@@ -135,6 +142,7 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
 
     // ---------- Companies and places ----------
 
+    [ServiceChecks("SetupService: administrators only")]
     [McpServerTool(Name = "add_company_to_group", Title = "Add a company to the group", ReadOnly = false, Destructive = false)]
     [Description("Adds a company to the group, set up from its country's starter pack (for its activity profile, only the pack groups named) or copied from another company of the group, with its first cash desks and bank accounts. Its open banking provider is not set here: tell the user to set it under Currencies and payments › Open banking, or in the New company screen. Only an administrator working at the group (corporate). Show the user what will be made and get an explicit yes; then confirm=true. Returns the new company's id and how many configuration rows it got.")]
     public Task<object> AddCompanyToGroupAsync(
@@ -156,6 +164,7 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
             return new { company = made.Company, configurationRows = made.Rows };
         });
 
+    [ServiceChecks("EntityService: write rights on the cost centres register")]
     [McpServerTool(Name = "set_company_details", Title = "Set the company's details", ReadOnly = false, Destructive = false, Idempotent = true)]
     [Description("Sets the details of the company the user works in, by the codes of its properties (the company type's own properties — e.g. TRADE_NAME, TAX_NUMBER, ADDRESS, PHONE, EMAIL; an unknown code is refused with the list). Only the given ones change. Show the user the new values and get an explicit yes; then confirm=true. Returns the company's details.")]
     public Task<object> SetCompanyDetailsAsync(
@@ -173,6 +182,7 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
             return Shown(saved, type);
         });
 
+    [ServiceChecks("EntityService: write rights on the cost centres register")]
     [McpServerTool(Name = "add_cost_center", Title = "Add a cost centre", ReadOnly = false, Destructive = false)]
     [Description("Adds a cost centre: a warehouse, cash desk, bank account, point of sale, or a place under one (a till, a table…), of a cost-centre type, under a parent, with its property values (the type's required ones must be given; an unknown or missing one is refused with the list). Show the user what will be made and get an explicit yes; then confirm=true. Returns the new cost centre.")]
     public Task<object> AddCostCenterAsync(
@@ -202,6 +212,7 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
 
     // ---------- Users ----------
 
+    [Administrator]
     [McpServerTool(Name = "add_user", Title = "Add a user", ReadOnly = false, Destructive = false)]
     [Description("Adds a user as the Users register does: name, sign-in name, e-mail (for forgotten-password codes), the places they work at, their roles, and a first password given by the administrator, which the user must change at the first sign-in. All or nothing. Administrators only. Show the user what will be made (never repeat the password back) and get an explicit yes; then confirm=true.")]
     public Task<object> AddUserAsync(
@@ -241,6 +252,7 @@ public sealed class SetupTools(ErpDbContext db, RequestContext request, Visibili
             return await UserAsync(id, ct).ConfigureAwait(false);
         });
 
+    [Administrator]
     [McpServerTool(Name = "set_user_access", Title = "Set a user's places and roles", ReadOnly = false, Destructive = false, Idempotent = true)]
     [Description("Sets where an existing user works and their roles: each list given replaces the user's current one (left out: kept). All or nothing. Administrators only. Show the administrator the new places and roles and get an explicit yes; then confirm=true.")]
     public Task<object> SetUserAccessAsync(

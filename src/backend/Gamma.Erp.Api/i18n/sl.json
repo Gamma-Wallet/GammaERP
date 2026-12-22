@@ -489,5 +489,6 @@
 "Choose which group adjustment journal takes the re-map: {0}.": "Izberite, kateri dnevnik skupinskih prilagoditev sprejme ponovno preslikavo: {0}.",
 "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} potrebuje natanko eno vrsto vrstice, tisto za konte kontnega načrta.",
 "The period starts after it ends.": "Obdobje se začne po svojem koncu.",
-"the statutory chart holds the entries themselves; choose a chart they are mapped to.": "zakonski kontni načrt vsebuje same postavke; izberite načrt, v katerega so preslikane."
+"the statutory chart holds the entries themselves; choose a chart they are mapped to.": "zakonski kontni načrt vsebuje same postavke; izberite načrt, v katerega so preslikane.",
+  "only an administrator does this.": "to lahko stori samo skrbnik."
 }

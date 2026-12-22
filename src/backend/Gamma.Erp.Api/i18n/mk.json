@@ -489,5 +489,6 @@
  "Choose which group adjustment journal takes the re-map: {0}.": "Изберете кој налог за групно усогласување го прима повторното пресликување: {0}.",
  "{0} needs exactly one kind of line, the one for the chart's accounts.": "на {0} му треба точно еден вид ставка, оној за контата од контниот план.",
  "The period starts after it ends.": "Периодот почнува по крајот.",
- "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "законскиот контен план ги содржи самите ставки; изберете контен план во кој се пресликуваат."
+ "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "законскиот контен план ги содржи самите ставки; изберете контен план во кој се пресликуваат.",
+  "only an administrator does this.": "само администратор може да го направи ова."
 }

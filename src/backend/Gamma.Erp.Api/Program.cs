@@ -329,6 +329,10 @@ app.MapApi();
 Gamma.Erp.Api.Banking.PaymentLinkPages.Map(app);
 app.MapGammaMcp();
 
+// Every route and every MCP tool names its rights rule (screen, report, administrator, or where the service checks): refuse to start otherwise.
+Gamma.Erp.Api.Rights.CheckEveryRoute(app);
+Gamma.Erp.Api.Rights.CheckEveryTool(typeof(Program).Assembly);
+
 // After an update: does the database match the code (the entrypoint runs this before the API starts)?
 if (args.FirstOrDefault() == Gamma.Erp.Api.Setup.SchemaCheckCommand.Name)
 {

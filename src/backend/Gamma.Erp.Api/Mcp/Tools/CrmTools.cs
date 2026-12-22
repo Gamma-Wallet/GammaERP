@@ -14,13 +14,13 @@ public sealed class CrmTools(OpportunityService opportunities, ErpDbContext db, 
 {
     private const string Board = "opportunity-board";
 
+    [Screen(Board)]
     [McpServerTool(Name = "pipeline", Title = "The pipeline board", ReadOnly = true)]
     [Description("The CRM pipeline: the company's stages (chance %, outcome open/won/lost) and the opportunities in each, with client, amount, currency, expected close, documents and invoiced amount. Use move_opportunity to move one.")]
     public Task<object> PipelineAsync(CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, Board, ct).ConfigureAwait(false);
             var board = await opportunities.BoardAsync(Registers.English, ct).ConfigureAwait(false);
             return board.Stages.Select(s => new
             {
@@ -29,6 +29,7 @@ public sealed class CrmTools(OpportunityService opportunities, ErpDbContext db, 
             }).ToList();
         });
 
+    [Screen(Board)]
     [McpServerTool(Name = "move_opportunity", Title = "Move an opportunity", ReadOnly = false, Destructive = false, Idempotent = true)]
     [Description("Moves an opportunity to another stage of the pipeline, as dragging it on the board does; a lost stage needs the reason. First tell the user which opportunity goes to which stage and get an explicit yes; then confirm=true.")]
     public Task<object> MoveOpportunityAsync(
@@ -40,7 +41,6 @@ public sealed class CrmTools(OpportunityService opportunities, ErpDbContext db, 
         {
             Erp.NeedsYes(confirm, "which opportunity moves to which stage");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, Board, ct).ConfigureAwait(false);
             var id = await Registers.ElementAsync(s => Registers.Opportunities(db, request, visibility).LookupAsync(null, null, s, Registers.English, 1, Registers.MaxPage, ct),
                 opportunity, "opportunity").ConfigureAwait(false);
             var stages = (await opportunities.FormAsync(Registers.English, ct).ConfigureAwait(false)).Stages;

@@ -14,17 +14,17 @@ namespace Gamma.Erp.Api.Mcp.Tools;
 /// are taken only with an explicit yes, sealed by the server and never given back: what a tool answers says only whether one is set.
 /// </summary>
 [McpServerToolType]
-public sealed class ConnectionTools(RequestContext request, BankProviders bank, CardProviders card, WalletProviders wallet, EInvoiceProviders einvoicing,
+public sealed class ConnectionTools(BankProviders bank, CardProviders card, WalletProviders wallet, EInvoiceProviders einvoicing,
     FiscalProviders fiscal)
 {
     private const string SecretNote = " Say only that a secret is given, never repeat it back.";
 
+    [Administrator]
     [McpServerTool(Name = "connections", Title = "The company's outside connections", ReadOnly = true)]
     [Description("The company's connections as set: open banking (provider, environment, application id, whether the key is set, redirect, payments), card gateway (JCC), Gamma Wallet (business, currency, whether the token is set), e-invoicing (network, client id, codes) and the tax authority (kind, issuer tax number, codes); never a key, password, secret, token or certificate. Also the kinds the ERP has adapters for. Albania's easyPos is the fiskalizimi tool. Administrators only.")]
     public Task<object> ConnectionsAsync(CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
-            Registers.Administrator(request);
             return new
             {
                 openBanking = await bank.GetAsync(ct).ConfigureAwait(false),
@@ -38,6 +38,7 @@ public sealed class ConnectionTools(RequestContext request, BankProviders bank, 
             };
         });
 
+    [Administrator]
     [McpServerTool(Name = "save_open_banking", Title = "Set the open banking provider", ReadOnly = false, Destructive = false, Idempotent = true)]
     [Description("Sets the company's open banking provider (connections lists the kinds): what is left out keeps its saved value; a new provider needs the kind, application id and private key (PEM). Payments: paymentsEnabled turns bank payment links on, with their return page and minutes. Administrators only. Show the user every change and get an explicit yes; then confirm=true." + SecretNote)]
     public Task<object> SaveOpenBankingAsync(
@@ -57,7 +58,6 @@ public sealed class ConnectionTools(RequestContext request, BankProviders bank, 
         Erp.Run<object>(async () =>
         {
             Erp.NeedsYes(confirm, "the open banking settings to change");
-            Registers.Administrator(request);
             var now = await bank.GetAsync(ct).ConfigureAwait(false);
             return await bank.SaveAsync(new BankProviderInput(kind ?? now?.Kind ?? throw new McpException("Give the kind."),
                 applicationId ?? now?.ApplicationId ?? throw new McpException("Give the applicationId."), privateKey, redirectUrl ?? now?.RedirectUrl,
@@ -65,6 +65,7 @@ public sealed class ConnectionTools(RequestContext request, BankProviders bank, 
                 paymentsEnabled ?? now?.PaymentsEnabled, paymentReturnUrl ?? now?.PaymentReturnUrl, paymentLinkMinutes ?? now?.PaymentLinkMinutes), ct).ConfigureAwait(false);
         });
 
+    [Administrator]
     [McpServerTool(Name = "save_card_payments", Title = "Set the card gateway", ReadOnly = false, Destructive = false, Idempotent = true)]
     [Description("Sets the company's card gateway (JCC): what is left out keeps its saved value; a new one needs the API user (<login>-api), its password and the callback key. Administrators only. Show the user every change and get an explicit yes; then confirm=true." + SecretNote)]
     public Task<object> SaveCardAsync(
@@ -79,13 +80,13 @@ public sealed class ConnectionTools(RequestContext request, BankProviders bank, 
         Erp.Run<object>(async () =>
         {
             Erp.NeedsYes(confirm, "the card gateway settings to change");
-            Registers.Administrator(request);
             var now = await card.GetAsync(ct).ConfigureAwait(false);
             return await card.SaveAsync(new CardProviderInput(apiUser ?? now?.ApiUser ?? throw new McpException("Give the apiUser."), password, callbackKey,
                 returnUrl ?? now?.ReturnUrl, apiBase ?? now?.ApiBase, environment ?? now?.Environment, name ?? now?.Name, now?.Kind ?? JccConnector.KindName), ct)
                 .ConfigureAwait(false);
         });
 
+    [Administrator]
     [McpServerTool(Name = "switch_off_connection", Title = "Switch an outside connection off", ReadOnly = false, Destructive = true, Idempotent = true)]
     [Description("Switches the company's open-banking provider (its bank connections can no longer read the bank) or card gateway (card payments stop) off until set again. Nothing else is deleted. Administrators only. Tell the user what stops and get an explicit yes; then confirm=true.")]
     public Task<object> SwitchOffAsync([Description("True only after the user said yes.")] bool confirm, [Description("open-banking or card.")] string which,
@@ -93,7 +94,6 @@ public sealed class ConnectionTools(RequestContext request, BankProviders bank, 
         Erp.Run<object>(async () =>
         {
             Erp.NeedsYes(confirm, "the connection to switch off");
-            Registers.Administrator(request);
             switch (which.Trim().ToLowerInvariant())
             {
                 case "open-banking":
@@ -109,6 +109,7 @@ public sealed class ConnectionTools(RequestContext request, BankProviders bank, 
             return new { switchedOff = which };
         });
 
+    [Administrator]
     [McpServerTool(Name = "save_gamma_wallet_connection", Title = "Set the Gamma Wallet connection", ReadOnly = false, Destructive = false, Idempotent = true)]
     [Description("Sets the company's Gamma Wallet connection: the retailer's integration token (GWINT_…, from Gamma Business) is checked with Gamma, sealed and never given back; the answer names the Gamma business and its currency. Left out, the saved token is kept. Administrators only. Get an explicit yes; then confirm=true." + SecretNote)]
     public Task<object> SaveWalletAsync(
@@ -118,10 +119,10 @@ public sealed class ConnectionTools(RequestContext request, BankProviders bank, 
         Erp.Run<object>(async () =>
         {
             Erp.NeedsYes(confirm, "the Gamma Wallet connection");
-            Registers.Administrator(request);
             return await wallet.SaveAsync(new WalletProviderInput(token, apiBase), ct).ConfigureAwait(false);
         });
 
+    [Administrator]
     [McpServerTool(Name = "save_einvoicing", Title = "Set the e-invoicing connection", ReadOnly = false, Destructive = false, Idempotent = true)]
     [Description("Sets the company's e-invoicing network connection (Jinius): what is left out keeps its saved value; a new one needs the API address, client id and client secret. codes is merged into the saved codes key by key (each given key replaces that key whole), e.g. documentTypes, the properties holding the tax numbers, the network's VAT and unit codes; read connections first. Then test_einvoicing. Administrators only. Show the user every change and get an explicit yes; then confirm=true." + SecretNote)]
     public Task<object> SaveEInvoicingAsync(
@@ -135,22 +136,22 @@ public sealed class ConnectionTools(RequestContext request, BankProviders bank, 
         Erp.Run<object>(async () =>
         {
             Erp.NeedsYes(confirm, "the e-invoicing settings to change");
-            Registers.Administrator(request);
             var now = await einvoicing.GetAsync(ct).ConfigureAwait(false);
             return await einvoicing.SaveAsync(new EInvoiceProviderInput(apiBase ?? now?.ApiBase ?? throw new McpException("Give the apiBase."),
                 clientId ?? now?.ClientId ?? throw new McpException("Give the clientId."), Merge(now?.Codes, codes), clientSecret, environment ?? now?.Environment,
                 name ?? now?.Name, now?.Kind), ct).ConfigureAwait(false);
         });
 
+    [Administrator]
     [McpServerTool(Name = "test_einvoicing", Title = "Test the e-invoicing connection", ReadOnly = true)]
     [Description("Tests the e-invoicing connection: whether the network gives a token, and whether it knows the company by the tax numbers its properties hold. Administrators only.")]
     public Task<object> TestEInvoicingAsync(CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
-            Registers.Administrator(request);
             return await einvoicing.TestAsync(ct).ConfigureAwait(false);
         });
 
+    [Administrator]
     [McpServerTool(Name = "save_fiscal_connection", Title = "Set the tax authority connection", ReadOnly = false, Destructive = false, Idempotent = true)]
     [Description("Sets the company's tax authority connection for the countries with an adapter (connections › fiscalKinds; Albania uses save_fiskalizimi): what is left out keeps its saved value; kind, API address and issuer tax number are needed, the certificate (base64) when the kind asks for one. codes is merged into the saved codes key by key; read connections first. Administrators only. Show the user every change and get an explicit yes; then confirm=true." + SecretNote)]
     public Task<object> SaveFiscalAsync(
@@ -167,7 +168,6 @@ public sealed class ConnectionTools(RequestContext request, BankProviders bank, 
         Erp.Run<object>(async () =>
         {
             Erp.NeedsYes(confirm, "the tax authority settings to change");
-            Registers.Administrator(request);
             var now = await fiscal.GetAsync(ct).ConfigureAwait(false);
             return await fiscal.SaveAsync(new FiscalProviderInput(kind ?? now?.Kind ?? throw new McpException("Give the kind."),
                 apiBase ?? now?.ApiBase ?? throw new McpException("Give the apiBase."), issuerTaxNumber ?? now?.IssuerTaxNumber ?? throw new McpException("Give the issuerTaxNumber."),

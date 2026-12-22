@@ -17,6 +17,7 @@ public sealed class GuideTools
     /// <summary>The pages by their path ("documents/posting.md"), read once.</summary>
     public static IReadOnlyDictionary<string, string> Pages { get; } = Load();
 
+    [AnyUser("The user guide, the same for everyone.")]
     [McpServerTool(Name = "search_guide", Title = "Search the user guide", ReadOnly = true)]
     [Description("Searches the Gamma ERP user guide for words (e.g. 'reverse part of a document', 'close the year'). Returns the matching pages with their title and a short excerpt; read one with read_guide. Use it before guessing how something works.")]
     public static object SearchGuide([Description("Words to look for.")] string query, [Description("At most this many pages (default 8).")] int? limit = null)
@@ -32,6 +33,7 @@ public sealed class GuideTools
             .Select(p => new { path = p.Path, title = Title(p.Text), excerpt = Excerpt(p.Text, words) }).ToList();
     }
 
+    [AnyUser("The user guide, the same for everyone.")]
     [McpServerTool(Name = "read_guide", Title = "Read a guide page", ReadOnly = true)]
     [Description("Reads one page of the Gamma ERP user guide by its path (e.g. 'documents/posting.md'; 'README.md' is the index of all pages). Each page says where the screen is, who may use it, its actions with their steps, results, refusals and API.")]
     public static string ReadGuide([Description("The page's path, as search_guide or the index gives it.")] string path)

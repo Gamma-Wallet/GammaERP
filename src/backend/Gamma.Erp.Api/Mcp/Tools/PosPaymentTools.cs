@@ -24,6 +24,7 @@ public sealed class PosPaymentTools(ErpDbContext db, RequestContext request, Vis
 {
     private const string PointHelp = "The point of sale or till: id or exact code.";
 
+    [Screen("pos")]
     [McpServerTool(Name = "pos_payment_request", Title = "Start a bank, card or Gamma payment at the till", ReadOnly = false, Destructive = false)]
     [Description("For a payment method that shows a QR code or a payment link (bank transfer QR, card link, Pay with Gamma app): makes the payment request for open bills of one client, as the till's pay screen does when that method is chosen — the amount due (in cents) and the bills' codes as the reference. Answers with the holder, IBAN, amount, reference, the EPC QR text (payload), whether the bank can be checked, the provider and, for a link method, its payToken. Give the payload or link to the customer; then check_pos_payment. A link method sends the request to the Gamma app of the point of sale. Needs the POS screen. Tell the user the bills, amount and method and get an explicit yes; then confirm=true.")]
     public Task<object> PaymentRequestAsync(
@@ -43,6 +44,7 @@ public sealed class PosPaymentTools(ErpDbContext db, RequestContext request, Vis
                 bills = chosen.Select(b => new { b.Id, b.Code, b.Open }), next = "When the customer has paid: check_pos_payment with the same amount and reference." };
         });
 
+    [Screen("pos")]
     [McpServerTool(Name = "check_pos_payment", Title = "Check a bank, card or Gamma payment", ReadOnly = false, Destructive = false)]
     [Description("Checks whether the customer paid a payment request (pos_payment_request): the card gateway for a card method; otherwise a Bank of Cyprus payment link at the bank (a paid link is settled here, which pays the bills), else the bank account's money-in lines of that amount (one read of the bank), and the bank's own notices. With payToken also the link's own state (Paid with its payment, or why it could not pay the bills). Lines found are paid with pay_pos_bills_by_bank and the line's externalId. Needs the POS screen. A paid link is settled by this check: tell the user and get an explicit yes; then confirm=true.")]
     public Task<object> CheckPaymentAsync(
@@ -56,7 +58,6 @@ public sealed class PosPaymentTools(ErpDbContext db, RequestContext request, Vis
         {
             Erp.NeedsYes(confirm, "checking the payment (a paid link pays the bills)");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
             var point = await PlaceAsync(pointOfSale, ct).ConfigureAwait(false);
             var methodRow = await MethodAsync(method, ct).ConfigureAwait(false);
             IReadOnlyList<BankPaymentLine> lines;
@@ -82,6 +83,7 @@ public sealed class PosPaymentTools(ErpDbContext db, RequestContext request, Vis
                 next = lines.Count + notices.Count == 0 ? "Not paid yet: check again in a moment." : "Pay with pay_pos_bills_by_bank and the right line's externalId (a link shown Paid has paid the bills already)." };
         });
 
+    [Screen("pos")]
     [McpServerTool(Name = "pay_pos_bills_by_bank", Title = "Pay a till's bills by a bank line", ReadOnly = false, Destructive = true)]
     [Description("Pays open bills of one client by the bank or card line check_pos_payment found, as the till's Paid does: the receipt is posted into the method's bank (final), that bank line is kept on the bank's statement already matched, the bills are declared to the tax authority where a fiscal service asks for it, and the payment's Gamma Wallet bill follows. The line is found again by its externalId with the same check. Needs the POS screen. Show the user the bills, the amount and the line, say it is final, and get an explicit yes; then confirm=true.")]
     public Task<object> PayByBankAsync(
@@ -113,6 +115,7 @@ public sealed class PosPaymentTools(ErpDbContext db, RequestContext request, Vis
             };
         });
 
+    [Screen("pos")]
     [McpServerTool(Name = "refund_card_payment", Title = "Refund a card payment", ReadOnly = false, Destructive = true)]
     [Description("Gives money back to the card of a card payment made through a payment link (its payToken), all or part of it, through the card gateway, as the till's card refund does. Needs the POS screen. Show the user the payment and the amount and get an explicit yes; then confirm=true.")]
     public Task<object> RefundCardAsync(
@@ -123,20 +126,20 @@ public sealed class PosPaymentTools(ErpDbContext db, RequestContext request, Vis
         {
             Erp.NeedsYes(confirm, "the card payment and the amount to refund");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
             return await bank.RefundCardAsync(payToken, amount, ct).ConfigureAwait(false);
         });
 
+    [Screen("pos")]
     [McpServerTool(Name = "pos_fiscal_receipts", Title = "The bills' fiscal receipts", ReadOnly = true)]
     [Description("What the tax authority answered for bills: each receipt's status (Confirmed with its codes and the QR text, Declared = sent without an answer, Refused with the errors), as the till shows after a payment. Not confirmed ones are sent again with pos_fiscal_send_again. Needs the POS screen.")]
     public Task<object> FiscalReceiptsAsync([Description("The bills' ids.")] IReadOnlyList<Guid> bills, CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
             return await fiscal.OfBillsAsync(bills, ct).ConfigureAwait(false);
         });
 
+    [Screen("pos")]
     [McpServerTool(Name = "pos_fiscal_send_again", Title = "Send a bill's fiscal receipt again", ReadOnly = false, Destructive = false, Idempotent = true)]
     [Description("Sends a bill's fiscal receipt that was not confirmed again, as the till's Send again: easyPos (Fiskalizimi) with the same docId, other fiscal services by their own rule; a Gamma Wallet bill held for this confirmation is sent once it is confirmed. Needs the POS screen. Tell the user which bill and get an explicit yes; then confirm=true.")]
     public Task<object> FiscalSendAgainAsync([Description("True only after the user said yes.")] bool confirm, [Description("The fiscal receipt's id.")] Guid receiptId,
@@ -145,7 +148,6 @@ public sealed class PosPaymentTools(ErpDbContext db, RequestContext request, Vis
         {
             Erp.NeedsYes(confirm, "the bill's fiscal receipt to send again");
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
             var receipt = await easyPos.IsEasyPosAsync(receiptId, ct).ConfigureAwait(false)
                 ? await easyPos.SendAgainAsync(receiptId, ct).ConfigureAwait(false) : await fiscal.SendAgainAsync(receiptId, ct).ConfigureAwait(false);
             if (receipt.Status == "Confirmed" && await visibility.CompanyAsync(ct).ConfigureAwait(false) is { } company)
@@ -156,6 +158,7 @@ public sealed class PosPaymentTools(ErpDbContext db, RequestContext request, Vis
             return receipt;
         });
 
+    [Screen("pos")]
     [McpServerTool(Name = "gamma_wallet_bills", Title = "Payments' Gamma Wallet bills", ReadOnly = false, Destructive = false)]
     [Description("The Gamma Wallet bills of payments (the reward the customer claims by scanning): action list (default) gives each one's state (Waiting with its QR text, Claimed, Held while the tax authority has not confirmed, Failed with the reason); check-claim asks Gamma whether the customer claimed it; send-again sends a Held or Failed one again. Needs the POS screen. send-again: tell the user and get an explicit yes; then confirm=true.")]
     public Task<object> WalletBillsAsync(
@@ -166,7 +169,6 @@ public sealed class PosPaymentTools(ErpDbContext db, RequestContext request, Vis
         Erp.Run<object>(async () =>
         {
             Erp.NeedsPlace(request);
-            await Registers.Screen(visibility, "pos", ct).ConfigureAwait(false);
             switch (action.Trim().ToLowerInvariant())
             {
                 case "list":
