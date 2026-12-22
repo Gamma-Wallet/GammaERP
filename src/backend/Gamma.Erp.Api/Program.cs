@@ -1,3 +1,4 @@
+using Gamma.Erp.Api.Setup;
 ﻿using Gamma.Erp.Api;
 using Gamma.Erp.Api.Auth;
 using Gamma.Erp.Api.Mcp;
@@ -263,7 +264,7 @@ builder.Services.AddRateLimiter(options =>
 builder.Services.AddSingleton<Gamma.Erp.Api.Setup.SchemaHealthCheck>();
 builder.Services.AddSingleton<Gamma.Erp.Api.Setup.DatabaseMigrations>();
 builder.Services.AddScoped<Gamma.Erp.Api.Setup.PackUpdateService>();
-builder.Services.AddHealthChecks().AddCheck<Gamma.Erp.Api.Setup.SchemaHealthCheck>("schema");
+builder.AddGammaObservability();
 builder.Services.AddProblemDetails();
 
 builder.Services.Configure<Microsoft.AspNetCore.Builder.ForwardedHeadersOptions>(options =>
@@ -304,6 +305,7 @@ if (app.Configuration.GetValue("ForwardedHeaders:Enabled", false))
     app.UseForwardedHeaders();
 }
 
+app.UseGammaObservability();
 app.UseMiddleware<ErrorMiddleware>();
 // While database migrations are missing the screens' API is closed; the MCP's database tools (and sign-in, health) still answer.
 app.Use(Gamma.Erp.Api.Setup.DatabaseMigrationsGate.MiddlewareAsync);
@@ -318,16 +320,7 @@ if (app.Environment.IsDevelopment())
 {
     app.MapApiReference();
 }
-// The status word first (Healthy, Unhealthy), then why: the container's probe reads the word.
-app.MapHealthChecks("/health", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
-{
-    ResponseWriter = (context, report) =>
-    {
-        context.Response.ContentType = "text/plain; charset=utf-8";
-        var why = string.Join(Environment.NewLine, report.Entries.Select(e => $"{e.Key}: {e.Value.Description}"));
-        return context.Response.WriteAsync($"{report.Status}{Environment.NewLine}{why}");
-    },
-});
+app.MapGammaHealth();
 app.MapAuth();
 app.MapApi();
 Gamma.Erp.Api.Banking.PaymentLinkPages.Map(app);

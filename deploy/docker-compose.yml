@@ -64,6 +64,21 @@ services:
       Mail__User: ${MAIL_USER:-}
       Mail__Password: ${MAIL_PASSWORD:-}
       Mail__From: ${MAIL_FROM:-}
+      # Operations (all off by default): LOG_FORMAT=json for a log collector; OTEL_EXPORTER_OTLP_ENDPOINT (e.g. http://collector:4317) sends traces
+      # and metrics of requests, outgoing calls and database commands over OTLP; OTEL_SERVICE_NAME names this server.
+      LOG_FORMAT: ${LOG_FORMAT:-}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-gamma-erp}
+      # Backups (/app/backup.sh, started by a person: docker compose exec erp /app/backup.sh). BACKUP_REMOTE: an rclone remote and folder for the
+      # copy off this server, e.g. offsite:my-bucket/gamma-erp, with the remote "offsite" set by the RCLONE_CONFIG_OFFSITE_* values (S3 shown).
+      BACKUP_KEEP: ${BACKUP_KEEP:-14}
+      BACKUP_REMOTE: ${BACKUP_REMOTE:-}
+      RCLONE_CONFIG_OFFSITE_TYPE: ${RCLONE_CONFIG_OFFSITE_TYPE:-s3}
+      RCLONE_CONFIG_OFFSITE_PROVIDER: ${RCLONE_CONFIG_OFFSITE_PROVIDER:-}
+      RCLONE_CONFIG_OFFSITE_ENDPOINT: ${RCLONE_CONFIG_OFFSITE_ENDPOINT:-}
+      RCLONE_CONFIG_OFFSITE_REGION: ${RCLONE_CONFIG_OFFSITE_REGION:-}
+      RCLONE_CONFIG_OFFSITE_ACCESS_KEY_ID: ${RCLONE_CONFIG_OFFSITE_ACCESS_KEY_ID:-}
+      RCLONE_CONFIG_OFFSITE_SECRET_ACCESS_KEY: ${RCLONE_CONFIG_OFFSITE_SECRET_ACCESS_KEY:-}
     volumes:
       - erp-data:/data
       - ./certs:/certs:ro

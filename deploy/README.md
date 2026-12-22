@@ -58,7 +58,11 @@ A forgotten password's code goes to the address on the user's Sign-in tab, so th
 | `SCHEMA_CHECK_ON_START` | `true` by default: after the migrations the start compares the database with the code (see [Updates](#updates)) and stops if something is missing. |
 | `SCHEMA_REPAIR` | `false` by default. `true`: when the check finds something missing, back the database up to `/data/backups` (pg_dump) and add only what is missing, then check again. |
 | `MCP_MIGRATIONS` | `false` by default. `true` (with `MIGRATE_ON_START=false`): an administrator runs missing migrations from the ERP (MCP `apply_migrations`), after a backup; the container starts even when migrations are missing. See [Running migrations from the ERP](#running-migrations-from-the-erp). |
-| `BACKUP_DIR` | Where `apply_migrations` writes its backup; `/data/backups` by default. |
+| `BACKUP_DIR` | Where `apply_migrations` and `/app/backup.sh` write their backups; `/data/backups` by default. |
+| `LOG_FORMAT` | Empty by default (plain lines). `json`: one JSON object per log line, with the request's trace id, for a log collector. |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | Empty by default (off). An OpenTelemetry collector's address, such as `http://collector:4317`: traces and metrics of the requests, of every call to easyPos, the tax systems, the banks and the card gateway, and of the database commands are sent there (Prometheus, Grafana, Jaeger and most monitoring services read it). `OTEL_SERVICE_NAME` names this server (`gamma-erp`). No business data is sent. |
+| `BACKUP_KEEP` | How many backups `/app/backup.sh` keeps on this server (14 by default). Older ones are removed here only, never from the off-site copy. |
+| `BACKUP_REMOTE` | Empty by default. An rclone remote and folder, such as `offsite:my-bucket/gamma-erp`: each backup is also copied there. The remote `offsite` is set by `RCLONE_CONFIG_OFFSITE_TYPE`, `_PROVIDER`, `_ENDPOINT`, `_REGION`, `_ACCESS_KEY_ID`, `_SECRET_ACCESS_KEY` (any S3-compatible store: AWS, Backblaze B2, Wasabi, Cloudflare R2, MinIO). |
 
 ## Data
 
@@ -69,6 +73,53 @@ A forgotten password's code goes to the address on the user's Sign-in tab, so th
 
 Back up both. A file row in the database without its bytes in `/data/files` cannot be read back. The API checks every file
 against the hash it saved when the file was uploaded.
+
+## Backups
+
+Nothing in the ERP runs by itself, backups included. A person takes one with:
+
+```
+docker compose exec erp /app/backup.sh
+```
+
+It writes `/data/backups/gamma-erp-<UTC time>.dump` (the database, pg_dump custom format) and `gamma-erp-<UTC time>-files.tar` (the uploaded
+files), keeps the newest `BACKUP_KEEP` of each, and, with `BACKUP_REMOTE` set, copies both off this server. Without `BACKUP_REMOTE` the backups sit
+on the same disk as the data: they help after a mistake, not after losing the disk. To take them on a timetable, the server's own scheduler can run
+the same line (for example a cron entry `0 2 * * * cd /opt/gamma-erp/deploy && docker compose exec -T erp /app/backup.sh`); that is the
+operator's choice, not the ERP's.
+
+The key ring (`/data/keys`) is not in these backups: it seals the companies' bank, card and e-invoicing secrets, and without it they cannot be
+opened again. Copy it once (and after changing `DATA_PROTECTION_CERTIFICATE`) to a safe place apart from the backups:
+`docker compose cp erp:/data/keys ./keys-backup`.
+
+**Restore** (into an empty database of the same name, with the `erp` container stopped):
+
+```
+docker compose stop erp
+docker compose cp erp:/data/backups/gamma-erp-<time>.dump ./restore.dump      # or download it from the off-site copy
+docker compose exec -T db pg_restore --clean --if-exists --no-owner -U "$POSTGRES_USER" -d "$POSTGRES_DB" < restore.dump
+docker compose run --rm --entrypoint tar erp -xf /data/backups/gamma-erp-<time>-files.tar -C /data
+docker compose start erp
+```
+
+Try a restore on a spare machine now and then: a backup that was never restored is a hope, not a backup.
+
+## Health checks
+
+| Address | Answers `Healthy` when |
+|---|---|
+| `/health/live` | the API process runs (no database check): for a restart policy |
+| `/health/ready` | the database answers and matches the code: for sending traffic |
+| `/health` | the same as `/health/ready` (kept for existing probes; the image's `HEALTHCHECK` and the compose file use it) |
+
+Every answer carries an `X-Request-Id` header: the trace id its log lines carry, so a problem a user reports can be found in the logs.
+
+## One API container
+
+Run one `erp` container per database. The migrations take a lock, and the runtime login waits its turn, so a second container starting at the
+same time does no harm, but the API keeps some things in its own memory and folder (the uploaded files, the key ring, the sign-in rate limit, the
+tax system's sign-in token), so two containers side by side would not share them. Running several needs a shared file store, a shared key ring
+and a shared rate limiter first.
 
 ## Versions
 

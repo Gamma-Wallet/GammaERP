@@ -59,6 +59,8 @@ public static partial class RuntimeLoginCommand
             DO $$
             DECLARE s text;
             BEGIN
+              -- Two containers starting at once take turns here (audit item 30), so neither fails on a role the other is making.
+              PERFORM pg_advisory_xact_lock(hashtext('gamma-erp-runtime-login'));
               IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '{{user}}') THEN
                 CREATE ROLE {{user}} LOGIN;
               END IF;
