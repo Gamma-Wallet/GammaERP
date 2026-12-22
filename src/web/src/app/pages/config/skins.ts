@@ -90,7 +90,7 @@ export function skinFileOf(text: string): SkinFile | string {
     :host { display: grid; gap: var(--space-4); padding: var(--space-5) var(--space-6); align-content: start; }
     .head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
     h1 { margin: 0; font-family: var(--font-title); font-size: var(--title-l); font-weight: 600; }
-    h2 { margin: 0; font-family: var(--font-title); font-size: var(--title-s); font-weight: 600; }
+    h2 { margin: 0; font-family: var(--font-text); font-size: var(--title-s); font-weight: 600; }
     .intro { margin: 0; max-width: 80ch; }
     .muted { color: var(--muted); }
     .picker { display: none; }

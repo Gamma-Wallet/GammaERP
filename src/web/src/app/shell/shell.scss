@@ -11,6 +11,7 @@
   padding: 0 var(--space-4);
   background: var(--topbar);
   color: var(--topbar-ink);
+  border-bottom: 1px solid var(--topbar-line);
 }
 
 .product {
@@ -34,7 +35,7 @@
 }
 
 .company {
-  font: 400 var(--title-s) var(--font-title);
+  font: 400 var(--title-s) / var(--line-title) var(--font-title);
   white-space: nowrap;
 }
 
@@ -120,7 +121,8 @@
   min-height: 0;
   padding: var(--space-3) 0 0 var(--space-3);
   border-right: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--sidebar);
+  color: var(--sidebar-ink);
 }
 
 .context {

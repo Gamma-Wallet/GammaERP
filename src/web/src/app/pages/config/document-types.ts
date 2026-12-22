@@ -147,7 +147,7 @@ export function groupTypes(categories: readonly Category[], types: readonly Elem
     .head { padding: var(--space-5) var(--space-6) var(--space-4); }
     h1 { font-size: var(--title-l); }
     h2 { font-size: var(--title-m); } h3 { margin-top: var(--space-3); font-size: var(--title-s); }
-    .code { color: var(--muted); font: 500 var(--text-s) var(--font-text); }
+    .code { color: var(--muted); font: 500 var(--text-s) / var(--line-body) var(--font-text); }
     .message { margin: 0 var(--space-6) var(--space-3); padding: var(--space-3); border-radius: var(--radius); background: var(--critical-bg); color: var(--critical); }
     .frame { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: 0; border-top: 1px solid var(--line); }
     .types { padding: var(--space-3) var(--space-2); border-right: 1px solid var(--line); background: var(--surface); overflow-y: auto; }

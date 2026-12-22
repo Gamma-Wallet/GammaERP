@@ -16,11 +16,13 @@ body {
 body {
   background: var(--canvas);
   color: var(--ink);
-  font: var(--text-m) / 1.45 var(--font-text);
+  font: var(--text-m) / var(--line-body) var(--font-text);
+  font-feature-settings: var(--font-features);
   -webkit-font-smoothing: antialiased;
 }
 
-// Every heading is weight 600 (the founder, 2026-11-18); the screens use only 400, 500 and 600.
+// Every heading is weight 600 (the founder, 2026-11-18); the screens use only 400, 500 and 600. The page title is the one place for the
+// serif (2026-12-22); section, card and dialog titles are in the text face.
 h1,
 h2,
 h3,
@@ -28,9 +30,15 @@ h4,
 h5,
 h6 {
   margin: 0;
-  font-family: var(--font-title);
+  font-family: var(--font-text);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: var(--line-title);
+  text-wrap: balance;
+}
+
+h1 {
+  font-family: var(--font-title);
+  letter-spacing: -0.01em;
 }
 
 a {

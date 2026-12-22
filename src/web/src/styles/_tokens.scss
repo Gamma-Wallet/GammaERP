@@ -60,20 +60,24 @@
   --series-7: #6250d6;
   --series-8: #e34948;
 
-  // Type (Newsreader has no Greek, so Greek titles fall back to Source Serif 4)
+  // Type (Newsreader has no Greek, so Greek titles fall back to Source Serif 4). One type system in every skin (2026-12-22): Newsreader only
+  // for page titles and big dashboard figures; section, card and dialog titles, the till's amounts and all working text in Inter.
   --font-title: 'Newsreader', 'Source Serif 4', Georgia, serif;
   --font-text: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  // Five steps (the founder, 2026-11-18): small 13 (table cells too; nothing is smaller), body 14, large 16, section title 20, page title 28.
-  // text-xs and text-s are both the small step, title-m the section title, so every call site keeps its name.
-  --text-xs: 13px;
-  --text-s: 13px;
-  --text-m: 14px;
-  --text-l: 16px;
-  --title-s: 20px;
-  --title-m: 20px;
-  --title-l: 28px;
+  // Inter's tailed l and open digits, so codes such as FSHM-0001, IBANs and l/I/1 read clearly
+  --font-features: 'cv05', 'cv08', 'ss03';
+  // In rem, so the browser's text size and zoom apply (2026-12-22). Caption 12, small 13, body 14, large 16, section title 18 and 20, page title 28.
+  --text-xs: 0.75rem;
+  --text-s: 0.8125rem;
+  --text-m: 0.875rem;
+  --text-l: 1rem;
+  --title-s: 1.125rem;
+  --title-m: 1.25rem;
+  --title-l: 1.75rem;
   // The KPI card's headline number
-  --kpi-value: 28px;
+  --kpi-value: 1.75rem;
+  --line-body: 1.43;
+  --line-title: 1.2;
 
   // Space, shape, depth
   --space-1: 4px;
@@ -92,13 +96,28 @@
   --radius: 8px;
   --radius-l: 12px;
   --radius-pill: 999px;
+  // Only for floating layers (menus, dialogs, the palette), never on cards
   --shadow-pop: 0 12px 32px rgb(17 35 58 / 0.14), 0 1px 3px rgb(17 35 58 / 0.10);
   // Behind a dialog
   --backdrop: rgb(17 35 58 / 0.40);
 
   // Layout
   --topbar-h: 52px;
-  --sidebar-w: 288px;
+  --sidebar-w: 264px;
+  // The rail the sidebar folds to below 1024px
+  --rail-w: 64px;
+
+  // Navigation and tables (2026-12-22). New tokens, each with a fallback to one every skin already has, so an uploaded skin without
+  // them still renders.
+  --sidebar: var(--surface-2);
+  --sidebar-ink: var(--ink-2);
+  --sidebar-active: var(--selected);
+  // The divider under the top bar (a dark skin needs it: its top bar and canvas are close)
+  --topbar-line: transparent;
+  --row-hover: var(--hover);
+  --row-selected: var(--chosen);
+  // Under a header row or a header block that stays in place while the page scrolls
+  --sticky-shadow: 0 1px 0 var(--line);
 
   // Density
   --control-h: 36px;
@@ -107,7 +126,7 @@
   // Touch buttons and the point of sale's large targets
   --touch-h: 56px;
   // Table body rows and the header row
-  --row-h: 38px;
+  --row-h: 40px;
   --row-head-h: 36px;
   // Side-menu rows
   --menu-item-h: 34px;
@@ -119,14 +138,14 @@ app-pos {
   --muted: #4f5b6a;
   --line: #d3dae2;
   --line-strong: #7a8697;
-  // Small 14, body 16, large 20, titles 20 and 28
-  --text-xs: 14px;
-  --text-s: 14px;
-  --text-m: 16px;
-  --text-l: 20px;
-  --title-s: 20px;
-  --title-m: 20px;
-  --title-l: 28px;
+  // Small 14, body 16, large 20, titles 20 and 28, in rem
+  --text-xs: 0.875rem;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --title-s: 1.25rem;
+  --title-m: 1.25rem;
+  --title-l: 1.75rem;
   --space-2: 10px;
   --space-3: 14px;
   --space-4: 20px;
@@ -137,6 +156,21 @@ app-pos {
   --touch-h: 64px;
   --row-h: 48px;
   --row-head-h: 40px;
+}
+
+// Compact density, a user's choice (the screens set data-density on <html>). !important so it wins over a skin's values, which are set on
+// the element itself; the point of sale keeps its touch sizes.
+:root[data-density='compact'] {
+  --text-m: 0.8125rem !important;
+  --text-l: 0.9375rem !important;
+  --title-s: 1rem !important;
+  --title-m: 1.125rem !important;
+  --title-l: 1.5rem !important;
+  --kpi-value: 1.5rem !important;
+  --control-h: 30px !important;
+  --row-h: 32px !important;
+  --row-head-h: 30px !important;
+  --menu-item-h: 30px !important;
 }
 
 :root {

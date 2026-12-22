@@ -16,6 +16,8 @@ A skin is a JSON file:
 
 `tokens` holds values for the screens' design tokens, by name without the leading `--`. The names are those of `src/web/src/styles/_tokens.scss`. A token the file leaves out keeps the built-in value. The point of sale's skin (`"kind": "pos"`) usually has bigger text and touch targets.
 
+Since the redesign (2026-12-22) the built-in skins share one type system: Newsreader 600 only for page titles and big dashboard figures (Source Serif 4 for Greek), Inter for everything else, including section titles and the till's amounts. Text sizes are in `rem`, so the browser's text size and zoom apply. New tokens, each falling back to one every skin has, so an older or uploaded skin still renders: `sidebar`, `sidebar-ink`, `sidebar-active`, `topbar-line` (the divider under the top bar; Nightshift sets it), `row-hover`, `row-selected`, `sticky-shadow`, `font-features`. The browser's own bar takes the top bar's colour. Compact density, a user's choice, overrides the size tokens of any skin on the ERP screens, never at the till. Companies made before the change get the new built-in values through the configuration update `2026-12-22-redesign-skins`; a skin the company edited itself is left as it is.
+
 ## Actions
 
 ### Upload a skin

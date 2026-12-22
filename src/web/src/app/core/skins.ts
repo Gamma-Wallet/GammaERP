@@ -86,5 +86,16 @@ export class SkinApi {
     this.applied.set(element, names);
     element.style.colorScheme = dark ? 'dark' : '';
     element.classList.toggle('skin-dark', dark);
+    if (element === document.documentElement) {
+      // The browser's own bar (phones, installed app) takes the colour of the top bar.
+      const bar = getComputedStyle(element).getPropertyValue('--topbar').trim();
+      let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      if (!meta) {
+        meta = document.createElement('meta');
+        meta.name = 'theme-color';
+        document.head.appendChild(meta);
+      }
+      meta.content = bar || '#11233a';
+    }
   }
 }

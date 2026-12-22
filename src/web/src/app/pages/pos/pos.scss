@@ -48,7 +48,7 @@
   border-radius: var(--radius);
   background: transparent;
   color: var(--topbar-muted);
-  font: 500 var(--text-m) var(--font-text);
+  font: 500 var(--text-m) / var(--line-body) var(--font-text);
   cursor: pointer;
 
   &:hover {
@@ -114,7 +114,7 @@ main {
 
   h1 {
     margin: 0;
-    font: 600 var(--title-m) var(--font-title);
+    font: 600 var(--title-m) / var(--line-title) var(--font-text);
   }
 
   p {
@@ -138,7 +138,7 @@ main {
 
   h1 {
     margin: 0;
-    font: 600 var(--title-m) var(--font-title);
+    font: 600 var(--title-m) / var(--line-title) var(--font-text);
   }
 }
 
@@ -162,7 +162,7 @@ main {
   border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--ink);
-  font: 500 var(--text-m) var(--font-text);
+  font: 500 var(--text-m) / var(--line-body) var(--font-text);
   cursor: pointer;
 
   &.current,
@@ -223,7 +223,8 @@ main {
   }
 
   .amount {
-    font: 600 var(--title-s) var(--font-title);
+    font: 600 var(--title-s) / var(--line-title) var(--font-text);
+    font-variant-numeric: tabular-nums;
   }
 
   &.busy {
@@ -322,7 +323,7 @@ main {
 
   h1 {
     margin: 0;
-    font: 600 var(--title-m) var(--font-title);
+    font: 600 var(--title-m) / var(--line-title) var(--font-text);
   }
 }
 
@@ -429,7 +430,8 @@ main {
   border-top: 1px solid var(--line);
 
   strong {
-    font: 600 var(--title-m) var(--font-title);
+    font: 600 var(--title-m) / var(--line-title) var(--font-text);
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -462,7 +464,7 @@ main {
   h1,
   h2 {
     margin: 0;
-    font: 600 var(--title-m) var(--font-title);
+    font: 600 var(--title-m) / var(--line-title) var(--font-text);
   }
 
   h2 {
@@ -511,7 +513,8 @@ main {
   background: var(--surface-2);
 
   strong {
-    font: 600 var(--title-l) var(--font-title);
+    font: 600 var(--title-l) / var(--line-title) var(--font-text);
+    font-variant-numeric: tabular-nums;
   }
 
   &.short strong {
@@ -533,7 +536,7 @@ main {
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--ink);
-    font: 600 var(--title-s) var(--font-text);
+    font: 600 var(--title-s) / var(--line-title) var(--font-text);
     cursor: pointer;
 
     &:active {
@@ -597,7 +600,7 @@ main {
   padding: 0 var(--space-3);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-pill);
-  font: 500 var(--text-m) var(--font-text);
+  font: 500 var(--text-m) / var(--line-body) var(--font-text);
 }
 
 .split-items {
@@ -620,7 +623,7 @@ main {
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-pill);
     background: var(--surface);
-    font: 600 var(--text-l) var(--font-text);
+    font: 600 var(--text-l) / var(--line-body) var(--font-text);
     cursor: pointer;
   }
 }
