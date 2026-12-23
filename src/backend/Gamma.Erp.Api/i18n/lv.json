@@ -501,5 +501,9 @@
 "The bill {0} reverses {1}, which is neither in the file nor already in.": "Rēķins {0} stornē {1}, kura nav ne failā, ne jau ievesto vidū.",
 "A reversal names the bill it reverses; an invoice names none.": "Storno norāda rēķinu, ko tas stornē; rēķins nenorāda nevienu.",
 "no line of {0} takes the product {1}.": "neviena {0} rinda nepieņem produktu {1}.",
-"no transaction type of the step's document type holds accounts and has a scenario.": "nevienam soļa dokumenta veida darījuma veidam nav kontu un scenārija."
+"no transaction type of the step's document type holds accounts and has a scenario.": "nevienam soļa dokumenta veida darījuma veidam nav kontu un scenārija.",
+"{0} is not part of this company's configuration.": "{0} nav šī uzņēmuma konfigurācijas daļa.",
+"{0} is only for companies of {1}; this company's country is {2}.": "{0} ir tikai uzņēmumiem no {1}; šī uzņēmuma valsts ir {2}.",
+"{0} is not a Jinius code.": "{0} nav Jinius kods.",
+  "Choose at least one document type that can be sent.": "Izvēlieties vismaz vienu dokumenta veidu, ko var nosūtīt."
 }

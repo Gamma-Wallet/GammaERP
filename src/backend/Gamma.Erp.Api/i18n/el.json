@@ -501,5 +501,9 @@
 "The bill {0} reverses {1}, which is neither in the file nor already in.": "Το τιμολόγιο {0} αντιλογίζει το {1}, που δεν είναι ούτε στο αρχείο ούτε ήδη καταχωρισμένο.",
 "A reversal names the bill it reverses; an invoice names none.": "Ένας αντιλογισμός ορίζει το τιμολόγιο που αντιλογίζει· ένα τιμολόγιο δεν ορίζει κανένα.",
 "no line of {0} takes the product {1}.": "καμία γραμμή του {0} δεν δέχεται το προϊόν {1}.",
-"no transaction type of the step's document type holds accounts and has a scenario.": "κανένας τύπος συναλλαγής του τύπου παραστατικού του βήματος δεν περιέχει λογαριασμούς με σενάριο."
+"no transaction type of the step's document type holds accounts and has a scenario.": "κανένας τύπος συναλλαγής του τύπου παραστατικού του βήματος δεν περιέχει λογαριασμούς με σενάριο.",
+"{0} is not part of this company's configuration.": "Το {0} δεν είναι μέρος των ρυθμίσεων αυτής της εταιρείας.",
+"{0} is only for companies of {1}; this company's country is {2}.": "Το {0} είναι μόνο για εταιρείες από {1}· η χώρα αυτής της εταιρείας είναι {2}.",
+"{0} is not a Jinius code.": "Το {0} δεν είναι κωδικός του Jinius.",
+ "Choose at least one document type that can be sent.": "Επιλέξτε τουλάχιστον έναν τύπο παραστατικού που μπορεί να σταλεί."
 }

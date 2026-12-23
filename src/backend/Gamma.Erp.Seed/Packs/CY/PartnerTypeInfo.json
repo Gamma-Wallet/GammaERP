@@ -648,5 +648,65 @@
   "ElementsId": null,
   "IsFile": false,
   "Code": "BIC"
+ },
+ {
+  "Key": "partner_type_info:SME_REG_NUMBER:jinius",
+  "IdSup": null,
+  "Active": true,
+  "TypeId": "partner_type:SME",
+  "Name": {
+   "en": "Registration number",
+   "el": "Αριθμός εγγραφής"
+  },
+  "Description": {
+   "en": "Registration number",
+   "el": "Αριθμός εγγραφής"
+  },
+  "Required": false,
+  "Kind": 1,
+  "SortOrder": 1.5,
+  "ElementsId": null,
+  "IsFile": false,
+  "Code": "REG_NUMBER"
+ },
+ {
+  "Key": "partner_type_info:LTD_REG_NUMBER:jinius",
+  "IdSup": null,
+  "Active": true,
+  "TypeId": "partner_type:LTD",
+  "Name": {
+   "en": "Registration number",
+   "el": "Αριθμός εγγραφής"
+  },
+  "Description": {
+   "en": "Registration number",
+   "el": "Αριθμός εγγραφής"
+  },
+  "Required": false,
+  "Kind": 1,
+  "SortOrder": 1.5,
+  "ElementsId": null,
+  "IsFile": false,
+  "Code": "REG_NUMBER"
+ },
+ {
+  "Key": "partner_type_info:GROUP_COMPANY_REG_NUMBER:jinius",
+  "IdSup": null,
+  "Active": true,
+  "TypeId": "partner_type:GROUP_COMPANY",
+  "Name": {
+   "en": "Registration number",
+   "el": "Αριθμός εγγραφής"
+  },
+  "Description": {
+   "en": "Registration number",
+   "el": "Αριθμός εγγραφής"
+  },
+  "Required": false,
+  "Kind": 1,
+  "SortOrder": 1.5,
+  "ElementsId": null,
+  "IsFile": false,
+  "Code": "REG_NUMBER"
  }
 ]

@@ -246,6 +246,44 @@
             }
           }
         }
+      },
+      "delete": {
+        "tags": [
+          "e-invoicing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/einvoicing/setup": {
+      "get": {
+        "tags": [
+          "e-invoicing"
+        ],
+        "parameters": [
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EInvoicingSetupDto"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/einvoicing/provider/test": {
@@ -19444,6 +19482,229 @@
           }
         },
         "description": "The connection test: the token, and whether the network knows the company by the tax numbers its properties hold."
+      },
+      "EInvoicingChoices": {
+        "required": [
+          "environments",
+          "vatCodes",
+          "unitCodes",
+          "vatGroups",
+          "units",
+          "documentTypes",
+          "paymentTypes",
+          "costCenters",
+          "companyProperties",
+          "partnerProperties"
+        ],
+        "type": "object",
+        "properties": {
+          "environments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EInvoicingEnvironment"
+            }
+          },
+          "vatCodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EInvoicingCode"
+            }
+          },
+          "unitCodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EInvoicingCode"
+            }
+          },
+          "vatGroups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EInvoicingItem"
+            }
+          },
+          "units": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EInvoicingItem"
+            }
+          },
+          "documentTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EInvoicingItem"
+            }
+          },
+          "paymentTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EInvoicingItem"
+            }
+          },
+          "costCenters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EInvoicingItem"
+            }
+          },
+          "companyProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EInvoicingProperty"
+            }
+          },
+          "partnerProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EInvoicingProperty"
+            }
+          }
+        },
+        "description": "What the screen chooses from."
+      },
+      "EInvoicingCode": {
+        "required": [
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "rate": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "unit": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "A code of the network; Rate and Unit say which VAT rate or unit it is proposed for when nothing is set yet."
+      },
+      "EInvoicingEnvironment": {
+        "required": [
+          "name",
+          "apiBase"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "apiBase": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "One of the network's servers; the address is empty when the network gives it only to its customers."
+      },
+      "EInvoicingItem": {
+        "required": [
+          "id",
+          "name",
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "rate": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "group": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "A company row the screen maps to a code of the network."
+      },
+      "EInvoicingProperty": {
+        "required": [
+          "code",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "description": "A property that may hold a tax number."
+      },
+      "EInvoicingSetupDto": {
+        "required": [
+          "available",
+          "country",
+          "unavailable",
+          "settings",
+          "choices"
+        ],
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "country": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "unavailable": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "settings": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/EInvoiceProviderDto"
+              }
+            ]
+          },
+          "choices": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/EInvoicingChoices"
+              }
+            ]
+          }
+        },
+        "description": "The screen: whether the company may use the network (its country), its connection, and the choices."
       },
       "ElementDto": {
         "type": "object",

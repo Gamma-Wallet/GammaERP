@@ -107,7 +107,7 @@ export class DocumentEditor {
   protected readonly neighbours = signal<{ previous: string | null; next: string | null }>({ previous: null, next: null });
   protected readonly tab = signal<string | null>('lines');
   protected readonly preview = signal<PostingRow[] | null>(null);
-  /** E-invoicing (Jinius): null when the document can't go to a network. */
+  /** E-invoicing: null when the document can't go to a network. */
   protected readonly einvoice = signal<EInvoiceState | null>(null);
   protected readonly sideOptions = signal<{ from: SelectOption[]; to: SelectOption[] }>({ from: [], to: [] });
   protected readonly balances = signal<{ from: number | null; to: number | null }>({ from: null, to: null });
@@ -234,7 +234,7 @@ export class DocumentEditor {
       { key: 'posted', label: t('Posted'), done: document.posted },
     ];
     if (e?.enabled || e?.sent) {
-      steps.push({ key: 'sent', label: t('Sent to {0}', e.network ?? 'Jinius'), done: !!e.sent?.externalId });
+      steps.push({ key: 'sent', label: t('Sent to {0}', e.network ?? ''), done: !!e.sent?.externalId });
     }
     // Whether a bill brought in from the system used before was paid stands in the opening balances, not here.
     if (form.holdsOpenItem && !form.isReversal && !document.archiveReference) {
@@ -497,7 +497,7 @@ export class DocumentEditor {
     void this.loadEInvoice(document);
   }
 
-  /** E-invoicing (Jinius) of a posted document: whether it may be sent, and what the network last said of it. */
+  /** E-invoicing of a posted document: whether it may be sent, and what the network last said of it. */
   private async loadEInvoice(document: DocumentData): Promise<void> {
     this.einvoice.set(document.posted && !document.archiveReference && document.id ? await this.api.einvoice(document.id).catch(orElse(null)) : null);
   }
@@ -509,7 +509,7 @@ export class DocumentEditor {
     if (!state?.enabled && !sent) {
       return null;
     }
-    const network = state?.network ?? 'Jinius';
+    const network = state?.network ?? '';
     if (!sent?.externalId) {
       return sent?.status === 'Refused' ? { kind: 'serious' as const, text: t('{0}: refused', network) } : null;
     }
@@ -519,10 +519,10 @@ export class DocumentEditor {
     return { kind: sent.paidOn ? 'warning' as const : 'info' as const, text: sent.paymentStatus ? t('{0}: {1}, payment {2}', network, sent.status, sent.paymentStatus) : t('{0}: {1}', network, sent.status) };
   });
 
-  /** Send to Jinius (a person's press): the posted invoice goes to the network as a structured e-invoice with its PDF. */
+  /** Send to the network (a person's press): the posted invoice goes to the network as a structured e-invoice with its PDF. */
   protected async sendEInvoice(): Promise<void> {
     const document = this.document();
-    const network = this.einvoice()?.network ?? 'Jinius';
+    const network = this.einvoice()?.network ?? '';
     if (!document?.id) {
       return;
     }
@@ -545,10 +545,10 @@ export class DocumentEditor {
     });
   }
 
-  /** Check Jinius (a person's press): the invoice's state there; paid there books the payment against it. */
+  /** Check with the network (a person's press): the invoice's state there; paid there books the payment against it. */
   protected async checkEInvoice(): Promise<void> {
     const document = this.document();
-    const network = this.einvoice()?.network ?? 'Jinius';
+    const network = this.einvoice()?.network ?? '';
     if (!document?.id) {
       return;
     }

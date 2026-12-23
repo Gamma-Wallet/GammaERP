@@ -4,6 +4,7 @@ using Gamma.Erp.Models.Partners;
 using Gamma.Erp.Models.Payments;
 using Gamma.Erp.Persistence;
 using Gamma.Erp.Services.Entities;
+using Gamma.Erp.Services.Fiscalisation;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gamma.Erp.Services.Banking;
@@ -32,7 +33,7 @@ public sealed record EInvoiceIds(string? Vat, string? Tin, string? Registration)
 /// The company's e-invoicing connection (Jinius, the founder 2026-11-28): one per company, set by an administrator. Which properties hold the tax numbers, the
 /// network's VAT and unit codes and the documents used are the row's codes, never code.
 /// </summary>
-public sealed class EInvoiceProviders(ErpDbContext db, RequestContext request, Visibility visibility, ISecretBox secrets, JiniusClient jinius)
+public sealed partial class EInvoiceProviders(ErpDbContext db, RequestContext request, Visibility visibility, ISecretBox secrets, JiniusClient jinius)
 {
     public const string Jinius = "Jinius";
 
@@ -49,6 +50,7 @@ public sealed class EInvoiceProviders(ErpDbContext db, RequestContext request, V
         ArgumentNullException.ThrowIfNull(input);
         Administrator();
         var company = await CompanyAsync(ct).ConfigureAwait(false);
+        await NeedAllowedAsync(db, company, ct).ConfigureAwait(false);
         var row = await db.Set<EInvoiceProvider>().FirstOrDefaultAsync(p => p.Active && p.OwnerId == company, ct).ConfigureAwait(false);
         var isNew = row is null;
         row ??= new EInvoiceProvider { TenantId = request.TenantId, OwnerId = company };
@@ -77,6 +79,16 @@ public sealed class EInvoiceProviders(ErpDbContext db, RequestContext request, V
         {
             errors["codes"] = "The codes are an object (vat, unit, company, partner, payment, received…).";
         }
+        else if (input.Codes is JsonObject codes)
+        {
+            CheckCodes(codes, errors);
+            await CheckPropertiesAsync(company, codes, errors, ct).ConfigureAwait(false);
+        }
+
+        if ((input.Codes ?? row.Codes)?["documentTypes"] is not JsonArray { Count: > 0 })
+        {
+            errors["codes.documentTypes"] = "Choose at least one document type that can be sent.";
+        }
 
         if (errors.Count > 0)
         {
@@ -100,6 +112,31 @@ public sealed class EInvoiceProviders(ErpDbContext db, RequestContext request, V
         return ToDto(row);
     }
 
+    /// <summary>Switches the connection off; the invoices already exchanged are kept.</summary>
+    public async Task SwitchOffAsync(CancellationToken ct)
+    {
+        Administrator();
+        var company = await CompanyAsync(ct).ConfigureAwait(false);
+        var row = await db.Set<EInvoiceProvider>().FirstOrDefaultAsync(p => p.Active && p.OwnerId == company, ct).ConfigureAwait(false)
+            ?? throw ValidationException.For("provider", $"{ErrorCodes.NotConfiguredError}: the company has no e-invoicing connection.");
+        row.Active = false;
+        await db.SaveChangesAsync(ct).ConfigureAwait(false);
+    }
+
+    /// <summary>Whether the company may use the network: a configuration row names its country for the kind (Cyprus).</summary>
+    public static Task<(bool Allowed, string? Country, string? Why)> AllowedAsync(ErpDbContext db, Guid company, CancellationToken ct) =>
+        KindCountries.AllowedAsync(db, company, Jinius, Jinius, ct);
+
+    /// <summary>Refuses a company the configuration does not let use the network, whatever connection it has.</summary>
+    public static async Task NeedAllowedAsync(ErpDbContext db, Guid company, CancellationToken ct)
+    {
+        var (allowed, _, why) = await AllowedAsync(db, company, ct).ConfigureAwait(false);
+        if (!allowed)
+        {
+            throw ValidationException.For("provider", $"{ErrorCodes.NotAllowedError}: {why}");
+        }
+    }
+
     /// <summary>Test (a person's press): the token, then whether the network knows the company by its own tax numbers.</summary>
     public async Task<EInvoiceTestDto> TestAsync(CancellationToken ct)
     {
@@ -107,6 +144,7 @@ public sealed class EInvoiceProviders(ErpDbContext db, RequestContext request, V
         var company = await CompanyAsync(ct).ConfigureAwait(false);
         var provider = await db.Set<EInvoiceProvider>().AsNoTracking().FirstOrDefaultAsync(p => p.Active && p.OwnerId == company, ct).ConfigureAwait(false)
             ?? throw ValidationException.For("provider", $"{ErrorCodes.NotConfiguredError}: the company has no e-invoicing connection.");
+        await NeedAllowedAsync(db, company, ct).ConfigureAwait(false);
         var secret = Secret(provider);
         try
         {
@@ -128,6 +166,7 @@ public sealed class EInvoiceProviders(ErpDbContext db, RequestContext request, V
         var company = await CompanyAsync(ct).ConfigureAwait(false);
         var provider = await db.Set<EInvoiceProvider>().AsNoTracking().FirstOrDefaultAsync(p => p.Active && p.OwnerId == company, ct).ConfigureAwait(false)
             ?? throw ValidationException.For("provider", $"{ErrorCodes.NotConfiguredError}: the company has no e-invoicing connection.");
+        await NeedAllowedAsync(db, company, ct).ConfigureAwait(false);
         var partner = await db.Set<Partner>().AsNoTracking().FirstOrDefaultAsync(p => p.Id == partnerId && p.Active, ct).ConfigureAwait(false)
             ?? throw ValidationException.For("partnerId", "There is no such partner.");
         var ids = await PartnerIdsAsync(db, provider, partnerId, ct).ConfigureAwait(false);

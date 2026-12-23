@@ -345,6 +345,60 @@ export interface paths {
             };
         };
         post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/einvoicing/setup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    language?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["EInvoicingSetupDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -16607,6 +16661,54 @@ export interface components {
             taxIdNumber: null | string;
             registrationNumber: null | string;
             problem: null | string;
+        };
+        /** @description What the screen chooses from. */
+        EInvoicingChoices: {
+            environments: components["schemas"]["EInvoicingEnvironment"][];
+            vatCodes: components["schemas"]["EInvoicingCode"][];
+            unitCodes: components["schemas"]["EInvoicingCode"][];
+            vatGroups: components["schemas"]["EInvoicingItem"][];
+            units: components["schemas"]["EInvoicingItem"][];
+            documentTypes: components["schemas"]["EInvoicingItem"][];
+            paymentTypes: components["schemas"]["EInvoicingItem"][];
+            costCenters: components["schemas"]["EInvoicingItem"][];
+            companyProperties: components["schemas"]["EInvoicingProperty"][];
+            partnerProperties: components["schemas"]["EInvoicingProperty"][];
+        };
+        /** @description A code of the network; Rate and Unit say which VAT rate or unit it is proposed for when nothing is set yet. */
+        EInvoicingCode: {
+            code: string;
+            /** Format: double */
+            rate?: null | number;
+            unit?: null | string;
+        };
+        /** @description One of the network's servers; the address is empty when the network gives it only to its customers. */
+        EInvoicingEnvironment: {
+            name: string;
+            apiBase: null | string;
+        };
+        /** @description A company row the screen maps to a code of the network. */
+        EInvoicingItem: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            code: null | string;
+            /** Format: double */
+            rate?: null | number;
+            group?: null | string;
+        };
+        /** @description A property that may hold a tax number. */
+        EInvoicingProperty: {
+            code: string;
+            name: string;
+        };
+        /** @description The screen: whether the company may use the network (its country), its connection, and the choices. */
+        EInvoicingSetupDto: {
+            available: boolean;
+            country: null | string;
+            unavailable: null | string;
+            settings: null | components["schemas"]["EInvoiceProviderDto"];
+            choices: null | components["schemas"]["EInvoicingChoices"];
         };
         /** @description An element of an entity: its columns, the categories it is in, its property values and who may see it. */
         ElementDto: {

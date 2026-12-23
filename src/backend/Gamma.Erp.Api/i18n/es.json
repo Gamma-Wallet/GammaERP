@@ -501,5 +501,9 @@
 "The bill {0} reverses {1}, which is neither in the file nor already in.": "La factura {0} anula {1}, que no está en el archivo ni ya importada.",
 "A reversal names the bill it reverses; an invoice names none.": "Una anulación indica la factura que anula; una factura no indica ninguna.",
 "no line of {0} takes the product {1}.": "ninguna línea de {0} admite el producto {1}.",
-"no transaction type of the step's document type holds accounts and has a scenario.": "ningún tipo de transacción del tipo de documento del paso contiene cuentas y tiene un escenario."
+"no transaction type of the step's document type holds accounts and has a scenario.": "ningún tipo de transacción del tipo de documento del paso contiene cuentas y tiene un escenario.",
+"{0} is not part of this company's configuration.": "{0} no forma parte de la configuración de esta empresa.",
+"{0} is only for companies of {1}; this company's country is {2}.": "{0} es solo para empresas de {1}; el país de esta empresa es {2}.",
+"{0} is not a Jinius code.": "{0} no es un código de Jinius.",
+ "Choose at least one document type that can be sent.": "Elija al menos un tipo de documento que se pueda enviar."
 }

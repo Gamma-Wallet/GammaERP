@@ -13,3 +13,4 @@ Everything under the **Currencies and payments** menu.
 | [open-banking.md](open-banking.md) | The company's own open banking provider, application and key; bank accounts and their connections |
 | [open-banking-sandbox.md](open-banking-sandbox.md) | Trying open banking with the provider's test banks, step by step |
 | [fiskalizimi.md](fiskalizimi.md) | Albania only: reporting bills and invoices to the tax authority through easyPos, the fiscal register, supplier invoices as drafts |
+| [jinius.md](jinius.md) | Cyprus only: sending invoices to other businesses through Jinius; which country may use which outside connection |

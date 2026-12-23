@@ -501,5 +501,9 @@
 "The bill {0} reverses {1}, which is neither in the file nor already in.": "A(z) {0} számla a(z) {1} számlát sztornózza, amely nincs a fájlban, és még nem is szerepel.",
 "A reversal names the bill it reverses; an invoice names none.": "A sztornó megnevezi a sztornózott számlát; egy számla nem nevez meg egyet sem.",
 "no line of {0} takes the product {1}.": "a(z) {0} egyik sora sem fogadja a(z) {1} terméket.",
-"no transaction type of the step's document type holds accounts and has a scenario.": "a lépés bizonylattípusának egyik tranzakciótípusa sem tartalmaz számlákat forgatókönyvvel."
+"no transaction type of the step's document type holds accounts and has a scenario.": "a lépés bizonylattípusának egyik tranzakciótípusa sem tartalmaz számlákat forgatókönyvvel.",
+"{0} is not part of this company's configuration.": "A(z) {0} nem része a cég beállításainak.",
+"{0} is only for companies of {1}; this company's country is {2}.": "A(z) {0} csak a következő országok cégeinek szól: {1}; ennek a cégnek az országa: {2}.",
+"{0} is not a Jinius code.": "A(z) {0} nem Jinius-kód.",
+  "Choose at least one document type that can be sent.": "Válasszon legalább egy elküldhető bizonylattípust."
 }

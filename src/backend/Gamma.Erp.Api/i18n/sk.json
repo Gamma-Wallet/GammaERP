@@ -501,5 +501,9 @@
 "The bill {0} reverses {1}, which is neither in the file nor already in.": "Doklad {0} stornuje {1}, ktorý nie je v súbore ani už zadaný.",
 "A reversal names the bill it reverses; an invoice names none.": "Storno uvádza doklad, ktorý stornuje; faktúra neuvádza žiadny.",
 "no line of {0} takes the product {1}.": "žiadny riadok dokladu {0} neprijíma produkt {1}.",
-"no transaction type of the step's document type holds accounts and has a scenario.": "žiadny typ transakcie typu dokladu tohto kroku neobsahuje účty a nemá scenár."
+"no transaction type of the step's document type holds accounts and has a scenario.": "žiadny typ transakcie typu dokladu tohto kroku neobsahuje účty a nemá scenár.",
+"{0} is not part of this company's configuration.": "{0} nie je súčasťou konfigurácie tejto firmy.",
+"{0} is only for companies of {1}; this company's country is {2}.": "{0} je len pre firmy z krajiny {1}; krajina tejto firmy je {2}.",
+"{0} is not a Jinius code.": "{0} nie je kód Jinius.",
+  "Choose at least one document type that can be sent.": "Vyberte aspoň jeden typ dokladu, ktorý možno odoslať."
 }

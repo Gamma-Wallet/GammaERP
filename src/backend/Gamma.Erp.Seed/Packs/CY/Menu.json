@@ -2395,5 +2395,22 @@
   "DocumentCategoryId": null,
   "Icon": "grid",
   "AdminOnly": true
+ },
+ {
+  "Key": "menu:JINIUS:jinius",
+  "IdSup": "menu:CURRENCIES_AREA",
+  "Active": true,
+  "IsElement": true,
+  "Code": "JINIUS",
+  "Name": {
+   "en": "Jinius",
+   "el": "Jinius"
+  },
+  "SortOrder": 70,
+  "Screen": "jinius",
+  "Parameter": null,
+  "DocumentCategoryId": null,
+  "Icon": "receipt",
+  "AdminOnly": true
  }
 ]

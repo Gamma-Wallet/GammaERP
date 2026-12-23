@@ -501,5 +501,9 @@
 "The bill {0} reverses {1}, which is neither in the file nor already in.": "Фактурата {0} ја сторнира {1}, која не е ни во датотеката ни веќе внесена.",
 "A reversal names the bill it reverses; an invoice names none.": "Сторното ја наведува фактурата што ја сторнира; фактурата не наведува ниту една.",
 "no line of {0} takes the product {1}.": "ниеден ред на {0} не го прима производот {1}.",
-"no transaction type of the step's document type holds accounts and has a scenario.": "ниеден вид трансакција од видот документ на чекорот не содржи сметки и нема сценарио."
+"no transaction type of the step's document type holds accounts and has a scenario.": "ниеден вид трансакција од видот документ на чекорот не содржи сметки и нема сценарио.",
+"{0} is not part of this company's configuration.": "{0} не е дел од конфигурацијата на оваа фирма.",
+"{0} is only for companies of {1}; this company's country is {2}.": "{0} е само за фирми од {1}; државата на оваа фирма е {2}.",
+"{0} is not a Jinius code.": "{0} не е код на Jinius.",
+ "Choose at least one document type that can be sent.": "Изберете барем еден вид документ што може да се испрати."
 }

@@ -52,11 +52,13 @@ public sealed class EInvoices(ErpDbContext db, Visibility visibility, ISecretBox
         }
 
         var provider = await db.Set<EInvoiceProvider>().AsNoTracking().FirstOrDefaultAsync(p => p.Active && p.OwnerId == bill.CompanyId, ct).ConfigureAwait(false);
-        var allowed = provider is not null && (provider.Codes?["documentTypes"] is not JsonArray { Count: > 0 } types
+        var allowed = provider is not null && (await EInvoiceProviders.AllowedAsync(db, bill.CompanyId, ct).ConfigureAwait(false)).Allowed && (provider.Codes?["documentTypes"] is not JsonArray { Count: > 0 } types
             || types.Any(t => Guid.TryParse((string?)t, out var id) && id == bill.TypeId));
         var link = await db.Set<EInvoiceLink>().AsNoTracking().Where(l => l.Active && l.DocumentId == documentId && l.Direction == "Sent").OrderByDescending(l => l.CreatedOn)
             .FirstOrDefaultAsync(ct).ConfigureAwait(false);
-        return new EInvoiceStateDto(allowed, provider?.Kind, link is null ? null : await DtoAsync(link, ct).ConfigureAwait(false));
+        var network = provider?.Kind ?? (link is null ? null : await db.Set<EInvoiceProvider>().AsNoTracking().Where(p => p.Id == link.EInvoiceProviderId).Select(p => p.Kind)
+            .FirstOrDefaultAsync(ct).ConfigureAwait(false));
+        return new EInvoiceStateDto(allowed, network, link is null ? null : await DtoAsync(link, ct).ConfigureAwait(false));
     }
 
     /// <summary>Send (a person's press): the posted sales invoice goes to the network as a structured e-invoice, with its PDF.</summary>
@@ -220,6 +222,7 @@ public sealed class EInvoices(ErpDbContext db, Visibility visibility, ISecretBox
     public async Task<EInvoiceDto> EnterAsync(Guid linkId, CancellationToken ct)
     {
         var link = await ReceivedLinkAsync(linkId, ct).ConfigureAwait(false);
+        await EInvoiceProviders.NeedAllowedAsync(db, link.OwnerId!.Value, ct).ConfigureAwait(false);
         if (link.DocumentId is not null)
         {
             return await DtoAsync(link, ct).ConfigureAwait(false);
@@ -437,6 +440,7 @@ public sealed class EInvoices(ErpDbContext db, Visibility visibility, ISecretBox
     private async Task<EInvoiceDto> ActAsync(Guid linkId, string action, JsonNode? body, CancellationToken ct)
     {
         var link = await ReceivedLinkAsync(linkId, ct).ConfigureAwait(false);
+        await EInvoiceProviders.NeedAllowedAsync(db, link.OwnerId!.Value, ct).ConfigureAwait(false);
         var provider = await db.Set<EInvoiceProvider>().AsNoTracking().FirstAsync(p => p.Id == link.EInvoiceProviderId, ct).ConfigureAwait(false);
         var answer = await jinius.CallAsync(provider, Secret(provider), HttpMethod.Post, $"/v3/invoices/{Uri.EscapeDataString(link.ExternalId!)}/{action}", body, ct)
             .ConfigureAwait(false);
@@ -513,9 +517,12 @@ public sealed class EInvoices(ErpDbContext db, Visibility visibility, ISecretBox
         return (bill, provider);
     }
 
-    private async Task<EInvoiceProvider> ProviderAsync(Guid company, CancellationToken ct) =>
-        await db.Set<EInvoiceProvider>().AsNoTracking().FirstOrDefaultAsync(p => p.Active && p.OwnerId == company, ct).ConfigureAwait(false)
-        ?? throw ValidationException.For("provider", $"{ErrorCodes.NotConfiguredError}: the company has no e-invoicing connection (Configuration › E-invoicing).");
+    private async Task<EInvoiceProvider> ProviderAsync(Guid company, CancellationToken ct)
+    {
+        await EInvoiceProviders.NeedAllowedAsync(db, company, ct).ConfigureAwait(false);
+        return await db.Set<EInvoiceProvider>().AsNoTracking().FirstOrDefaultAsync(p => p.Active && p.OwnerId == company, ct).ConfigureAwait(false)
+            ?? throw ValidationException.For("provider", $"{ErrorCodes.NotConfiguredError}: the company has no e-invoicing connection.");
+    }
 
     private async Task<Guid> CompanyAsync(CancellationToken ct) =>
         await visibility.CompanyAsync(ct).ConfigureAwait(false) ?? throw ValidationException.For("company", "E-invoicing belongs to a company: choose one of its nodes.");

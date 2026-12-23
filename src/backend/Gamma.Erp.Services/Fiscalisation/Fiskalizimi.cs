@@ -259,20 +259,8 @@ public sealed partial class Fiskalizimi(ErpDbContext db, RequestContext request,
     }
 
     /// <summary>Whether the company may use easyPos: a configuration row names its country for the kind.</summary>
-    internal async Task<(bool Allowed, string? Country, string? Why)> AllowedAsync(Guid company, CancellationToken ct)
-    {
-        var country = await CompanyFacts.PropertyAsync(db, company, CompanyFacts.Country, ct).ConfigureAwait(false);
-        var countries = await db.Set<FiscalKindCountry>().AsNoTracking().Where(k => k.Active && k.OwnerId == company && k.Kind == EasyPosFiscalisation.Kind)
-            .Select(k => k.CountryCode).ToListAsync(ct).ConfigureAwait(false);
-        if (countries.Count == 0)
-        {
-            return (false, country, "Fiskalizimi is not part of this company's configuration.");
-        }
-
-        return country is not null && countries.Contains(country, StringComparer.OrdinalIgnoreCase)
-            ? (true, country, null)
-            : (false, country, $"Fiskalizimi is only for companies of {string.Join(", ", countries)}; this company's country is {country ?? "not set"}.");
-    }
+    internal Task<(bool Allowed, string? Country, string? Why)> AllowedAsync(Guid company, CancellationToken ct) =>
+        KindCountries.AllowedAsync(db, company, EasyPosFiscalisation.Kind, "Fiskalizimi", ct);
 
     private async Task<EasyPosConnection> ConnectionAsync(Guid company, CancellationToken ct)
     {

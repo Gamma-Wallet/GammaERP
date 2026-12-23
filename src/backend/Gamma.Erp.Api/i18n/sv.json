@@ -501,5 +501,9 @@
 "The bill {0} reverses {1}, which is neither in the file nor already in.": "Fakturan {0} återför {1}, som varken finns i filen eller redan är införd.",
 "A reversal names the bill it reverses; an invoice names none.": "En återföring anger fakturan den återför; en faktura anger ingen.",
 "no line of {0} takes the product {1}.": "ingen rad i {0} tar produkten {1}.",
-"no transaction type of the step's document type holds accounts and has a scenario.": "ingen transaktionstyp i stegets dokumenttyp innehåller konton och har ett scenario."
+"no transaction type of the step's document type holds accounts and has a scenario.": "ingen transaktionstyp i stegets dokumenttyp innehåller konton och har ett scenario.",
+"{0} is not part of this company's configuration.": "{0} ingår inte i det här företagets konfiguration.",
+"{0} is only for companies of {1}; this company's country is {2}.": "{0} är bara för företag från {1}; det här företagets land är {2}.",
+"{0} is not a Jinius code.": "{0} är inte en Jinius-kod.",
+ "Choose at least one document type that can be sent.": "Välj minst en dokumenttyp som kan skickas."
 }

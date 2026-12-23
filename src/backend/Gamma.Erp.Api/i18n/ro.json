@@ -501,5 +501,9 @@
 "The bill {0} reverses {1}, which is neither in the file nor already in.": "Factura {0} stornează {1}, care nu este nici în fișier, nici deja introdusă.",
 "A reversal names the bill it reverses; an invoice names none.": "Un storno indică factura pe care o stornează; o factură nu indică niciuna.",
 "no line of {0} takes the product {1}.": "niciun rând din {0} nu acceptă produsul {1}.",
-"no transaction type of the step's document type holds accounts and has a scenario.": "niciun tip de tranzacție al tipului de document al pasului nu conține conturi și nu are un scenariu."
+"no transaction type of the step's document type holds accounts and has a scenario.": "niciun tip de tranzacție al tipului de document al pasului nu conține conturi și nu are un scenariu.",
+"{0} is not part of this company's configuration.": "{0} nu face parte din configurația acestei firme.",
+"{0} is only for companies of {1}; this company's country is {2}.": "{0} este doar pentru firme din {1}; țara acestei firme este {2}.",
+"{0} is not a Jinius code.": "{0} nu este un cod Jinius.",
+ "Choose at least one document type that can be sent.": "Alegeți cel puțin un tip de document care poate fi trimis."
 }

@@ -1,0 +1,233 @@
+{
+ "name": "2026-12-23-jinius-cyprus",
+ "title": "Jinius: a company of Cyprus may use it, its menu item, and the registration number",
+ "country": "CY",
+ "since": "70582fe6",
+ "made": "2026-12-23",
+ "entries": [
+  {
+   "op": "add",
+   "model": "CostCenterTypeInfo",
+   "key": "cost_center_type_info:COMPANY_REG_NUMBER:jinius",
+   "row": {
+    "Key": "cost_center_type_info:COMPANY_REG_NUMBER:jinius",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "cost_center_type:COMPANY",
+    "Name": {
+     "en": "Registration number",
+     "el": "Αριθμός εγγραφής"
+    },
+    "Description": {
+     "en": "Registration number",
+     "el": "Αριθμός εγγραφής"
+    },
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 2.5,
+    "ElementsId": "elements:1",
+    "IsFile": false,
+    "Code": "REG_NUMBER"
+   },
+   "match": {
+    "Code": "REG_NUMBER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "FiscalKindCountry",
+   "key": "fiscal_kind_country:jinius",
+   "row": {
+    "Key": "fiscal_kind_country:jinius",
+    "IdSup": null,
+    "Active": true,
+    "Kind": "Jinius",
+    "CountryCode": "CY"
+   },
+   "match": {
+    "CountryCode": "CY",
+    "IdSup": null,
+    "Kind": "Jinius"
+   }
+  },
+  {
+   "op": "add",
+   "model": "Menu",
+   "key": "menu:JINIUS:jinius",
+   "row": {
+    "Key": "menu:JINIUS:jinius",
+    "IdSup": "menu:CURRENCIES_AREA",
+    "Active": true,
+    "IsElement": true,
+    "Code": "JINIUS",
+    "Name": {
+     "en": "Jinius",
+     "el": "Jinius"
+    },
+    "SortOrder": 70,
+    "Screen": "jinius",
+    "Parameter": null,
+    "DocumentCategoryId": null,
+    "Icon": "receipt",
+    "AdminOnly": true
+   },
+   "match": {
+    "Code": "JINIUS"
+   }
+  },
+  {
+   "op": "add",
+   "model": "PartnerTypeInfo",
+   "key": "partner_type_info:SME_REG_NUMBER:jinius",
+   "row": {
+    "Key": "partner_type_info:SME_REG_NUMBER:jinius",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "partner_type:SME",
+    "Name": {
+     "en": "Registration number",
+     "el": "Αριθμός εγγραφής"
+    },
+    "Description": {
+     "en": "Registration number",
+     "el": "Αριθμός εγγραφής"
+    },
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 1.5,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "REG_NUMBER"
+   },
+   "match": {
+    "Code": "REG_NUMBER",
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "SortOrder": 1.5,
+    "TypeId": "partner_type:SME"
+   }
+  },
+  {
+   "op": "add",
+   "model": "PartnerTypeInfo",
+   "key": "partner_type_info:LTD_REG_NUMBER:jinius",
+   "row": {
+    "Key": "partner_type_info:LTD_REG_NUMBER:jinius",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "partner_type:LTD",
+    "Name": {
+     "en": "Registration number",
+     "el": "Αριθμός εγγραφής"
+    },
+    "Description": {
+     "en": "Registration number",
+     "el": "Αριθμός εγγραφής"
+    },
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 1.5,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "REG_NUMBER"
+   },
+   "match": {
+    "Code": "REG_NUMBER",
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "SortOrder": 1.5,
+    "TypeId": "partner_type:LTD"
+   }
+  },
+  {
+   "op": "add",
+   "model": "PartnerTypeInfo",
+   "key": "partner_type_info:GROUP_COMPANY_REG_NUMBER:jinius",
+   "row": {
+    "Key": "partner_type_info:GROUP_COMPANY_REG_NUMBER:jinius",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "partner_type:GROUP_COMPANY",
+    "Name": {
+     "en": "Registration number",
+     "el": "Αριθμός εγγραφής"
+    },
+    "Description": {
+     "en": "Registration number",
+     "el": "Αριθμός εγγραφής"
+    },
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 1.5,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "REG_NUMBER"
+   },
+   "match": {
+    "Code": "REG_NUMBER",
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "SortOrder": 1.5,
+    "TypeId": "partner_type:GROUP_COMPANY"
+   }
+  }
+ ],
+ "anchors": {
+  "cost_center_type:COMPANY": {
+   "organisation": "CompanyType"
+  },
+  "elements:1": {
+   "model": "Elements",
+   "match": {
+    "CategoryId": null,
+    "Code": null,
+    "ElementsTypeId": "elements_type:3",
+    "Record": null,
+    "RecordId": null,
+    "Table": null,
+    "TypeId": null
+   }
+  },
+  "elements_type:3": {
+   "model": "ElementsType",
+   "match": {
+    "Name": {
+     "en": "empty element"
+    }
+   }
+  },
+  "menu:CURRENCIES_AREA": {
+   "model": "Menu",
+   "match": {
+    "Code": "CURRENCIES_AREA"
+   }
+  },
+  "partner_type:SME": {
+   "model": "PartnerType",
+   "match": {
+    "Code": "SME"
+   }
+  },
+  "partner_type:LTD": {
+   "model": "PartnerType",
+   "match": {
+    "Code": "LTD"
+   }
+  },
+  "partner_type:GROUP_COMPANY": {
+   "model": "PartnerType",
+   "match": {
+    "Code": "GROUP_COMPANY"
+   }
+  }
+ }
+}

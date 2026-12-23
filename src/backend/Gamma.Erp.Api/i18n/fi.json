@@ -501,5 +501,9 @@
 "The bill {0} reverses {1}, which is neither in the file nor already in.": "Lasku {0} peruuttaa laskun {1}, jota ei ole tiedostossa eikä jo tuotuna.",
 "A reversal names the bill it reverses; an invoice names none.": "Peruutus nimeää laskun, jonka se peruuttaa; lasku ei nimeä mitään.",
 "no line of {0} takes the product {1}.": "mikään tositteen {0} rivi ei ota tuotetta {1}.",
-"no transaction type of the step's document type holds accounts and has a scenario.": "millään vaiheen tositelajin tapahtumalajilla ei ole tilejä ja skenaariota."
+"no transaction type of the step's document type holds accounts and has a scenario.": "millään vaiheen tositelajin tapahtumalajilla ei ole tilejä ja skenaariota.",
+"{0} is not part of this company's configuration.": "{0} ei kuulu tämän yrityksen määrityksiin.",
+"{0} is only for companies of {1}; this company's country is {2}.": "{0} on vain yrityksille maasta {1}; tämän yrityksen maa on {2}.",
+"{0} is not a Jinius code.": "{0} ei ole Jinius-koodi.",
+ "Choose at least one document type that can be sent.": "Valitse vähintään yksi tositelaji, jonka voi lähettää."
 }

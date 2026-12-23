@@ -64,6 +64,13 @@ public static partial class Endpoints
             await s.GetAsync(ct) is { } provider ? Results.Ok(provider) : Results.NoContent());
         einvoiceSetup.MapPut("/provider", (Gamma.Erp.Services.Banking.EInvoiceProviders s, Gamma.Erp.Services.Banking.EInvoiceProviderInput input, CancellationToken ct) =>
             s.SaveAsync(input, ct));
+        // The screen exists only in the Cypriot pack's menu and the service refuses a company of another country.
+        einvoiceSetup.MapGet("/setup", (Gamma.Erp.Services.Banking.EInvoiceProviders s, string? language, CancellationToken ct) => s.SetupAsync(language ?? "en", ct));
+        einvoiceSetup.MapDelete("/provider", async (Gamma.Erp.Services.Banking.EInvoiceProviders s, CancellationToken ct) =>
+        {
+            await s.SwitchOffAsync(ct);
+            return Results.NoContent();
+        });
         einvoiceSetup.MapPost("/provider/test", (Gamma.Erp.Services.Banking.EInvoiceProviders s, CancellationToken ct) => s.TestAsync(ct));
         einvoicing.MapGet("/partners/{partnerId:guid}", (Gamma.Erp.Services.Banking.EInvoiceProviders s, Guid partnerId, CancellationToken ct) => s.PartnerAsync(partnerId, ct)).RequireScreen("documents");
         einvoicing.MapGet("/documents/{documentId:guid}", (Gamma.Erp.Services.Banking.EInvoices s, Guid documentId, CancellationToken ct) =>

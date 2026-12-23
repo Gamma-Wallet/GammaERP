@@ -851,5 +851,25 @@
   "SortOrder": 32,
   "IsFile": false,
   "Code": "ALLOW_BACKDATED_STOCK"
+ },
+ {
+  "Key": "cost_center_type_info:COMPANY_REG_NUMBER:jinius",
+  "IdSup": null,
+  "Active": true,
+  "TypeId": "cost_center_type:COMPANY",
+  "Name": {
+   "en": "Registration number",
+   "el": "Αριθμός εγγραφής"
+  },
+  "Description": {
+   "en": "Registration number",
+   "el": "Αριθμός εγγραφής"
+  },
+  "Required": false,
+  "Kind": 1,
+  "SortOrder": 2.5,
+  "ElementsId": "elements:1",
+  "IsFile": false,
+  "Code": "REG_NUMBER"
  }
 ]

@@ -268,9 +268,10 @@ Open banking, the card gateway, Gamma Wallet, e-invoicing and the tax authority 
 | `connections` | Every connection as set, and the kinds the ERP has adapters for | no |
 | `save_open_banking` | The open banking provider's settings and bank payment links (not its key: screen only) | yes |
 | `save_card_payments` | The card gateway (JCC): API user, password, callback key, return page | yes |
-| `switch_off_connection` | Switches open banking or the card gateway off | yes |
+| `switch_off_connection` | Switches open banking, the card gateway or e-invoicing (`which`: `e-invoicing`) off | yes |
 | `save_gamma_wallet_connection` | The Gamma Wallet integration token (checked with Gamma) | yes |
-| `save_einvoicing` | The e-invoicing network: address, client id and secret; `codes` merged key by key | yes |
+| `einvoicing_setup` | The e-invoicing network (Jinius, **Cyprus only**): the settings, and the VAT, unit, document and property choices | no |
+| `save_einvoicing` | Sets it: address, client id and secret; `codes` merged key by key, `documentTypes` needs at least one. A company of another country is refused | yes |
 | `test_einvoicing` | Whether the network gives a token and knows the company | no |
 | `save_fiscal_connection` | The tax authority connection; `codes` merged key by key | yes |
 

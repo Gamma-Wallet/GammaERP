@@ -501,5 +501,9 @@
 "The bill {0} reverses {1}, which is neither in the file nor already in.": "Arve {0} tühistab arve {1}, mida pole failis ega juba olemas.",
 "A reversal names the bill it reverses; an invoice names none.": "Tühistus nimetab arve, mille see tühistab; arve ei nimeta ühtegi.",
 "no line of {0} takes the product {1}.": "ükski dokumendi {0} rida ei võta toodet {1}.",
-"no transaction type of the step's document type holds accounts and has a scenario.": "ükski sammu dokumendiliigi tehinguliik ei sisalda kontosid ega oma stsenaariumi."
+"no transaction type of the step's document type holds accounts and has a scenario.": "ükski sammu dokumendiliigi tehinguliik ei sisalda kontosid ega oma stsenaariumi.",
+"{0} is not part of this company's configuration.": "{0} ei kuulu selle ettevõtte seadistusse.",
+"{0} is only for companies of {1}; this company's country is {2}.": "{0} on ainult ettevõtetele riigist {1}; selle ettevõtte riik on {2}.",
+"{0} is not a Jinius code.": "{0} ei ole Jiniuse kood.",
+  "Choose at least one document type that can be sent.": "Valige vähemalt üks dokumendiliik, mida saab saata."
 }

@@ -501,5 +501,9 @@
 "The bill {0} reverses {1}, which is neither in the file nor already in.": "Sąskaita {0} stornuoja {1}, kurios nėra nei faile, nei tarp jau įkeltų.",
 "A reversal names the bill it reverses; an invoice names none.": "Stornavimas nurodo sąskaitą, kurią stornuoja; sąskaita nenurodo jokios.",
 "no line of {0} takes the product {1}.": "jokia {0} eilutė nepriima produkto {1}.",
-"no transaction type of the step's document type holds accounts and has a scenario.": "joks žingsnio dokumento tipo operacijos tipas neturi sąskaitų ir scenarijaus."
+"no transaction type of the step's document type holds accounts and has a scenario.": "joks žingsnio dokumento tipo operacijos tipas neturi sąskaitų ir scenarijaus.",
+"{0} is not part of this company's configuration.": "{0} nėra šios įmonės konfigūracijos dalis.",
+"{0} is only for companies of {1}; this company's country is {2}.": "{0} skirta tik įmonėms iš {1}; šios įmonės šalis yra {2}.",
+"{0} is not a Jinius code.": "{0} nėra „Jinius“ kodas.",
+ "Choose at least one document type that can be sent.": "Pasirinkite bent vieną dokumento tipą, kurį galima siųsti."
 }

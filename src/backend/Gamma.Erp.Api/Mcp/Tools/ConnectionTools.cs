@@ -94,8 +94,8 @@ public sealed class ConnectionTools(BankProviders bank, CardProviders card, Wall
 
     [Administrator]
     [McpServerTool(Name = "switch_off_connection", Title = "Switch an outside connection off", ReadOnly = false, Destructive = true, Idempotent = true)]
-    [Description("Switches the company's open-banking provider (its bank connections can no longer read the bank) or card gateway (card payments stop) off until set again. Nothing else is deleted. Administrators only. Tell the user what stops and get an explicit yes; then confirm=true.")]
-    public Task<object> SwitchOffAsync([Description("True only after the user said yes.")] bool confirm, [Description("open-banking or card.")] string which,
+    [Description("Switches the company's open-banking provider (its bank connections can no longer read the bank) , card gateway (card payments stop) or e-invoicing network (invoices can no longer be sent or checked) off until set again. Nothing else is deleted. Administrators only. Tell the user what stops and get an explicit yes; then confirm=true.")]
+    public Task<object> SwitchOffAsync([Description("True only after the user said yes.")] bool confirm, [Description("open-banking, card or e-invoicing.")] string which,
         CancellationToken ct = default) =>
         Erp.Run<object>(async () =>
         {
@@ -108,8 +108,11 @@ public sealed class ConnectionTools(BankProviders bank, CardProviders card, Wall
                 case "card":
                     await card.SwitchOffAsync(ct).ConfigureAwait(false);
                     break;
+                case "e-invoicing":
+                    await einvoicing.SwitchOffAsync(ct).ConfigureAwait(false);
+                    break;
                 default:
-                    throw new McpException("which is open-banking or card.");
+                    throw new McpException("which is open-banking, card or e-invoicing.");
             }
 
             return new { switchedOff = which };
@@ -129,8 +132,14 @@ public sealed class ConnectionTools(BankProviders bank, CardProviders card, Wall
         });
 
     [Administrator]
+    [McpServerTool(Name = "einvoicing_setup", Title = "The e-invoicing settings and choices (Cyprus)", ReadOnly = true)]
+    [Description("Cyprus only: whether the company may use Jinius (its country), its connection and codes, and what they are chosen from: Jinius's VAT and unit codes, the company's VAT groups, units, document types, cost centres and the properties that may hold a tax number. A company of another country gets the reason it may not. Administrators only.")]
+    public Task<object> EInvoicingSetupAsync([Description("Optional: the language of the names, e.g. en or el.")] string? language = null, CancellationToken ct = default) =>
+        Erp.Run<object>(async () => await einvoicing.SetupAsync(language ?? "en", ct).ConfigureAwait(false));
+
+    [Administrator]
     [McpServerTool(Name = "save_einvoicing", Title = "Set the e-invoicing connection", ReadOnly = false, Destructive = false, Idempotent = true)]
-    [Description("Sets the company's e-invoicing network connection (Jinius): what is left out keeps its saved value; a new one needs the API address, client id and client secret. codes is merged into the saved codes key by key (each given key replaces that key whole), e.g. documentTypes, the properties holding the tax numbers, the network's VAT and unit codes; read connections first. Then test_einvoicing. Administrators only. Show the user every change and get an explicit yes; then confirm=true." + SecretNote)]
+    [Description("Cyprus only (a company of another country is refused): sets the company's e-invoicing network connection (Jinius): what is left out keeps its saved value; a new one needs the API address, client id and client secret. codes is merged into the saved codes key by key (each given key replaces that key whole), e.g. documentTypes, the properties holding the tax numbers, the network's VAT and unit codes; read einvoicing_setup first. Then test_einvoicing. Administrators only. Show the user every change and get an explicit yes; then confirm=true." + SecretNote)]
     public Task<object> SaveEInvoicingAsync(
         [Description("True only after the user said yes.")] bool confirm,
         [Description("Optional: the network's API address (https).")] string? apiBase = null,

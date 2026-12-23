@@ -53,6 +53,7 @@ export const routes: Routes = [
       { path: 'open-banking', loadComponent: () => import('./pages/config/open-banking').then(m => m.OpenBanking), canActivate: [menuScreenGuard] },
       { path: 'card-payments', loadComponent: () => import('./pages/config/card-payments').then(m => m.CardPayments), canActivate: [menuScreenGuard] },
       { path: 'fiskalizimi', loadComponent: () => import('./pages/config/fiskalizimi').then(m => m.Fiskalizimi), canActivate: [menuScreenGuard] },
+      { path: 'jinius', loadComponent: () => import('./pages/config/jinius').then(m => m.Jinius), canActivate: [menuScreenGuard] },
       { path: 'approvals', loadComponent: () => import('./pages/operations/approvals').then(m => m.Approvals), canActivate: [menuScreenGuard] },
       { path: 'invoice-run', loadComponent: () => import('./pages/operations/invoice-run').then(m => m.InvoiceRun), canActivate: [menuScreenGuard] },
       { path: 'renewals', loadComponent: () => import('./pages/operations/renewals').then(m => m.Renewals), canActivate: [menuScreenGuard] },
