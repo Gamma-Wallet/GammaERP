@@ -32,7 +32,7 @@ public sealed class FiscalReceipts(ErpDbContext db, Visibility visibility, ISecr
         var done = new List<FiscalReceiptDto>();
         foreach (var billId in billIds.Distinct())
         {
-            var bill = await db.Set<Document>().AsNoTracking().FirstOrDefaultAsync(d => d.Id == billId && d.Posted, ct).ConfigureAwait(false);
+            var bill = await db.Set<Document>().AsNoTracking().FirstOrDefaultAsync(d => d.Id == billId && d.Posted && d.ArchiveReference == null, ct).ConfigureAwait(false);
             if (bill is null || !await db.Set<DocumentType>().AsNoTracking().AnyAsync(t => t.Id == bill.TypeId && t.Fiscalise, ct).ConfigureAwait(false))
             {
                 continue;

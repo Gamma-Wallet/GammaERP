@@ -16,7 +16,7 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261223110141_HomeTiles";
+    public override string LastMigrationId => "20261223130306_PastBills";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -3865,6 +3865,10 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("timestamp with time zone")
                     .HasColumnName("approved_on");
 
+                b.Property<string>("ArchiveReference")
+                    .HasColumnType("text")
+                    .HasColumnName("archive_reference");
+
                 b.Property<string>("Code")
                     .HasColumnType("text")
                     .HasColumnName("code");
@@ -4028,6 +4032,11 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("TypeId")
                     .HasDatabaseName("ix_tbl_document_type_id");
+
+                b.HasIndex("ArchiveReference", "CompanyId", "TypeId")
+                    .IsUnique()
+                    .HasDatabaseName("ux_document_archive_reference")
+                    .HasFilter("active AND archive_reference IS NOT NULL");
 
                 b.ToTable("tbl_document", "documents", t =>
                     {
@@ -9349,7 +9358,7 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("text")
                     .HasColumnName("errors");
 
-                b.Property<Guid>("FiscalProviderId")
+                b.Property<Guid?>("FiscalProviderId")
                     .HasColumnType("uuid")
                     .HasColumnName("fiscal_provider_id");
 
@@ -23219,7 +23228,6 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("FiscalProviderId")
                     .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired()
                     .HasConstraintName("fk_tbl_fiscal_receipt_fiscal_provider_id");
 
                 b.HasOne("Gamma.Erp.Models.Payments.FiscalSeries", null)

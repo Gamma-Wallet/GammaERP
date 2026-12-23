@@ -347,7 +347,6 @@
  "no depreciation scenario of the book fits {0}.": "nessuno schema di ammortamento del registro è adatto a {0}.",
  "no reversal type reverses this document type; set one first.": "nessun tipo di storno storna questo tipo di documento; impostarne prima uno.",
  "no scenario fits the transaction {0} ({1}).": "nessuno schema è adatto alla transazione {0} ({1}).",
- "no transaction type holds accounts.": "nessun tipo di transazione contiene conti.",
  "nothing is left to reverse.": "non resta nulla da stornare.",
  "only a posted document is reversed; an unposted one is changed.": "si storna solo un documento registrato; uno non registrato si modifica.",
  "only an administrator changes rights and where users work.": "solo un amministratore modifica i diritti e i luoghi di lavoro degli utenti.",
@@ -495,5 +494,12 @@
 "A figure opens the screen that deals with it: name its menu item.": "Una cifra apre la schermata che la gestisce: indicare la voce di menu.",
 "A button stands in a panel: choose the panel it is under.": "Un pulsante sta in un riquadro: scegliere il riquadro.",
 "A panel needs a name.": "Un riquadro deve avere un nome.",
-"A button opens a screen or a new document: name the menu item or the document type.": "Un pulsante apre una schermata o un nuovo documento: indicare la voce di menu o il tipo di documento."
+"A button opens a screen or a new document: name the menu item or the document type.": "Un pulsante apre una schermata o un nuovo documento: indicare la voce di menu o il tipo di documento.",
+"this bill was brought in from the system used before and is only read here.": "questa fattura viene dal sistema precedente e qui si può solo leggere.",
+"The bill {0} is already in, as {1}.": "La fattura {0} è già presente, come {1}.",
+"The rows of one bill say the same here, or leave it empty after the first.": "Le righe di una fattura riportano qui lo stesso valore, oppure restano vuote dopo la prima.",
+"The bill {0} reverses {1}, which is neither in the file nor already in.": "La fattura {0} storna {1}, che non è né nel file né già presente.",
+"A reversal names the bill it reverses; an invoice names none.": "Uno storno indica la fattura che storna; una fattura non ne indica nessuna.",
+"no line of {0} takes the product {1}.": "nessuna riga di {0} accetta il prodotto {1}.",
+"no transaction type of the step's document type holds accounts and has a scenario.": "nessun tipo di transazione del tipo di documento del passo contiene conti e ha uno scenario."
 }

@@ -75,4 +75,10 @@ public sealed class Document : Element
     /// counts the entries of earlier re-maps of the chart as mapped ones.
     /// </summary>
     public Guid? RemapsChartCategoryId { get; set; }
+
+    /// <summary>
+    /// For a bill brought in from the system used before (Migration, kind PastDocuments): the key it had there. Such a document is posted history: it wrote no
+    /// entries, balances or stock (the opening balances carry those), is never open, reported to the tax authority, reversed or made into another. Never changed.
+    /// </summary>
+    public string? ArchiveReference { get; set; }
 }

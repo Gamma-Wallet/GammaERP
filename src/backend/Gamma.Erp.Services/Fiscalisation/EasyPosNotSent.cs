@@ -96,7 +96,7 @@ public sealed partial class EasyPosFiscalisation
         var receipts = db.Set<FiscalReceipt>().AsNoTracking().Where(r => r.Active);
         var links = db.Set<InterDocumentDocument>().AsNoTracking().Where(l => l.Active);
         return db.Set<Document>().AsNoTracking()
-            .Where(d => d.Active && d.Posted && d.CompanyId == company && d.CreatedOn >= since && d.CreatedOn < until && (d.PostingDate == null || d.PostingDate >= sinceDay))
+            .Where(d => d.Active && d.Posted && d.ArchiveReference == null && d.CompanyId == company && d.CreatedOn >= since && d.CreatedOn < until && (d.PostingDate == null || d.PostingDate >= sinceDay))
             .Where(d => !receipts.Any(r => r.DocumentId == d.Id))
             .Where(d => d.ReversedDocumentId != null
                 ? receipts.Any(r => r.DocumentId == d.ReversedDocumentId && r.Operation == "Invoice")

@@ -14,7 +14,7 @@ public sealed class MigrationItem : Row
 
     public TranslatedText? Name { get; set; }
 
-    /// <summary>How the list is read and written: Elements, Categories, DocumentTypes, Types, LineKinds, PostingGroups, Prices, Rates, Numbers, Opening, OpeningStock, OpeningAssets, VatGroups, DocumentVat, VatBoxes, VatRules.</summary>
+    /// <summary>How the list is read and written: Elements, Categories, DocumentTypes, Types, LineKinds, PostingGroups, Prices, Rates, Numbers, Opening, OpeningStock, OpeningAssets, PastDocuments, VatGroups, DocumentVat, VatBoxes, VatRules.</summary>
     public string? Kind { get; set; }
 
     /// <summary>The entity of an Elements or Categories list (partners, products, cost-centers, units, employees); of an Opening list its line kinds, separated by commas.</summary>

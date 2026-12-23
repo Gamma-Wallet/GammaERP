@@ -71,6 +71,14 @@ public static class PostingLocks
     /// </summary>
     public static Task HoldCompanyStockAsync(ErpDbContext db, Guid company, Guid product, CancellationToken ct) => HoldAsync(db, [Hold.Own(CompanyStock(company, product))], ct);
 
+    /// <summary>
+    /// The holds one posting takes one by one. Above it (an opening stock of thousands of products) the posting holds the whole company instead, because
+    /// the database has room for a limited number of holds at once: every other posting of the company holds the company shared, so it waits its turn.
+    /// </summary>
+    private const int MostHolds = 1000;
+
+    private static string CompanyPostings(Guid company) => $"company:{company}";
+
     // "stock~" sorts after every "stock:" key, so a posting takes its places' holds before the company's shared ones.
     private static string CompanyStock(Guid company, Guid product) => $"stock~{company}:{product}";
 
@@ -87,12 +95,21 @@ public static class PostingLocks
     /// 2026-12-22: a company may have a hundred bars posting at once): every product the lines move (with the ingredients of their recipes, at any
     /// depth) is held at each place the lines move it from or to (a cost centre, a staff member, a partner), and only shared for the company, so
     /// places never wait for each other; a place that runs short makes the company's hold its own (<see cref="HoldCompanyStockAsync"/>). The
-    /// client's or supplier's open items are held when the document pays them. Taken in one fixed order, the company's shared holds last, so two
+    /// client's or supplier's open items are held when the document pays them. A posting with more than <see cref="MostHolds"/> holds the whole company. Taken in one fixed order, the company's shared holds last, so two
     /// postings never wait for each other for ever. Needs an open transaction.
     /// </summary>
     public static async Task HoldForPostingAsync(ErpDbContext db, Models.Documents.Document document, IEnumerable<Models.Transactions.Transaction> lines, bool paysOpenItems,
         CancellationToken ct) =>
-        await HoldAsync(db, await PostingKeysAsync(db, document, lines, paysOpenItems, ct).ConfigureAwait(false), ct).ConfigureAwait(false);
+        await HoldPostingsAsync(db, [document?.CompanyId ?? throw new ArgumentNullException(nameof(document))], [], await PostingKeysAsync(db, document, lines, paysOpenItems, ct).ConfigureAwait(false), ct)
+            .ConfigureAwait(false);
+
+    // The company's hold first, always: shared by an ordinary posting, its own for one with too many holds to take one by one.
+    private static async Task HoldPostingsAsync(ErpDbContext db, IReadOnlyCollection<Guid> companies, IEnumerable<Hold> documents, List<Hold> keys, CancellationToken ct)
+    {
+        var whole = keys.Select(k => k.Key).Distinct(StringComparer.Ordinal).Take(MostHolds + 1).Count() > MostHolds;
+        await HoldAsync(db, companies.Distinct().Select(c => whole ? Hold.Own(CompanyPostings(c)) : Hold.Shared(CompanyPostings(c))), ct).ConfigureAwait(false);
+        await HoldAsync(db, whole ? documents : documents.Concat(keys), ct).ConfigureAwait(false);
+    }
 
     /// <summary>
     /// Holds, all at once and in the one fixed order, what posting these documents together (a sheet and its journals, in one transaction) reads
@@ -104,7 +121,8 @@ public static class PostingLocks
     {
         ArgumentNullException.ThrowIfNull(db);
         ArgumentNullException.ThrowIfNull(documents);
-        var keys = documents.Select(d => Hold.Own($"document:{d}")).ToList();
+        var held = documents.Select(d => Hold.Own($"document:{d}")).ToList();
+        var keys = new List<Hold>();
         var rows = await db.Set<Models.Documents.Document>().AsNoTracking().Where(d => documents.Contains(d.Id)).ToListAsync(ct).ConfigureAwait(false);
         var typeIds = rows.Select(d => d.TypeId).Distinct().ToList();
         var paying = (await db.Set<DocumentType>().AsNoTracking().Where(t => typeIds.Contains(t.Id) && t.PaysOpenItems).Select(t => t.Id).ToListAsync(ct).ConfigureAwait(false)).ToHashSet();
@@ -115,7 +133,7 @@ public static class PostingLocks
             keys.AddRange(await PostingKeysAsync(db, document, lines[document.Id], paying.Contains(document.TypeId), ct).ConfigureAwait(false));
         }
 
-        await HoldAsync(db, keys, ct).ConfigureAwait(false);
+        await HoldPostingsAsync(db, [.. rows.Select(d => d.CompanyId)], held, keys, ct).ConfigureAwait(false);
     }
 
     private static async Task<List<Hold>> PostingKeysAsync(ErpDbContext db, Models.Documents.Document document, IEnumerable<Models.Transactions.Transaction> lines,

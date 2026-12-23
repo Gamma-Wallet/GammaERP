@@ -221,7 +221,7 @@ public sealed partial class Fiskalizimi(ErpDbContext db, RequestContext request,
         ArgumentNullException.ThrowIfNull(query);
         Administrator();
         var company = await CompanyAsync(ct).ConfigureAwait(false);
-        var rows = db.Set<FiscalReceipt>().AsNoTracking().Where(r => r.Active && r.OwnerId == company);
+        var rows = db.Set<FiscalReceipt>().AsNoTracking().Where(r => r.Active && r.OwnerId == company && r.FiscalProviderId != null);
         if (query.From is { } from)
         {
             var start = new DateTimeOffset(from.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero);

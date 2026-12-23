@@ -109,6 +109,9 @@ public static class ModelMapping
             .HasFilter("active AND card_provider_id IS NOT NULL").HasDatabaseName("ux_bank_notice_card_external");
 
         // A payment link's address is one link's only.
+        // A bill of the system used before comes in once.
+        modelBuilder.Entity<Gamma.Erp.Models.Documents.Document>().HasIndex(d => new { d.ArchiveReference, d.CompanyId, d.TypeId }).IsUnique()
+            .HasFilter("active AND archive_reference IS NOT NULL").HasDatabaseName("ux_document_archive_reference");
         modelBuilder.Entity<Gamma.Erp.Models.Payments.PaymentLink>().HasIndex(l => l.PayToken).IsUnique().HasFilter("active").HasDatabaseName("ux_payment_link_token");
     }
 

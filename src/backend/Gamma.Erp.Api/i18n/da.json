@@ -347,7 +347,6 @@
  "no depreciation scenario of the book fits {0}.": "intet afskrivningsscenarie i protokollen passer til {0}.",
  "no reversal type reverses this document type; set one first.": "ingen tilbageførselstype tilbagefører denne bilagstype; angiv en først.",
  "no scenario fits the transaction {0} ({1}).": "intet scenarie passer til transaktionen {0} ({1}).",
- "no transaction type holds accounts.": "ingen transaktionstype indeholder konti.",
  "nothing is left to reverse.": "der er intet tilbage at tilbageføre.",
  "only a posted document is reversed; an unposted one is changed.": "kun et bogført bilag tilbageføres; et ikke-bogført ændres.",
  "only an administrator changes rights and where users work.": "kun en administrator ændrer rettigheder, og hvor brugere arbejder.",
@@ -495,5 +494,12 @@
 "A figure opens the screen that deals with it: name its menu item.": "Et tal åbner den skærm, der behandler det: angiv menupunktet.",
 "A button stands in a panel: choose the panel it is under.": "En knap står i et panel: vælg panelet.",
 "A panel needs a name.": "Et panel skal have et navn.",
-"A button opens a screen or a new document: name the menu item or the document type.": "En knap åbner en skærm eller et nyt dokument: angiv menupunktet eller dokumenttypen."
+"A button opens a screen or a new document: name the menu item or the document type.": "En knap åbner en skærm eller et nyt dokument: angiv menupunktet eller dokumenttypen.",
+"this bill was brought in from the system used before and is only read here.": "denne faktura er overført fra det tidligere system og kan kun læses her.",
+"The bill {0} is already in, as {1}.": "Fakturaen {0} findes allerede som {1}.",
+"The rows of one bill say the same here, or leave it empty after the first.": "Rækkerne i én faktura har samme værdi her eller er tomme efter den første.",
+"The bill {0} reverses {1}, which is neither in the file nor already in.": "Fakturaen {0} tilbagefører {1}, som hverken er i filen eller allerede findes.",
+"A reversal names the bill it reverses; an invoice names none.": "En tilbageførsel angiver den faktura, den tilbagefører; en faktura angiver ingen.",
+"no line of {0} takes the product {1}.": "ingen linje i {0} tager produktet {1}.",
+"no transaction type of the step's document type holds accounts and has a scenario.": "ingen transaktionstype i trinnets dokumenttype indeholder konti og har et scenarie."
 }

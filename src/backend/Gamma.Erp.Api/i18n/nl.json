@@ -347,7 +347,6 @@
  "no depreciation scenario of the book fits {0}.": "geen afschrijvingsscenario van het boek past bij {0}.",
  "no reversal type reverses this document type; set one first.": "geen stornotype storneert dit documenttype; stel er eerst een in.",
  "no scenario fits the transaction {0} ({1}).": "geen scenario past bij de transactie {0} ({1}).",
- "no transaction type holds accounts.": "geen transactietype bevat rekeningen.",
  "nothing is left to reverse.": "er is niets meer te storneren.",
  "only a posted document is reversed; an unposted one is changed.": "alleen een geboekt document wordt gestorneerd; een niet-geboekt document wordt gewijzigd.",
  "only an administrator changes rights and where users work.": "alleen een beheerder wijzigt rechten en waar gebruikers werken.",
@@ -495,5 +494,12 @@
 "A figure opens the screen that deals with it: name its menu item.": "Een cijfer opent het bijbehorende scherm: geef het menu-item op.",
 "A button stands in a panel: choose the panel it is under.": "Een knop staat in een paneel: kies het paneel.",
 "A panel needs a name.": "Een paneel heeft een naam nodig.",
-"A button opens a screen or a new document: name the menu item or the document type.": "Een knop opent een scherm of een nieuw document: geef het menu-item of het documenttype op."
+"A button opens a screen or a new document: name the menu item or the document type.": "Een knop opent een scherm of een nieuw document: geef het menu-item of het documenttype op.",
+"this bill was brought in from the system used before and is only read here.": "deze factuur komt uit het vorige systeem en is hier alleen te lezen.",
+"The bill {0} is already in, as {1}.": "De factuur {0} is er al, als {1}.",
+"The rows of one bill say the same here, or leave it empty after the first.": "De regels van één factuur zeggen hier hetzelfde of blijven na de eerste leeg.",
+"The bill {0} reverses {1}, which is neither in the file nor already in.": "De factuur {0} draait {1} terug, die niet in het bestand staat en er ook nog niet is.",
+"A reversal names the bill it reverses; an invoice names none.": "Een terugboeking noemt de factuur die ze terugdraait; een factuur noemt er geen.",
+"no line of {0} takes the product {1}.": "geen regel van {0} neemt het product {1}.",
+"no transaction type of the step's document type holds accounts and has a scenario.": "geen transactietype van het documenttype van de stap bevat rekeningen en heeft een scenario."
 }

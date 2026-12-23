@@ -347,7 +347,6 @@
  "no depreciation scenario of the book fits {0}.": "ningún escenario de amortización del libro encaja con {0}.",
  "no reversal type reverses this document type; set one first.": "ningún tipo de extorno extorna este tipo de documento; defina uno primero.",
  "no scenario fits the transaction {0} ({1}).": "ningún escenario encaja con la transacción {0} ({1}).",
- "no transaction type holds accounts.": "ningún tipo de transacción contiene cuentas.",
  "nothing is left to reverse.": "no queda nada por extornar.",
  "only a posted document is reversed; an unposted one is changed.": "solo se extorna un documento contabilizado; uno no contabilizado se modifica.",
  "only an administrator changes rights and where users work.": "solo un administrador cambia los derechos y dónde trabajan los usuarios.",
@@ -495,5 +494,12 @@
 "A figure opens the screen that deals with it: name its menu item.": "Una cifra abre la pantalla que la gestiona: indique el elemento del menú.",
 "A button stands in a panel: choose the panel it is under.": "Un botón va en un panel: elija el panel.",
 "A panel needs a name.": "Un panel necesita un nombre.",
-"A button opens a screen or a new document: name the menu item or the document type.": "Un botón abre una pantalla o un documento nuevo: indique el elemento del menú o el tipo de documento."
+"A button opens a screen or a new document: name the menu item or the document type.": "Un botón abre una pantalla o un documento nuevo: indique el elemento del menú o el tipo de documento.",
+"this bill was brought in from the system used before and is only read here.": "esta factura viene del sistema anterior y aquí solo se consulta.",
+"The bill {0} is already in, as {1}.": "La factura {0} ya existe, como {1}.",
+"The rows of one bill say the same here, or leave it empty after the first.": "Las filas de una factura dicen aquí lo mismo o quedan vacías después de la primera.",
+"The bill {0} reverses {1}, which is neither in the file nor already in.": "La factura {0} anula {1}, que no está en el archivo ni ya importada.",
+"A reversal names the bill it reverses; an invoice names none.": "Una anulación indica la factura que anula; una factura no indica ninguna.",
+"no line of {0} takes the product {1}.": "ninguna línea de {0} admite el producto {1}.",
+"no transaction type of the step's document type holds accounts and has a scenario.": "ningún tipo de transacción del tipo de documento del paso contiene cuentas y tiene un escenario."
 }

@@ -347,7 +347,6 @@
  "no depreciation scenario of the book fits {0}.": "mikään kirjan poistoskenaario ei sovi kohteeseen {0}.",
  "no reversal type reverses this document type; set one first.": "mikään vastakirjaustyyppi ei vastakirjaa tätä asiakirjatyyppiä; aseta sellainen ensin.",
  "no scenario fits the transaction {0} ({1}).": "mikään skenaario ei sovi tapahtumaan {0} ({1}).",
- "no transaction type holds accounts.": "mikään tapahtumatyyppi ei sisällä tilejä.",
  "nothing is left to reverse.": "mitään ei ole jäljellä vastakirjattavaksi.",
  "only a posted document is reversed; an unposted one is changed.": "vain kirjattu asiakirja vastakirjataan; kirjaamatonta muutetaan.",
  "only an administrator changes rights and where users work.": "vain ylläpitäjä muuttaa oikeuksia ja käyttäjien työpaikkoja.",
@@ -495,5 +494,12 @@
 "A figure opens the screen that deals with it: name its menu item.": "Luku avaa sitä käsittelevän näytön: anna valikkokohta.",
 "A button stands in a panel: choose the panel it is under.": "Painike kuuluu paneeliin: valitse paneeli.",
 "A panel needs a name.": "Paneeli tarvitsee nimen.",
-"A button opens a screen or a new document: name the menu item or the document type.": "Painike avaa näytön tai uuden asiakirjan: anna valikkokohta tai asiakirjatyyppi."
+"A button opens a screen or a new document: name the menu item or the document type.": "Painike avaa näytön tai uuden asiakirjan: anna valikkokohta tai asiakirjatyyppi.",
+"this bill was brought in from the system used before and is only read here.": "tämä lasku on tuotu edellisestä järjestelmästä, ja sitä voi täällä vain lukea.",
+"The bill {0} is already in, as {1}.": "Lasku {0} on jo tuotu, numerolla {1}.",
+"The rows of one bill say the same here, or leave it empty after the first.": "Yhden laskun riveillä on tässä sama arvo, tai ne jäävät tyhjiksi ensimmäisen jälkeen.",
+"The bill {0} reverses {1}, which is neither in the file nor already in.": "Lasku {0} peruuttaa laskun {1}, jota ei ole tiedostossa eikä jo tuotuna.",
+"A reversal names the bill it reverses; an invoice names none.": "Peruutus nimeää laskun, jonka se peruuttaa; lasku ei nimeä mitään.",
+"no line of {0} takes the product {1}.": "mikään tositteen {0} rivi ei ota tuotetta {1}.",
+"no transaction type of the step's document type holds accounts and has a scenario.": "millään vaiheen tositelajin tapahtumalajilla ei ole tilejä ja skenaariota."
 }

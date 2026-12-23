@@ -347,7 +347,6 @@
  "no depreciation scenario of the book fits {0}.": "κανένα σενάριο απόσβεσης του βιβλίου δεν ταιριάζει στο {0}.",
  "no reversal type reverses this document type; set one first.": "κανένας τύπος αντιλογισμού δεν αντιλογίζει αυτόν τον τύπο παραστατικού· ορίστε πρώτα έναν.",
  "no scenario fits the transaction {0} ({1}).": "κανένα σενάριο δεν ταιριάζει στη συναλλαγή {0} ({1}).",
- "no transaction type holds accounts.": "κανένας τύπος συναλλαγής δεν περιέχει λογαριασμούς.",
  "nothing is left to reverse.": "δεν απομένει τίποτα για αντιλογισμό.",
  "only a posted document is reversed; an unposted one is changed.": "αντιλογίζεται μόνο καταχωρισμένο παραστατικό· ένα μη καταχωρισμένο τροποποιείται.",
  "only an administrator changes rights and where users work.": "μόνο ένας διαχειριστής αλλάζει τα δικαιώματα και το πού εργάζονται οι χρήστες.",
@@ -495,5 +494,12 @@
 "A figure opens the screen that deals with it: name its menu item.": "Ένας αριθμός ανοίγει την οθόνη που τον αφορά: ορίστε το στοιχείο μενού.",
 "A button stands in a panel: choose the panel it is under.": "Ένα κουμπί ανήκει σε πλαίσιο: επιλέξτε το πλαίσιο.",
 "A panel needs a name.": "Ένα πλαίσιο χρειάζεται όνομα.",
-"A button opens a screen or a new document: name the menu item or the document type.": "Ένα κουμπί ανοίγει οθόνη ή νέο παραστατικό: ορίστε το στοιχείο μενού ή τον τύπο παραστατικού."
+"A button opens a screen or a new document: name the menu item or the document type.": "Ένα κουμπί ανοίγει οθόνη ή νέο παραστατικό: ορίστε το στοιχείο μενού ή τον τύπο παραστατικού.",
+"this bill was brought in from the system used before and is only read here.": "αυτό το τιμολόγιο προέρχεται από το προηγούμενο σύστημα και εδώ μόνο διαβάζεται.",
+"The bill {0} is already in, as {1}.": "Το τιμολόγιο {0} υπάρχει ήδη, ως {1}.",
+"The rows of one bill say the same here, or leave it empty after the first.": "Οι γραμμές ενός τιμολογίου έχουν εδώ την ίδια τιμή ή μένουν κενές μετά την πρώτη.",
+"The bill {0} reverses {1}, which is neither in the file nor already in.": "Το τιμολόγιο {0} αντιλογίζει το {1}, που δεν είναι ούτε στο αρχείο ούτε ήδη καταχωρισμένο.",
+"A reversal names the bill it reverses; an invoice names none.": "Ένας αντιλογισμός ορίζει το τιμολόγιο που αντιλογίζει· ένα τιμολόγιο δεν ορίζει κανένα.",
+"no line of {0} takes the product {1}.": "καμία γραμμή του {0} δεν δέχεται το προϊόν {1}.",
+"no transaction type of the step's document type holds accounts and has a scenario.": "κανένας τύπος συναλλαγής του τύπου παραστατικού του βήματος δεν περιέχει λογαριασμούς με σενάριο."
 }

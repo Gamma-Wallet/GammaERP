@@ -347,7 +347,6 @@
 "no depreciation scenario of the book fits {0}.": "asnjë skenar amortizimi i librit nuk i përshtatet {0}.",
 "no reversal type reverses this document type; set one first.": "asnjë lloj storno nuk korrigjon këtë lloj dokumenti; cakto një më parë.",
 "no scenario fits the transaction {0} ({1}).": "asnjë skenar nuk i përshtatet transaksionit {0} ({1}).",
-"no transaction type holds accounts.": "asnjë lloj transaksioni nuk mban llogari.",
 "nothing is left to reverse.": "nuk ka mbetur asgjë për t'u stornuar.",
 "only a posted document is reversed; an unposted one is changed.": "vetëm një dokument i kontabilizuar stornohet; një i pakontabilizuar ndryshohet.",
 "only an administrator changes rights and where users work.": "vetëm një administrator ndryshon të drejtat dhe vendet ku punojnë përdoruesit.",
@@ -495,5 +494,12 @@
 "A figure opens the screen that deals with it: name its menu item.": "Një shifër hap ekranin që merret me të: jep zërin e menusë.",
 "A button stands in a panel: choose the panel it is under.": "Një buton qëndron në një panel: zgjidh panelin.",
 "A panel needs a name.": "Një panel duhet të ketë emër.",
-"A button opens a screen or a new document: name the menu item or the document type.": "Një buton hap një ekran ose një dokument të ri: jep zërin e menusë ose llojin e dokumentit."
+"A button opens a screen or a new document: name the menu item or the document type.": "Një buton hap një ekran ose një dokument të ri: jep zërin e menusë ose llojin e dokumentit.",
+"this bill was brought in from the system used before and is only read here.": "kjo faturë është sjellë nga sistemi i mëparshëm dhe këtu vetëm lexohet.",
+"The bill {0} is already in, as {1}.": "Fatura {0} është sjellë tashmë, si {1}.",
+"The rows of one bill say the same here, or leave it empty after the first.": "Rreshtat e një fature thonë të njëjtën gjë këtu, ose lihen bosh pas të parit.",
+"The bill {0} reverses {1}, which is neither in the file nor already in.": "Fatura {0} stornon {1}, që nuk është as në skedar, as e sjellë tashmë.",
+"A reversal names the bill it reverses; an invoice names none.": "Një storno emërton faturën që stornon; një faturë nuk emërton asnjë.",
+"no line of {0} takes the product {1}.": "asnjë rresht i {0} nuk e pranon produktin {1}.",
+"no transaction type of the step's document type holds accounts and has a scenario.": "asnjë lloj transaksioni i llojit të dokumentit të hapit nuk mban llogari dhe nuk ka skenar."
 }

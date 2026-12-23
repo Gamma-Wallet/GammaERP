@@ -176,7 +176,7 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
             PaymentMethodId = document.PaymentMethodId, TableId = document.TableId,
             Transactions = [.. transactions.OrderBy(Line).Select(t => ToDto(t) with { TracksSerial = t.ElementId is { } product && tracked.Contains(product), TracksLot = t.ElementId is { } lotted && withLots.Contains(lotted),
                 Serials = [.. serials[t.Id].Select(s => new TransactionSerialDto(s.Serial, s.PartNumber))] })], CreatedFromIds = from, Totals = [.. totals.Select(ToDto)],
-            ReversedDocumentId = document.ReversedDocumentId, ReversedDocumentCode = document.ReversedDocumentCode,
+            ReversedDocumentId = document.ReversedDocumentId, ReversedDocumentCode = document.ReversedDocumentCode, ArchiveReference = document.ArchiveReference,
         };
     }
 
@@ -342,9 +342,9 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
     public async Task DeleteAsync(Guid id, CancellationToken ct)
     {
         var document = await WritableAsync(id, ct).ConfigureAwait(false);
-        if (document.Posted && await db.Set<DocumentType>().AsNoTracking().AnyAsync(t => t.Id == document.TypeId && t.NeverPosted, ct).ConfigureAwait(false))
+        if (document.ArchiveReference is not null || (document.Posted && await db.Set<DocumentType>().AsNoTracking().AnyAsync(t => t.Id == document.TypeId && t.NeverPosted, ct).ConfigureAwait(false)))
         {
-            // It booked nothing (an offer, a contract, an order), so switching it off cancels it; only another user's hold stops it.
+            // It booked nothing (an offer, a contract, an order, a bill brought in from the system used before), so switching it off cancels it; only another user's hold stops it.
             if (await HolderAsync(document.Id, ct).ConfigureAwait(false) is { } holder && holder != request.UserId)
             {
                 throw ValidationException.For("working", $"{ErrorCodes.LockedError}: another user is editing the document.");

@@ -5,6 +5,7 @@ using Gamma.Erp.Models.Documents.Dto;
 using Gamma.Erp.Models.Charts;
 using Gamma.Erp.Models.Platform;
 using Gamma.Erp.Models.Payments;
+using Gamma.Erp.Models.Posting;
 using Gamma.Erp.Models.Transactions;
 using Gamma.Erp.Models.Transactions.Dto;
 using Gamma.Erp.Persistence;
@@ -205,7 +206,7 @@ public sealed class OpeningList(ErpDbContext db, RequestContext request, Visibil
         var net = _lines.Sum(l => l.Debit - l.Credit);
         if (net != 0)
         {
-            var account = await ChartScopeAsync(ct).ConfigureAwait(false);
+            var account = await ChartScopeAsync(entry, ct).ConfigureAwait(false);
             var offset = await OffsetAsync(ct).ConfigureAwait(false);
             journals.Add(Journal(account, new(offset.Id, offset.TypeId, offset.Code, offset.Name.In(TranslatedText)), net < 0 ? -net : 0, net > 0 ? net : 0, null, null));
         }
@@ -260,22 +261,26 @@ public sealed class OpeningList(ErpDbContext db, RequestContext request, Visibil
         var conf = await (from c in db.Set<TransactionTypeConf>().AsNoTracking()
                           join e in db.Set<Elements>().AsNoTracking() on c.ElementsId equals e.Id
                           where c.TransactionTypeId == type.Id && e.Table != null
+                          orderby c.Id
                           select new { c.Id, e.Table }).FirstOrDefaultAsync(ct).ConfigureAwait(false)
             ?? throw ValidationException.For("step", $"{ErrorCodes.NotConfiguredError}: the transaction type {type.Code} has no scope.");
         return new(type, conf.Id, conf.Table!);
     }
 
-    // The line kind that holds accounts: its scope is the chart's table.
-    private async Task<Scope> ChartScopeAsync(CancellationToken ct)
+    // The step's journal line kind that holds accounts and has a scenario to post it: a journal type may hold others over the chart that it never posts.
+    private async Task<Scope> ChartScopeAsync(Guid entry, CancellationToken ct)
     {
         var table = db.Model.FindEntityType(typeof(Chart))!.GetTableName();
         var nodes = await visibility.ConfigurationNodesAsync(ct).ConfigureAwait(false);
-        var found = await (from c in db.Set<TransactionTypeConf>().AsNoTracking()
+        var found = await (from l in db.Set<InterDocumentTypeTransactionType>().AsNoTracking()
+                           join t in db.Set<TransactionType>().AsNoTracking() on l.TransactionTypeId equals t.Id
+                           join c in db.Set<TransactionTypeConf>().AsNoTracking() on (Guid?)t.Id equals c.TransactionTypeId
                            join e in db.Set<Elements>().AsNoTracking() on c.ElementsId equals e.Id
-                           join t in db.Set<TransactionType>().AsNoTracking() on c.TransactionTypeId equals t.Id
-                           where e.Table == table && (t.OwnerId == null || nodes.Contains(t.OwnerId.Value))
+                           where l.DocumentTypeId == entry && e.Table == table && (t.OwnerId == null || nodes.Contains(t.OwnerId.Value))
+                               && db.Set<Scenario>().Any(s => s.DocumentTypeTransactionTypeId == l.Id)
+                           orderby t.Code, c.Id
                            select new { Type = t, c.Id }).FirstOrDefaultAsync(ct).ConfigureAwait(false)
-            ?? throw ValidationException.For("step", $"{ErrorCodes.NotConfiguredError}: no transaction type holds accounts.");
+            ?? throw ValidationException.For("step", $"{ErrorCodes.NotConfiguredError}: no transaction type of the step's document type holds accounts and has a scenario.");
         return new(found.Type, found.Id, table!);
     }
 

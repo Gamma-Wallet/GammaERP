@@ -347,7 +347,6 @@
 "no depreciation scenario of the book fits {0}.": "žiadny scenár odpisovania knihy nezodpovedá {0}.",
 "no reversal type reverses this document type; set one first.": "žiadny typ storna nestornuje tento typ dokladu; najprv ho nastavte.",
 "no scenario fits the transaction {0} ({1}).": "transakcii {0} ({1}) nezodpovedá žiadny scenár.",
-"no transaction type holds accounts.": "žiadny typ transakcie neobsahuje účty.",
 "nothing is left to reverse.": "nie je čo stornovať.",
 "only a posted document is reversed; an unposted one is changed.": "stornuje sa len zaúčtovaný doklad; nezaúčtovaný sa upraví.",
 "only an administrator changes rights and where users work.": "práva a miesta práce používateľov mení len správca.",
@@ -495,5 +494,12 @@
 "A figure opens the screen that deals with it: name its menu item.": "Údaj otvára príslušnú obrazovku: uveďte položku menu.",
 "A button stands in a panel: choose the panel it is under.": "Tlačidlo patrí do panela: vyberte panel.",
 "A panel needs a name.": "Panel potrebuje názov.",
-"A button opens a screen or a new document: name the menu item or the document type.": "Tlačidlo otvára obrazovku alebo nový doklad: uveďte položku menu alebo typ dokladu."
+"A button opens a screen or a new document: name the menu item or the document type.": "Tlačidlo otvára obrazovku alebo nový doklad: uveďte položku menu alebo typ dokladu.",
+"this bill was brought in from the system used before and is only read here.": "tento doklad bol prevzatý z predchádzajúceho systému a tu sa iba číta.",
+"The bill {0} is already in, as {1}.": "Doklad {0} je už zadaný ako {1}.",
+"The rows of one bill say the same here, or leave it empty after the first.": "Riadky jedného dokladu tu uvádzajú to isté alebo zostávajú po prvom prázdne.",
+"The bill {0} reverses {1}, which is neither in the file nor already in.": "Doklad {0} stornuje {1}, ktorý nie je v súbore ani už zadaný.",
+"A reversal names the bill it reverses; an invoice names none.": "Storno uvádza doklad, ktorý stornuje; faktúra neuvádza žiadny.",
+"no line of {0} takes the product {1}.": "žiadny riadok dokladu {0} neprijíma produkt {1}.",
+"no transaction type of the step's document type holds accounts and has a scenario.": "žiadny typ transakcie typu dokladu tohto kroku neobsahuje účty a nemá scenár."
 }

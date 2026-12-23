@@ -347,7 +347,6 @@
  "no depreciation scenario of the book fits {0}.": "żaden scenariusz amortyzacji księgi nie pasuje do {0}.",
  "no reversal type reverses this document type; set one first.": "żaden typ storna nie stornuje tego typu dokumentu; najpierw go ustaw.",
  "no scenario fits the transaction {0} ({1}).": "żaden scenariusz nie pasuje do transakcji {0} ({1}).",
- "no transaction type holds accounts.": "żaden typ transakcji nie obejmuje kont.",
  "nothing is left to reverse.": "nie zostało nic do stornowania.",
  "only a posted document is reversed; an unposted one is changed.": "stornuje się tylko zaksięgowany dokument; niezaksięgowany się zmienia.",
  "only an administrator changes rights and where users work.": "tylko administrator zmienia uprawnienia i miejsca pracy użytkowników.",
@@ -495,5 +494,12 @@
 "A figure opens the screen that deals with it: name its menu item.": "Liczba otwiera właściwy ekran: podaj pozycję menu.",
 "A button stands in a panel: choose the panel it is under.": "Przycisk znajduje się w panelu: wybierz panel.",
 "A panel needs a name.": "Panel musi mieć nazwę.",
-"A button opens a screen or a new document: name the menu item or the document type.": "Przycisk otwiera ekran lub nowy dokument: podaj pozycję menu lub typ dokumentu."
+"A button opens a screen or a new document: name the menu item or the document type.": "Przycisk otwiera ekran lub nowy dokument: podaj pozycję menu lub typ dokumentu.",
+"this bill was brought in from the system used before and is only read here.": "ta faktura pochodzi z poprzedniego systemu i można ją tu tylko odczytać.",
+"The bill {0} is already in, as {1}.": "Faktura {0} już istnieje, jako {1}.",
+"The rows of one bill say the same here, or leave it empty after the first.": "Wiersze jednej faktury zawierają tu to samo lub po pierwszym pozostają puste.",
+"The bill {0} reverses {1}, which is neither in the file nor already in.": "Faktura {0} stornuje {1}, której nie ma ani w pliku, ani wśród już wprowadzonych.",
+"A reversal names the bill it reverses; an invoice names none.": "Storno wskazuje fakturę, którą stornuje; faktura nie wskazuje żadnej.",
+"no line of {0} takes the product {1}.": "żaden wiersz {0} nie przyjmuje produktu {1}.",
+"no transaction type of the step's document type holds accounts and has a scenario.": "żaden typ transakcji typu dokumentu tego kroku nie zawiera kont i nie ma scenariusza."
 }

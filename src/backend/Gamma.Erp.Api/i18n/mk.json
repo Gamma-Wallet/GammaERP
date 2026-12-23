@@ -347,7 +347,6 @@
  "no depreciation scenario of the book fits {0}.": "ниту едно сценарио на амортизација од книгата не одговара на {0}.",
  "no reversal type reverses this document type; set one first.": "ниту еден сторно-тип не го сторнира овој тип на документ; прво поставете еден.",
  "no scenario fits the transaction {0} ({1}).": "ниту едно сценарио не одговара на трансакцијата {0} ({1}).",
- "no transaction type holds accounts.": "ниту еден тип на трансакција не содржи конта.",
  "nothing is left to reverse.": "нема ништо преостанато за сторнирање.",
  "only a posted document is reversed; an unposted one is changed.": "се сторнира само прокнижен документ; непрокнижениот се менува.",
  "only an administrator changes rights and where users work.": "само администратор ги менува правата и местата каде што работат корисниците.",
@@ -495,5 +494,12 @@
 "A figure opens the screen that deals with it: name its menu item.": "Бројката го отвора соодветниот екран: наведете ја ставката од менито.",
 "A button stands in a panel: choose the panel it is under.": "Копчето стои во панел: изберете го панелот.",
 "A panel needs a name.": "Панелот мора да има име.",
-"A button opens a screen or a new document: name the menu item or the document type.": "Копчето отвора екран или нов документ: наведете ја ставката од менито или видот на документ."
+"A button opens a screen or a new document: name the menu item or the document type.": "Копчето отвора екран или нов документ: наведете ја ставката од менито или видот на документ.",
+"this bill was brought in from the system used before and is only read here.": "оваа фактура е пренесена од претходниот систем и тука само се чита.",
+"The bill {0} is already in, as {1}.": "Фактурата {0} веќе е внесена, како {1}.",
+"The rows of one bill say the same here, or leave it empty after the first.": "Редовите на една фактура тука го кажуваат истото или остануваат празни по првиот.",
+"The bill {0} reverses {1}, which is neither in the file nor already in.": "Фактурата {0} ја сторнира {1}, која не е ни во датотеката ни веќе внесена.",
+"A reversal names the bill it reverses; an invoice names none.": "Сторното ја наведува фактурата што ја сторнира; фактурата не наведува ниту една.",
+"no line of {0} takes the product {1}.": "ниеден ред на {0} не го прима производот {1}.",
+"no transaction type of the step's document type holds accounts and has a scenario.": "ниеден вид трансакција од видот документ на чекорот не содржи сметки и нема сценарио."
 }

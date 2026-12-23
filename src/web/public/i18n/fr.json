@@ -1604,5 +1604,6 @@
 "New document it opens": "Nouveau document ouvert",
 "Opens filtered on": "Ouvre avec le filtre",
 "What it counts": "Ce qui est compté",
-"Home page buttons": "Boutons de la page d'accueil"
+"Home page buttons": "Boutons de la page d'accueil",
+"Brought in from the system used before: this bill is only read. The opening balances carry its amounts and stock.": "Reprise du système précédent : cette facture se consulte seulement. Ses montants et son stock sont dans les soldes d’ouverture."
 }

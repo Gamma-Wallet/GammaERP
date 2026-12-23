@@ -347,7 +347,6 @@
  "no depreciation scenario of the book fits {0}.": "kein Abschreibungsszenario des Buches passt zu {0}.",
  "no reversal type reverses this document type; set one first.": "keine Stornoart storniert diese Belegart; legen Sie zuerst eine fest.",
  "no scenario fits the transaction {0} ({1}).": "kein Szenario passt zur Transaktion {0} ({1}).",
- "no transaction type holds accounts.": "keine Transaktionsart enthält Konten.",
  "nothing is left to reverse.": "es ist nichts mehr zu stornieren.",
  "only a posted document is reversed; an unposted one is changed.": "nur ein gebuchter Beleg wird storniert; ein nicht gebuchter wird geändert.",
  "only an administrator changes rights and where users work.": "nur ein Administrator ändert Rechte und Arbeitsorte der Benutzer.",
@@ -495,5 +494,12 @@
 "A figure opens the screen that deals with it: name its menu item.": "Eine Zahl öffnet die zugehörige Seite: Geben Sie den Menüpunkt an.",
 "A button stands in a panel: choose the panel it is under.": "Eine Schaltfläche gehört in einen Bereich: Wählen Sie den Bereich.",
 "A panel needs a name.": "Ein Bereich braucht einen Namen.",
-"A button opens a screen or a new document: name the menu item or the document type.": "Eine Schaltfläche öffnet eine Seite oder einen neuen Beleg: Geben Sie den Menüpunkt oder die Belegart an."
+"A button opens a screen or a new document: name the menu item or the document type.": "Eine Schaltfläche öffnet eine Seite oder einen neuen Beleg: Geben Sie den Menüpunkt oder die Belegart an.",
+"this bill was brought in from the system used before and is only read here.": "diese Rechnung stammt aus dem früheren System und kann hier nur gelesen werden.",
+"The bill {0} is already in, as {1}.": "Die Rechnung {0} ist bereits vorhanden, als {1}.",
+"The rows of one bill say the same here, or leave it empty after the first.": "Die Zeilen einer Rechnung enthalten hier dasselbe oder bleiben nach der ersten leer.",
+"The bill {0} reverses {1}, which is neither in the file nor already in.": "Die Rechnung {0} storniert {1}, die weder in der Datei steht noch bereits vorhanden ist.",
+"A reversal names the bill it reverses; an invoice names none.": "Ein Storno nennt die Rechnung, die es storniert; eine Rechnung nennt keine.",
+"no line of {0} takes the product {1}.": "keine Zeile von {0} nimmt das Produkt {1} auf.",
+"no transaction type of the step's document type holds accounts and has a scenario.": "keine Transaktionsart der Belegart des Schritts enthält Konten und hat ein Szenario."
 }

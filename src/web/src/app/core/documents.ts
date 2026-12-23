@@ -87,6 +87,8 @@ export interface DocumentData extends Omit<Element, 'values'> {
   totals: DocumentTotal[];
   reversedDocumentId: string | null;
   reversedDocumentCode: string | null;
+  /** The key of a bill brought in from the system used before: only read. */
+  archiveReference: string | null;
 }
 
 export interface Option {
@@ -299,6 +301,7 @@ export function blankDocument(typeId: string, categoryId: string): DocumentData 
     accessUserIds: [], accessRoleIds: [], postingDate: localToday(), documentDate: localToday(), fromId: null, fromName: null, toId: null, toName: null,
     posted: false, externalNumber: null, paymentMethodId: null, transactions: [], createdFromIds: [], totals: [], reversedDocumentId: null,
     reversedDocumentCode: null,
+    archiveReference: null,
   };
 }
 

@@ -15,7 +15,8 @@ public sealed class FiscalReceipt : Row
     /// <summary>The bill (or the reversal, the money document, the imported purchase draft); empty for an opening cash report.</summary>
     public Guid? DocumentId { get; set; }
 
-    public Guid FiscalProviderId { get; set; }
+    /// <summary>The connection it went through; empty on a bill brought in from the system used before, which keeps the codes it was given there.</summary>
+    public Guid? FiscalProviderId { get; set; }
 
     /// <summary>The series the number comes from; empty for EasyPos, whose device numbers the bills.</summary>
     public Guid? FiscalSeriesId { get; set; }

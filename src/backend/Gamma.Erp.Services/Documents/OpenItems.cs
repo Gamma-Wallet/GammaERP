@@ -33,7 +33,7 @@ public sealed class OpenItems(ErpDbContext db, Visibility visibility)
     {
         var companies = await visibility.CompaniesAsync(ct).ConfigureAwait(false);
         var holding = db.Set<DocumentType>().Where(t => t.HoldsOpenItem).Select(t => t.Id);
-        var documents = await db.Set<Document>().AsNoTracking().Where(d => d.Active && d.Posted && holding.Contains(d.TypeId) && companies.Contains(d.CompanyId) && d.PostingDate <= asOf
+        var documents = await db.Set<Document>().AsNoTracking().Where(d => d.Active && d.Posted && d.ArchiveReference == null && holding.Contains(d.TypeId) && companies.Contains(d.CompanyId) && d.PostingDate <= asOf
             && (partnerId == null || d.FromId == partnerId || d.ToId == partnerId)).ToListAsync(ct).ConfigureAwait(false);
         var ids = documents.Select(d => d.Id).ToList();
         var sides = documents.SelectMany(d => new[] { d.FromId, d.ToId }).OfType<Guid>().Distinct().ToList();

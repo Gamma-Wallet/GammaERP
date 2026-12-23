@@ -347,7 +347,6 @@
 "no depreciation scenario of the book fits {0}.": "a könyv egyetlen értékcsökkenési forgatókönyve sem illik ehhez: {0}.",
 "no reversal type reverses this document type; set one first.": "egyetlen sztornótípus sem sztornózza ezt a bizonylattípust; először állítson be egyet.",
 "no scenario fits the transaction {0} ({1}).": "egyetlen forgatókönyv sem illik a(z) {0} tranzakcióhoz ({1}).",
-"no transaction type holds accounts.": "egyetlen tranzakciótípus sem tartalmaz főkönyvi számlákat.",
 "nothing is left to reverse.": "nincs több sztornózandó.",
 "only a posted document is reversed; an unposted one is changed.": "csak lekönyvelt bizonylat sztornózható; a le nem könyveltet módosítani kell.",
 "only an administrator changes rights and where users work.": "a jogokat és a felhasználók munkahelyeit csak adminisztrátor módosíthatja.",
@@ -495,5 +494,12 @@
 "A figure opens the screen that deals with it: name its menu item.": "A szám a hozzá tartozó képernyőt nyitja meg: adja meg a menüpontot.",
 "A button stands in a panel: choose the panel it is under.": "A gomb egy panelen áll: válassza ki a panelt.",
 "A panel needs a name.": "A panelnek névre van szüksége.",
-"A button opens a screen or a new document: name the menu item or the document type.": "A gomb képernyőt vagy új bizonylatot nyit meg: adja meg a menüpontot vagy a bizonylattípust."
+"A button opens a screen or a new document: name the menu item or the document type.": "A gomb képernyőt vagy új bizonylatot nyit meg: adja meg a menüpontot vagy a bizonylattípust.",
+"this bill was brought in from the system used before and is only read here.": "ez a számla a korábbi rendszerből származik, és itt csak olvasható.",
+"The bill {0} is already in, as {1}.": "A(z) {0} számla már szerepel, mint {1}.",
+"The rows of one bill say the same here, or leave it empty after the first.": "Egy számla sorai itt ugyanazt tartalmazzák, vagy az első után üresek.",
+"The bill {0} reverses {1}, which is neither in the file nor already in.": "A(z) {0} számla a(z) {1} számlát sztornózza, amely nincs a fájlban, és még nem is szerepel.",
+"A reversal names the bill it reverses; an invoice names none.": "A sztornó megnevezi a sztornózott számlát; egy számla nem nevez meg egyet sem.",
+"no line of {0} takes the product {1}.": "a(z) {0} egyik sora sem fogadja a(z) {1} terméket.",
+"no transaction type of the step's document type holds accounts and has a scenario.": "a lépés bizonylattípusának egyik tranzakciótípusa sem tartalmaz számlákat forgatókönyvvel."
 }

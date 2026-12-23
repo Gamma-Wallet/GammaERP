@@ -15,6 +15,9 @@ public sealed class Movements(ErpDbContext db, Document document, CostLayerBook?
 {
     private readonly List<Func<CancellationToken, Task>> _changes = [];
 
+    // The specific products already found or made, so a line of the same product reads nothing again.
+    private readonly Dictionary<(Guid Product, Guid Unit), Guid> _specifics = [];
+
     internal void Balance(IEntityType table, IEntityType element, Guid holder, Transaction t, decimal debit, decimal credit, decimal debitLcu, decimal creditLcu) =>
         _changes.Add(_ =>
         {
@@ -141,29 +144,45 @@ public sealed class Movements(ErpDbContext db, Document document, CostLayerBook?
     /// <summary>Writes the changes; called inside posting's database transaction, before it saves.</summary>
     public async Task ApplyAsync(CancellationToken ct)
     {
-        foreach (var change in _changes)
+        // Looking for a tracked row compares every tracked row with its first values each time: with thousands of lines that takes minutes. Nothing
+        // here reads what that finds (new rows are added themselves), and saving does it once for all.
+        var detects = db.ChangeTracker.AutoDetectChangesEnabled;
+        db.ChangeTracker.AutoDetectChangesEnabled = false;
+        try
         {
-            await change(ct).ConfigureAwait(false);
-        }
+            foreach (var change in _changes)
+            {
+                await change(ct).ConfigureAwait(false);
+            }
 
-        if (layers is not null)
+            if (layers is not null)
+            {
+                await layers.ApplyAsync(SpecificAsync, ct).ConfigureAwait(false);
+            }
+        }
+        finally
         {
-            await layers.ApplyAsync(SpecificAsync, ct).ConfigureAwait(false);
+            db.ChangeTracker.AutoDetectChangesEnabled = detects;
         }
     }
 
     /// <summary>The specific product (product × unit), made on first use.</summary>
     private async Task<Guid> SpecificAsync(Guid product, Guid unit, CancellationToken ct)
     {
-        var local = db.ChangeTracker.Entries<InterProductSpecificUnit>().Select(e => e.Entity).FirstOrDefault(s => s.ProductId == product && s.UnitId == unit);
-        var existing = local ?? await db.Set<InterProductSpecificUnit>().FirstOrDefaultAsync(s => s.ProductId == product && s.UnitId == unit, ct).ConfigureAwait(false);
-        if (existing is not null)
+        if (_specifics.TryGetValue((product, unit), out var known))
         {
-            return existing.Id;
+            return known;
         }
 
-        var made = new InterProductSpecificUnit { ProductId = product, UnitId = unit, OwnerId = document.OwnerId };
-        db.Add(made);
-        return made.Id;
+        var local = db.ChangeTracker.Entries<InterProductSpecificUnit>().Select(e => e.Entity).FirstOrDefault(s => s.ProductId == product && s.UnitId == unit);
+        var existing = local ?? await db.Set<InterProductSpecificUnit>().FirstOrDefaultAsync(s => s.ProductId == product && s.UnitId == unit, ct).ConfigureAwait(false);
+        if (existing is null)
+        {
+            existing = new InterProductSpecificUnit { ProductId = product, UnitId = unit, OwnerId = document.OwnerId };
+            db.Add(existing);
+        }
+
+        _specifics[(product, unit)] = existing.Id;
+        return existing.Id;
     }
 }

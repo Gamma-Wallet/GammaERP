@@ -16206,6 +16206,8 @@ export interface components {
              */
             reversedDocumentId?: null | string;
             reversedDocumentCode?: null | string;
+            /** @description The key of a bill brought in from the system used before; such a document is only read. */
+            archiveReference?: null | string;
             /** Format: uuid */
             typeId?: string;
             code?: null | string;

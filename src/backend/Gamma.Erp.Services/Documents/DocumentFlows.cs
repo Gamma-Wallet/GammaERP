@@ -159,6 +159,11 @@ public sealed partial class DocumentService
 
     private async Task<string?> RefusedAsync(Document source, DocumentTypeFlow flow, CancellationToken ct)
     {
+        if (source.ArchiveReference is not null)
+        {
+            return ArchivedOnly;
+        }
+
         if (await ApprovalsHere.RefusalAsync(source, ct).ConfigureAwait(false) is { } waits)
         {
             return waits;

@@ -53,4 +53,7 @@ public sealed record DocumentDto : ElementDto
     public Guid? ReversedDocumentId { get; init; }
 
     public string? ReversedDocumentCode { get; init; }
+
+    /// <summary>The key of a bill brought in from the system used before; such a document is only read.</summary>
+    public string? ArchiveReference { get; init; }
 }

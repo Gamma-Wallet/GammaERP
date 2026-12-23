@@ -176,7 +176,7 @@ export class DocumentEditor {
   protected readonly headTab = signal<string | null>('header');
   protected readonly headTabs = computed<Tab[]>(() => [{ id: 'header', label: t('Header') }, { id: 'properties', label: t('Properties'), count: this.properties().length }]);
   /** A posted document that is not itself a reversal is reversed; the rest of reversal is unchanged. */
-  protected readonly canReverse = computed(() => !!this.document()?.posted && !this.form()?.isReversal && this.form()?.hasReversal !== false);
+  protected readonly canReverse = computed(() => !!this.document()?.posted && !this.document()?.archiveReference && !this.form()?.isReversal && this.form()?.hasReversal !== false);
   /** What this document may make, and what was made from it. */
   protected readonly flows = signal<DocumentFlow[]>([]);
   protected readonly opportunities = signal<SelectOption[]>([]);
@@ -236,7 +236,8 @@ export class DocumentEditor {
     if (e?.enabled || e?.sent) {
       steps.push({ key: 'sent', label: t('Sent to {0}', e.network ?? 'Jinius'), done: !!e.sent?.externalId });
     }
-    if (form.holdsOpenItem && !form.isReversal) {
+    // Whether a bill brought in from the system used before was paid stands in the opening balances, not here.
+    if (form.holdsOpenItem && !form.isReversal && !document.archiveReference) {
       const open = this.open();
       steps.push({ key: 'paid', label: t('Paid'), done: document.posted && (!!e?.sent?.paymentId || (open !== undefined && (open === null || open.open === 0))) });
     }
@@ -353,7 +354,7 @@ export class DocumentEditor {
   private async loadRecord(id: string, current: () => boolean = () => true): Promise<void> {
     const [changes, open] = await Promise.all([
       this.api.changes(id).catch(orElse(null)),
-      this.form()?.holdsOpenItem && this.document()?.posted ? this.api.openAmount(id).catch(orElse(undefined)) : Promise.resolve(null),
+      this.form()?.holdsOpenItem && this.document()?.posted && !this.document()?.archiveReference ? this.api.openAmount(id).catch(orElse(undefined)) : Promise.resolve(null),
     ]);
     if (current()) {
       this.changes.set(changes);
@@ -498,7 +499,7 @@ export class DocumentEditor {
 
   /** E-invoicing (Jinius) of a posted document: whether it may be sent, and what the network last said of it. */
   private async loadEInvoice(document: DocumentData): Promise<void> {
-    this.einvoice.set(document.posted && document.id ? await this.api.einvoice(document.id).catch(orElse(null)) : null);
+    this.einvoice.set(document.posted && !document.archiveReference && document.id ? await this.api.einvoice(document.id).catch(orElse(null)) : null);
   }
 
   /** The network's word for the invoice, shown next to Posted: sent, approved, paid… and when the ERP booked the payment. */

@@ -809,6 +809,7 @@ migration_item:NUMBERS	Name	Next document numbers	Numrat e ardhshëm të dokumen
 migration_item:OPENING_PARTNERS	Name	Opening balances: clients and suppliers	Bilancet e çeljes: klientët dhe furnitorët	Saldi di apertura: clienti e fornitori	Υπόλοιπα έναρξης: πελάτες και προμηθευτές
 migration_item:OPENING_CASH	Name	Opening balances: banks, cash desks and staff	Bilancet e çeljes: bankat, arkat dhe personeli	Saldi di apertura: banche, casse e personale	Υπόλοιπα έναρξης: τράπεζες, ταμεία και προσωπικό
 migration_item:OPENING_CHART	Name	Opening balances: the chart	Bilancet e çeljes: plani kontabël	Saldi di apertura: il piano dei conti	Υπόλοιπα έναρξης: το λογιστικό σχέδιο
+migration_item:PAST_BILLS	Name	Bills of the system used before	Faturat e sistemit të mëparshëm	Fatture del sistema precedente	Τιμολόγια του προηγούμενου συστήματος
 migration_item:CHART	Name	Chart of accounts	Plani kontabël	Piano dei conti	Λογιστικό σχέδιο
 migration_item:POSTING_GROUPS	Name	Posting groups	Grupet e kontabilizimit	Gruppi di registrazione	Ομάδες λογιστικοποίησης
 migration_item:DOCUMENT_CATEGORIES	Name	Document categories	Kategoritë e dokumenteve	Categorie di documenti	Κατηγορίες εγγράφων

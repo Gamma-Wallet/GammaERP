@@ -50,6 +50,7 @@ public sealed partial class DocumentService
         }
 
         var original = await WritableAsync(id, ct).ConfigureAwait(false);
+        NotArchived(original);
         if (!original.Posted)
         {
             throw ValidationException.For("posted", $"{ErrorCodes.ReversalError}: only a posted document is reversed; an unposted one is changed.");

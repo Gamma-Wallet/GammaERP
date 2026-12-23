@@ -347,7 +347,6 @@
 "no depreciation scenario of the book fits {0}.": "nijedan scenarij amortizacije knjige ne odgovara za {0}.",
 "no reversal type reverses this document type; set one first.": "nijedna vrsta storna ne stornira ovu vrstu dokumenta; najprije je postavite.",
 "no scenario fits the transaction {0} ({1}).": "nijedan scenarij ne odgovara transakciji {0} ({1}).",
-"no transaction type holds accounts.": "nijedna vrsta transakcije ne sadrži konta.",
 "nothing is left to reverse.": "nema više ničega za stornirati.",
 "only a posted document is reversed; an unposted one is changed.": "stornira se samo proknjiženi dokument; neproknjiženi se mijenja.",
 "only an administrator changes rights and where users work.": "samo administrator mijenja prava i mjesta rada korisnika.",
@@ -495,5 +494,12 @@
 "A figure opens the screen that deals with it: name its menu item.": "Brojka otvara zaslon koji se njome bavi: navedite stavku izbornika.",
 "A button stands in a panel: choose the panel it is under.": "Gumb se nalazi na ploči: odaberite ploču.",
 "A panel needs a name.": "Ploča treba naziv.",
-"A button opens a screen or a new document: name the menu item or the document type.": "Gumb otvara zaslon ili novi dokument: navedite stavku izbornika ili vrstu dokumenta."
+"A button opens a screen or a new document: name the menu item or the document type.": "Gumb otvara zaslon ili novi dokument: navedite stavku izbornika ili vrstu dokumenta.",
+"this bill was brought in from the system used before and is only read here.": "ovaj je račun prenesen iz prethodnog sustava i ovdje se samo čita.",
+"The bill {0} is already in, as {1}.": "Račun {0} već postoji, kao {1}.",
+"The rows of one bill say the same here, or leave it empty after the first.": "Redci jednog računa ovdje navode isto ili ostaju prazni nakon prvog.",
+"The bill {0} reverses {1}, which is neither in the file nor already in.": "Račun {0} stornira {1}, kojeg nema ni u datoteci ni među već unesenima.",
+"A reversal names the bill it reverses; an invoice names none.": "Storno navodi račun koji stornira; račun ne navodi nijedan.",
+"no line of {0} takes the product {1}.": "nijedan redak dokumenta {0} ne prima proizvod {1}.",
+"no transaction type of the step's document type holds accounts and has a scenario.": "nijedna vrsta transakcije vrste dokumenta ovog koraka ne sadrži konta i nema scenarij."
 }

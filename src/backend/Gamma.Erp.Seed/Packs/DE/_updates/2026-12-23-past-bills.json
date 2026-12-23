@@ -1,0 +1,34 @@
+{
+ "name": "2026-12-23-past-bills",
+ "title": "Migration: the bills of the system used before",
+ "country": "DE",
+ "since": "2f0789b2",
+ "made": "2026-12-23",
+ "entries": [
+  {
+   "op": "add",
+   "model": "MigrationItem",
+   "key": "migration_item:PAST_BILLS",
+   "row": {
+    "Key": "migration_item:PAST_BILLS",
+    "IdSup": null,
+    "Active": true,
+    "Code": "PAST_BILLS",
+    "Name": {
+     "en": "Bills of the system used before",
+     "de": "Rechnungen aus dem früheren System"
+    },
+    "Kind": "PastDocuments",
+    "Entity": null,
+    "Requires": "PARTNERS,PRODUCTS,DOCUMENT_TYPES,VAT_GROUPS",
+    "OffsetAccount": null,
+    "DocumentTypeId": null,
+    "SortOrder": 21.0
+   },
+   "match": {
+    "Code": "PAST_BILLS"
+   }
+  }
+ ],
+ "anchors": {}
+}

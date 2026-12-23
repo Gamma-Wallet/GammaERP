@@ -70,7 +70,7 @@ public sealed partial class EasyPosFiscalisation(ErpDbContext db, Visibility vis
         var done = new List<FiscalReceiptDto>();
         foreach (var id in documentIds.Distinct())
         {
-            var document = await db.Set<Document>().AsNoTracking().FirstOrDefaultAsync(d => d.Id == id && d.Posted && d.Active, ct).ConfigureAwait(false);
+            var document = await db.Set<Document>().AsNoTracking().FirstOrDefaultAsync(d => d.Id == id && d.Posted && d.Active && d.ArchiveReference == null, ct).ConfigureAwait(false);
             if (document is null)
             {
                 continue;

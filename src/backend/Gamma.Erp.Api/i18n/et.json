@@ -347,7 +347,6 @@
 "no depreciation scenario of the book fits {0}.": "ükski raamatu kulumistsenaarium ei sobi {0} jaoks.",
 "no reversal type reverses this document type; set one first.": "ükski storno liik ei storneeri seda dokumendi liiki; määrake see esmalt.",
 "no scenario fits the transaction {0} ({1}).": "ükski stsenaarium ei sobi tehingule {0} ({1}).",
-"no transaction type holds accounts.": "ükski tehingu liik ei sisalda kontosid.",
 "nothing is left to reverse.": "midagi pole enam storneerida.",
 "only a posted document is reversed; an unposted one is changed.": "storneerida saab ainult kirjendatud dokumenti; kirjendamata dokumenti muudetakse.",
 "only an administrator changes rights and where users work.": "ainult administraator muudab õigusi ja seda, kus kasutajad töötavad.",
@@ -495,5 +494,12 @@
 "A figure opens the screen that deals with it: name its menu item.": "Arv avab sellega tegeleva kuva: määrake menüüpunkt.",
 "A button stands in a panel: choose the panel it is under.": "Nupp asub paneelil: valige paneel.",
 "A panel needs a name.": "Paneel vajab nime.",
-"A button opens a screen or a new document: name the menu item or the document type.": "Nupp avab kuva või uue dokumendi: määrake menüüpunkt või dokumendi liik."
+"A button opens a screen or a new document: name the menu item or the document type.": "Nupp avab kuva või uue dokumendi: määrake menüüpunkt või dokumendi liik.",
+"this bill was brought in from the system used before and is only read here.": "see arve on toodud eelmisest süsteemist ja on siin ainult lugemiseks.",
+"The bill {0} is already in, as {1}.": "Arve {0} on juba olemas kui {1}.",
+"The rows of one bill say the same here, or leave it empty after the first.": "Ühe arve read ütlevad siin sama või jäävad pärast esimest tühjaks.",
+"The bill {0} reverses {1}, which is neither in the file nor already in.": "Arve {0} tühistab arve {1}, mida pole failis ega juba olemas.",
+"A reversal names the bill it reverses; an invoice names none.": "Tühistus nimetab arve, mille see tühistab; arve ei nimeta ühtegi.",
+"no line of {0} takes the product {1}.": "ükski dokumendi {0} rida ei võta toodet {1}.",
+"no transaction type of the step's document type holds accounts and has a scenario.": "ükski sammu dokumendiliigi tehinguliik ei sisalda kontosid ega oma stsenaariumi."
 }

@@ -414,5 +414,21 @@
   "OffsetAccount": null,
   "DocumentTypeId": "document_type:GENERAL_JOURNAL_ENTRY",
   "SortOrder": 20.0
+ },
+ {
+  "Key": "migration_item:PAST_BILLS",
+  "IdSup": null,
+  "Active": true,
+  "Code": "PAST_BILLS",
+  "Name": {
+   "en": "Bills of the system used before",
+   "lv": "Iepriekšējās sistēmas rēķini"
+  },
+  "Kind": "PastDocuments",
+  "Entity": null,
+  "Requires": "PARTNERS,PRODUCTS,DOCUMENT_TYPES,VAT_GROUPS",
+  "OffsetAccount": null,
+  "DocumentTypeId": null,
+  "SortOrder": 21.0
  }
 ]

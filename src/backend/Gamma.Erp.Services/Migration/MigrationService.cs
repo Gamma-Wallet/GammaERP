@@ -43,7 +43,7 @@ public sealed class MigrationService(ErpDbContext db, RequestContext request, Vi
     public const string Screen = "migration";
 
     /// <summary>The kinds of list the engine reads and writes.</summary>
-    public static readonly IReadOnlyList<string> Kinds = [ElementsKind, CategoriesKind, PricesKind, RatesKind, NumbersKind, OpeningKind, PostingGroupsKind, DocumentTypesKind, TypesKind, LineKindsKind, OpeningStockKind, OpeningAssetsKind, VatGroupsKind, DocumentVatKind, VatBoxesKind, VatRulesKind];
+    public static readonly IReadOnlyList<string> Kinds = [ElementsKind, CategoriesKind, PricesKind, RatesKind, NumbersKind, OpeningKind, PostingGroupsKind, DocumentTypesKind, TypesKind, LineKindsKind, OpeningStockKind, OpeningAssetsKind, PastDocumentsKind, VatGroupsKind, DocumentVatKind, VatBoxesKind, VatRulesKind];
 
     /// <summary>The rows one file may hold.</summary>
     public const int MaxRows = 20000;
@@ -53,7 +53,7 @@ public sealed class MigrationService(ErpDbContext db, RequestContext request, Vi
 
     public const string ContentType = Printing.ExcelExport.ContentType;
 
-    private const string ElementsKind = "Elements", CategoriesKind = "Categories", PricesKind = "Prices", RatesKind = "Rates", NumbersKind = "Numbers", OpeningKind = "Opening", PostingGroupsKind = "PostingGroups", DocumentTypesKind = "DocumentTypes", TypesKind = "Types", LineKindsKind = "LineKinds", OpeningStockKind = "OpeningStock", OpeningAssetsKind = "OpeningAssets", VatGroupsKind = "VatGroups", DocumentVatKind = "DocumentVat", VatBoxesKind = "VatBoxes", VatRulesKind = "VatRules";
+    private const string ElementsKind = "Elements", CategoriesKind = "Categories", PricesKind = "Prices", RatesKind = "Rates", NumbersKind = "Numbers", OpeningKind = "Opening", PostingGroupsKind = "PostingGroups", DocumentTypesKind = "DocumentTypes", TypesKind = "Types", LineKindsKind = "LineKinds", OpeningStockKind = "OpeningStock", OpeningAssetsKind = "OpeningAssets", PastDocumentsKind = "PastDocuments", VatGroupsKind = "VatGroups", DocumentVatKind = "DocumentVat", VatBoxesKind = "VatBoxes", VatRulesKind = "VatRules";
 
     private const string DataSheet = "Data", HelpSheet = "Allowed values", Savepoint = "migration_row";
 
@@ -223,6 +223,7 @@ public sealed class MigrationService(ErpDbContext db, RequestContext request, Vi
         VatRulesKind => new VatRuleList(db, request, visibility),
         OpeningStockKind => new OpeningStockList(db, request, visibility, documents, item),
         OpeningAssetsKind => new OpeningAssetList(db, request, visibility, depreciation, new OpeningList(db, request, visibility, documents, currencies, item), item),
+        PastDocumentsKind => new PastDocumentList(db, request, visibility, currencies),
         PricesKind => new PriceList(db, request, visibility, currencies),
         RatesKind => new RateList(currencies),
         NumbersKind => new NumberList(db, visibility),

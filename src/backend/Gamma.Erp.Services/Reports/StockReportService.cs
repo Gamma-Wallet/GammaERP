@@ -130,7 +130,7 @@ public sealed class StockReportService(ErpDbContext db, Visibility visibility)
         var companies = await visibility.CompaniesAsync(ct).ConfigureAwait(false);
         var rows = await (from t in db.Set<Transaction>().AsNoTracking()
                           join d in db.Set<Document>().AsNoTracking() on t.DocumentId equals d.Id
-                          where t.ElementId == productId && d.Posted && !db.Set<DocumentType>().Where(k => k.NeverPosted).Select(k => k.Id).Contains(d.TypeId) && companies.Contains(d.CompanyId) && d.PostingDate >= since && d.PostingDate <= until
+                          where t.ElementId == productId && d.Posted && d.ArchiveReference == null && !db.Set<DocumentType>().Where(k => k.NeverPosted).Select(k => k.Id).Contains(d.TypeId) && companies.Contains(d.CompanyId) && d.PostingDate >= since && d.PostingDate <= until
                           orderby d.PostingDate, d.Id
                           select new { d.PostingDate, d.Id, d.Code, d.TypeId, From = t.FromName ?? d.FromName, To = t.ToName ?? d.ToName, t.Quantity, t.UnitName, t.ValueLcu })
             .ToListAsync(ct).ConfigureAwait(false);

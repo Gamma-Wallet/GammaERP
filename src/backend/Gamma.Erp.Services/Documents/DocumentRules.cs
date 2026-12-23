@@ -102,7 +102,24 @@ public sealed partial class DocumentService
         {
             total.Active = false;
         }
+
+        // The fiscal codes a brought-in bill came with go with it; what a connection reported always stays.
+        foreach (var receipt in await db.Set<FiscalReceipt>().Where(r => r.DocumentId == documentId && r.FiscalProviderId == null).ToListAsync(ct).ConfigureAwait(false))
+        {
+            receipt.Active = false;
+        }
     }
+
+    /// <summary>A bill brought in from the system used before is only read: it booked nothing here, so nothing here can take it back or follow from it.</summary>
+    private static void NotArchived(Document document)
+    {
+        if (document.ArchiveReference is not null)
+        {
+            throw ValidationException.For("archiveReference", $"{ErrorCodes.ReversalError}: {ArchivedOnly}");
+        }
+    }
+
+    private const string ArchivedOnly = "this bill was brought in from the system used before and is only read here.";
 
     /// <summary>The document's transactions, checked against the document type's configuration and worked out, not yet added.</summary>
     private async Task<List<Transaction>> LinesAsync(Guid documentTypeId, DocumentDto document, CancellationToken ct)

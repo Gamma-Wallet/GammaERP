@@ -347,7 +347,6 @@
  "no depreciation scenario of the book fits {0}.": "jokis knygos nusidėvėjimo scenarijus netinka {0}.",
  "no reversal type reverses this document type; set one first.": "joks stornavimo tipas nestornuoja šio dokumento tipo; pirmiausia nustatykite vieną.",
  "no scenario fits the transaction {0} ({1}).": "joks scenarijus netinka operacijai {0} ({1}).",
- "no transaction type holds accounts.": "joks operacijos tipas neturi sąskaitų.",
  "nothing is left to reverse.": "nebeliko ką stornuoti.",
  "only a posted document is reversed; an unposted one is changed.": "stornuojamas tik užregistruotas dokumentas; neužregistruotas keičiamas.",
  "only an administrator changes rights and where users work.": "tik administratorius keičia teises ir naudotojų darbo vietas.",
@@ -495,5 +494,12 @@
 "A figure opens the screen that deals with it: name its menu item.": "Skaičius atidaro jam skirtą langą: nurodykite meniu punktą.",
 "A button stands in a panel: choose the panel it is under.": "Mygtukas yra skydelyje: pasirinkite skydelį.",
 "A panel needs a name.": "Skydeliui reikia pavadinimo.",
-"A button opens a screen or a new document: name the menu item or the document type.": "Mygtukas atidaro langą arba naują dokumentą: nurodykite meniu punktą arba dokumento tipą."
+"A button opens a screen or a new document: name the menu item or the document type.": "Mygtukas atidaro langą arba naują dokumentą: nurodykite meniu punktą arba dokumento tipą.",
+"this bill was brought in from the system used before and is only read here.": "ši sąskaita perkelta iš ankstesnės sistemos ir čia tik skaitoma.",
+"The bill {0} is already in, as {1}.": "Sąskaita {0} jau yra, kaip {1}.",
+"The rows of one bill say the same here, or leave it empty after the first.": "Vienos sąskaitos eilutėse čia nurodoma tas pats arba po pirmosios paliekama tuščia.",
+"The bill {0} reverses {1}, which is neither in the file nor already in.": "Sąskaita {0} stornuoja {1}, kurios nėra nei faile, nei tarp jau įkeltų.",
+"A reversal names the bill it reverses; an invoice names none.": "Stornavimas nurodo sąskaitą, kurią stornuoja; sąskaita nenurodo jokios.",
+"no line of {0} takes the product {1}.": "jokia {0} eilutė nepriima produkto {1}.",
+"no transaction type of the step's document type holds accounts and has a scenario.": "joks žingsnio dokumento tipo operacijos tipas neturi sąskaitų ir scenarijaus."
 }

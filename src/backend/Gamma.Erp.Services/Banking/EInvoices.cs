@@ -499,6 +499,11 @@ public sealed class EInvoices(ErpDbContext db, Visibility visibility, ISecretBox
             throw ValidationException.For("documentId", $"{ErrorCodes.PostedError}: post the invoice before sending it.");
         }
 
+        if (bill.ArchiveReference is not null)
+        {
+            throw ValidationException.For("documentId", $"{ErrorCodes.PostedError}: this bill was brought in from the system used before and is only read here.");
+        }
+
         var provider = await ProviderAsync(bill.CompanyId, ct).ConfigureAwait(false);
         if (provider.Codes?["documentTypes"] is JsonArray types && types.Count > 0 && !types.Any(t => Guid.TryParse((string?)t, out var id) && id == bill.TypeId))
         {

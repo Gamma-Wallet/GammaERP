@@ -17,7 +17,7 @@ Configuration: `tbl_migration_item`, model `migration-items`.
 | Document type | `DocumentTypeId` | On an Opening list, the journal type of its rows. |
 | Sort order | `SortOrder` | Its order among steps at the same place. |
 
-Kinds: Elements, Categories, DocumentTypes, Types, LineKinds, PostingGroups, Prices, Rates, Numbers, Opening, OpeningStock, OpeningAssets, VatGroups, DocumentVat, VatBoxes, VatRules.
+Kinds: Elements, Categories, DocumentTypes, Types, LineKinds, PostingGroups, Prices, Rates, Numbers, Opening, OpeningStock, OpeningAssets, PastDocuments, VatGroups, DocumentVat, VatBoxes, VatRules.
 
 ## The steps in the pack
 
@@ -49,6 +49,11 @@ Kinds: Elements, Categories, DocumentTypes, Types, LineKinds, PostingGroups, Pri
 | `OPENING_STOCK` | Opening balances: stock | OpeningStock | `COST_CENTERS`, `PRODUCTS`, `POSTING_GROUPS`, `VAT_GROUPS` |
 | `OPENING_ASSETS` | Opening balances: fixed assets | OpeningAssets | `PRODUCTS`, `POSTING_GROUPS`, `VAT_GROUPS` |
 | `OPENING_CHART` | Opening balances: the chart | Opening | `OPENING_PARTNERS`, `OPENING_CASH`, `OPENING_STOCK`, `OPENING_ASSETS` |
+| `PAST_BILLS` | Bills of the system used before | PastDocuments | `PARTNERS`, `PRODUCTS`, `DOCUMENT_TYPES`, `VAT_GROUPS` |
+
+An opening step's balancing row takes the line kind of its document type that holds accounts and has a posting scenario.
+
+An opening file that moves more than 1,000 products holds the postings of the whole company while it saves: other postings wait for it. Bring it in when nobody sells.
 
 The five opening steps balance on account `890` in the base pack. When the chart's Migration step gives that account a New code, their Offset account follows.
 

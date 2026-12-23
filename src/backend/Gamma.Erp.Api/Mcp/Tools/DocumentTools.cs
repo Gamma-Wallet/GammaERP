@@ -705,6 +705,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
             from = d.FromName, fromId = d.FromId, to = d.ToName, toId = d.ToId, d.PaymentMethodId, d.OpportunityId,
             values = values is { Count: > 0 } ? values : null,
             reverses = d.ReversedDocumentCode,
+            broughtIn = d.ArchiveReference is null ? null : "From the system used before: only read; its amounts and stock are in the opening balances.",
             lines = d.Transactions.Select((t, i) => new
             {
                 t.Id, n = i + 1, kind = kinds.GetValueOrDefault(t.TypeId), element = t.ElementName, elementId = t.ElementId, unit = t.UnitName, t.Quantity, t.Price, t.Discount,

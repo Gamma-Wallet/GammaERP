@@ -77,6 +77,33 @@ Refused when:
 
 API: `POST /migration/{code}/import?confirm=false` to check, `confirm=true` to save, multipart, field `file`. `GET /migration` gives the steps, `GET /migration/opening` the opening account.
 
+### Bring in the bills of the system used before
+
+The step **Bills of the system used before** (`PAST_BILLS`) brings old sales and purchase invoices and their reversals in as history. A company made before 23 December 2026 gets the step from the configuration update **2026-12-23-past-bills**.
+
+Steps:
+
+1. Press **Template** on the step.
+2. Write one row per line of a bill. The rows of one bill carry the same **Bill**, its key in the old system. Its number, date, partner, currency, reversed bill and fiscal codes go on its first row.
+3. Import the file as any other. Keep to one file per year when there are many bills, the oldest year first: a reversal can name a bill that is already in.
+
+Result:
+
+- Each bill is a posted document of its type, with its own old number and date, its lines, VAT and totals. Lists and printing show it as any bill, with the fiscal codes and QR code it was given.
+- It writes no accounting entries, no balances and no stock: the opening balances carry those, so nothing counts twice.
+- It is never sent to the tax authority or as an e-invoice, and never counts as unpaid. What a client still owes comes from the opening balances.
+- It is only read: it can't be changed, reversed or made into another document. Switching it off takes a wrong one out, and it can then be imported again.
+- Reports made from documents include it: sales and purchase lines, document totals, the VAT registers and the VAT return of its period. The lines carry no cost, so a margin over that period is not known. Reports made from the books and the stock movements of a product do not include it.
+
+The types offered are those that hold an open item, and the types that reverse them. Quantities of a reversal are above zero. A reversal whose original is not brought in leaves **Reverses** empty.
+
+Refused when:
+
+- `The bill <key> is already in, as <number>.`
+- `The bill <key> reverses <key>, which is neither in the file nor already in.`
+- "The rows of one bill say the same here, or leave it empty after the first."
+- `NotConfiguredError: no line of <type> takes the product <code>.` Use the type whose lines take it, for example the services invoice.
+
 ## Importing from a list's own screen
 
 The same Export, Template and Import show on these screens, for those with Migration in their menu:
