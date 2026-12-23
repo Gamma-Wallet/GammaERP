@@ -12,7 +12,7 @@ export const MODEL_NAMES: Record<string, string> = {
   'transaction-type-to': t('Line "to" sides'), scenarios: t('Posting scenarios'), 'scenario-lines': t('Scenario lines'), templates: t('Print templates'),
   'sale-prices': t('Sale prices'), 'sale-price-types': t('Sale prices by partner'), 'point-of-sale-settings': t('Point-of-sale settings'), 'group-purchase-settings': t('Purchases from the group'), 'pos-shows': t('Shows'), 'depreciation-books': t('Depreciation books'), 'depreciation-methods': t('Depreciation methods'), 'depreciation-scenarios': t('Depreciation scenarios'), 'depreciation-scenario-lines': t('Depreciation scenario lines'), 'balance-sheet-lines': t('Balance sheet lines'), 'profit-loss-lines': t('Profit and loss lines'), 'document-type-flows': t('Document flows'), 'sale-menus': t('Sale menus'), 'sale-menu-categories': t('Sale menu categories'),
   'unit-conversions': t('Unit conversions'), 'product-recipes': t('Recipes'), 'vat-return-boxes': t('VAT return boxes'), 'vat-return-box-rules': t('VAT return box rules'),
-  menus: t('Menu'), 'menu-access': t('Menu access'), 'dashboard-items': t('Dashboard items'), 'migration-items': t('Migration steps'), 'closed-periods': t('Closed periods'), 'opportunity-stages': t('Opportunity stages'), 'approval-limits': t('Approval limits'), 'production-routes': t('Production routes'), 'repair-stages': t('Repair stages'), 'chart-mappings': t('Account mapping'), 'bank-statement-formats': t('Bank statement formats'), 'user-roles': t('Roles'),
+  menus: t('Menu'), 'menu-access': t('Menu access'), 'dashboard-items': t('Dashboard items'), 'home-tiles': t('Home page buttons'), 'migration-items': t('Migration steps'), 'closed-periods': t('Closed periods'), 'opportunity-stages': t('Opportunity stages'), 'approval-limits': t('Approval limits'), 'production-routes': t('Production routes'), 'repair-stages': t('Repair stages'), 'chart-mappings': t('Account mapping'), 'bank-statement-formats': t('Bank statement formats'), 'user-roles': t('Roles'),
 };
 
 const WORDS: Record<string, string> = { vat: 'VAT', lcu: 'LCU', pos: 'POS', id: '' };
@@ -21,6 +21,8 @@ const WORDS: Record<string, string> = { vat: 'VAT', lcu: 'LCU', pos: 'POS', id: 
 const MODEL_LABELS: Record<string, Record<string, string>> = {
   'sale-prices': { valueLcu: t('Value LCU when set') },
   'sale-price-types': { valueLcu: t('Value LCU when set') },
+  // A home page button, panel or figure.
+  'home-tiles': { idSup: t('Panel'), menuId: t('Screen it opens'), documentTypeId: t('New document it opens'), query: t('Opens filtered on'), count: t('What it counts') },
   // A posting group line names an account and the chart it writes (empty: the company's statutory chart).
   'scenario-lines': { chartId: t('Account'), chartCategoryId: t('Chart of accounts') },
 };

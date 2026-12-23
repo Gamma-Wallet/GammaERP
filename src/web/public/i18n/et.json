@@ -1595,5 +1595,14 @@
 "Part of this screen could not be loaded: {0}": "Osa sellest vaatest ei õnnestunud laadida: {0}",
 "Edit the properties": "Muuda omadusi",
 "This type has no properties.": "Sellel tüübil pole omadusi.",
-"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Lisaväljad, mis täidetakse seda tüüpi dokumentidel dokumendiredaktoris. Neid ei prindita ega küsita kassas."
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Lisaväljad, mis täidetakse seda tüüpi dokumentidel dokumendiredaktoris. Neid ei prindita ega küsita kassas.",
+"To do today": "Täna teha",
+"Operations": "Toimingud",
+"Less": "Vähem",
+"Panel": "Paneel",
+"Screen it opens": "Avatav kuva",
+"New document it opens": "Avatav uus dokument",
+"Opens filtered on": "Avaneb filtriga",
+"What it counts": "Mida loendab",
+"Home page buttons": "Avalehe nupud"
 }

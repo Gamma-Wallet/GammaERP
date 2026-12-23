@@ -89,6 +89,11 @@ def build(country):
     def row(key_, **values):
         return {'Key': key_, 'IdSup': values.pop('IdSup', None), 'Active': True} | values
 
+    # The home page buttons and figures only this country has (<country>/home_tiles.json), named in English and its language there.
+    own_tiles = os.path.join(TOOLS, country, 'home_tiles.json')
+    if os.path.exists(own_tiles):
+        pack['HomeTile'] += json.load(open(own_tiles, encoding='utf-8'))
+
     # ---------- Names ----------
     names = {}
     for line in open(os.path.join(BASE, 'names.tsv'), encoding='utf-8'):

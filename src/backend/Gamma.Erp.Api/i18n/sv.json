@@ -490,5 +490,10 @@
  "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} behöver exakt en radtyp, den för kontoplanens konton.",
  "The period starts after it ends.": "Perioden börjar efter att den slutar.",
  "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "den lagstadgade kontoplanen innehåller själva posterna; välj en kontoplan som de mappas till.",
-  "only an administrator does this.": "endast en administratör kan göra detta."
+  "only an administrator does this.": "endast en administratör kan göra detta.",
+"The home page can count {0}.": "Startsidan kan räkna {0}.",
+"A figure opens the screen that deals with it: name its menu item.": "En siffra öppnar skärmen som hanterar den: ange menyposten.",
+"A button stands in a panel: choose the panel it is under.": "En knapp står i en panel: välj panelen.",
+"A panel needs a name.": "En panel behöver ett namn.",
+"A button opens a screen or a new document: name the menu item or the document type.": "En knapp öppnar en skärm eller ett nytt dokument: ange menyposten eller dokumenttypen."
 }

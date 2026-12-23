@@ -17,4 +17,5 @@ The System settings menu: how data comes in, how documents are configured, and h
 | [print-templates.md](print-templates.md) | Print templates. |
 | [skins.md](skins.md) | The look of the screens: colours, fonts, corners and density, for the ERP and the point of sale |
 | [menu.md](menu.md) | The menu tree. |
+| [home-page-buttons.md](home-page-buttons.md) | The home page's panels, buttons and to-do figures. |
 | [configuration-updates.md](configuration-updates.md) | New and changed pack configuration for a company made before it: preview and apply. |

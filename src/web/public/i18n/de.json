@@ -1595,5 +1595,14 @@
 "Part of this screen could not be loaded: {0}": "Ein Teil dieser Ansicht konnte nicht geladen werden: {0}",
 "Edit the properties": "Eigenschaften bearbeiten",
 "This type has no properties.": "Dieser Typ hat keine Eigenschaften.",
-"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Zusätzliche Felder, die bei Belegen dieses Typs im Belegeditor ausgefüllt werden. Sie werden nicht gedruckt und an der Kasse nicht abgefragt."
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Zusätzliche Felder, die bei Belegen dieses Typs im Belegeditor ausgefüllt werden. Sie werden nicht gedruckt und an der Kasse nicht abgefragt.",
+"To do today": "Heute zu erledigen",
+"Operations": "Vorgänge",
+"Less": "Weniger",
+"Panel": "Bereich",
+"Screen it opens": "Öffnet die Seite",
+"New document it opens": "Öffnet neuen Beleg",
+"Opens filtered on": "Öffnet gefiltert nach",
+"What it counts": "Was gezählt wird",
+"Home page buttons": "Schaltflächen der Startseite"
 }

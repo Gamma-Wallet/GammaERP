@@ -1,0 +1,38 @@
+[
+ {
+  "Key": "home_tile:SUPPLIERS_TAX_INVOICES",
+  "IdSup": "home_tile:SUPPLIERS",
+  "Active": true,
+  "Code": "SUPPLIERS_TAX_INVOICES",
+  "Name": {
+   "en": "Invoices from the tax system",
+   "sq": "Faturat nga sistemi tatimor"
+  },
+  "MenuId": "menu:FISKALIZIMI",
+  "DocumentTypeId": null,
+  "DocumentCategoryId": null,
+  "PartnerCategoryId": null,
+  "Query": "tab=purchases",
+  "Count": null,
+  "Icon": null,
+  "SortOrder": 120.0
+ },
+ {
+  "Key": "home_tile:TO_DO_NOT_FISCALISED",
+  "IdSup": null,
+  "Active": true,
+  "Code": "TO_DO_NOT_FISCALISED",
+  "Name": {
+   "en": "Not fiscalised",
+   "sq": "Të pafiskalizuara"
+  },
+  "MenuId": "menu:FISKALIZIMI",
+  "DocumentTypeId": null,
+  "DocumentCategoryId": null,
+  "PartnerCategoryId": null,
+  "Query": "tab=register",
+  "Count": "NotFiscalised",
+  "Icon": null,
+  "SortOrder": 70.0
+ }
+]

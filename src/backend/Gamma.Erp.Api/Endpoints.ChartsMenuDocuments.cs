@@ -49,6 +49,12 @@ public static partial class Endpoints
         // The signed-in user's menu: the company's tree, the nodes given to the user or their roles, each documents item with its types.
         api.MapGet("/menu", (MenuService s, string? language, CancellationToken ct) => s.MenuAsync(language ?? "en", ct)).AnyUser("the signed-in user's own menu").WithTags("menu");
 
+        // The home page: its panels of operations, and what waits today (read apart: the figures take longer than the buttons).
+        api.MapGet("/home", (HomeService s, string? language, CancellationToken ct) => s.HomeAsync(language ?? "en", ct))
+            .AnyUser("only the buttons whose screen or document type the signed-in user has").WithTags("menu");
+        api.MapGet("/home/to-do", (HomeService s, string? language, CancellationToken ct) => s.ToDoAsync(language ?? "en", ct))
+            .AnyUser("only the figures whose screen the signed-in user has").WithTags("menu");
+
         // Documents: their categories and types as every entity's; the documents themselves through the document service.
         documents.MapGet("/categories", (DocumentService s, CancellationToken ct) => s.Entities.CategoriesAsync(ct)).AnyUser("the names of the document categories, which every screen's lists show");
         documents.MapPost("/categories", (DocumentService s, CategoryDto dto, CancellationToken ct) => s.Entities.SaveCategoryAsync(dto, ct)).RequireScreen("document-types");

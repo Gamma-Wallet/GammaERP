@@ -9771,6 +9771,80 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    language?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["HomeDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/home/to-do": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    language?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["HomeToDoListDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/account/favourites": {
         parameters: {
             query?: never;
@@ -16858,6 +16932,63 @@ export interface components {
             /** Format: uuid */
             createdBy: null | string;
             row: components["schemas"]["JsonObject"];
+        };
+        /** @description The home page's operations, and which to-do figures the user has. */
+        HomeDto: {
+            panels: components["schemas"]["HomePanelDto"][];
+            toDo: string[];
+        };
+        /** @description A panel of operations with the buttons the user may use, in their order. */
+        HomePanelDto: {
+            /** Format: uuid */
+            id: string;
+            code: null | string;
+            name: null | string;
+            icon: null | string;
+            tiles: components["schemas"]["HomeTileDto"][];
+        };
+        /**
+         * @description Where a button of the home page leads: a screen of the menu (its key, parameter and document category), or, with a `NewTypeId`, an empty document of
+         *     that type in `DocumentCategoryId`. `Query` is what the screen opens filtered on.
+         */
+        HomeTargetDto: {
+            screen: null | string;
+            parameter: null | string;
+            /** Format: uuid */
+            documentCategoryId: null | string;
+            /** Format: uuid */
+            newTypeId: null | string;
+            query: {
+                [key: string]: string;
+            };
+        };
+        /** @description A button of a panel. */
+        HomeTileDto: {
+            /** Format: uuid */
+            id: string;
+            code: null | string;
+            name: null | string;
+            icon: null | string;
+            opens: components["schemas"]["HomeTargetDto"];
+        };
+        /** @description A to-do figure: how many, for how much where it is money, in the company's currency, and the screen that deals with it. */
+        HomeToDoDto: {
+            /** Format: uuid */
+            id: string;
+            code: null | string;
+            name: null | string;
+            detail: null | string;
+            kind: string;
+            icon: null | string;
+            /** Format: int32 */
+            count: number;
+            /** Format: double */
+            amount: null | number;
+            opens: components["schemas"]["HomeTargetDto"];
+        };
+        HomeToDoListDto: {
+            currency: null | string;
+            items: components["schemas"]["HomeToDoDto"][];
         };
         /** Format: binary */
         IFormFile: string;

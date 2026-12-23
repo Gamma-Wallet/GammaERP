@@ -490,5 +490,10 @@
  "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} reikia lygiai vienos eilutės rūšies – tos, kuri skirta sąskaitų plano sąskaitoms.",
  "The period starts after it ends.": "Laikotarpis prasideda vėliau nei baigiasi.",
  "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "įstatyminiame sąskaitų plane yra patys įrašai; pasirinkite planą, į kurį jie susiejami.",
-  "only an administrator does this.": "tai gali padaryti tik administratorius."
+  "only an administrator does this.": "tai gali padaryti tik administratorius.",
+"The home page can count {0}.": "Pradžios puslapis gali skaičiuoti: {0}.",
+"A figure opens the screen that deals with it: name its menu item.": "Skaičius atidaro jam skirtą langą: nurodykite meniu punktą.",
+"A button stands in a panel: choose the panel it is under.": "Mygtukas yra skydelyje: pasirinkite skydelį.",
+"A panel needs a name.": "Skydeliui reikia pavadinimo.",
+"A button opens a screen or a new document: name the menu item or the document type.": "Mygtukas atidaro langą arba naują dokumentą: nurodykite meniu punktą arba dokumento tipą."
 }

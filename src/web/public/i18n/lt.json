@@ -1595,5 +1595,14 @@
 "Part of this screen could not be loaded: {0}": "Dalies šio ekrano nepavyko įkelti: {0}",
 "Edit the properties": "Redaguoti savybes",
 "This type has no properties.": "Šis tipas neturi savybių.",
-"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Papildomi laukai, pildomi šio tipo dokumentuose dokumentų rengyklėje. Jie nespausdinami ir neprašomi kasoje."
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Papildomi laukai, pildomi šio tipo dokumentuose dokumentų rengyklėje. Jie nespausdinami ir neprašomi kasoje.",
+"To do today": "Šiandien atlikti",
+"Operations": "Operacijos",
+"Less": "Mažiau",
+"Panel": "Skydelis",
+"Screen it opens": "Atidaromas langas",
+"New document it opens": "Atidaromas naujas dokumentas",
+"Opens filtered on": "Atidaro su filtru",
+"What it counts": "Ką skaičiuoja",
+"Home page buttons": "Pradžios puslapio mygtukai"
 }

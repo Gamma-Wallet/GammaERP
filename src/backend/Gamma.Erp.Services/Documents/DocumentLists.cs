@@ -67,6 +67,18 @@ public sealed partial class DocumentService
         return [.. found.OrderByDescending(f => f.Document.CreatedOn).Take(size)];
     }
 
+    /// <summary>How many documents of a category the request sees are written and not posted yet; the types that never post (offers, orders) are not counted.</summary>
+    public async Task<int> DraftsToPostAsync(Guid category, CancellationToken ct)
+    {
+        if (await Entities.VisibleInCategoryAsync(category, null, ct).ConfigureAwait(false) is not { } visible)
+        {
+            return 0;
+        }
+
+        var posting = db.Set<DocumentType>().Where(t => !t.NeverPosted).Select(t => t.Id);
+        return await visible.CountAsync(d => d.Active && !d.Posted && posting.Contains(d.TypeId), ct).ConfigureAwait(false);
+    }
+
     /// <summary>A page of the documents of a category the request sees, filtered per column and sorted (by default the newest first).</summary>
     public async Task<PageDto<DocumentListItemDto>> ListAsync(DocumentQuery query, CancellationToken ct)
     {

@@ -1595,5 +1595,14 @@
 "Part of this screen could not be loaded: {0}": "Een deel van dit scherm kon niet worden geladen: {0}",
 "Edit the properties": "Eigenschappen bewerken",
 "This type has no properties.": "Dit type heeft geen eigenschappen.",
-"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Extra velden die op documenten van dit type worden ingevuld, in de documenteditor. Ze worden niet afgedrukt en niet gevraagd aan de kassa."
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Extra velden die op documenten van dit type worden ingevuld, in de documenteditor. Ze worden niet afgedrukt en niet gevraagd aan de kassa.",
+"To do today": "Vandaag te doen",
+"Operations": "Handelingen",
+"Less": "Minder",
+"Panel": "Paneel",
+"Screen it opens": "Scherm dat opent",
+"New document it opens": "Nieuw document dat opent",
+"Opens filtered on": "Opent gefilterd op",
+"What it counts": "Wat het telt",
+"Home page buttons": "Knoppen op de startpagina"
 }

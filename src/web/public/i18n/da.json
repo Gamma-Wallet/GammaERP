@@ -1595,5 +1595,14 @@
 "Part of this screen could not be loaded: {0}": "En del af denne skærm kunne ikke indlæses: {0}",
 "Edit the properties": "Rediger egenskaberne",
 "This type has no properties.": "Denne type har ingen egenskaber.",
-"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Ekstra felter, der udfyldes på dokumenter af denne type i dokumenteditoren. De udskrives ikke og spørges ikke om ved kassen."
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Ekstra felter, der udfyldes på dokumenter af denne type i dokumenteditoren. De udskrives ikke og spørges ikke om ved kassen.",
+"To do today": "Opgaver i dag",
+"Operations": "Handlinger",
+"Less": "Mindre",
+"Panel": "Panel",
+"Screen it opens": "Skærm den åbner",
+"New document it opens": "Nyt dokument den åbner",
+"Opens filtered on": "Åbner filtreret på",
+"What it counts": "Hvad den tæller",
+"Home page buttons": "Knapper på forsiden"
 }

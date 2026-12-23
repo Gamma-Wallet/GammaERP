@@ -1595,5 +1595,14 @@
 "Part of this screen could not be loaded: {0}": "Non è stato possibile caricare una parte di questa schermata: {0}",
 "Edit the properties": "Modifica le proprietà",
 "This type has no properties.": "Questo tipo non ha proprietà.",
-"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Campi aggiuntivi compilati sui documenti di questo tipo, nell'editor dei documenti. Non vengono stampati e non sono richiesti alla cassa."
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Campi aggiuntivi compilati sui documenti di questo tipo, nell'editor dei documenti. Non vengono stampati e non sono richiesti alla cassa.",
+"To do today": "Da fare oggi",
+"Operations": "Operazioni",
+"Less": "Meno",
+"Panel": "Riquadro",
+"Screen it opens": "Schermata che apre",
+"New document it opens": "Nuovo documento che apre",
+"Opens filtered on": "Apre con il filtro",
+"What it counts": "Che cosa conta",
+"Home page buttons": "Pulsanti della pagina iniziale"
 }

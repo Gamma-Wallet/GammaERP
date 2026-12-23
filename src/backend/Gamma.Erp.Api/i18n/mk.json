@@ -490,5 +490,10 @@
  "{0} needs exactly one kind of line, the one for the chart's accounts.": "на {0} му треба точно еден вид ставка, оној за контата од контниот план.",
  "The period starts after it ends.": "Периодот почнува по крајот.",
  "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "законскиот контен план ги содржи самите ставки; изберете контен план во кој се пресликуваат.",
-  "only an administrator does this.": "само администратор може да го направи ова."
+  "only an administrator does this.": "само администратор може да го направи ова.",
+"The home page can count {0}.": "Почетната страница може да брои {0}.",
+"A figure opens the screen that deals with it: name its menu item.": "Бројката го отвора соодветниот екран: наведете ја ставката од менито.",
+"A button stands in a panel: choose the panel it is under.": "Копчето стои во панел: изберете го панелот.",
+"A panel needs a name.": "Панелот мора да има име.",
+"A button opens a screen or a new document: name the menu item or the document type.": "Копчето отвора екран или нов документ: наведете ја ставката од менито или видот на документ."
 }

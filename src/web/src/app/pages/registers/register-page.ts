@@ -70,6 +70,8 @@ export class RegisterPage {
   readonly searchParam = input<string | null>(null, { alias: 'search' });
   /** A new row to start at once (?new=1), with the stage it starts in for an opportunity (?stage=, the pipeline's "+"). */
   readonly newParam = input<string | null>(null, { alias: 'new' });
+  /** The category to open on, e.g. the clients or the suppliers from the home page. */
+  readonly categoryParam = input<string | null>(null, { alias: 'category' });
   readonly stageParam = input<string | null>(null, { alias: 'stage' });
   /** What a new row starts with (the pipeline's stage). */
   protected readonly preset = computed<Partial<Element> | null>(() => {
@@ -207,7 +209,7 @@ export class RegisterPage {
       this.types.set(types);
       this.scopes.set(scopes);
       // The last category the user had open in this register, while it still holds rows they may read; else the first.
-      const last = readPane(`category.${register.key}`);
+      const last = this.categoryParam() ?? readPane(`category.${register.key}`);
       const lastNode = last ? findNode(this.tree(), last) : null;
       this.categoryId.set(lastNode?.row.isElement ? lastNode.id : firstHolding(this.tree())?.id ?? null);
       this.treeOpen.set(readPane(`tree.${register.key}`) !== 'closed');

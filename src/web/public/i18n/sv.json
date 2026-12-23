@@ -1595,5 +1595,14 @@
 "Part of this screen could not be loaded: {0}": "En del av den här vyn kunde inte läsas in: {0}",
 "Edit the properties": "Redigera egenskaperna",
 "This type has no properties.": "Den här typen har inga egenskaper.",
-"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Extra fält som fylls i på dokument av den här typen i dokumentredigeraren. De skrivs inte ut och efterfrågas inte i kassan."
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Extra fält som fylls i på dokument av den här typen i dokumentredigeraren. De skrivs inte ut och efterfrågas inte i kassan.",
+"To do today": "Att göra i dag",
+"Operations": "Åtgärder",
+"Less": "Mindre",
+"Panel": "Panel",
+"Screen it opens": "Skärm som öppnas",
+"New document it opens": "Nytt dokument som öppnas",
+"Opens filtered on": "Öppnas med filtret",
+"What it counts": "Vad den räknar",
+"Home page buttons": "Knappar på startsidan"
 }

@@ -35,6 +35,7 @@ builder.Services.AddScoped<Visibility>();
 builder.Services.AddScoped<DocumentService>();
 builder.Services.AddScoped<Gamma.Erp.Services.Configuration.StatutoryChartService>();
 builder.Services.AddScoped<MenuService>();
+builder.Services.AddScoped<HomeService>();
 builder.Services.AddScoped(sp => new PostingService(sp.GetRequiredService<ErpDbContext>()));
 builder.Services.AddScoped<DepreciationService>();
 builder.Services.AddScoped<Gamma.Erp.Services.Stock.SerialService>();

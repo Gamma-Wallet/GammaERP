@@ -2378,5 +2378,22 @@
   "DocumentCategoryId": null,
   "Icon": "git-branch",
   "AdminOnly": false
+ },
+ {
+  "Key": "menu:HOME_TILES",
+  "IdSup": "menu:SYSTEM_SETTINGS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "HOME_TILES",
+  "Name": {
+   "en": "Home page buttons",
+   "et": "Avalehe nupud"
+  },
+  "SortOrder": 105,
+  "Screen": "config",
+  "Parameter": "home-tiles",
+  "DocumentCategoryId": null,
+  "Icon": "grid",
+  "AdminOnly": true
  }
 ]

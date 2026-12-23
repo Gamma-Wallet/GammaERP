@@ -1595,5 +1595,14 @@
 "Part of this screen could not be loaded: {0}": "Дел од овој екран не можеше да се вчита: {0}",
 "Edit the properties": "Уреди ги својствата",
 "This type has no properties.": "Овој тип нема својства.",
-"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Дополнителни полиња што се пополнуваат во документите од овој тип, во уредувачот на документи. Не се печатат и не се бараат на касата."
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Дополнителни полиња што се пополнуваат во документите од овој тип, во уредувачот на документи. Не се печатат и не се бараат на касата.",
+"To do today": "За денес",
+"Operations": "Операции",
+"Less": "Помалку",
+"Panel": "Панел",
+"Screen it opens": "Екран што го отвора",
+"New document it opens": "Нов документ што го отвора",
+"Opens filtered on": "Отвора со филтер",
+"What it counts": "Што брои",
+"Home page buttons": "Копчиња на почетната страница"
 }

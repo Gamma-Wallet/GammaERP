@@ -1595,5 +1595,14 @@
 "Part of this screen could not be loaded: {0}": "Μέρος αυτής της οθόνης δεν φορτώθηκε: {0}",
 "Edit the properties": "Επεξεργασία των ιδιοτήτων",
 "This type has no properties.": "Αυτός ο τύπος δεν έχει ιδιότητες.",
-"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Πρόσθετα πεδία που συμπληρώνονται στα παραστατικά αυτού του τύπου, στον επεξεργαστή παραστατικών. Δεν εκτυπώνονται και δεν ζητούνται στο ταμείο."
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Πρόσθετα πεδία που συμπληρώνονται στα παραστατικά αυτού του τύπου, στον επεξεργαστή παραστατικών. Δεν εκτυπώνονται και δεν ζητούνται στο ταμείο.",
+"To do today": "Προς διεκπεραίωση σήμερα",
+"Operations": "Εργασίες",
+"Less": "Λιγότερα",
+"Panel": "Πλαίσιο",
+"Screen it opens": "Οθόνη που ανοίγει",
+"New document it opens": "Νέο παραστατικό που ανοίγει",
+"Opens filtered on": "Ανοίγει με φίλτρο",
+"What it counts": "Τι μετρά",
+"Home page buttons": "Κουμπιά αρχικής σελίδας"
 }

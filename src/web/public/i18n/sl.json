@@ -1595,5 +1595,14 @@
 "Part of this screen could not be loaded: {0}": "Dela tega zaslona ni bilo mogoče naložiti: {0}",
 "Edit the properties": "Uredi lastnosti",
 "This type has no properties.": "Ta vrsta nima lastnosti.",
-"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Dodatna polja, ki se izpolnijo na dokumentih te vrste v urejevalniku dokumentov. Ne natisnejo se in jih blagajna ne zahteva."
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Dodatna polja, ki se izpolnijo na dokumentih te vrste v urejevalniku dokumentov. Ne natisnejo se in jih blagajna ne zahteva.",
+"To do today": "Za danes",
+"Operations": "Opravila",
+"Less": "Manj",
+"Panel": "Plošča",
+"Screen it opens": "Zaslon, ki ga odpre",
+"New document it opens": "Nov dokument, ki ga odpre",
+"Opens filtered on": "Odpre s filtrom",
+"What it counts": "Kaj šteje",
+"Home page buttons": "Gumbi začetne strani"
 }

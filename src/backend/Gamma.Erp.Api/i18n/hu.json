@@ -490,5 +490,10 @@
 "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0}: pontosan egy sorfajta kell, a számlatükör főkönyvi számláihoz tartozó.",
 "The period starts after it ends.": "Az időszak később kezdődik, mint ahogy véget ér.",
 "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "a törvényi számlatükör magukat a tételeket tartalmazza; válasszon olyan számlatükröt, amelyre le vannak képezve.",
-  "only an administrator does this.": "ezt csak rendszergazda teheti meg."
+  "only an administrator does this.": "ezt csak rendszergazda teheti meg.",
+"The home page can count {0}.": "A kezdőlap ezeket tudja számolni: {0}.",
+"A figure opens the screen that deals with it: name its menu item.": "A szám a hozzá tartozó képernyőt nyitja meg: adja meg a menüpontot.",
+"A button stands in a panel: choose the panel it is under.": "A gomb egy panelen áll: válassza ki a panelt.",
+"A panel needs a name.": "A panelnek névre van szüksége.",
+"A button opens a screen or a new document: name the menu item or the document type.": "A gomb képernyőt vagy új bizonylatot nyit meg: adja meg a menüpontot vagy a bizonylattípust."
 }

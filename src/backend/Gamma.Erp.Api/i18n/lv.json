@@ -490,5 +490,10 @@
 "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} nepieciešams tieši viens rindas veids – tas, kas paredzēts kontu plāna kontiem.",
 "The period starts after it ends.": "Periods sākas pēc tā beigām.",
 "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "likumā noteiktajā kontu plānā ir paši ieraksti; izvēlieties kontu plānu, uz kuru tie ir kartēti.",
-  "only an administrator does this.": "to var izdarīt tikai administrators."
+  "only an administrator does this.": "to var izdarīt tikai administrators.",
+"The home page can count {0}.": "Sākumlapa var skaitīt: {0}.",
+"A figure opens the screen that deals with it: name its menu item.": "Skaitlis atver ekrānu, kas to apstrādā: norādiet izvēlnes punktu.",
+"A button stands in a panel: choose the panel it is under.": "Poga atrodas panelī: izvēlieties paneli.",
+"A panel needs a name.": "Panelim vajadzīgs nosaukums.",
+"A button opens a screen or a new document: name the menu item or the document type.": "Poga atver ekrānu vai jaunu dokumentu: norādiet izvēlnes punktu vai dokumenta veidu."
 }

@@ -1087,3 +1087,37 @@ partner_type_info:sepa:GROUP_COMPANY_BIC	Name	BIC	BIC	BIC	BIC
 partner_type_info:sepa:GROUP_COMPANY_BIC	Description	BIC	BIC	BIC	BIC
 product:DIAGNOSIS	Name	Diagnosis	Diagnostikim	Diagnosi	Διάγνωση
 menu:chart_remap:CHART_REMAP	Name	Re-map a period	Rihart lidhjet e një periudhe	Rimappa un periodo	Νέα αντιστοίχιση περιόδου
+home_tile:SUPPLIERS	Name	Suppliers	Furnitorë	Fornitori	Προμηθευτές
+home_tile:SUPPLIERS_LIST	Name	Suppliers	Furnitorë	Fornitori	Προμηθευτές
+home_tile:SUPPLIERS_NEW_INVOICE	Name	New purchase invoice	Faturë blerje e re	Nuova fattura di acquisto	Νέο τιμολόγιο αγοράς
+home_tile:SUPPLIERS_NEW_INVOICE_SERVICES	Name	New purchase invoice, services	Faturë blerje e re, shërbime	Nuova fattura di acquisto, servizi	Νέο τιμολόγιο αγοράς, υπηρεσίες
+home_tile:SUPPLIERS_NEW_PAYMENT	Name	New payment	Pagesë e re	Nuovo pagamento	Νέα πληρωμή
+home_tile:SUPPLIERS_REVERSAL	Name	Reversal	Storno	Storno	Αντιλογισμός
+home_tile:SUPPLIERS_BALANCE	Name	Balance	Gjendja	Saldo	Υπόλοιπο
+home_tile:SUPPLIERS_NEW_ORDER	Name	New order	Porosi e re	Nuovo ordine	Νέα παραγγελία
+home_tile:CLIENTS	Name	Clients	Klientë	Clienti	Πελάτες
+home_tile:CLIENTS_LIST	Name	Clients	Klientë	Clienti	Πελάτες
+home_tile:CLIENTS_NEW_INVOICE	Name	New sales invoice	Faturë shitje e re	Nuova fattura di vendita	Νέο τιμολόγιο πώλησης
+home_tile:CLIENTS_NEW_INVOICE_SERVICES	Name	New sales invoice, services	Faturë shitje e re, shërbime	Nuova fattura di vendita, servizi	Νέο τιμολόγιο πώλησης, υπηρεσίες
+home_tile:CLIENTS_NEW_RECEIPT	Name	New receipt	Arkëtim i ri	Nuovo incasso	Νέα είσπραξη
+home_tile:CLIENTS_REVERSAL	Name	Reversal	Storno	Storno	Αντιλογισμός
+home_tile:CLIENTS_BALANCE	Name	Balance	Gjendja	Saldo	Υπόλοιπο
+home_tile:CLIENTS_NEW_ORDER	Name	New order	Porosi e re	Nuovo ordine	Νέα παραγγελία
+home_tile:ACCOUNTING	Name	Accounting	Kontabiliteti	Contabilità	Λογιστική
+home_tile:PRODUCTS	Name	Products and places	Produktet dhe vendet	Prodotti e luoghi	Προϊόντα και χώροι
+home_tile:PRODUCTS_NEW_TRANSFER	Name	New goods transfer	Transferim i ri malli	Nuovo trasferimento merci	Νέα μεταφορά αγαθών
+home_tile:CASH_BANK	Name	Cash and bank	Arka dhe banka	Cassa e banca	Ταμείο και τράπεζα
+home_tile:CASH_BANK_NEW_RECEIPT	Name	New receipt	Arkëtim i ri	Nuovo incasso	Νέα είσπραξη
+home_tile:CASH_BANK_NEW_PAYMENT	Name	New payment	Pagesë e re	Nuovo pagamento	Νέα πληρωμή
+home_tile:CASH_BANK_JOURNAL	Name	Cash and bank journal	Ditari i arkës dhe bankës	Giornale di cassa e banca	Ημερολόγιο ταμείου και τράπεζας
+home_tile:SHOP	Name	Shop or bar	Dyqan ose bar	Negozio o bar	Κατάστημα ή μπαρ
+home_tile:REPAIRS	Name	Repairs	Riparimet	Riparazioni	Επισκευές
+home_tile:REPAIRS_NEW_REPAIR	Name	New repair	Riparim i ri	Nuova riparazione	Νέα επισκευή
+home_tile:SETUP	Name	Set-up	Konfigurimi	Impostazioni	Ρυθμίσεις
+home_tile:TO_DO_TO_APPROVE	Name	To approve	Për miratim	Da approvare	Προς έγκριση
+home_tile:TO_DO_DRAFTS	Name	Drafts to post	Drafte për kontabilizim	Bozze da registrare	Πρόχειρα προς καταχώριση
+home_tile:TO_DO_OVERDUE_CLIENTS	Name	Overdue from clients	Vonesa nga klientët	Scaduto dai clienti	Ληξιπρόθεσμα από πελάτες
+home_tile:TO_DO_DUE_SUPPLIERS	Name	To pay suppliers	Për t'u paguar furnitorëve	Da pagare ai fornitori	Προς πληρωμή σε προμηθευτές
+home_tile:TO_DO_BANK_LINES	Name	Bank lines to match	Rreshta banke për t'u lidhur	Righe bancarie da abbinare	Γραμμές τράπεζας προς αντιστοίχιση
+home_tile:TO_DO_RENEWALS	Name	Contracts to renew	Kontrata për t'u rinovuar	Contratti da rinnovare	Συμβόλαια προς ανανέωση
+menu:HOME_TILES	Name	Home page buttons	Butonat e faqes kryesore	Pulsanti della pagina iniziale	Κουμπιά αρχικής σελίδας

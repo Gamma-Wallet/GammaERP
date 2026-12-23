@@ -9801,6 +9801,62 @@
         }
       }
     },
+    "/api/v1/home": {
+      "get": {
+        "tags": [
+          "menu"
+        ],
+        "parameters": [
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/home/to-do": {
+      "get": {
+        "tags": [
+          "menu"
+        ],
+        "parameters": [
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeToDoListDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/account/favourites": {
       "get": {
         "tags": [
@@ -20515,6 +20571,235 @@
           }
         },
         "description": "One earlier state of a row (a disabled copy in the same table), newest first in a history list."
+      },
+      "HomeDto": {
+        "required": [
+          "panels",
+          "toDo"
+        ],
+        "type": "object",
+        "properties": {
+          "panels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomePanelDto"
+            }
+          },
+          "toDo": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "The home page's operations, and which to-do figures the user has."
+      },
+      "HomePanelDto": {
+        "required": [
+          "id",
+          "code",
+          "name",
+          "icon",
+          "tiles"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "icon": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "tiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomeTileDto"
+            }
+          }
+        },
+        "description": "A panel of operations with the buttons the user may use, in their order."
+      },
+      "HomeTargetDto": {
+        "required": [
+          "screen",
+          "parameter",
+          "documentCategoryId",
+          "newTypeId",
+          "query"
+        ],
+        "type": "object",
+        "properties": {
+          "screen": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "parameter": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "documentCategoryId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "newTypeId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "query": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Where a button of the home page leads: a screen of the menu (its key, parameter and document category), or, with a `NewTypeId`, an empty document of\r\nthat type in `DocumentCategoryId`. `Query` is what the screen opens filtered on."
+      },
+      "HomeTileDto": {
+        "required": [
+          "id",
+          "code",
+          "name",
+          "icon",
+          "opens"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "icon": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "opens": {
+            "$ref": "#/components/schemas/HomeTargetDto"
+          }
+        },
+        "description": "A button of a panel."
+      },
+      "HomeToDoDto": {
+        "required": [
+          "id",
+          "code",
+          "name",
+          "detail",
+          "kind",
+          "icon",
+          "count",
+          "amount",
+          "opens"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "icon": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "amount": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "opens": {
+            "$ref": "#/components/schemas/HomeTargetDto"
+          }
+        },
+        "description": "A to-do figure: how many, for how much where it is money, in the company's currency, and the screen that deals with it."
+      },
+      "HomeToDoListDto": {
+        "required": [
+          "currency",
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomeToDoDto"
+            }
+          }
+        }
       },
       "IFormFile": {
         "type": "string",

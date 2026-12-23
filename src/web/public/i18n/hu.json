@@ -1595,5 +1595,14 @@
 "Part of this screen could not be loaded: {0}": "A képernyő egy részét nem sikerült betölteni: {0}",
 "Edit the properties": "Tulajdonságok szerkesztése",
 "This type has no properties.": "Ennek a típusnak nincsenek tulajdonságai.",
-"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "További mezők, amelyeket az ilyen típusú bizonylatokon a bizonylatszerkesztőben kell kitölteni. Nem nyomtatódnak ki, és a pénztárnál nem kérdezi őket."
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "További mezők, amelyeket az ilyen típusú bizonylatokon a bizonylatszerkesztőben kell kitölteni. Nem nyomtatódnak ki, és a pénztárnál nem kérdezi őket.",
+"To do today": "Mai teendők",
+"Operations": "Műveletek",
+"Less": "Kevesebb",
+"Panel": "Panel",
+"Screen it opens": "A megnyitott képernyő",
+"New document it opens": "A megnyitott új bizonylat",
+"Opens filtered on": "Szűréssel nyílik",
+"What it counts": "Mit számol",
+"Home page buttons": "A kezdőlap gombjai"
 }

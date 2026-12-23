@@ -58,6 +58,7 @@ public sealed partial class ConfigurationService(ErpDbContext db, RequestContext
         ["pos-shows"] = typeof(PosShow),
         ["document-type-flows"] = typeof(DocumentTypeFlow),
         ["dashboard-items"] = typeof(Gamma.Erp.Models.Platform.DashboardItem),
+        ["home-tiles"] = typeof(HomeTile),
         ["closed-periods"] = typeof(PostingLock),
         ["opportunity-stages"] = typeof(Gamma.Erp.Models.Opportunities.OpportunityStage),
         ["approval-limits"] = typeof(ApprovalLimit),
@@ -210,6 +211,11 @@ public sealed partial class ConfigurationService(ErpDbContext db, RequestContext
             }
         }
 
+        if (row is HomeTile tile)
+        {
+            CheckHomeTile(tile, errors);
+        }
+
         // One active print template per document type: printing takes it.
         if (row is Models.Platform.Template template && template.Active && template.DocumentTypeId is { } templateType
             && await db.Set<Models.Platform.Template>().AsNoTracking().AnyAsync(t => t.Active && t.DocumentTypeId == templateType && t.Id != template.Id, ct).ConfigureAwait(false))
@@ -269,6 +275,39 @@ public sealed partial class ConfigurationService(ErpDbContext db, RequestContext
 
         await SaveOrRefuseAsync(ct).ConfigureAwait(false);
         return ToJson(row);
+    }
+
+    // A panel has a name and nothing to open; a button stands in a panel and opens a screen or a new document; a figure is one the engine can count.
+    private static void CheckHomeTile(HomeTile tile, Dictionary<string, string> errors)
+    {
+        if (tile.Count is { Length: 0 })
+        {
+            tile.Count = null;
+        }
+
+        if (tile.Count is { } count)
+        {
+            if (!Documents.HomeService.Counts.Contains(count))
+            {
+                errors["count"] = $"The home page can count {string.Join(", ", Documents.HomeService.Counts)}.";
+            }
+            else if (tile.MenuId is null && count != Documents.HomeService.Drafts)
+            {
+                errors["menuId"] = "A figure opens the screen that deals with it: name its menu item.";
+            }
+        }
+        else if (tile.IdSup is null && (tile.MenuId is not null || tile.DocumentTypeId is not null))
+        {
+            errors["idSup"] = "A button stands in a panel: choose the panel it is under.";
+        }
+        else if (tile.IdSup is null && tile.Name is null)
+        {
+            errors["name"] = "A panel needs a name.";
+        }
+        else if (tile.IdSup is not null && tile.MenuId is null && tile.DocumentTypeId is null)
+        {
+            errors["menuId"] = "A button opens a screen or a new document: name the menu item or the document type.";
+        }
     }
 
     /// <summary>Switches a row off (nothing is deleted); false when the company has no such row.</summary>

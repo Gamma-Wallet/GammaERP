@@ -1595,5 +1595,14 @@
 "Part of this screen could not be loaded: {0}": "O parte a acestui ecran nu a putut fi încărcată: {0}",
 "Edit the properties": "Editează proprietățile",
 "This type has no properties.": "Acest tip nu are proprietăți.",
-"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Câmpuri suplimentare completate pe documentele de acest tip, în editorul de documente. Nu se tipăresc și nu se cer la casă."
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Câmpuri suplimentare completate pe documentele de acest tip, în editorul de documente. Nu se tipăresc și nu se cer la casă.",
+"To do today": "De făcut azi",
+"Operations": "Operațiuni",
+"Less": "Mai puțin",
+"Panel": "Panou",
+"Screen it opens": "Ecranul deschis",
+"New document it opens": "Documentul nou deschis",
+"Opens filtered on": "Se deschide cu filtrul",
+"What it counts": "Ce numără",
+"Home page buttons": "Butoanele paginii de start"
 }

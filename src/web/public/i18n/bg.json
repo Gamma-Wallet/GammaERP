@@ -1595,5 +1595,14 @@
 "Part of this screen could not be loaded: {0}": "Част от този екран не можа да се зареди: {0}",
 "Edit the properties": "Редактиране на свойствата",
 "This type has no properties.": "Този тип няма свойства.",
-"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Допълнителни полета, попълвани в документите от този тип в редактора на документи. Не се отпечатват и не се изискват на касата."
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Допълнителни полета, попълвани в документите от този тип в редактора на документи. Не се отпечатват и не се изискват на касата.",
+"To do today": "За днес",
+"Operations": "Операции",
+"Less": "По-малко",
+"Panel": "Панел",
+"Screen it opens": "Екран, който отваря",
+"New document it opens": "Нов документ, който отваря",
+"Opens filtered on": "Отваря се с филтър",
+"What it counts": "Какво брои",
+"Home page buttons": "Бутони на началната страница"
 }

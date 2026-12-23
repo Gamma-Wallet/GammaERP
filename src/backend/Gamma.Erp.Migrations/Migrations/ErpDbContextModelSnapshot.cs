@@ -16,7 +16,7 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261222162213_RuntimeLoginWithoutBypass";
+    public override string LastMigrationId => "20261223110141_HomeTiles";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -10737,6 +10737,116 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
                     .HasDatabaseName("ix_tbl_elements_type_tenant_id");
 
                 b.ToTable("tbl_elements_type", "platform");
+            });
+
+        modelBuilder.Entity("Gamma.Erp.Models.Platform.HomeTile", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<bool>("Active")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("boolean")
+                    .HasDefaultValue(true)
+                    .HasColumnName("active");
+
+                b.Property<string>("Code")
+                    .HasColumnType("text")
+                    .HasColumnName("code");
+
+                b.Property<string>("Count")
+                    .HasColumnType("text")
+                    .HasColumnName("count");
+
+                b.Property<Guid?>("CreatedBy")
+                    .HasColumnType("uuid")
+                    .HasColumnName("created_by");
+
+                b.Property<DateTimeOffset>("CreatedOn")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("created_on");
+
+                b.Property<Guid?>("DocumentCategoryId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("document_category_id");
+
+                b.Property<Guid?>("DocumentTypeId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("document_type_id");
+
+                b.Property<string>("Icon")
+                    .HasColumnType("text")
+                    .HasColumnName("icon");
+
+                b.Property<Guid?>("IdChange")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uuid")
+                    .HasColumnName("id_change");
+
+                b.Property<Guid?>("IdSup")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id_sup");
+
+                b.Property<Guid?>("MenuId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("menu_id");
+
+                b.Property<string>("Name")
+                    .HasColumnType("jsonb")
+                    .HasColumnName("name");
+
+                b.Property<Guid?>("OwnerId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("owner_id");
+
+                b.Property<Guid?>("PartnerCategoryId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("partner_category_id");
+
+                b.Property<string>("Query")
+                    .HasColumnType("text")
+                    .HasColumnName("query");
+
+                b.Property<double>("SortOrder")
+                    .HasColumnType("double precision")
+                    .HasColumnName("sort_order");
+
+                b.Property<Guid>("TenantId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("tenant_id");
+
+                b.HasKey("Id")
+                    .HasName("pk_tbl_home_tile");
+
+                b.HasIndex("CreatedBy")
+                    .HasDatabaseName("ix_tbl_home_tile_created_by");
+
+                b.HasIndex("DocumentCategoryId")
+                    .HasDatabaseName("ix_tbl_home_tile_document_category_id");
+
+                b.HasIndex("DocumentTypeId")
+                    .HasDatabaseName("ix_tbl_home_tile_document_type_id");
+
+                b.HasIndex("IdChange")
+                    .HasDatabaseName("ix_tbl_home_tile_id_change");
+
+                b.HasIndex("IdSup")
+                    .HasDatabaseName("ix_tbl_home_tile_id_sup");
+
+                b.HasIndex("MenuId")
+                    .HasDatabaseName("ix_tbl_home_tile_menu_id");
+
+                b.HasIndex("OwnerId")
+                    .HasDatabaseName("ix_tbl_home_tile_owner_id");
+
+                b.HasIndex("PartnerCategoryId")
+                    .HasDatabaseName("ix_tbl_home_tile_partner_category_id");
+
+                b.HasIndex("TenantId")
+                    .HasDatabaseName("ix_tbl_home_tile_tenant_id");
+
+                b.ToTable("tbl_home_tile", "platform");
             });
 
         modelBuilder.Entity("Gamma.Erp.Models.Platform.Menu", b =>
@@ -23638,6 +23748,57 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
                     .HasForeignKey("OwnerId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .HasConstraintName("fk_tbl_elements_type_owner_id");
+            });
+
+        modelBuilder.Entity("Gamma.Erp.Models.Platform.HomeTile", b =>
+            {
+                b.HasOne("Gamma.Erp.Models.Users.User", null)
+                    .WithMany()
+                    .HasForeignKey("CreatedBy")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_home_tile_created_by");
+
+                b.HasOne("Gamma.Erp.Models.Documents.DocumentCategory", null)
+                    .WithMany()
+                    .HasForeignKey("DocumentCategoryId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_home_tile_document_category_id");
+
+                b.HasOne("Gamma.Erp.Models.Documents.DocumentType", null)
+                    .WithMany()
+                    .HasForeignKey("DocumentTypeId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_home_tile_document_type_id");
+
+                b.HasOne("Gamma.Erp.Models.Platform.HomeTile", null)
+                    .WithMany()
+                    .HasForeignKey("IdChange")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_home_tile_id_change");
+
+                b.HasOne("Gamma.Erp.Models.Platform.HomeTile", null)
+                    .WithMany()
+                    .HasForeignKey("IdSup")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_home_tile_id_sup");
+
+                b.HasOne("Gamma.Erp.Models.Platform.Menu", null)
+                    .WithMany()
+                    .HasForeignKey("MenuId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_home_tile_menu_id");
+
+                b.HasOne("Gamma.Erp.Models.CostCenters.CostCenter", null)
+                    .WithMany()
+                    .HasForeignKey("OwnerId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_home_tile_owner_id");
+
+                b.HasOne("Gamma.Erp.Models.Partners.PartnerCategory", null)
+                    .WithMany()
+                    .HasForeignKey("PartnerCategoryId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_home_tile_partner_category_id");
             });
 
         modelBuilder.Entity("Gamma.Erp.Models.Platform.Menu", b =>

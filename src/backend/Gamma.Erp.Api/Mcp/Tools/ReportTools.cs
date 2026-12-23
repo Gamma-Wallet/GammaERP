@@ -14,7 +14,7 @@ namespace Gamma.Erp.Api.Mcp.Tools;
 
 /// <summary>The reports through Claude: the same report services, each behind the same report of the menu as its route (RequireReport).</summary>
 [McpServerToolType]
-public sealed class ReportTools(ReportService reports, StockReportService stock, OpenItems openItems, DashboardService dashboard, OpportunityService opportunities,
+public sealed class ReportTools(ReportService reports, StockReportService stock, OpenItems openItems, DashboardService dashboard, HomeService home, OpportunityService opportunities,
     DocumentService documents, ErpDbContext db, RequestContext request, Visibility visibility)
 {
     private const string CostCenterHelp = "Optional: one cost centre (id or exact code).";
@@ -207,6 +207,23 @@ public sealed class ReportTools(ReportService reports, StockReportService stock,
                     i.Code, i.Name, i.Kind, i.Value, i.Previous, i.FirstName, i.SecondName,
                     rows = i.Rows.Count == 0 ? null : i.Rows.Take(12).Select(r => new { r.Name, r.Value, r.Second }),
                 }),
+            };
+        });
+
+    [AnyUser("only the buttons and figures whose screen or document type the signed-in user has")]
+    [McpServerTool(Name = "home", Title = "Home page", ReadOnly = true)]
+    [Description("What the home page shows the signed-in user: what waits today (documents to approve, drafts to post, overdue from clients, due to suppliers, bank lines to match, not fiscalised, contracts to renew: only those above zero, amounts in LCU) and the operations they can do, by panel. Start here for \"what do I have to do today?\". What shows is configuration: the home-tiles model (read_configuration, save_configuration_row).")]
+    public Task<object> HomeAsync(CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsPlace(request);
+            var toDo = await home.ToDoAsync(Registers.English, ct).ConfigureAwait(false);
+            var page = await home.HomeAsync(Registers.English, ct).ConfigureAwait(false);
+            return new
+            {
+                toDo.Currency,
+                toDo = toDo.Items.Select(i => new { i.Kind, i.Name, i.Detail, i.Count, i.Amount }),
+                operations = page.Panels.Select(p => new { panel = p.Name, buttons = p.Tiles.Select(t => new { t.Code, t.Name, newDocument = t.Opens.NewTypeId is not null }) }),
             };
         });
 

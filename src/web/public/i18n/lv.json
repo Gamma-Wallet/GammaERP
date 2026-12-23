@@ -1595,5 +1595,14 @@
 "Part of this screen could not be loaded: {0}": "Daļu šī ekrāna neizdevās ielādēt: {0}",
 "Edit the properties": "Rediģēt īpašības",
 "This type has no properties.": "Šim tipam nav īpašību.",
-"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Papildu lauki, ko aizpilda šā tipa dokumentiem dokumentu redaktorā. Tie netiek drukāti un netiek prasīti kasē."
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Papildu lauki, ko aizpilda šā tipa dokumentiem dokumentu redaktorā. Tie netiek drukāti un netiek prasīti kasē.",
+"To do today": "Šodien darāms",
+"Operations": "Darbības",
+"Less": "Mazāk",
+"Panel": "Panelis",
+"Screen it opens": "Atveramais ekrāns",
+"New document it opens": "Atveramais jaunais dokuments",
+"Opens filtered on": "Atver ar filtru",
+"What it counts": "Ko skaita",
+"Home page buttons": "Sākumlapas pogas"
 }

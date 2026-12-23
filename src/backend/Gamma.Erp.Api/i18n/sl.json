@@ -490,5 +490,10 @@
 "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} potrebuje natanko eno vrsto vrstice, tisto za konte kontnega načrta.",
 "The period starts after it ends.": "Obdobje se začne po svojem koncu.",
 "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "zakonski kontni načrt vsebuje same postavke; izberite načrt, v katerega so preslikane.",
-  "only an administrator does this.": "to lahko stori samo skrbnik."
+  "only an administrator does this.": "to lahko stori samo skrbnik.",
+"The home page can count {0}.": "Začetna stran lahko šteje {0}.",
+"A figure opens the screen that deals with it: name its menu item.": "Številka odpre ustrezen zaslon: navedite postavko menija.",
+"A button stands in a panel: choose the panel it is under.": "Gumb stoji na plošči: izberite ploščo.",
+"A panel needs a name.": "Plošča potrebuje ime.",
+"A button opens a screen or a new document: name the menu item or the document type.": "Gumb odpre zaslon ali nov dokument: navedite postavko menija ali vrsto dokumenta."
 }

@@ -1,3 +1,4 @@
+import { ActivatedRoute } from '@angular/router';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { errorsOf } from '../../core/entities';
 import { Fiskalizimi as FiskalizimiData, FiskalizimiApi } from '../../core/fiskalizimi';
@@ -64,6 +65,8 @@ export class Fiskalizimi {
   protected readonly message = signal<string | null>(null);
 
   constructor() {
+    const asked = inject(ActivatedRoute).snapshot.queryParamMap.get('tab');
+    this.tab.set(this.tabs.find(x => x.id === asked)?.id ?? 'settings');
     void this.load();
   }
 

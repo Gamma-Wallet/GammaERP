@@ -490,5 +490,10 @@
  "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} tarvitsee täsmälleen yhden rivilajin, tilikartan tilejä varten.",
  "The period starts after it ends.": "Kausi alkaa sen päättymisen jälkeen.",
  "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "lakisääteinen tilikartta sisältää itse viennit; valitse tilikartta, johon ne on kohdistettu.",
-  "only an administrator does this.": "vain järjestelmänvalvoja voi tehdä tämän."
+  "only an administrator does this.": "vain järjestelmänvalvoja voi tehdä tämän.",
+"The home page can count {0}.": "Etusivu voi laskea: {0}.",
+"A figure opens the screen that deals with it: name its menu item.": "Luku avaa sitä käsittelevän näytön: anna valikkokohta.",
+"A button stands in a panel: choose the panel it is under.": "Painike kuuluu paneeliin: valitse paneeli.",
+"A panel needs a name.": "Paneeli tarvitsee nimen.",
+"A button opens a screen or a new document: name the menu item or the document type.": "Painike avaa näytön tai uuden asiakirjan: anna valikkokohta tai asiakirjatyyppi."
 }

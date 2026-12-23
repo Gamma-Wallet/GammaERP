@@ -1595,5 +1595,14 @@
 "Part of this screen could not be loaded: {0}": "Një pjesë e këtij ekrani nuk u ngarkua: {0}",
 "Edit the properties": "Ndrysho vetitë",
 "This type has no properties.": "Ky lloj nuk ka veti.",
-"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Fusha shtesë që plotësohen në dokumentet e këtij lloji, te redaktori i dokumentit. Nuk printohen dhe nuk kërkohen në pikën e shitjes."
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Fusha shtesë që plotësohen në dokumentet e këtij lloji, te redaktori i dokumentit. Nuk printohen dhe nuk kërkohen në pikën e shitjes.",
+"To do today": "Për t'u bërë sot",
+"Operations": "Veprimet",
+"Less": "Më pak",
+"Panel": "Paneli",
+"Screen it opens": "Ekrani që hap",
+"New document it opens": "Dokumenti i ri që hap",
+"Opens filtered on": "Hapet me filtrin",
+"What it counts": "Çfarë numëron",
+"Home page buttons": "Butonat e faqes kryesore"
 }

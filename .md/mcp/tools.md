@@ -52,7 +52,8 @@ Not covered: serial numbers on a reversal (whole or by quantity only); on a shee
 
 ## Reports
 
-`trial_balance`, `balance_sheet`, `profit_and_loss`, `account_ledger`, `open_items`, `stock`, `sales_lines`, `vat_return`, `forecast`, `dashboard`. Each needs its report in the user's menu, as on the screens.
+`trial_balance`, `balance_sheet`, `profit_and_loss`, `account_ledger`, `open_items`, `stock`, `sales_lines`, `vat_return`, `forecast`, `dashboard`, `home`. Each needs its report in the user's menu, as on the screens.
+- `home` gives what waits today and the operations the user can do, by panel, cut to their own menu and document types.
 - `trial_balance` leaves out rows that are all zero. `company` (code, name or id) shows one company's entries only, e.g. one member's on the group's chart.
 - `open_items` gives each invoice's open amount in the company's currency (`open`) and in its own currency (`currency`, `openInCurrency`). A payment line's `invoiceNumber` must cover `openInCurrency`; posting books the exchange gain or loss, which `get_document` shows on the line (`paidInInvoiceCurrency`, `exchangeGain`, `exchangeLoss`).
 - `vat_return` without categories gives the configured return form; with output and input categories, the return by category.

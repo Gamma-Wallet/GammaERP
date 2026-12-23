@@ -1595,5 +1595,14 @@
 "Part of this screen could not be loaded: {0}": "Časť tejto obrazovky sa nepodarilo načítať: {0}",
 "Edit the properties": "Upraviť vlastnosti",
 "This type has no properties.": "Tento typ nemá žiadne vlastnosti.",
-"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Ďalšie polia vypĺňané pri dokladoch tohto typu v editore dokladov. Netlačia sa a na pokladnici sa nevyžadujú."
+"Extra fields filled on the documents of this type, in the document editor. They are not printed and not asked at the point of sale.": "Ďalšie polia vypĺňané pri dokladoch tohto typu v editore dokladov. Netlačia sa a na pokladnici sa nevyžadujú.",
+"To do today": "Dnes vybaviť",
+"Operations": "Operácie",
+"Less": "Menej",
+"Panel": "Panel",
+"Screen it opens": "Obrazovka, ktorú otvorí",
+"New document it opens": "Nový doklad, ktorý otvorí",
+"Opens filtered on": "Otvorí s filtrom",
+"What it counts": "Čo počíta",
+"Home page buttons": "Tlačidlá úvodnej stránky"
 }

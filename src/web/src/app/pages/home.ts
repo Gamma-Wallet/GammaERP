@@ -1,10 +1,14 @@
 import { TranslatePipe } from '../core/t.pipe';
 import { t } from '../core/i18n';
 import { HttpClient } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
 import { DashboardItem, chartOf, changeOf, linkOf } from './reports/dashboard';
 import { thisMonth } from './reports/report-page';
-import { DocumentListItem } from '../core/documents';
+import { DocumentApi, DocumentListItem } from '../core/documents';
+import { Button } from '../ui/controls';
+import { Dialogs } from '../ui/dialog';
+import { RepeatDialog, RepeatResult } from './documents/document-dialogs';
+import { HomeOperations } from './home-operations';
 import { FavouriteStore } from '../core/navigation';
 import { itemsOf } from '../core/menu';
 import { Chart } from '../ui/chart';
@@ -27,13 +31,13 @@ import { attempt, reportPartFailed, orElse } from '../core/async';
 interface RecentRow extends DocumentListItem { categoryId: string }
 
 /**
- * The first page, work first (the 2026-12-22 redesign): the approvals waiting and the company's dashboard cards (configured under Dashboard
- * items, each opening its report or list), the user's last documents, their favourites and the first dashboard chart; then every module,
- * folded. Nothing here is policy: the cards and the chart are the company's dashboard rows.
+ * The first page, work first: what waits today and the operations by panel (Home page buttons, 2026-12-23), then the company's dashboard cards
+ * (configured under Dashboard items, each opening its report or list), the user's last documents, their favourites and the first dashboard
+ * chart. Nothing here is policy: the buttons, figures, cards and chart are the company's own rows.
  */
 @Component({
   selector: 'app-home',
-  imports: [TranslatePipe, RouterLink, CellTemplate, Chart, Icon, Kpi, Select, Status, Table],
+  imports: [TranslatePipe, RouterLink, Button, HomeOperations, CellTemplate, Chart, Icon, Kpi, Select, Status, Table],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head">
@@ -63,9 +67,10 @@ interface RecentRow extends DocumentListItem { categoryId: string }
         <button type="button" class="button quiet" (click)="dismiss()">{{ 'Later' | t }}</button>
       </section>
     }
-    @if (approvalsRoute() || cards().length) {
+    <app-home-operations />
+    @if (approvalsCard() || cards().length) {
       <section class="kpis" [attr.aria-label]="'Your work' | t">
-        @if (approvalsRoute(); as route) {
+        @if (approvalsCard(); as route) {
           <a class="kpi-link" [routerLink]="route"><ui-kpi [label]="'To approve' | t" [value]="waiting() === null ? '…' : n(waiting()!, 0)" [caption]="'Waiting for you' | t" /></a>
         }
         @for (item of cards(); track item.id) {
@@ -91,6 +96,9 @@ interface RecentRow extends DocumentListItem { categoryId: string }
           <ng-template uiCell="state" [uiCellOf]="recent()" let-row>
             @if (row.posted) { <ui-status kind="good">{{ 'Posted' | t }}</ui-status> } @else { <ui-status kind="info">{{ 'Draft' | t }}</ui-status> }
           </ng-template>
+          <ng-template uiCell="repeat" [uiCellOf]="recent()" let-row>
+            <button uiButton variant="quiet" [disabled]="repeating()" (click)="$event.stopPropagation(); $event.preventDefault(); repeat(row)"><ui-icon name="repeat" [size]="14" />{{ 'Repeat' | t }}</button>
+          </ng-template>
         </ui-table>
       </section>
       @if (chart(); as c) { <ui-chart [title]="c.title" [spec]="c.spec" [height]="240" /> }
@@ -108,27 +116,6 @@ interface RecentRow extends DocumentListItem { categoryId: string }
         </section>
       </div>
     </div>
-    <details class="fold">
-      <summary><ui-icon name="chevron-right" [size]="16" /><h2>{{ 'All modules' | t }}</h2><span class="muted">{{ folders().length }}</span></summary>
-      <div class="cards">
-        @for (folder of folders(); track folder.id) {
-          <section class="card">
-            <h2><ui-icon [name]="folder.icon" [size]="18" />{{ folder.name }}</h2>
-            <ul>
-              @for (node of folder.children; track node.id) {
-                @if (node.isElement) {
-                  <li><a [routerLink]="routeOf(node)">{{ node.name }}</a></li>
-                } @else {
-                  @for (child of node.children; track child.id) {
-                    <li><a [routerLink]="routeOf(child)">{{ child.name }}</a></li>
-                  }
-                }
-              }
-            </ul>
-          </section>
-        }
-      </div>
-    </details>
   `,
   styles: `
     :host { display: block; padding: var(--space-5) var(--space-6); }
@@ -145,15 +132,7 @@ interface RecentRow extends DocumentListItem { categoryId: string }
     .favs a { display: flex; align-items: center; gap: var(--space-2); color: var(--ink-2); }
     .favs ui-icon { color: var(--warning, #e0a400); }
     .muted { color: var(--muted); }
-    .fold { margin-top: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--surface); }
-    .fold summary { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-5); cursor: pointer; list-style: none; }
-    .fold summary::-webkit-details-marker { display: none; }
-    .fold summary h2 { flex: 1; margin: 0; }
-    .fold[open] summary ui-icon { transform: rotate(90deg); }
-    .fold .cards { padding: 0 var(--space-5) var(--space-5); }
-    .fold .card { background: var(--surface-2, var(--surface)); }
     @media (max-width: 1023px) { .home-grid { grid-template-columns: minmax(0, 1fr); } }
-    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); }
     .card { padding: var(--space-4) var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--surface); }
     h2 { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); font-size: var(--title-s); }
     ul { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
@@ -168,7 +147,6 @@ interface RecentRow extends DocumentListItem { categoryId: string }
 export class Home {
   protected readonly text = text;
   protected readonly session = inject(SessionService);
-  protected readonly routeOf = routeOf;
   /** The "finish your company" card, put away per user on this browser. */
   protected readonly finished = signal(readFinished(this.session.me()?.id));
   private readonly http = inject(HttpClient);
@@ -183,6 +161,10 @@ export class Home {
   protected readonly groupCountry = signal<string | null>(null);
 
   protected readonly favourites = inject(FavouriteStore);
+  private readonly operations = viewChild(HomeOperations);
+  private readonly documents = inject(DocumentApi);
+  private readonly dialogs = inject(Dialogs);
+  protected readonly repeating = signal(false);
   protected readonly n = (value: number | null, decimals = 2) => formatNumber(value, decimals);
   protected readonly today = formatDate(new Date());
   protected readonly company = computed(() => this.session.place()?.companyName ?? this.session.place()?.name ?? null);
@@ -192,12 +174,16 @@ export class Home {
     const text = hour < 12 ? 'Good morning, {0}' : hour < 18 ? 'Good afternoon, {0}' : 'Good evening, {0}';
     return t(text, name);
   });
-  protected readonly folders = computed(() => this.session.menu().filter(f => !f.isElement));
   private readonly screenRoute = (screen: string) => {
     const node = itemsOf(this.session.menu()).find(x => x.screen === screen);
     return node ? routeOf(node) : null;
   };
   protected readonly approvalsRoute = computed(() => this.screenRoute('approvals'));
+  /** The approvals card, unless the "To do today" figures count them already. */
+  protected readonly approvalsCard = computed(() => {
+    const figures = this.operations()?.figures();
+    return figures && !figures.includes('ToApprove') ? this.approvalsRoute() : null;
+  });
   private readonly dashboardRoute = computed(() => this.screenRoute('dashboard'));
   protected readonly waiting = signal<number | null>(null);
   private readonly items = signal<DashboardItem[]>([]);
@@ -215,6 +201,7 @@ export class Home {
     { key: 'party', label: t('Client or supplier'), value: row => row.toName ?? row.fromName ?? '' },
     { key: 'total', label: t('Total'), format: 'number', width: '120px' },
     { key: 'state', label: t('State'), width: '110px' },
+    { key: 'repeat', label: '', width: '130px' },
   ];
   protected readonly recentLink = (row: RecentRow) => ['/documents', row.categoryId, row.id];
   protected readonly groupMessage = signal<string | null>(null);
@@ -259,6 +246,23 @@ export class Home {
 
   protected openRecent(row: RecentRow): void {
     void this.router.navigate(['/documents', row.categoryId, row.id]);
+  }
+
+  /** The document again on another date, as its own Repeat button does: a draft unless the user ticks "Post it straight away". */
+  protected async repeat(row: RecentRow): Promise<void> {
+    const chosen = await firstValueFrom(this.dialogs.open<RepeatResult, string, RepeatDialog>(RepeatDialog, row.code ?? '').closed);
+    if (!chosen) {
+      return;
+    }
+    const message = signal<string | null>(null);
+    await attempt(this.repeating, message, async () => {
+      const copy = await this.documents.repeat(row.id, chosen.date, chosen.post);
+      this.toasts.good(t('{0} repeated as {1}.', row.code ?? '', copy.code));
+      await this.router.navigate(['/documents', row.categoryId, copy.id]);
+    });
+    if (message()) {
+      this.toasts.critical(message()!);
+    }
   }
 
   protected path(route: string): string {

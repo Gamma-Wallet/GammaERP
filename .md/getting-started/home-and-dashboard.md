@@ -29,17 +29,18 @@ Result: the page shows, from the top:
 - Two cards can show here, for administrators only:
   - **Finish your company:** "Add its tax number, trade name, address, phone and logo". **Open the company** goes to Company › Cost centres. **Later** puts the card away for this user in this browser.
   - **Set up the group's books:** see [Add a company to a group](add-a-company-to-a-group.md).
+- **To do today:** what waits for you, only when something does: documents to approve, drafts to post, overdue from clients, to pay suppliers, bank lines to match, not fiscalised (Albania, administrators), contracts to renew. Each opens the screen that deals with it. Read when the page opens.
+- **Operations**, a panel per area (Suppliers, Clients, Accounting, Products and places, Cash and bank, Shop or bar, Repairs, Set-up). A button with a **+** opens a new, empty document; the others open a screen. **More** shows what is past the first eight. You see only what your menu and document types allow.
 - **Your work**, a row of cards:
-  - **To approve:** how many documents wait for you. It shows when Approvals is in your menu, and opens it.
+  - **To approve:** how many documents wait. It shows when Approvals is in your menu and To do today does not count it already.
   - The first five cards of the dashboard (Total, Balance, Drafts, Overdue, Gross profit), for this month against the month before. They show when the Dashboard is in your menu. Each opens its report.
-- **Your last documents:** the 8 documents you saved last, with number, client or supplier, total and state. A row opens the document.
+- **Your last documents:** the 8 documents you saved last, with number, client or supplier, total and state. A row opens the document. **Repeat** makes it again on another date: a draft, unless you tick **Post it straight away**.
 - The first Monthly chart of the dashboard, under them.
 - **Favourites:** the screens you starred in the side menu or in All menus. **All menus** opens the full list.
-- **All modules**, folded: each top folder of your menu as a card with its items as links.
 
-Nothing on the page changes data. What the cards and the chart show is the dashboard configuration (see below); no card is fixed in code.
+Only Repeat changes data. The panels, buttons and figures are configuration ([Home page buttons](../system-settings/home-page-buttons.md)), and so are the cards and the chart (see below); none is fixed in code.
 
-API: `GET /menu`, `GET /group-books`, `GET /approvals`, `GET /dashboard?from=&to=`, `GET /documents/find?mine=true&limit=8`
+API: `GET /menu`, `GET /group-books`, `GET /home`, `GET /home/to-do`, `GET /approvals`, `GET /dashboard?from=&to=`, `GET /documents/find?mine=true&limit=8`
 
 ### Read the dashboard
 

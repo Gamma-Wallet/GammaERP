@@ -490,5 +490,10 @@
  "{0} needs exactly one kind of line, the one for the chart's accounts.": "{0} necesita exactamente un tipo de línea, el de las cuentas del plan.",
  "The period starts after it ends.": "El período empieza después de terminar.",
  "the statutory chart holds the entries themselves; choose a chart they are mapped to.": "el plan oficial contiene los propios asientos; elija un plan al que se hagan corresponder.",
-  "only an administrator does this.": "solo un administrador puede hacer esto."
+  "only an administrator does this.": "solo un administrador puede hacer esto.",
+"The home page can count {0}.": "La página de inicio puede contar {0}.",
+"A figure opens the screen that deals with it: name its menu item.": "Una cifra abre la pantalla que la gestiona: indique el elemento del menú.",
+"A button stands in a panel: choose the panel it is under.": "Un botón va en un panel: elija el panel.",
+"A panel needs a name.": "Un panel necesita un nombre.",
+"A button opens a screen or a new document: name the menu item or the document type.": "Un botón abre una pantalla o un documento nuevo: indique el elemento del menú o el tipo de documento."
 }
