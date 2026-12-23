@@ -6,6 +6,8 @@ Reporting bills and invoices to the Albanian tax authority through the **easyPos
 
 **Albania only.** The menu item exists only in the Albanian pack. The service also refuses a company whose country (company property `COUNTRY`) is not one the configuration lists for the kind: `payments.tbl_fiscal_kind_country` holds `EasyPos → AL`. The company's NIPT (company property `TAX_NUMBER`) must be set first.
 
+**A company made before 19 December 2026** has neither that row nor the menu item, and is refused with "Fiskalizimi is not part of this company's configuration." It gets both with the configuration update **2026-12-23-fiskalizimi-albania** ([Configuration updates](../system-settings/configuration-updates.md)). The update marks no document type: tick them on the Settings tab.
+
 ## What is fiscalised
 
 - **Every posted document of a type marked "fiscalised"**, whatever the payment method, including bills paid by bank. A document is reported once, after its posting is committed. The Albanian pack marks the till bill, the till reversal, the sales invoices and the sales credit notes. The tick list on the screen sets `DocumentType.Fiscalise`.

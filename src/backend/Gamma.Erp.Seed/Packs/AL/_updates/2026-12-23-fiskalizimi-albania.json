@@ -1,0 +1,59 @@
+{
+ "name": "2026-12-23-fiskalizimi-albania",
+ "title": "Fiskalizimi: the company may use easyPos, and its menu item",
+ "country": "AL",
+ "since": "29d588f5^",
+ "made": "2026-12-23",
+ "entries": [
+  {
+   "op": "add",
+   "model": "FiscalKindCountry",
+   "key": "fiscal_kind_country:EASYPOS_AL",
+   "row": {
+    "Key": "fiscal_kind_country:EASYPOS_AL",
+    "IdSup": null,
+    "Active": true,
+    "Kind": "EasyPos",
+    "CountryCode": "AL"
+   },
+   "match": {
+    "CountryCode": "AL",
+    "IdSup": null,
+    "Kind": "EasyPos"
+   }
+  },
+  {
+   "op": "add",
+   "model": "Menu",
+   "key": "menu:FISKALIZIMI",
+   "row": {
+    "Key": "menu:FISKALIZIMI",
+    "IdSup": "menu:CURRENCIES_AREA",
+    "Active": true,
+    "IsElement": true,
+    "Code": "FISKALIZIMI",
+    "Name": {
+     "en": "Fiskalizimi",
+     "sq": "Fiskalizimi"
+    },
+    "SortOrder": 70,
+    "Screen": "fiskalizimi",
+    "Parameter": null,
+    "DocumentCategoryId": null,
+    "Icon": "receipt",
+    "AdminOnly": true
+   },
+   "match": {
+    "Code": "FISKALIZIMI"
+   }
+  }
+ ],
+ "anchors": {
+  "menu:CURRENCIES_AREA": {
+   "model": "Menu",
+   "match": {
+    "Code": "CURRENCIES_AREA"
+   }
+  }
+ }
+}

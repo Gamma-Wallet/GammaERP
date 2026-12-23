@@ -50,7 +50,7 @@ Steps:
 1. Show the update and read it.
 2. Press **Apply the update** and confirm.
 
-Result: every Added, Changed and Switched off row is done in one transaction, and the update is recorded for the company (`platform.tbl_pack_update`: name, country, counts, the row-by-row report, who and when). An update is applied once per company.
+Result: every Added, Changed and Switched off row is done in one transaction, and the update is recorded for the company (`platform.tbl_pack_update`: name, country, counts, the row-by-row report, who and when). An update is applied once per company, so a row left out does not come with a second try. Apply the updates **oldest first**: a later one may need rows an earlier one brings.
 
 Refused when:
 - `NotAllowedError`: the update was applied to this company already.
