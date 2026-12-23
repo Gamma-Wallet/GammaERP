@@ -13,7 +13,7 @@ One update per change and per country pack (`src/backend/Gamma.Erp.Seed/Packs/<c
 - **change**: columns of a row that the pack changed (with the old and the new value);
 - **off**: a row the pack no longer has (it is switched off, never deleted).
 
-The company keeps no pack keys, so the update says how to find every row it names or points at: by its code when the code is unique in the pack, otherwise by all its columns (by its English name too when the columns alone do not tell it apart). A row it points at is found the same way, all the way down.
+The company keeps no pack keys, so the update says how to find every row it names or points at: by its code when the code is unique in the pack, otherwise by all its columns (by its English name too when the columns alone do not tell it apart); a type's number counter is never compared. Element rows the pack makes alike in every column stand for each other. A row it points at is found the same way, all the way down.
 
 ## Actions
 
@@ -52,6 +52,8 @@ Steps:
 
 Result: every Added, Changed and Switched off row is done in one transaction, and the update is recorded for the company (`platform.tbl_pack_update`: name, country, counts, the row-by-row report, who and when). An update is applied once per company, so a row left out does not come with a second try. Apply the updates **oldest first**: a later one may need rows an earlier one brings.
 
+**A company made before 20 December 2026** applies **2026-12-20-catch-up** first. It gives bank payments, receipts, prepayments and advances their own codes (the cash ones keep theirs; a new bank payment takes the new code and the next number, and documents already made keep their numbers), and adds the write-off document, the posting of asset sales, litres and, in Albania, the 10% VAT group and the code of the clients' address. Without it the exchange differences on payments and receipts are left out of the next update. It marks no document type for Fiskalizimi.
+
 Refused when:
 - `NotAllowedError`: the update was applied to this company already.
 - `NotConfiguredError`: the company's country has no pack: set the company's Country.
@@ -77,6 +79,7 @@ Exit codes: 0 done, 1 refused, 2 wrong use.
 2. Write the update from the difference with the last release:
    `python tools/starter-packs/make_update.py --name <yyyy-mm-dd>-<what> --title "<what changed>" --since <last release tag or commit>`
    It writes one file per country that changed, and nothing for the others.
+   For a change made earlier and never shipped, `--until <commit>` compares two commits, and `--leave-out <pack key or Model.Column>` keeps something out.
 3. Build the image: the update files are part of it.
 
 A change made by hand in one company's configuration (e.g. a posting account) is that company's own: an update that would change that row leaves it out and says so.

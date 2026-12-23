@@ -247,6 +247,7 @@ public static class PackUpdates
     {
         private readonly Dictionary<string, Guid?> found = new(StringComparer.Ordinal);
         private readonly Dictionary<string, IReadOnlySet<Guid>> candidatesOf = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, Guid?> settable = new(StringComparer.Ordinal);
         private readonly Dictionary<string, string> missing = new(StringComparer.Ordinal);
         private readonly Dictionary<Type, List<Row>> rowsOf = [];
         private readonly HashSet<string> deciding = new(StringComparer.Ordinal);
@@ -263,6 +264,7 @@ public static class PackUpdates
         public Guid IdOf(string key) =>
             Decisions.TryGetValue(key, out var decision) ? decision.Id
             : found.TryGetValue(key, out var id) && id is { } value ? value
+            : settable.TryGetValue(key, out var any) && any is { } alike ? alike
             : throw new InvalidOperationException($"The update points at {key}, which was not found.");
 
         /// <summary>What becomes of a row to add: a new row, one the company has already, or left out for a row it needs.</summary>
@@ -299,7 +301,7 @@ public static class PackUpdates
                         break;
                     }
                 }
-                else if (await ResolveAsync(target, ct).ConfigureAwait(false) is null)
+                else if (await SettableAsync(target, ct).ConfigureAwait(false) is null)
                 {
                     reason = Missing(target);
                     break;
@@ -348,6 +350,36 @@ public static class PackUpdates
             }
 
             found[key] = id;
+            return id;
+        }
+
+        /// <summary>
+        /// The row a new value may point at: the one the anchor names; or, for elements (the pack makes some of them alike, e.g. several "cost centres",
+        /// and they hold nothing of their own), the first of the rows it matches when these are the same in every column but the name's translations.
+        /// </summary>
+        private async Task<Guid?> SettableAsync(string key, CancellationToken ct)
+        {
+            if (await ResolveAsync(key, ct).ConfigureAwait(false) is { } one)
+            {
+                return one;
+            }
+
+            if (settable.TryGetValue(key, out var known))
+            {
+                return known;
+            }
+
+            Guid? id = null;
+            if (!Decisions.ContainsKey(key) && anchors[key] is JsonObject anchor && (string?)anchor["model"] == nameof(Elements) && anchor["match"] is JsonObject match)
+            {
+                var hits = (await HitsAsync(typeof(Elements), match, ct).ConfigureAwait(false)).Cast<Elements>().OrderBy(e => e.Id).ToList();
+                if (hits.Count > 0 && hits.Select(e => (e.IdSup, e.ElementsTypeId, e.Table, e.Category, e.CategoryId, e.Type, e.TypeId, e.Record, e.RecordId, e.DocumentConf, e.Code)).Distinct().Count() == 1)
+                {
+                    id = hits[0].Id;
+                }
+            }
+
+            settable[key] = id;
             return id;
         }
 
@@ -403,7 +435,7 @@ public static class PackUpdates
                     continue;
                 }
 
-                if (Added.ContainsKey(target) ? (await DecideAsync(target, ct).ConfigureAwait(false)).Outcome == "left out" : await ResolveAsync(target, ct).ConfigureAwait(false) is null)
+                if (Added.ContainsKey(target) ? (await DecideAsync(target, ct).ConfigureAwait(false)).Outcome == "left out" : await SettableAsync(target, ct).ConfigureAwait(false) is null)
                 {
                     return Missing(target);
                 }
