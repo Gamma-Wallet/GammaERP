@@ -37,7 +37,8 @@ public sealed partial class PrintService
         {
             using var generator = new QRCodeGenerator();
             using var data = generator.CreateQrCode(link, QRCodeGenerator.ECCLevel.M, forceUtf8: true);
-            var png = new PngByteQRCode(data).GetGraphic(8);
+            // With its colours named: the PDF library does not read the black-and-white kind of PNG.
+            var png = new PngByteQRCode(data).GetGraphic(8, [0, 0, 0], [255, 255, 255]);
             var image = block.AddImage("base64:" + Convert.ToBase64String(png));
             image.Width = Unit.FromCentimeter(3);
             image.LockAspectRatio = true;

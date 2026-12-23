@@ -13,11 +13,13 @@ internal sealed class EmbeddedFonts : IFontResolver
 
     private static readonly Lazy<bool> Installed = new(() =>
     {
+        // The PDF library is used under the AGPL, the licence of this program; it makes no PDF until the licence is named.
+        PdfSharp.PdfSharpLicense.SetAgplLicense();
         GlobalFontSettings.FontResolver = new EmbeddedFonts();
         return true;
     });
 
-    /// <summary>Sets the resolver once for the process, before the first PDF.</summary>
+    /// <summary>Names the library's licence and sets the resolver once for the process, before the first PDF.</summary>
     public static void Install() => _ = Installed.Value;
 
     public FontResolverInfo? ResolveTypeface(string familyName, bool bold, bool italic) => new(bold ? "DejaVuSans-Bold" : "DejaVuSans");
