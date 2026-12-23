@@ -118,8 +118,8 @@ public sealed class EasyPosClient(HttpClient http)
                 return new EasyPosResult(status, json, message, message.Contains(Busy, StringComparison.Ordinal));
             }
 
-            // A 200 can still carry the tax system's error for the document (not finished).
-            return json?["error"] is JsonObject error ? Failed(status, json, error) : new EasyPosResult(status, json, null, false);
+            // A 200 can still carry the tax system's error for the document (not finished). Lists (operators, taxpayers, purchases) come as a bare array.
+            return (json as JsonObject)?["error"] is JsonObject error ? Failed(status, json, error) : new EasyPosResult(status, json, null, false);
         }
     }
 

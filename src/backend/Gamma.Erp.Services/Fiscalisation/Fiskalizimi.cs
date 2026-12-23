@@ -286,11 +286,11 @@ public sealed partial class Fiskalizimi(ErpDbContext db, RequestContext request,
         var groups = await db.Set<VatGroup>().AsNoTracking().Where(g => g.Active && g.OwnerId == company).OrderByDescending(g => g.Rate).ToListAsync(ct).ConfigureAwait(false);
         var methods = await db.Set<PaymentMethod>().AsNoTracking().Where(m => m.Active && m.OwnerId == company).ToListAsync(ct).ConfigureAwait(false);
         var units = await db.Set<Unit>().AsNoTracking().Where(u => u.Active && u.OwnerId == company).ToListAsync(ct).ConfigureAwait(false);
-        // Folders of the type tree are not types a document is made of: only elements are offered, each with the name of the type it sits under.
+        // Every type that posts is offered, with the name of the type it sits under. IsElement does not tell a folder here: sales and till types are without it.
         var allTypes = await db.Set<DocumentType>().AsNoTracking().Where(t => t.Active && t.OwnerId == company).OrderBy(t => t.SortOrder).ToListAsync(ct)
             .ConfigureAwait(false);
         var folders = allTypes.ToDictionary(t => t.Id, t => t.Name.In(language) ?? t.Code ?? "");
-        var types = allTypes.Where(t => t.IsElement && !t.NeverPosted).ToList();
+        var types = allTypes.Where(t => !t.NeverPosted).ToList();
         var centers = await db.Set<CostCenter>().AsNoTracking().Where(c => c.Active && (c.OwnerId == company || c.Id == company)).ToListAsync(ct).ConfigureAwait(false);
         var partnerTypes = await db.Set<Models.Partners.PartnerType>().AsNoTracking().Where(p => p.Active && p.OwnerId == company).ToListAsync(ct).ConfigureAwait(false);
         var partnerCategories = await db.Set<Models.Partners.PartnerCategory>().AsNoTracking().Where(p => p.Active && p.OwnerId == company).ToListAsync(ct)
