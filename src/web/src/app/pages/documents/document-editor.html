@@ -32,6 +32,9 @@
       <!-- Promoted: Save and Post (with Post & print and Preview posting). Everything else is under More, grouped Send / Create / Admin. -->
       @if (!readOnly()) {
         <button uiButton [disabled]="busy()" (click)="save()">{{ 'Save' | t }} <kbd>Ctrl S</kbd></button>
+        @if (form()?.calculates) {
+          <button uiButton [disabled]="busy()" [title]="'Works out the insurance, tax and other calculated lines from the typed ones.' | t" (click)="calculate()">{{ 'Calculate' | t }}</button>
+        }
         <span class="split">
           <button uiButton variant="primary" [disabled]="busy()" [attr.title]="form()?.neverPosted ? bookNothing : null" (click)="post()"><ui-icon name="check" />{{ 'Post' | t }}</button>
           <button uiButton variant="primary" [iconOnly]="true" [disabled]="busy()" [attr.aria-label]="'More post options' | t" [cdkMenuTriggerFor]="postMenu"><ui-icon name="chevron-down" /></button>

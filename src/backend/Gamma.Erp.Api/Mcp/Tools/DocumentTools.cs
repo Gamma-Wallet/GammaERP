@@ -281,6 +281,17 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
         });
 
     [ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights")]
+    [McpServerTool(Name = "calculate_document", Title = "Calculate a draft's lines", ReadOnly = false, Destructive = false, Idempotent = true)]
+    [Description("Works out the lines of a draft payslip (insurance, tax, employer costs) from its earnings, with the rates and formulas in force on its date, and saves the draft; nothing is booked. Lines calculated before are made again; a line typed by hand stays as it is. Call it again after any change to the earnings: posting refuses amounts that are out of date. First tell the user which draft and get an explicit yes; then confirm=true. Returns the draft with each line's calculation: show the user the amounts before posting.")]
+    public Task<object> CalculateDocumentAsync([Description("True only after the user said yes.")] bool confirm, [Description("The draft's id.")] Guid id, CancellationToken ct = default) =>
+        Erp.Run<object>(async () =>
+        {
+            Erp.NeedsYes(confirm, "the draft whose lines will be calculated");
+            Erp.NeedsPlace(request);
+            return await ShowAsync(await documents.CalculateAsync(id, ct).ConfigureAwait(false), false, ct).ConfigureAwait(false);
+        });
+
+    [ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights")]
     [McpServerTool(Name = "post_document", Title = "Post a document", ReadOnly = false, Destructive = true)]
     [Description("Posts a draft document: it becomes final and books what its type books (stock, accounts, open items; offers, contracts and orders book nothing but become final). It can then only be corrected by a reversal. First show the user the document and say that posting is final; get an explicit yes; then confirm=true. Returns the posted document.")]
     public Task<object> PostDocumentAsync([Description("True only after the user said yes.")] bool confirm, [Description("The draft's id.")] Guid id, CancellationToken ct = default) =>
@@ -713,7 +724,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
                 t.Id, n = i + 1, kind = kinds.GetValueOrDefault(t.TypeId), element = t.ElementName, elementId = t.ElementId, unit = t.UnitName, t.Quantity, t.Price, t.Discount,
                 vatGroup = t.VatGroupId is { } v ? vats.GetValueOrDefault(v) : null, t.Value, t.Vat, total = t.ValueVat,
                 currency = t.CurrencyId is { } c ? currencies.GetValueOrDefault(c) : null, t.ExchangeRate, totalLcu = t.ValueVatLcu,
-                from = t.FromName, to = t.ToName, t.Debit, t.Credit, t.Lot, lotExpiry = t.LotExpiryDate, invoiceNumber = t.ReferenceNumber, paidInInvoiceCurrency = t.CoveredAmount, exchangeGain = t.ExchangeGainLcu, exchangeLoss = t.ExchangeLossLcu, serials = t.Serials.Count == 0 ? null : t.Serials.Select(s => s.Serial),
+                from = t.FromName, to = t.ToName, t.Debit, t.Credit, t.Lot, lotExpiry = t.LotExpiryDate, invoiceNumber = t.ReferenceNumber, paidInInvoiceCurrency = t.CoveredAmount, exchangeGain = t.ExchangeGainLcu, exchangeLoss = t.ExchangeLossLcu, calculation = t.Calculation, serials = t.Serials.Count == 0 ? null : t.Serials.Select(s => s.Serial),
                 reversibleLeft = reversible is null ? (decimal?)null : reversible.GetValueOrDefault(t.Id!.Value),
             }),
             totals = d.Totals.Select(t => new

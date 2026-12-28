@@ -93,10 +93,20 @@ Take each foreign currency's last `ExchangeRate` in the ledger before the openin
 
 ## Staff
 
-No staff table of Bilanc is described here. When the company has one, or keeps a list elsewhere, use the step `STAFF`. Staff are not users of the ERP.
+Use the step `STAFF`. This guide names no staff table of Bilanc: look in the copy for tables and accounts with people's names, and ask the user for the list their accountant uses for wages. Staff are not users of the ERP.
+
+The template has one column for each detail the company keeps: job title, personal number, social insurance number, personal tax number, address, employed since, bank, IBAN, BIC. A company made before these existed first applies the [configuration update](../configuration-updates.md) `2026-12-28-staff-details`, then downloads the template again.
+
+- Give every person a code. The opening balances and the pay settings use it.
+- Copy personal numbers and IBANs exactly, as text, so no leading zero is lost.
+- Leave empty what the company doesn't know. Never guess it.
+- Bring in only people who still work there, and those with a balance.
+
+What each person earns has no import step: see [Payroll](payroll.md).
 
 ## Related
 
 - [Import from Bilanc](README.md)
 - [Opening balances](opening-balances.md)
+- [Payroll](payroll.md)
 - [Posting scenarios](../../accounting/README.md)

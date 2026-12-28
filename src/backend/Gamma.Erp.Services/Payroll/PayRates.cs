@@ -186,7 +186,8 @@ public sealed class PayRates(ErpDbContext db, RequestContext request, Visibility
         return rows.Count == 0 ? null : (rows[0].UnitId, rows[0].Rate!.Value);
     }
 
-    private async Task<IReadOnlyList<PayEmployeeDto>> EmployeesAsync(Guid? only, string language, CancellationToken ct)
+    /// <summary>The employees the request may see, or the one asked for.</summary>
+    internal async Task<IReadOnlyList<PayEmployeeDto>> EmployeesAsync(Guid? only, string language, CancellationToken ct)
     {
         if (await new EmployeeRows(db, request, visibility).ReadableAsync(null, null, null, null, ct).ConfigureAwait(false) is not { } query)
         {

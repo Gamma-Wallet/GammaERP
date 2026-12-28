@@ -34,7 +34,8 @@ Steps:
 1. Once: add the pay items in Products and services, with type Pay item, a category and a unit (month, day, shift, hour, piece).
 2. Press **New** in Payroll › Payslips. Pick the employee and the company or place that pays.
 3. Add a line per pay item, with the quantity. The rate comes from the [pay settings](../../payroll/pay-settings.md) in force on the document date, when the employee has one; otherwise type it.
-4. Save and post.
+4. Press **Calculate** for the insurance, tax and employer costs, or type them.
+5. Save and post.
 
 Result: the accounts move and the employee's balance shows what is owed.
 
@@ -43,6 +44,20 @@ Example, with invented amounts: salary 1,000, employee insurance 100, income tax
 Refused when:
 - `NotConfiguredError`: the pay item is in another category than the kind of line holds, e.g. a salary on a deduction line.
 - `NoScenarioError`: the pay item's category has no posting group.
+
+### Calculate it
+
+**Calculate** on a draft works out the lines that have a [formula](../../payroll/rates-and-formulas.md), with the rates in force on the document date. It appears once the company has a formula. Each calculated line shows **How it was worked out**.
+
+- A line you typed or changed by hand stays, and its item is not calculated. To leave an item out, type it with the amount 0.
+- Pressing it again works the calculated lines out anew.
+- An item that comes to 0 gets no line.
+
+Posting works them out once more. It is refused if the hours, a rate or a formula changed since: press **Calculate** again.
+
+Refused when a rate, detail or pay item that a formula needs is missing: the message names it. It never counts as 0. Also refused on a payslip in a foreign currency.
+
+API: `POST /documents/{id}/calculate`. Claude: `calculate_document`.
 
 ### Print it
 
@@ -70,4 +85,4 @@ Reverse the payslip whole and make a new one: see [reversing](../reversing.md).
 
 ## Not there yet
 
-Insurance and tax amounts are typed. Tax bands and formulas, the work calendar and the monthly run are not built yet.
+The work calendar, the monthly run for all employees and totals since January are not built yet.

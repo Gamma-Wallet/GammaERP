@@ -43,6 +43,7 @@ Lists come in pages of 25 by default, 100 at most.
 | `next_documents` | What the document can make (its flows), with the refusal reasons, and what was already made | no |
 | `save_draft_document` | Makes a draft or changes one: type, dates, sides, lines. A line's unit, price, VAT group and kind are proposed as in the editor when left out. On a payment or receipt, `invoiceNumber` names the invoice a line pays (the Invoice number column) | yes |
 | `make_next_document` | Makes the next document from a flow, as **Generate** | yes |
+| `calculate_document` | Works out the insurance, tax and other calculated lines of a draft payslip and saves the draft | yes |
 | `post_document` | Posts a draft: final; books what its type books | yes, final |
 | `reverse_document` | Reverses a posted document, whole or by line quantities, on a date | yes, final |
 | `save_journal_sheet` | Makes or changes a draft journal sheet (general, recurring, any type whose rows are journals), as the sheet's grid does: each row one journal under the sheet, with its row type, kind of line, account (or partner, product), debit or credit, place and description. On a change, row n changes the sheet's row n, as in the grid; rows past the given ones are switched off. Debit = credit is checked over the whole sheet when it is posted with `post_document` | yes |
@@ -70,6 +71,11 @@ Not covered: serial numbers on a reversal (whole or by quantity only); on a shee
 | `pay_settings` | What each employee is paid per pay item on a day, or one employee's contract with its whole history. Needs the Pay settings screen | no |
 | `set_pay_settings` | Saves settings that start on one day, all or none; a setting without a rate stops the item from that day | yes |
 | `remove_pay_setting` | Takes out one setting entered by mistake; the one before it is in force again | yes |
+| `calculation_setup` | The rates, tax bands and formulas that work out a payslip, with their history, and the codes a formula can name. Needs the Rates and formulas screen | no |
+| `save_calculation_rate` | Saves a rate from a day on: one value or bands | yes |
+| `save_calculation_formula` | Saves how a pay item is worked out from a day on, for everyone or one type of employee; without a formula it stops | yes |
+| `remove_calculation_row` | Takes out a rate or formula entered by mistake | yes |
+| `try_calculation` | Works out typed earnings and shows every step; can try a formula before it is saved | no |
 | `revalue_currency_preview` | The open invoices in another currency on a day: open in currency, rate, carried, value at the rate, difference; and the document type that posts it | no |
 | `revalue_currency_make_draft` | Makes the draft Revaluation sheet of a day (one row per invoice whose value changed); post it with `post_document` | yes |
 | `remap_preview` | Re-map a period: per account of a chart, what today's mapping of the period's statutory entries gives, what the chart holds from mapping and earlier re-maps, and the difference; accounts not mapped or mapped twice; the chart's group adjustment journals | no |

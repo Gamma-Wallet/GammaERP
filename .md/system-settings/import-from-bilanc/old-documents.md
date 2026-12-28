@@ -64,7 +64,7 @@ Don't enter them as new documents: they would change today's stock and accounts.
 
 ## Other entries of the ledger
 
-Manual journals, wages, depreciation and year-end closings of the past have no step either. The openings hold their result.
+Manual journals, wages, depreciation and year-end closings of the past have no step either. The openings hold their result. For wages, see [Payroll](payroll.md).
 
 ## Related
 

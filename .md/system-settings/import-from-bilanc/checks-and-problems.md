@@ -26,6 +26,7 @@ A check of an opening does the whole work and undoes it, so it takes as long as 
 | Accounts | Trial balance on the opening day | The ledger before that day |
 | Clients and suppliers | Client and supplier ledger | The balance of each one's account |
 | Banks and cash desks | Cost centre ledger | The balance of each one's account |
+| Wages owed | Staff ledger, per employee | The ledger, or the accountant's list |
 | Stock | Stock report, per warehouse | Quantity and cost |
 | Old bills | Count and totals per year | The figures kept before |
 | Old payments | Count and totals per year | The figures kept before |

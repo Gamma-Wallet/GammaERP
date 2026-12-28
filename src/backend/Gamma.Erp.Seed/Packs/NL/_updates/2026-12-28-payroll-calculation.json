@@ -1,0 +1,42 @@
+{
+ "name": "2026-12-28-payroll-calculation",
+ "title": "Payroll: rates and formulas",
+ "country": "NL",
+ "since": "368dc6e2",
+ "made": "2026-12-28",
+ "entries": [
+  {
+   "op": "add",
+   "model": "Menu",
+   "key": "menu:payroll:RATES_AND_FORMULAS",
+   "row": {
+    "Key": "menu:payroll:RATES_AND_FORMULAS",
+    "IdSup": "menu:payroll:PAYROLL",
+    "Active": true,
+    "IsElement": true,
+    "Code": "RATES_AND_FORMULAS",
+    "Name": {
+     "en": "Rates and formulas",
+     "nl": "Tarieven en formules"
+    },
+    "SortOrder": 17,
+    "Screen": "calculations",
+    "Parameter": "PAYSLIPS",
+    "DocumentCategoryId": null,
+    "Icon": "percent",
+    "AdminOnly": false
+   },
+   "match": {
+    "Code": "RATES_AND_FORMULAS"
+   }
+  }
+ ],
+ "anchors": {
+  "menu:payroll:PAYROLL": {
+   "model": "Menu",
+   "match": {
+    "Code": "PAYROLL"
+   }
+  }
+ }
+}

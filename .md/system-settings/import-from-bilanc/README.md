@@ -9,6 +9,7 @@ How to bring a company's data from **Bilanc** (an Albanian accounting system on 
 | [bilanc-database.md](bilanc-database.md) | The tables of Bilanc, how they join, its codes, and how a balance is made |
 | [lists.md](lists.md) | Accounts, posting groups, places, units, categories, clients, suppliers, products, prices, rates |
 | [opening-balances.md](opening-balances.md) | Clients and suppliers, cash and bank, stock, fixed assets, the other accounts |
+| [payroll.md](payroll.md) | Staff, wages owed, and the first payslip in the ERP |
 | [old-documents.md](old-documents.md) | Old bills, reversals, fiscal codes, payments, and stock movements |
 | [checks-and-problems.md](checks-and-problems.md) | What must agree at the end, and known problems |
 
@@ -30,6 +31,7 @@ The ERP doesn't connect to Bilanc. [Migration](../migration.md) explains the fil
 - Which warehouses, banks and cash desks are still used?
 - How are the fixed assets known: one by one, or only as account balances?
 - Do any accounts get a new number in the ERP?
+- Will wages be made in the ERP, and from which month?
 
 ## The order
 
@@ -42,13 +44,24 @@ The ERP doesn't connect to Bilanc. [Migration](../migration.md) explains the fil
 | 5 | `PARTNERS` | Clients and suppliers |
 | 6 | `PRODUCTS`, `PRICES` | Items, the active sale price list |
 | 7 | `RATES` | The last rates used before the opening day |
-| 8 | `OPENING_PARTNERS`, `OPENING_CASH` | Balances of the ledger |
-| 9 | `OPENING_ASSETS`, `OPENING_STOCK` | Assets, stock per warehouse |
-| 10 | `OPENING_CHART` | Every other account; always the last opening |
-| 11 | `PAST_BILLS` | Old bills and reversals, the oldest year first |
-| 12 | `PAST_PAYMENTS` | Old cash and bank payments, the oldest year first |
+| 8 | `STAFF` | The employees, with their details |
+| 9 | `OPENING_PARTNERS`, `OPENING_CASH` | Balances of the ledger |
+| 10 | `OPENING_ASSETS`, `OPENING_STOCK` | Assets, stock per warehouse |
+| 11 | `OPENING_CHART` | Every other account; always the last opening |
+| 12 | `PAST_BILLS` | Old bills and reversals, the oldest year first |
+| 13 | `PAST_PAYMENTS` | Old cash and bank payments, the oldest year first |
 
 VAT groups come with the country's pack. Use `VAT_GROUPS` only when Bilanc has a rate the company lacks.
+
+## What has no import step
+
+| In Bilanc | In the ERP |
+|---|---|
+| Old stock movements | Only their result: the opening stock |
+| Past wages, manual journals, depreciation, year-end closings | Only their result: the opening balances |
+| What each employee earns | Entered in Pay settings: see [Payroll](payroll.md) |
+
+Tell the user this before the import starts.
 
 ## Rules
 

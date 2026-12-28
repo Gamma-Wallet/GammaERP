@@ -2465,6 +2465,23 @@
   "AdminOnly": false
  },
  {
+  "Key": "menu:payroll:RATES_AND_FORMULAS",
+  "IdSup": "menu:payroll:PAYROLL",
+  "Active": true,
+  "IsElement": true,
+  "Code": "RATES_AND_FORMULAS",
+  "Name": {
+   "en": "Rates and formulas",
+   "sq": "Normat dhe formulat"
+  },
+  "SortOrder": 17,
+  "Screen": "calculations",
+  "Parameter": "PAYSLIPS",
+  "DocumentCategoryId": null,
+  "Icon": "percent",
+  "AdminOnly": false
+ },
+ {
   "Key": "menu:payroll:PAYROLL_EMPLOYEES",
   "IdSup": "menu:payroll:PAYROLL",
   "Active": true,

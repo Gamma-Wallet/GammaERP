@@ -2072,6 +2072,36 @@
         }
       }
     },
+    "/api/v1/documents/{id}/calculate": {
+      "post": {
+        "tags": [
+          "documents"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/documents/{id}/post": {
       "post": {
         "tags": [
@@ -15394,6 +15424,227 @@
           }
         }
       }
+    },
+    "/api/v1/calculations/{category}": {
+      "get": {
+        "tags": [
+          "payroll"
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "day",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalculationSetupDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calculations/rates": {
+      "post": {
+        "tags": [
+          "payroll"
+        ],
+        "parameters": [
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveCalculationRateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalculationSavedDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calculations/{category}/rules": {
+      "post": {
+        "tags": [
+          "payroll"
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveCalculationRuleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalculationSavedDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calculations/{category}/try": {
+      "post": {
+        "tags": [
+          "payroll"
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TryCalculationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TriedCalculationDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calculations/rates/{id}": {
+      "delete": {
+        "tags": [
+          "payroll"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/calculations/{category}/rules/{id}": {
+      "delete": {
+        "tags": [
+          "payroll"
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -17116,6 +17367,276 @@
         },
         "description": "A room to book."
       },
+      "CalculationBandDto": {
+        "required": [
+          "fromAmount",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "fromAmount": {
+            "type": "number",
+            "format": "double"
+          },
+          "value": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "description": "One band of a rate: from this amount on."
+      },
+      "CalculationItemDto": {
+        "required": [
+          "id",
+          "code",
+          "name",
+          "kindId",
+          "kindName",
+          "sign"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "kindId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kindName": {
+            "type": "string"
+          },
+          "sign": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "description": "An item a formula can work out, with the kind of line it makes and that kind's sign in the total."
+      },
+      "CalculationNameDto": {
+        "required": [
+          "code",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "description": "A code and what it is called: a category total() takes, a detail detail() reads."
+      },
+      "CalculationRateDto": {
+        "required": [
+          "id",
+          "code",
+          "name",
+          "validFrom",
+          "value",
+          "bands",
+          "inForce"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "value": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "bands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalculationBandDto"
+            }
+          },
+          "inForce": {
+            "type": "boolean"
+          }
+        },
+        "description": "A rate from a day on: one value, or bands. In force: the latest of its code on or before the day asked."
+      },
+      "CalculationRuleDto": {
+        "required": [
+          "id",
+          "itemId",
+          "employeeTypeId",
+          "validFrom",
+          "formula",
+          "sortOrder",
+          "inForce"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "employeeTypeId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "formula": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sortOrder": {
+            "type": "number",
+            "format": "double"
+          },
+          "inForce": {
+            "type": "boolean"
+          }
+        },
+        "description": "A formula from a day on; an empty one: the item is no longer worked out from that day."
+      },
+      "CalculationSavedDto": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "CalculationSetupDto": {
+        "required": [
+          "documentTypeId",
+          "documentTypeName",
+          "day",
+          "currency",
+          "rates",
+          "rules",
+          "items",
+          "categories",
+          "details",
+          "employeeTypes",
+          "employees"
+        ],
+        "type": "object",
+        "properties": {
+          "documentTypeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "documentTypeName": {
+            "type": "string"
+          },
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "currency": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "rates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalculationRateDto"
+            }
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalculationRuleDto"
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalculationItemDto"
+            }
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalculationNameDto"
+            }
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalculationNameDto"
+            }
+          },
+          "employeeTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalculationTypeDto"
+            }
+          },
+          "employees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PayEmployeeDto"
+            }
+          }
+        },
+        "description": "Everything the formulas of a document type are set up with, and every rate and formula there was, is and will be, the newest first."
+      },
+      "CalculationTypeDto": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
       "CardProviderDto": {
         "required": [
           "id",
@@ -18589,6 +19110,10 @@
           "hasReversal": {
             "type": "boolean",
             "default": true
+          },
+          "calculates": {
+            "type": "boolean",
+            "description": "Formulas work some of its lines out: a draft has the Calculate action."
           }
         },
         "description": "Everything a document editor needs about one document type, read from its configuration (no rule of its own)."
@@ -26636,6 +27161,89 @@
           }
         }
       },
+      "SaveCalculationRateRequest": {
+        "required": [
+          "code",
+          "name",
+          "validFrom",
+          "value",
+          "bands"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "value": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "bands": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CalculationBandDto"
+            }
+          }
+        },
+        "description": "A rate to save from a day on: a value, or bands of which the first starts at 0."
+      },
+      "SaveCalculationRuleRequest": {
+        "required": [
+          "itemId",
+          "employeeTypeId",
+          "validFrom",
+          "formula",
+          "sortOrder"
+        ],
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "employeeTypeId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "formula": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sortOrder": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          }
+        },
+        "description": "A formula to save from a day on, for everyone or for one type of employee; without a formula the item is no longer worked out from that day."
+      },
       "SaveCurrencyRequest": {
         "required": [
           "id",
@@ -27872,6 +28480,13 @@
             "description": "The exchange loss in the company's currency, set on posting (read only).",
             "format": "double"
           },
+          "calculation": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "How the amount was worked out by the formulas, a step a line; empty: it was typed."
+          },
           "posted": {
             "type": "boolean"
           },
@@ -28201,6 +28816,139 @@
           }
         },
         "description": "One account of a trial balance: its own entries and those of every account under it."
+      },
+      "TriedAmount": {
+        "required": [
+          "itemId",
+          "amount"
+        ],
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "description": "An amount typed to try the formulas on."
+      },
+      "TriedCalculationDto": {
+        "required": [
+          "lines",
+          "total"
+        ],
+        "type": "object",
+        "properties": {
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TriedLineDto"
+            }
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "TriedFormula": {
+        "required": [
+          "itemId",
+          "formula"
+        ],
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "formula": {
+            "type": "string"
+          }
+        },
+        "description": "A formula not saved yet, tried in the place of the item's own."
+      },
+      "TriedLineDto": {
+        "required": [
+          "itemId",
+          "code",
+          "name",
+          "sign",
+          "amount",
+          "calculation"
+        ],
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "sign": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          },
+          "calculation": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "A line of a trial; how it was worked out is empty for a typed one."
+      },
+      "TryCalculationRequest": {
+        "required": [
+          "day",
+          "employeeId",
+          "amounts",
+          "formula"
+        ],
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "employeeId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "amounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TriedAmount"
+            }
+          },
+          "formula": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/TriedFormula"
+              }
+            ]
+          }
+        }
       },
       "TypeInfoChoiceDto": {
         "type": "object",

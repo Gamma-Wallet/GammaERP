@@ -23,6 +23,8 @@ export interface Line {
   coveredAmount?: number | null;
   exchangeGainLcu?: number | null;
   exchangeLossLcu?: number | null;
+  /** How a formula worked its amount out, a step a line; empty: the amount was typed. */
+  calculation?: string | null;
   lot?: string | null;
   lotExpiryDate?: string | null;
   tracksLot?: boolean;
@@ -154,6 +156,8 @@ export interface DocumentForm {
   neverPosted: boolean;
   /** A type exists that reverses this one. */
   hasReversal?: boolean;
+  /** Formulas work some of its lines out: a draft can be calculated. */
+  calculates?: boolean;
   allowsPartialReversal: boolean;
   isReversal: boolean;
   holdsOpenItem: boolean;
@@ -467,6 +471,11 @@ export class DocumentApi {
   /** Saves a sheet with its rows, each one journal under it. */
   saveSheet(sheet: Partial<DocumentData>, journals: Partial<DocumentData>[]): Promise<{ sheet: DocumentData; journals: DocumentData[] }> {
     return firstValueFrom(this.http.post<{ sheet: DocumentData; journals: DocumentData[] }>(`${this.base}/sheet`, toSaveJson({ sheet, journals }), { headers: JSON_HEADERS }));
+  }
+
+  /** Works out the draft's calculated lines from the typed ones, and saves it. */
+  calculate(id: string): Promise<DocumentData> {
+    return firstValueFrom(this.http.post<DocumentData>(`${this.base}/${id}/calculate`, null));
   }
 
   post(id: string): Promise<DocumentData> {

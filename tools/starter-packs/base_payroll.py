@@ -157,6 +157,7 @@ put('ScenarioConf', *confs)
 # ---------- The Payroll menu, between two others so a company that has the menu keeps its order ----------
 MENU = [('PAYROLL', None, 55, 'Payroll', None, None, 'id-card'), ('PAYSLIPS', 'PAYROLL', 10, 'Payslips', 'documents', None, 'file-text'),
         ('PAY_SETTINGS', 'PAYROLL', 15, 'Pay settings', 'pay-rates', 'PAY_ITEMS', 'credit-card'),
+        ('RATES_AND_FORMULAS', 'PAYROLL', 17, 'Rates and formulas', 'calculations', 'PAYSLIPS', 'percent'),
         ('PAYROLL_EMPLOYEES', 'PAYROLL', 20, 'Employees', 'entities', 'employees', 'id-card'), ('PAYROLL_STAFF_LEDGER', 'PAYROLL', 30, 'Staff ledger', 'report', 'staff-ledger', 'book-open')]
 put('Menu', *[dict(Key=key('menu', c), IdSup=key('menu', up) if up else None, IsElement=screen is not None, Code=c, Name=name(key('menu', c), en), SortOrder=order, Screen=screen, Parameter=parameter,
                    DocumentCategoryId='document_category:PAYSLIPS' if c == 'PAYSLIPS' else None, Icon=icon, AdminOnly=False) for c, up, order, en, screen, parameter, icon in MENU])

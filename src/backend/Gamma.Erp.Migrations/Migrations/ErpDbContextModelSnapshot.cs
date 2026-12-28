@@ -16,7 +16,7 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261228103701_PayslipDetails";
+    public override string LastMigrationId => "20261228112650_CalculationRules";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -3765,6 +3765,269 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
                     .HasDatabaseName("ix_tbl_bank_statement_line_tenant_id");
 
                 b.ToTable("tbl_bank_statement_line", "documents");
+            });
+
+        modelBuilder.Entity("Gamma.Erp.Models.Documents.CalculationRate", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<bool>("Active")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("boolean")
+                    .HasDefaultValue(true)
+                    .HasColumnName("active");
+
+                b.Property<string>("Code")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("code");
+
+                b.Property<Guid?>("CreatedBy")
+                    .HasColumnType("uuid")
+                    .HasColumnName("created_by");
+
+                b.Property<DateTimeOffset>("CreatedOn")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("created_on");
+
+                b.Property<Guid?>("IdChange")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uuid")
+                    .HasColumnName("id_change");
+
+                b.Property<Guid?>("IdSup")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id_sup");
+
+                b.Property<string>("Name")
+                    .HasColumnType("jsonb")
+                    .HasColumnName("name");
+
+                b.Property<Guid?>("OwnerId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("owner_id");
+
+                b.Property<Guid>("TenantId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("tenant_id");
+
+                b.Property<DateOnly>("ValidFrom")
+                    .HasColumnType("date")
+                    .HasColumnName("valid_from");
+
+                b.Property<decimal?>("Value")
+                    .HasPrecision(19, 6)
+                    .HasColumnType("numeric(19,6)")
+                    .HasColumnName("value");
+
+                b.HasKey("Id")
+                    .HasName("pk_tbl_calculation_rate");
+
+                b.HasIndex("CreatedBy")
+                    .HasDatabaseName("ix_tbl_calculation_rate_created_by");
+
+                b.HasIndex("IdChange")
+                    .HasDatabaseName("ix_tbl_calculation_rate_id_change");
+
+                b.HasIndex("IdSup")
+                    .HasDatabaseName("ix_tbl_calculation_rate_id_sup");
+
+                b.HasIndex("OwnerId")
+                    .HasDatabaseName("ix_tbl_calculation_rate_owner_id");
+
+                b.HasIndex("TenantId")
+                    .HasDatabaseName("ix_tbl_calculation_rate_tenant_id");
+
+                b.HasIndex("OwnerId", "Code", "ValidFrom")
+                    .IsUnique()
+                    .HasDatabaseName("ux_calculation_rate_day")
+                    .HasFilter("active");
+
+                b.ToTable("tbl_calculation_rate", "documents");
+            });
+
+        modelBuilder.Entity("Gamma.Erp.Models.Documents.CalculationRateBand", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<bool>("Active")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("boolean")
+                    .HasDefaultValue(true)
+                    .HasColumnName("active");
+
+                b.Property<Guid?>("CreatedBy")
+                    .HasColumnType("uuid")
+                    .HasColumnName("created_by");
+
+                b.Property<DateTimeOffset>("CreatedOn")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("created_on");
+
+                b.Property<decimal>("FromAmount")
+                    .HasPrecision(19, 6)
+                    .HasColumnType("numeric(19,6)")
+                    .HasColumnName("from_amount");
+
+                b.Property<Guid?>("IdChange")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uuid")
+                    .HasColumnName("id_change");
+
+                b.Property<Guid?>("IdSup")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id_sup");
+
+                b.Property<Guid?>("OwnerId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("owner_id");
+
+                b.Property<Guid>("RateId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("rate_id");
+
+                b.Property<Guid>("TenantId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("tenant_id");
+
+                b.Property<decimal>("Value")
+                    .HasPrecision(19, 6)
+                    .HasColumnType("numeric(19,6)")
+                    .HasColumnName("value");
+
+                b.HasKey("Id")
+                    .HasName("pk_tbl_calculation_rate_band");
+
+                b.HasIndex("CreatedBy")
+                    .HasDatabaseName("ix_tbl_calculation_rate_band_created_by");
+
+                b.HasIndex("IdChange")
+                    .HasDatabaseName("ix_tbl_calculation_rate_band_id_change");
+
+                b.HasIndex("IdSup")
+                    .HasDatabaseName("ix_tbl_calculation_rate_band_id_sup");
+
+                b.HasIndex("OwnerId")
+                    .HasDatabaseName("ix_tbl_calculation_rate_band_owner_id");
+
+                b.HasIndex("TenantId")
+                    .HasDatabaseName("ix_tbl_calculation_rate_band_tenant_id");
+
+                b.HasIndex("RateId", "FromAmount")
+                    .IsUnique()
+                    .HasDatabaseName("ux_calculation_rate_band_from")
+                    .HasFilter("active");
+
+                b.ToTable("tbl_calculation_rate_band", "documents");
+            });
+
+        modelBuilder.Entity("Gamma.Erp.Models.Documents.CalculationRule", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<bool>("Active")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("boolean")
+                    .HasDefaultValue(true)
+                    .HasColumnName("active");
+
+                b.Property<Guid?>("CreatedBy")
+                    .HasColumnType("uuid")
+                    .HasColumnName("created_by");
+
+                b.Property<DateTimeOffset>("CreatedOn")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("created_on");
+
+                b.Property<Guid>("DocumentTypeId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("document_type_id");
+
+                b.Property<Guid?>("EmployeeTypeId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("employee_type_id");
+
+                b.Property<string>("Formula")
+                    .HasColumnType("text")
+                    .HasColumnName("formula");
+
+                b.Property<Guid?>("IdChange")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uuid")
+                    .HasColumnName("id_change");
+
+                b.Property<Guid?>("IdSup")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id_sup");
+
+                b.Property<Guid?>("OwnerId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("owner_id");
+
+                b.Property<Guid>("ProductId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("product_id");
+
+                b.Property<double>("SortOrder")
+                    .HasColumnType("double precision")
+                    .HasColumnName("sort_order");
+
+                b.Property<Guid>("TenantId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("tenant_id");
+
+                b.Property<Guid>("TransactionTypeId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("transaction_type_id");
+
+                b.Property<DateOnly>("ValidFrom")
+                    .HasColumnType("date")
+                    .HasColumnName("valid_from");
+
+                b.HasKey("Id")
+                    .HasName("pk_tbl_calculation_rule");
+
+                b.HasIndex("CreatedBy")
+                    .HasDatabaseName("ix_tbl_calculation_rule_created_by");
+
+                b.HasIndex("DocumentTypeId")
+                    .HasDatabaseName("ix_tbl_calculation_rule_document_type_id");
+
+                b.HasIndex("EmployeeTypeId")
+                    .HasDatabaseName("ix_tbl_calculation_rule_employee_type_id");
+
+                b.HasIndex("IdChange")
+                    .HasDatabaseName("ix_tbl_calculation_rule_id_change");
+
+                b.HasIndex("IdSup")
+                    .HasDatabaseName("ix_tbl_calculation_rule_id_sup");
+
+                b.HasIndex("OwnerId")
+                    .HasDatabaseName("ix_tbl_calculation_rule_owner_id");
+
+                b.HasIndex("ProductId")
+                    .HasDatabaseName("ix_tbl_calculation_rule_product_id");
+
+                b.HasIndex("TenantId")
+                    .HasDatabaseName("ix_tbl_calculation_rule_tenant_id");
+
+                b.HasIndex("TransactionTypeId")
+                    .HasDatabaseName("ix_tbl_calculation_rule_transaction_type_id");
+
+                var index = b.HasIndex("OwnerId", "DocumentTypeId", "ProductId", "EmployeeTypeId", "ValidFrom")
+                    .IsUnique()
+                    .HasDatabaseName("ux_calculation_rule_day")
+                    .HasFilter("active");
+
+                NpgsqlIndexBuilderExtensions.AreNullsDistinct(index, false);
+
+                b.ToTable("tbl_calculation_rule", "documents");
             });
 
         modelBuilder.Entity("Gamma.Erp.Models.Documents.ContractBilling", b =>
@@ -16065,6 +16328,10 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("numeric(19,6)")
                     .HasColumnName("asset_depreciated_lcu");
 
+                b.Property<string>("Calculation")
+                    .HasColumnType("text")
+                    .HasColumnName("calculation");
+
                 b.Property<string>("Code")
                     .HasColumnType("text")
                     .HasColumnName("code");
@@ -21139,6 +21406,114 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired()
                     .HasConstraintName("fk_tbl_bank_statement_line_statement_id");
+            });
+
+        modelBuilder.Entity("Gamma.Erp.Models.Documents.CalculationRate", b =>
+            {
+                b.HasOne("Gamma.Erp.Models.Users.User", null)
+                    .WithMany()
+                    .HasForeignKey("CreatedBy")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_calculation_rate_created_by");
+
+                b.HasOne("Gamma.Erp.Models.Documents.CalculationRate", null)
+                    .WithMany()
+                    .HasForeignKey("IdChange")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_calculation_rate_id_change");
+
+                b.HasOne("Gamma.Erp.Models.Documents.CalculationRate", null)
+                    .WithMany()
+                    .HasForeignKey("IdSup")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_calculation_rate_id_sup");
+
+                b.HasOne("Gamma.Erp.Models.CostCenters.CostCenter", null)
+                    .WithMany()
+                    .HasForeignKey("OwnerId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_calculation_rate_owner_id");
+            });
+
+        modelBuilder.Entity("Gamma.Erp.Models.Documents.CalculationRateBand", b =>
+            {
+                b.HasOne("Gamma.Erp.Models.Users.User", null)
+                    .WithMany()
+                    .HasForeignKey("CreatedBy")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_calculation_rate_band_created_by");
+
+                b.HasOne("Gamma.Erp.Models.Documents.CalculationRateBand", null)
+                    .WithMany()
+                    .HasForeignKey("IdChange")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_calculation_rate_band_id_change");
+
+                b.HasOne("Gamma.Erp.Models.Documents.CalculationRateBand", null)
+                    .WithMany()
+                    .HasForeignKey("IdSup")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_calculation_rate_band_id_sup");
+
+                b.HasOne("Gamma.Erp.Models.CostCenters.CostCenter", null)
+                    .WithMany()
+                    .HasForeignKey("OwnerId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_calculation_rate_band_owner_id");
+            });
+
+        modelBuilder.Entity("Gamma.Erp.Models.Documents.CalculationRule", b =>
+            {
+                b.HasOne("Gamma.Erp.Models.Users.User", null)
+                    .WithMany()
+                    .HasForeignKey("CreatedBy")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_calculation_rule_created_by");
+
+                b.HasOne("Gamma.Erp.Models.Documents.DocumentType", null)
+                    .WithMany()
+                    .HasForeignKey("DocumentTypeId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired()
+                    .HasConstraintName("fk_tbl_calculation_rule_document_type_id");
+
+                b.HasOne("Gamma.Erp.Models.Employees.EmployeeType", null)
+                    .WithMany()
+                    .HasForeignKey("EmployeeTypeId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_calculation_rule_employee_type_id");
+
+                b.HasOne("Gamma.Erp.Models.Documents.CalculationRule", null)
+                    .WithMany()
+                    .HasForeignKey("IdChange")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_calculation_rule_id_change");
+
+                b.HasOne("Gamma.Erp.Models.Documents.CalculationRule", null)
+                    .WithMany()
+                    .HasForeignKey("IdSup")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_calculation_rule_id_sup");
+
+                b.HasOne("Gamma.Erp.Models.CostCenters.CostCenter", null)
+                    .WithMany()
+                    .HasForeignKey("OwnerId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_calculation_rule_owner_id");
+
+                b.HasOne("Gamma.Erp.Models.Products.Product", null)
+                    .WithMany()
+                    .HasForeignKey("ProductId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired()
+                    .HasConstraintName("fk_tbl_calculation_rule_product_id");
+
+                b.HasOne("Gamma.Erp.Models.Transactions.TransactionType", null)
+                    .WithMany()
+                    .HasForeignKey("TransactionTypeId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired()
+                    .HasConstraintName("fk_tbl_calculation_rule_transaction_type_id");
             });
 
         modelBuilder.Entity("Gamma.Erp.Models.Documents.ContractBilling", b =>

@@ -105,7 +105,7 @@ public sealed class PayrollTools(PayRates rates, RequestContext request, Visibil
 
     private static PayEmployeeDto Employee(PayRateGridDto grid, string given) => One(grid.Employees, e => e.Id, e => e.Code, e => e.Name, given, "employee");
 
-    private static T One<T>(IReadOnlyList<T> all, Func<T, Guid> id, Func<T, string?> code, Func<T, string> name, string given, string what)
+    internal static T One<T>(IReadOnlyList<T> all, Func<T, Guid> id, Func<T, string?> code, Func<T, string> name, string given, string what)
     {
         var key = given.Trim();
         var found = all.Where(x => Registers.Is(id(x), key) || string.Equals(code(x), key, StringComparison.OrdinalIgnoreCase)).ToList();

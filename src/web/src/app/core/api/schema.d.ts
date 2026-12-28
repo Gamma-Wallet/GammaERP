@@ -2215,6 +2215,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/documents/{id}/calculate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DocumentDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/documents/{id}/post": {
         parameters: {
             query?: never;
@@ -15611,6 +15648,242 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/calculations/{category}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    day?: string;
+                    language?: string;
+                };
+                header?: never;
+                path: {
+                    category: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CalculationSetupDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculations/rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: {
+                    language?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SaveCalculationRateRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CalculationSavedDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculations/{category}/rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    category: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SaveCalculationRuleRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CalculationSavedDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculations/{category}/try": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: {
+                    language?: string;
+                };
+                header?: never;
+                path: {
+                    category: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["TryCalculationRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TriedCalculationDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculations/rates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calculations/{category}/rules/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    category: string;
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -16106,6 +16379,83 @@ export interface components {
             /** Format: double */
             price?: null | number;
         };
+        /** @description One band of a rate: from this amount on. */
+        CalculationBandDto: {
+            /** Format: double */
+            fromAmount: number;
+            /** Format: double */
+            value: number;
+        };
+        /** @description An item a formula can work out, with the kind of line it makes and that kind's sign in the total. */
+        CalculationItemDto: {
+            /** Format: uuid */
+            id: string;
+            code: null | string;
+            name: string;
+            /** Format: uuid */
+            kindId: string;
+            kindName: string;
+            /** Format: int32 */
+            sign: number;
+        };
+        /** @description A code and what it is called: a category total() takes, a detail detail() reads. */
+        CalculationNameDto: {
+            code: string;
+            name: string;
+        };
+        /** @description A rate from a day on: one value, or bands. In force: the latest of its code on or before the day asked. */
+        CalculationRateDto: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: string;
+            /** Format: date */
+            validFrom: string;
+            /** Format: double */
+            value: null | number;
+            bands: components["schemas"]["CalculationBandDto"][];
+            inForce: boolean;
+        };
+        /** @description A formula from a day on; an empty one: the item is no longer worked out from that day. */
+        CalculationRuleDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            itemId: string;
+            /** Format: uuid */
+            employeeTypeId: null | string;
+            /** Format: date */
+            validFrom: string;
+            formula: null | string;
+            /** Format: double */
+            sortOrder: number;
+            inForce: boolean;
+        };
+        CalculationSavedDto: {
+            /** Format: uuid */
+            id: string;
+        };
+        /** @description Everything the formulas of a document type are set up with, and every rate and formula there was, is and will be, the newest first. */
+        CalculationSetupDto: {
+            /** Format: uuid */
+            documentTypeId: string;
+            documentTypeName: string;
+            /** Format: date */
+            day: string;
+            currency: null | string;
+            rates: components["schemas"]["CalculationRateDto"][];
+            rules: components["schemas"]["CalculationRuleDto"][];
+            items: components["schemas"]["CalculationItemDto"][];
+            categories: components["schemas"]["CalculationNameDto"][];
+            details: components["schemas"]["CalculationNameDto"][];
+            employeeTypes: components["schemas"]["CalculationTypeDto"][];
+            employees: components["schemas"]["PayEmployeeDto"][];
+        };
+        CalculationTypeDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
         /** @description As shown: never the password or the key, only whether they are set and readable. */
         CardProviderDto: {
             /** Format: uuid */
@@ -16568,6 +16918,8 @@ export interface components {
             lineKinds: components["schemas"]["LineKindDto"][];
             /** @default true */
             hasReversal: boolean;
+            /** @description Formulas work some of its lines out: a draft has the Calculate action. */
+            calculates?: boolean;
         };
         /** @description A document a search across categories found, with its category (for its address). */
         DocumentFoundDto: {
@@ -18872,6 +19224,28 @@ export interface components {
             endsAt: null | string;
             categories: components["schemas"]["MenuCategoryDto"][];
         };
+        /** @description A rate to save from a day on: a value, or bands of which the first starts at 0. */
+        SaveCalculationRateRequest: {
+            code: string;
+            name: null | string;
+            /** Format: date */
+            validFrom: string;
+            /** Format: double */
+            value: null | number;
+            bands: null | components["schemas"]["CalculationBandDto"][];
+        };
+        /** @description A formula to save from a day on, for everyone or for one type of employee; without a formula the item is no longer worked out from that day. */
+        SaveCalculationRuleRequest: {
+            /** Format: uuid */
+            itemId: string;
+            /** Format: uuid */
+            employeeTypeId: null | string;
+            /** Format: date */
+            validFrom: string;
+            formula: null | string;
+            /** Format: double */
+            sortOrder: null | number;
+        };
         /** @description A new currency (no id: its code and name) or a currency renamed (its id: the name; a code stays what it is). */
         SaveCurrencyRequest: {
             /** Format: uuid */
@@ -19235,6 +19609,8 @@ export interface components {
              * @description The exchange loss in the company's currency, set on posting (read only).
              */
             exchangeLossLcu?: null | number;
+            /** @description How the amount was worked out by the formulas, a step a line; empty: it was typed. */
+            calculation?: null | string;
             posted?: boolean;
             /** Format: uuid */
             elementTypeId?: null | string;
@@ -19358,6 +19734,44 @@ export interface components {
              * @default 0
              */
             yearCredit: number;
+        };
+        /** @description An amount typed to try the formulas on. */
+        TriedAmount: {
+            /** Format: uuid */
+            itemId: string;
+            /** Format: double */
+            amount: number;
+        };
+        TriedCalculationDto: {
+            lines: components["schemas"]["TriedLineDto"][];
+            /** Format: double */
+            total: number;
+        };
+        /** @description A formula not saved yet, tried in the place of the item's own. */
+        TriedFormula: {
+            /** Format: uuid */
+            itemId: string;
+            formula: string;
+        };
+        /** @description A line of a trial; how it was worked out is empty for a typed one. */
+        TriedLineDto: {
+            /** Format: uuid */
+            itemId: string;
+            code: null | string;
+            name: string;
+            /** Format: int32 */
+            sign: number;
+            /** Format: double */
+            amount: number;
+            calculation: null | string;
+        };
+        TryCalculationRequest: {
+            /** Format: date */
+            day: string;
+            /** Format: uuid */
+            employeeId: null | string;
+            amounts: components["schemas"]["TriedAmount"][];
+            formula: null | components["schemas"]["TriedFormula"];
         };
         /** @description A choice of a list property. */
         TypeInfoChoiceDto: {

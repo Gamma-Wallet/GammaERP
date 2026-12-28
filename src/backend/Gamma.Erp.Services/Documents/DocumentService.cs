@@ -476,6 +476,8 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
             throw ValidationException.For("shift", noShift);
         }
 
+        await CheckCalculatedAsync(document, lines, ct).ConfigureAwait(false);
+
         // The payment's cover first: it writes the exchange difference each line carries, which the partner's balance and the entries read.
         var openItems = new OpenItems(db, visibility);
         var kind = await db.Set<DocumentType>().AsNoTracking().FirstAsync(t => t.Id == document.TypeId, ct).ConfigureAwait(false);

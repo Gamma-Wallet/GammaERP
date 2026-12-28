@@ -43,6 +43,8 @@ Mark every table that holds data: **import**, **only in the opening balances**, 
 | `o2Payments` | Which payment paid which bill | `PAST_PAYMENTS`, column Covers |
 | `o2Credits` | Settlements that moved no money | `PAST_PAYMENTS` |
 
+No table of wages or staff is named here. When the copy has one, see [Payroll](payroll.md).
+
 ## Rules for every query
 
 - **Deleted rows stay in the table.** Filter `Deleted = 0` on the header, and on the body where it has that column.

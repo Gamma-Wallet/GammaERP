@@ -1161,6 +1161,7 @@ scenario:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS	Name	Employer costs	Kostot e pu
 menu:payroll:PAYROLL	Name	Payroll	Pagat	Paghe	Μισθοδοσία
 menu:payroll:PAYSLIPS	Name	Payslips	Fletë pagash	Buste paga	Αποδείξεις μισθοδοσίας
 menu:payroll:PAY_SETTINGS	Name	Pay settings	Cilësimet e pagave	Impostazioni paga	Ρυθμίσεις αμοιβών
+menu:payroll:RATES_AND_FORMULAS	Name	Rates and formulas	Normat dhe formulat	Aliquote e formule	Συντελεστές και τύποι
 menu:payroll:PAYROLL_EMPLOYEES	Name	Employees	Punonjës	Dipendenti	Εργαζόμενοι
 menu:payroll:PAYROLL_STAFF_LEDGER	Name	Staff ledger	Kartela e personelit	Partitario del personale	Καρτέλα προσωπικού
 employee_type_info:staff:ADMINISTRATOR_JOB_TITLE	Name	Job title	Pozicioni i punës	Mansione	Θέση εργασίας

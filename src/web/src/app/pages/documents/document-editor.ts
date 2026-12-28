@@ -811,6 +811,25 @@ export class DocumentEditor {
     }
   }
 
+  /** The lines formulas work out, made again from the typed ones with the rates of the document's day. */
+  protected async calculate(): Promise<void> {
+    if ((this.dirty() || this.isNew()) && !(await this.save())) {
+      return;
+    }
+    const document = this.document();
+    if (!document?.id) {
+      return;
+    }
+    await this.act(async () => {
+      this.setDocument(await this.api.calculate(document.id!));
+      this.errors.set({});
+      this.dirty.set(false);
+      this.preview.set(null);
+      void this.loadRecord(document.id!);
+      this.toasts.good(t('{0} calculated.', document.code));
+    });
+  }
+
   protected async post(): Promise<void> {
     if ((this.dirty() || this.isNew()) && !(await this.save())) {
       return;

@@ -38,7 +38,11 @@ public sealed record LineKindDto(Guid TransactionTypeId, string? Code, string Na
 /// <summary>Everything a document editor needs about one document type, read from its configuration (no rule of its own).</summary>
 public sealed record DocumentFormDto(Guid TypeId, string? Code, string Name, bool NeverPosted, bool AllowsPartialReversal, bool IsReversal, bool HoldsOpenItem, bool PaysOpenItems, bool BillsByPlan, DocumentSideDto? From,
     DocumentSideDto? To, IReadOnlyList<OptionDto> PaymentMethods, IReadOnlyList<VatGroupOptionDto> VatGroups, IReadOnlyList<CurrencyOptionDto> Currencies,
-    IReadOnlyList<LineKindDto> LineKinds, bool HasReversal = true);
+    IReadOnlyList<LineKindDto> LineKinds, bool HasReversal = true)
+{
+    /// <summary>Formulas work some of its lines out: a draft has the Calculate action.</summary>
+    public bool Calculates { get; init; }
+}
 
 /// <summary>
 /// What a line proposes once its product is picked: the product's units (the one asked for, else the first) and a price, which the person may
@@ -117,7 +121,10 @@ public sealed partial class DocumentService
             [.. methods.Select(m => new OptionDto(m.Id, m.Code, m.Name?.In(language) ?? m.Code ?? ""))],
             [.. vatGroups.Select(v => new VatGroupOptionDto(v.Id, v.Code, v.Name?.In(language) ?? v.Code ?? "", v.Rate ?? 0))],
             [.. currencies.Select(c => new CurrencyOptionDto(c.Id, c.Code, c.Name?.In(language) ?? c.Code ?? "", c.IsBase))],
-            kinds, await db.Set<DocumentType>().AsNoTracking().AnyAsync(t => t.Active && t.ReversedDocumentTypeId == typeId, ct).ConfigureAwait(false));
+            kinds, await db.Set<DocumentType>().AsNoTracking().AnyAsync(t => t.Active && t.ReversedDocumentTypeId == typeId, ct).ConfigureAwait(false))
+        {
+            Calculates = await db.Set<CalculationRule>().AsNoTracking().AnyAsync(r => r.DocumentTypeId == typeId && r.Formula != null, ct).ConfigureAwait(false),
+        };
     }
 
     /// <summary>The cost centres a side of the document type offers, as a tree; <paramref name="all"/>: every one, for an administrator ticking the branches.</summary>

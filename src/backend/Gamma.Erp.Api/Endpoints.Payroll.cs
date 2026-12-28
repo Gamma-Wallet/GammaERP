@@ -1,3 +1,4 @@
+using Gamma.Erp.Services.Calculations;
 using Gamma.Erp.Services.Payroll;
 
 namespace Gamma.Erp.Api;
@@ -5,6 +6,7 @@ namespace Gamma.Erp.Api;
 public static partial class Endpoints
 {
     private const string PayRatesScreen = "pay-rates";
+    private const string CalculationsScreen = "calculations";
 
     private static void MapPayroll(RouteGroupBuilder api)
     {
@@ -21,5 +23,24 @@ public static partial class Endpoints
             await s.RemoveAsync(id, ct);
             return Results.NoContent();
         }).RequireScreen(PayRatesScreen);
+
+        // The rates and formulas a document type's calculated lines come from; the category of documents is the menu item's.
+        var sums = api.MapGroup("/calculations").WithTags("payroll");
+        sums.MapGet("/{category}", (CalculationSetup s, string category, DateOnly? day, string? language, CancellationToken ct) =>
+            s.ReadAsync(category, day ?? DateOnly.FromDateTime(DateTime.Today), language ?? "en", ct)).RequireScreen(CalculationsScreen);
+        sums.MapPost("/rates", (CalculationSetup s, SaveCalculationRateRequest rate, string? language, CancellationToken ct) => s.SaveRateAsync(rate, language ?? "en", ct)).RequireScreen(CalculationsScreen);
+        sums.MapPost("/{category}/rules", (CalculationSetup s, string category, SaveCalculationRuleRequest rule, CancellationToken ct) => s.SaveRuleAsync(category, rule, ct)).RequireScreen(CalculationsScreen);
+        sums.MapPost("/{category}/try", (CalculationSetup s, string category, TryCalculationRequest trial, string? language, CancellationToken ct) =>
+            s.TryAsync(category, trial, language ?? "en", ct)).RequireScreen(CalculationsScreen);
+        sums.MapDelete("/rates/{id:guid}", async (CalculationSetup s, Guid id, CancellationToken ct) =>
+        {
+            await s.RemoveRateAsync(id, ct);
+            return Results.NoContent();
+        }).RequireScreen(CalculationsScreen);
+        sums.MapDelete("/{category}/rules/{id:guid}", async (CalculationSetup s, string category, Guid id, CancellationToken ct) =>
+        {
+            await s.RemoveRuleAsync(category, id, ct);
+            return Results.NoContent();
+        }).RequireScreen(CalculationsScreen);
     }
 }

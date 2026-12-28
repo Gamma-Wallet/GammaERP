@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import type { Dto } from './api';
 import { language } from './i18n';
 
 export interface PayUnit {
@@ -87,6 +88,43 @@ export class PayrollApi {
 
   remove(id: string): Promise<unknown> {
     return firstValueFrom(this.http.delete(`${this.base}/rows/${id}`));
+  }
+}
+
+export type CalculationSetup = Dto<'CalculationSetupDto'>;
+export type CalculationRate = Dto<'CalculationRateDto'>;
+export type CalculationRule = Dto<'CalculationRuleDto'>;
+export type CalculationBand = Dto<'CalculationBandDto'>;
+export type TriedCalculation = Dto<'TriedCalculationDto'>;
+
+/** The rates and formulas behind a document type's calculated lines; the menu item names the category of documents. */
+@Injectable({ providedIn: 'root' })
+export class CalculationsApi {
+  private readonly http = inject(HttpClient);
+  private readonly base = '/api/v1/calculations';
+
+  setup(category: string, day: string): Promise<CalculationSetup> {
+    return firstValueFrom(this.http.get<CalculationSetup>(`${this.base}/${encodeURIComponent(category)}`, { params: { day, language: language() } }));
+  }
+
+  saveRate(rate: Dto<'SaveCalculationRateRequest'>): Promise<unknown> {
+    return firstValueFrom(this.http.post(`${this.base}/rates`, rate, { params: { language: language() } }));
+  }
+
+  saveRule(category: string, rule: Dto<'SaveCalculationRuleRequest'>): Promise<unknown> {
+    return firstValueFrom(this.http.post(`${this.base}/${encodeURIComponent(category)}/rules`, rule));
+  }
+
+  removeRate(id: string): Promise<unknown> {
+    return firstValueFrom(this.http.delete(`${this.base}/rates/${id}`));
+  }
+
+  removeRule(category: string, id: string): Promise<unknown> {
+    return firstValueFrom(this.http.delete(`${this.base}/${encodeURIComponent(category)}/rules/${id}`));
+  }
+
+  try(category: string, trial: Dto<'TryCalculationRequest'>): Promise<TriedCalculation> {
+    return firstValueFrom(this.http.post<TriedCalculation>(`${this.base}/${encodeURIComponent(category)}/try`, trial, { params: { language: language() } }));
   }
 }
 

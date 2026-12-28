@@ -23,6 +23,7 @@ Accounts, VAT rates, posting groups, document types, numbering, pay items, menus
 | What a document type does, or who uses it | [document types](system-settings/document-types.md), [document flows](system-settings/document-flows.md) | the same, and `document_types` |
 | Pay items and payslips | [payroll](payroll/README.md) | `save_register_row`, `register_setup` |
 | Staff details, and what a payslip prints | [employees](company/employees.md) | `save_register_type`, `save_register_row` |
+| Insurance rates, tax bands and payslip formulas | [rates and formulas](payroll/rates-and-formulas.md) | `calculation_setup`, `save_calculation_rate`, `save_calculation_formula`, `try_calculation` |
 | What an employee is paid | [pay settings](payroll/pay-settings.md) | `pay_settings`, `set_pay_settings` |
 | Types, categories and properties of a register | [types and categories](system-settings/types-and-categories.md) | `register_setup`, `save_register_type`, `save_register_category` |
 | The menu | [menu](system-settings/menu.md) | `save_configuration_row` |

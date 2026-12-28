@@ -257,6 +257,8 @@ public sealed partial class DocumentService
                 DiscountLcu = (discount ?? 0) * x1, ValueLcu = value * x1, VatLcu = vat * x1, ValueVatLcu = (value + vat) * x1, Debit = dto.Debit, Credit = dto.Credit,
                 ReferenceNumber = string.IsNullOrWhiteSpace(dto.ReferenceNumber) ? null : dto.ReferenceNumber.Trim(), ReferenceDocumentTypeId = dto.ReferenceDocumentTypeId,
                 Lot = string.IsNullOrWhiteSpace(dto.Lot) ? null : dto.Lot.Trim(), LotExpiryDate = dto.LotExpiryDate,
+                // Posting works a calculated line out again, so the mark can't pass a wrong amount.
+                Calculation = string.IsNullOrWhiteSpace(dto.Calculation) ? null : dto.Calculation,
                 // Set by posting a payment; a reversal carries its original's, so its mirrored scenarios take them back.
                 CoveredAmount = _mode.Reversing is null ? null : dto.CoveredAmount,
                 ExchangeGainLcu = _mode.Reversing is null ? null : dto.ExchangeGainLcu, ExchangeLossLcu = _mode.Reversing is null ? null : dto.ExchangeLossLcu,
@@ -334,7 +336,7 @@ public sealed partial class DocumentService
         ToName = t.ToName, ElementId = t.ElementId, ElementName = t.ElementName, CurrencyName = t.CurrencyName, CurrencyId = t.CurrencyId,
         VatGroupId = t.VatGroupId, UnitId = t.UnitId, UnitName = t.UnitName, Price = t.Price, Discount = t.Discount, Quantity = t.Quantity,
         Value = t.Value, Vat = t.Vat, ValueVat = t.ValueVat, ExchangeRate = t.ExchangeRate, DiscountLcu = t.DiscountLcu, ValueLcu = t.ValueLcu,
-        VatLcu = t.VatLcu, ValueVatLcu = t.ValueVatLcu, CostLcu = t.CostLcu, CoveredAmount = t.CoveredAmount, ExchangeGainLcu = t.ExchangeGainLcu, ExchangeLossLcu = t.ExchangeLossLcu, Posted = t.Posted, ElementTypeId = t.ElementTypeId, Debit = t.Debit, Credit = t.Credit,
+        VatLcu = t.VatLcu, ValueVatLcu = t.ValueVatLcu, CostLcu = t.CostLcu, CoveredAmount = t.CoveredAmount, ExchangeGainLcu = t.ExchangeGainLcu, ExchangeLossLcu = t.ExchangeLossLcu, Calculation = t.Calculation, Posted = t.Posted, ElementTypeId = t.ElementTypeId, Debit = t.Debit, Credit = t.Credit,
         ReferenceNumber = t.ReferenceNumber, ReferenceDocumentTypeId = t.ReferenceDocumentTypeId, Lot = t.Lot, LotExpiryDate = t.LotExpiryDate,
     };
 

@@ -91,6 +91,9 @@ public sealed class Transaction : Element
     /// <summary>The company-currency loss the rates make on the same terms as <see cref="ExchangeGainLcu"/>.</summary>
     public decimal? ExchangeLossLcu { get; set; }
 
+    /// <summary>How the amount was worked out by the document type's formulas, a step a line; empty: it was typed.</summary>
+    public string? Calculation { get; set; }
+
     public bool Posted { get; set; }
 
     public Guid? ElementTypeId { get; set; }

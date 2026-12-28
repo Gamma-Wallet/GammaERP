@@ -112,6 +112,12 @@ public static class ModelMapping
         modelBuilder.Entity<Gamma.Erp.Models.Employees.EmployeePayRate>().HasIndex(r => new { r.CompanyId, r.EmployeeId, r.ProductId, r.UnitId, r.ValidFrom }).IsUnique()
             .HasFilter("active").HasDatabaseName("ux_employee_pay_rate_day");
 
+        // A rate has one value from a day on, a band starts once, and an item has one formula from a day on for a type of employee (or for everyone).
+        modelBuilder.Entity<Gamma.Erp.Models.Documents.CalculationRate>().HasIndex(r => new { r.OwnerId, r.Code, r.ValidFrom }).IsUnique().HasFilter("active").HasDatabaseName("ux_calculation_rate_day");
+        modelBuilder.Entity<Gamma.Erp.Models.Documents.CalculationRateBand>().HasIndex(b => new { b.RateId, b.FromAmount }).IsUnique().HasFilter("active").HasDatabaseName("ux_calculation_rate_band_from");
+        modelBuilder.Entity<Gamma.Erp.Models.Documents.CalculationRule>().HasIndex(r => new { r.OwnerId, r.DocumentTypeId, r.ProductId, r.EmployeeTypeId, r.ValidFrom }).IsUnique()
+            .AreNullsDistinct(false).HasFilter("active").HasDatabaseName("ux_calculation_rule_day");
+
         // A payslip's details are read by the payslip.
         modelBuilder.Entity<Gamma.Erp.Models.Employees.PayslipDetail>().HasIndex(d => d.DocumentId).HasFilter("active").HasDatabaseName("ix_payslip_detail_document");
 

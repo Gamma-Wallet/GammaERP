@@ -83,6 +83,9 @@ public sealed record TransactionDto : ElementDto
     /// <summary>The exchange loss in the company's currency, set on posting (read only).</summary>
     public decimal? ExchangeLossLcu { get; init; }
 
+    /// <summary>How the amount was worked out by the formulas, a step a line; empty: it was typed.</summary>
+    public string? Calculation { get; init; }
+
     public bool Posted { get; init; }
 
     public Guid? ElementTypeId { get; init; }

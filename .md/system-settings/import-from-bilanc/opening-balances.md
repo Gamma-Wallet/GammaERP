@@ -10,6 +10,7 @@ Read the balances with the query in [the Bilanc database](bilanc-database.md), p
 |---|---|
 | Of a client or supplier | `OPENING_PARTNERS` |
 | Of a bank or cash desk | `OPENING_CASH` |
+| Of wages owed to, or an advance held by, a named employee | `OPENING_CASH` |
 | Of assets and their depreciation, when the assets come one by one | `OPENING_ASSETS` |
 | Of stock | `OPENING_STOCK`, and the difference in `OPENING_CHART` |
 | Every other account | `OPENING_CHART` |
@@ -29,6 +30,8 @@ Columns: Kind (`CLIENT` or `SUPPLIER`), Code, Debit, Credit, Currency, Rate, Dat
 ## Banks and cash desks: `OPENING_CASH`
 
 The same columns and rules. Kind is `BANK_ACCOUNT` or `CASH_DESK_ACCOUNT`, and Code is the place's code.
+
+**Staff** go in the same file, with Kind `STAFF` and the employee's code. Wages not paid yet go in Credit, an advance the employee still holds in Debit. When Bilanc has only one total for all staff, ask for the amount of each person. Without it, leave the account to `OPENING_CHART`: never in both.
 
 ## Fixed assets: `OPENING_ASSETS`
 

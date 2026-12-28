@@ -134,6 +134,9 @@ export function draftOf(line: Line): LineDraft {
                     @if (line.tracksSerial) {
                       <button type="button" class="serials" [class.short]="(line.serials?.length ?? 0) !== line.quantity" (click)="openSerials(i)">{{ 'Serial numbers: {0} of {1}' | t: (line.serials?.length ?? 0) : (line.quantity ?? 0) }}</button>
                     }
+                    @if (line.calculation) {
+                      <button type="button" class="serials" [attr.aria-expanded]="explained().has(line.key)" (click)="explain(line.key)">{{ 'How it was worked out' | t }}</button>
+                    }
                   }
                 </td>
               }
@@ -187,6 +190,9 @@ export function draftOf(line: Line): LineDraft {
                 </td>
               }
             </tr>
+            @if (line.calculation && explained().has(line.key)) {
+              <tr class="sums"><td [attr.colspan]="span()"><pre>{{ line.calculation }}</pre></td></tr>
+            }
             @if (rowError(i); as error) {
               <tr class="error-row"><td [attr.colspan]="span()">{{ error }}</td></tr>
             }
@@ -238,6 +244,8 @@ export function draftOf(line: Line): LineDraft {
     .add { display: flex; flex-wrap: wrap; gap: var(--space-2); }
     .lot { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); padding-top: var(--space-hair); }
     .serials { padding: var(--space-hair) 0 0; border: 0; background: none; color: var(--muted); font-size: var(--text-xs); text-decoration: underline; cursor: pointer; }
+    .sums td { padding: var(--space-2) var(--space-2) var(--space-2) calc(36px + var(--space-2)); background: var(--surface-2); }
+    .sums pre { margin: 0; white-space: pre-wrap; color: var(--ink-2); font-size: var(--text-xs); }
     .serials.short { color: var(--critical); }
     .keys { margin: var(--space-1) 0 var(--space-2); color: var(--muted); font-size: var(--text-xs); }
     .exchange { display: block; padding: var(--space-hair) 0 0; color: var(--muted); font-size: var(--text-xs); }
@@ -334,8 +342,19 @@ export class LineGrid {
     this.linesChange.emit(lines);
   }
 
+  /** The calculated lines whose steps are shown. */
+  protected readonly explained = signal<ReadonlySet<string>>(new Set());
+
+  protected explain(key: string): void {
+    this.explained.update(shown => new Set(shown.has(key) ? [...shown].filter(k => k !== key) : [...shown, key]));
+  }
+
+  private static readonly amountFields: (keyof LineDraft)[] = ['typeId', 'elementId', 'unitId', 'vatGroupId', 'price', 'quantity', 'discount'];
+
   protected set(i: number, change: Partial<LineDraft>): void {
-    this.emit(this.lines().map((l, n) => (n === i ? { ...l, ...change } : l)));
+    // A calculated line changed by hand is a typed one from then on: Calculate leaves it alone.
+    const typed = LineGrid.amountFields.some(f => f in change) ? { calculation: null } : {};
+    this.emit(this.lines().map((l, n) => (n === i ? { ...l, ...change, ...typed } : l)));
   }
 
   protected setNumber(i: number, field: 'quantity' | 'price' | 'discount', typed: string): void {

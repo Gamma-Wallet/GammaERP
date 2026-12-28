@@ -68,6 +68,7 @@ builder.Services.AddScoped<Gamma.Erp.Services.Reports.ReportService>();
 builder.Services.AddScoped<Gamma.Erp.Services.Reports.StockReportService>();
 builder.Services.AddScoped<Gamma.Erp.Services.Currencies.CurrencyService>();
 builder.Services.AddScoped<Gamma.Erp.Services.Payroll.PayRates>();
+builder.Services.AddScoped<Gamma.Erp.Services.Calculations.CalculationSetup>();
 builder.Services.AddScoped<Gamma.Erp.Services.Stock.ProductUnitService>();
 builder.Services.AddScoped<Gamma.Erp.Services.Configuration.ConfigurationService>();
 builder.Services.AddScoped<Gamma.Erp.Services.Configuration.GroupJournals>();
