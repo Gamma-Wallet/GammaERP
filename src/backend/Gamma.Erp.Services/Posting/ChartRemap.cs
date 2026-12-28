@@ -173,15 +173,16 @@ public sealed class ChartRemap(ErpDbContext db, Visibility visibility, DocumentS
                               ChartId = v.ChartId!.Value, Own = t.ChartCategoryId,
                               // Whether the document wrote statutory entries too: then its entries on other charts are mapped ones.
                               Statutory = db.Set<ChartValue>().Any(x => x.DocumentId == v.DocumentId && x.Active && db.Set<InterChartCategory>().Any(c => c.Active && c.ElementId == x.ChartId
-                                  && db.Set<ChartCategory>().Any(k => k.Id == c.CategoryId && k.IsStatutory))),
+                                  && db.Set<ChartCategory>().Any(k => k.Id == c.CategoryId && k.IsStatutory && k.OwnerId == company))),
                               Remap = d.RemapsChartCategoryId ?? s.RemapsChartCategoryId ?? r.RemapsChartCategoryId ?? rs.RemapsChartCategoryId,
                           } into g
                           select new { g.Key.ChartId, g.Key.Own, g.Key.Statutory, g.Key.Remap, Value = g.Sum(v => (v.Debit ?? 0) - (v.Credit ?? 0)) })
             .ToListAsync(ct).ConfigureAwait(false);
 
+        // The company's own statutory chart: the group's, which the company sees too, takes mapped entries like any other chart.
         var statutory = (await (from c in db.Set<InterChartCategory>().AsNoTracking()
                                 join k in db.Set<ChartCategory>().AsNoTracking() on c.CategoryId equals k.Id
-                                where c.Active && k.Active && k.IsStatutory
+                                where c.Active && k.Active && k.IsStatutory && k.OwnerId == company
                                 select c.ElementId).ToListAsync(ct).ConfigureAwait(false)).ToHashSet();
         var inChart = (await db.Set<InterChartCategory>().AsNoTracking().Where(c => c.Active && c.CategoryId == chart).Select(c => c.ElementId)
             .ToListAsync(ct).ConfigureAwait(false)).ToHashSet();

@@ -6,7 +6,7 @@ When the company changes its [account mapping](account-mapping.md), postings fro
 
 ## What is compared
 
-- **By the current mapping:** the period's statutory entries, each on the account today's mapping names in the chart (`tbl_inter_chart_chart`, the company's rows). Documents of a type that posts to one chart only are not mapped, so they are left out.
+- **By the current mapping:** the period's entries on the company's own statutory chart (not its group's), each on the account today's mapping names in the chart (`tbl_inter_chart_chart`, the company's rows). Documents of a type that posts to one chart only are not mapped, so they are left out.
 - **The chart holds:** the chart's entries of the period from mapping (documents that wrote statutory entries too) and from earlier re-maps of the chart and their reversals. Adjustments posted to the chart by hand are left out, so a re-map never undoes them.
 - **Difference** = by the current mapping − the chart holds (debit − credit). The draft debits a positive difference and credits a negative one. Over the whole period the differences add up to zero.
 
