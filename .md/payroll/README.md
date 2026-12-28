@@ -36,4 +36,4 @@ All of it is configuration. Nothing here needs a change in the code.
 
 ## With Claude
 
-`pay_settings` and `set_pay_settings` for what people earn, `save_draft_document` and `post_document` for payslips. Every change needs the user's yes.
+`pay_settings` and `set_pay_settings` for what people earn, `save_draft_document` and `post_document` for payslips. Give each payslip line its `kind` (`EARNING`, `DEDUCTION` or `EMPLOYER_COST`), and leave the price of an earning out: the ERP takes it from the pay settings. Every change needs the user's yes.
