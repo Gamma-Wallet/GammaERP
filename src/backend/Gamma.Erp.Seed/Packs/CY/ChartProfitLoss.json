@@ -1,1 +1,257 @@
-[]
+[
+ {
+  "Key": "chart_profit_loss:I",
+  "IdSup": null,
+  "Active": true,
+  "Code": "I",
+  "Name": {
+   "en": "Income",
+   "el": "Έσοδα"
+  },
+  "SortOrder": 10,
+  "Accounts": null,
+  "BalanceSide": 0,
+  "CreditSide": true,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_profit_loss:I1",
+  "IdSup": "chart_profit_loss:I",
+  "Active": true,
+  "Code": "I1",
+  "Name": {
+   "en": "Revenue",
+   "el": "Έσοδα από πωλήσεις και υπηρεσίες"
+  },
+  "SortOrder": 20,
+  "Accounts": "50",
+  "BalanceSide": 0,
+  "CreditSide": true,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_profit_loss:I2",
+  "IdSup": "chart_profit_loss:I",
+  "Active": true,
+  "Code": "I2",
+  "Name": {
+   "en": "Other income",
+   "el": "Λοιπά έσοδα"
+  },
+  "SortOrder": 30,
+  "Accounts": "51",
+  "BalanceSide": 0,
+  "CreditSide": true,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_profit_loss:I3",
+  "IdSup": "chart_profit_loss:I",
+  "Active": true,
+  "Code": "I3",
+  "Name": {
+   "en": "Finance income",
+   "el": "Χρηματοοικονομικά έσοδα"
+  },
+  "SortOrder": 40,
+  "Accounts": "52",
+  "BalanceSide": 0,
+  "CreditSide": true,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_profit_loss:E",
+  "IdSup": null,
+  "Active": true,
+  "Code": "E",
+  "Name": {
+   "en": "Expenses",
+   "el": "Έξοδα"
+  },
+  "SortOrder": 50,
+  "Accounts": null,
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_profit_loss:E1",
+  "IdSup": "chart_profit_loss:E",
+  "Active": true,
+  "Code": "E1",
+  "Name": {
+   "en": "Cost of sales",
+   "el": "Κόστος πωλήσεων"
+  },
+  "SortOrder": 60,
+  "Accounts": null,
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_profit_loss:E11",
+  "IdSup": "chart_profit_loss:E1",
+  "Active": true,
+  "Code": "E11",
+  "Name": {
+   "en": "Purchases",
+   "el": "Αγορές"
+  },
+  "SortOrder": 70,
+  "Accounts": "60",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_profit_loss:E12",
+  "IdSup": "chart_profit_loss:E1",
+  "Active": true,
+  "Code": "E12",
+  "Name": {
+   "en": "Change in inventories",
+   "el": "Μεταβολή αποθεμάτων"
+  },
+  "SortOrder": 80,
+  "Accounts": "61",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_profit_loss:E2",
+  "IdSup": "chart_profit_loss:E",
+  "Active": true,
+  "Code": "E2",
+  "Name": {
+   "en": "Staff costs",
+   "el": "Κόστος προσωπικού"
+  },
+  "SortOrder": 90,
+  "Accounts": "70",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_profit_loss:E3",
+  "IdSup": "chart_profit_loss:E",
+  "Active": true,
+  "Code": "E3",
+  "Name": {
+   "en": "Premises",
+   "el": "Έξοδα υποστατικών"
+  },
+  "SortOrder": 100,
+  "Accounts": "71",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_profit_loss:E4",
+  "IdSup": "chart_profit_loss:E",
+  "Active": true,
+  "Code": "E4",
+  "Name": {
+   "en": "Administrative expenses",
+   "el": "Έξοδα διοίκησης"
+  },
+  "SortOrder": 110,
+  "Accounts": "72",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_profit_loss:E5",
+  "IdSup": "chart_profit_loss:E",
+  "Active": true,
+  "Code": "E5",
+  "Name": {
+   "en": "Selling expenses",
+   "el": "Έξοδα πωλήσεων"
+  },
+  "SortOrder": 120,
+  "Accounts": "73",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_profit_loss:E6",
+  "IdSup": "chart_profit_loss:E",
+  "Active": true,
+  "Code": "E6",
+  "Name": {
+   "en": "Vehicle expenses",
+   "el": "Έξοδα οχημάτων"
+  },
+  "SortOrder": 130,
+  "Accounts": "74",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_profit_loss:E7",
+  "IdSup": "chart_profit_loss:E",
+  "Active": true,
+  "Code": "E7",
+  "Name": {
+   "en": "Depreciation and amortisation",
+   "el": "Αποσβέσεις"
+  },
+  "SortOrder": 140,
+  "Accounts": "76",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_profit_loss:E8",
+  "IdSup": "chart_profit_loss:E",
+  "Active": true,
+  "Code": "E8",
+  "Name": {
+   "en": "Other expenses",
+   "el": "Λοιπά έξοδα"
+  },
+  "SortOrder": 150,
+  "Accounts": "77",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_profit_loss:E9",
+  "IdSup": "chart_profit_loss:E",
+  "Active": true,
+  "Code": "E9",
+  "Name": {
+   "en": "Finance costs",
+   "el": "Χρηματοοικονομικά έξοδα"
+  },
+  "SortOrder": 160,
+  "Accounts": "75",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_profit_loss:E10",
+  "IdSup": "chart_profit_loss:E",
+  "Active": true,
+  "Code": "E10",
+  "Name": {
+   "en": "Income tax",
+   "el": "Φόρος εισοδήματος"
+  },
+  "SortOrder": 170,
+  "Accounts": "80",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ }
+]

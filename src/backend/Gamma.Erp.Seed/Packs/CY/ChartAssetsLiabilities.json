@@ -1,1 +1,407 @@
-[]
+[
+ {
+  "Key": "chart_assets_liabilities:A",
+  "IdSup": null,
+  "Active": true,
+  "Code": "A",
+  "Name": {
+   "en": "Assets",
+   "el": "Περιουσιακά στοιχεία"
+  },
+  "SortOrder": 10,
+  "Accounts": null,
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:A1",
+  "IdSup": "chart_assets_liabilities:A",
+  "Active": true,
+  "Code": "A1",
+  "Name": {
+   "en": "Non-current assets",
+   "el": "Μη κυκλοφορούντα περιουσιακά στοιχεία"
+  },
+  "SortOrder": 20,
+  "Accounts": null,
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:A11",
+  "IdSup": "chart_assets_liabilities:A1",
+  "Active": true,
+  "Code": "A11",
+  "Name": {
+   "en": "Property, plant and equipment",
+   "el": "Ακίνητα, εγκαταστάσεις και εξοπλισμός"
+  },
+  "SortOrder": 30,
+  "Accounts": "11, 12",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:A12",
+  "IdSup": "chart_assets_liabilities:A1",
+  "Active": true,
+  "Code": "A12",
+  "Name": {
+   "en": "Intangible assets",
+   "el": "Άυλα περιουσιακά στοιχεία"
+  },
+  "SortOrder": 40,
+  "Accounts": "13, 14",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:A13",
+  "IdSup": "chart_assets_liabilities:A1",
+  "Active": true,
+  "Code": "A13",
+  "Name": {
+   "en": "Investment property",
+   "el": "Επενδύσεις σε ακίνητα"
+  },
+  "SortOrder": 50,
+  "Accounts": "15",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:A14",
+  "IdSup": "chart_assets_liabilities:A1",
+  "Active": true,
+  "Code": "A14",
+  "Name": {
+   "en": "Financial assets",
+   "el": "Χρηματοοικονομικά περιουσιακά στοιχεία"
+  },
+  "SortOrder": 60,
+  "Accounts": "16",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:A15",
+  "IdSup": "chart_assets_liabilities:A1",
+  "Active": true,
+  "Code": "A15",
+  "Name": {
+   "en": "Deferred tax assets",
+   "el": "Αναβαλλόμενες φορολογικές απαιτήσεις"
+  },
+  "SortOrder": 70,
+  "Accounts": "17",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:A2",
+  "IdSup": "chart_assets_liabilities:A",
+  "Active": true,
+  "Code": "A2",
+  "Name": {
+   "en": "Current assets",
+   "el": "Κυκλοφορούντα περιουσιακά στοιχεία"
+  },
+  "SortOrder": 80,
+  "Accounts": null,
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:A21",
+  "IdSup": "chart_assets_liabilities:A2",
+  "Active": true,
+  "Code": "A21",
+  "Name": {
+   "en": "Inventories",
+   "el": "Αποθέματα"
+  },
+  "SortOrder": 90,
+  "Accounts": "20",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:A22",
+  "IdSup": "chart_assets_liabilities:A2",
+  "Active": true,
+  "Code": "A22",
+  "Name": {
+   "en": "Trade receivables",
+   "el": "Εμπορικές απαιτήσεις"
+  },
+  "SortOrder": 100,
+  "Accounts": "22",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:A23",
+  "IdSup": "chart_assets_liabilities:A2",
+  "Active": true,
+  "Code": "A23",
+  "Name": {
+   "en": "Other receivables",
+   "el": "Λοιπές απαιτήσεις"
+  },
+  "SortOrder": 110,
+  "Accounts": "23",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:A24",
+  "IdSup": "chart_assets_liabilities:A2",
+  "Active": true,
+  "Code": "A24",
+  "Name": {
+   "en": "Tax receivables",
+   "el": "Φορολογικές απαιτήσεις"
+  },
+  "SortOrder": 120,
+  "Accounts": "24",
+  "BalanceSide": 0,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:A25",
+  "IdSup": "chart_assets_liabilities:A2",
+  "Active": true,
+  "Code": "A25",
+  "Name": {
+   "en": "Cash and cash equivalents",
+   "el": "Μετρητά και ισοδύναμα μετρητών"
+  },
+  "SortOrder": 130,
+  "Accounts": "28",
+  "BalanceSide": 1,
+  "CreditSide": false,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:P",
+  "IdSup": null,
+  "Active": true,
+  "Code": "P",
+  "Name": {
+   "en": "Equity and liabilities",
+   "el": "Ίδια κεφάλαια και υποχρεώσεις"
+  },
+  "SortOrder": 140,
+  "Accounts": null,
+  "BalanceSide": 0,
+  "CreditSide": true,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:P1",
+  "IdSup": "chart_assets_liabilities:P",
+  "Active": true,
+  "Code": "P1",
+  "Name": {
+   "en": "Equity",
+   "el": "Ίδια κεφάλαια"
+  },
+  "SortOrder": 150,
+  "Accounts": null,
+  "BalanceSide": 0,
+  "CreditSide": true,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:P11",
+  "IdSup": "chart_assets_liabilities:P1",
+  "Active": true,
+  "Code": "P11",
+  "Name": {
+   "en": "Share capital and premium",
+   "el": "Μετοχικό κεφάλαιο και απόθεμα υπέρ το άρτιο"
+  },
+  "SortOrder": 160,
+  "Accounts": "30",
+  "BalanceSide": 0,
+  "CreditSide": true,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:P12",
+  "IdSup": "chart_assets_liabilities:P1",
+  "Active": true,
+  "Code": "P12",
+  "Name": {
+   "en": "Reserves",
+   "el": "Αποθεματικά"
+  },
+  "SortOrder": 170,
+  "Accounts": "31",
+  "BalanceSide": 0,
+  "CreditSide": true,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:P13",
+  "IdSup": "chart_assets_liabilities:P1",
+  "Active": true,
+  "Code": "P13",
+  "Name": {
+   "en": "Retained earnings",
+   "el": "Κέρδη εις νέον"
+  },
+  "SortOrder": 180,
+  "Accounts": "32",
+  "BalanceSide": 0,
+  "CreditSide": true,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:P14",
+  "IdSup": "chart_assets_liabilities:P1",
+  "Active": true,
+  "Code": "P14",
+  "Name": {
+   "en": "Results of earlier years not yet closed",
+   "el": "Αποτελέσματα προηγούμενων ετών που δεν έχουν κλείσει"
+  },
+  "SortOrder": 190,
+  "Accounts": null,
+  "BalanceSide": 0,
+  "CreditSide": true,
+  "ResultKind": 2
+ },
+ {
+  "Key": "chart_assets_liabilities:P15",
+  "IdSup": "chart_assets_liabilities:P1",
+  "Active": true,
+  "Code": "P15",
+  "Name": {
+   "en": "Result for the period",
+   "el": "Αποτέλεσμα της περιόδου"
+  },
+  "SortOrder": 200,
+  "Accounts": null,
+  "BalanceSide": 0,
+  "CreditSide": true,
+  "ResultKind": 1
+ },
+ {
+  "Key": "chart_assets_liabilities:P2",
+  "IdSup": "chart_assets_liabilities:P",
+  "Active": true,
+  "Code": "P2",
+  "Name": {
+   "en": "Non-current liabilities",
+   "el": "Μη τρέχουσες υποχρεώσεις"
+  },
+  "SortOrder": 210,
+  "Accounts": "40",
+  "BalanceSide": 0,
+  "CreditSide": true,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:P3",
+  "IdSup": "chart_assets_liabilities:P",
+  "Active": true,
+  "Code": "P3",
+  "Name": {
+   "en": "Current liabilities",
+   "el": "Τρέχουσες υποχρεώσεις"
+  },
+  "SortOrder": 220,
+  "Accounts": null,
+  "BalanceSide": 0,
+  "CreditSide": true,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:P31",
+  "IdSup": "chart_assets_liabilities:P3",
+  "Active": true,
+  "Code": "P31",
+  "Name": {
+   "en": "Trade payables",
+   "el": "Εμπορικές υποχρεώσεις"
+  },
+  "SortOrder": 230,
+  "Accounts": "41",
+  "BalanceSide": 0,
+  "CreditSide": true,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:P32",
+  "IdSup": "chart_assets_liabilities:P3",
+  "Active": true,
+  "Code": "P32",
+  "Name": {
+   "en": "Other payables",
+   "el": "Λοιπές υποχρεώσεις"
+  },
+  "SortOrder": 240,
+  "Accounts": "42",
+  "BalanceSide": 0,
+  "CreditSide": true,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:P33",
+  "IdSup": "chart_assets_liabilities:P3",
+  "Active": true,
+  "Code": "P33",
+  "Name": {
+   "en": "Borrowings and bank overdrafts",
+   "el": "Δανεισμός και τραπεζικά παρατραβήγματα"
+  },
+  "SortOrder": 250,
+  "Accounts": "43",
+  "BalanceSide": 0,
+  "CreditSide": true,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:P34",
+  "IdSup": "chart_assets_liabilities:P3",
+  "Active": true,
+  "Code": "P34",
+  "Name": {
+   "en": "Tax payables",
+   "el": "Φορολογικές υποχρεώσεις"
+  },
+  "SortOrder": 260,
+  "Accounts": "44",
+  "BalanceSide": 0,
+  "CreditSide": true,
+  "ResultKind": 0
+ },
+ {
+  "Key": "chart_assets_liabilities:P35",
+  "IdSup": "chart_assets_liabilities:P3",
+  "Active": true,
+  "Code": "P35",
+  "Name": {
+   "en": "Bank accounts in credit",
+   "el": "Τραπεζικοί λογαριασμοί με πιστωτικό υπόλοιπο"
+  },
+  "SortOrder": 270,
+  "Accounts": "28",
+  "BalanceSide": 2,
+  "CreditSide": true,
+  "ResultKind": 0
+ }
+]

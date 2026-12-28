@@ -18,6 +18,12 @@ The screen shows these lists as a tree, because a line can sit under another.
 | Credit side | Ticked: the line shows credit less debit (income, liabilities, equity). Not ticked: debit less credit. |
 | Result kind | 0 from its accounts. 1 the result of the period. 2 the result of earlier years. Used on balance sheet lines. |
 
+## Countries that come with lines
+
+The packs of **Albania** and **Cyprus** have lines for both statements. In the other countries the lists start empty, so every account shows under "Accounts on no line" until an administrator adds lines.
+
+A Cyprus company made before 28 December 2026 gets its lines from the update **2026-12-28-cyprus-statements** ([Configuration updates](../system-settings/configuration-updates.md)).
+
 ## How an account finds its line
 
 - Among lines whose balance side the account meets, the longest start of code that fits wins.
