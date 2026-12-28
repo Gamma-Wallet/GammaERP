@@ -4,7 +4,6 @@ using Gamma.Erp.Models.Documents.Dto;
 using Gamma.Erp.Models.Transactions.Dto;
 using Gamma.Erp.Services.Documents;
 using Gamma.Erp.Services.Payroll;
-using Microsoft.EntityFrameworkCore;
 using MigraDoc.DocumentObjectModel;
 using static Gamma.Erp.Services.Printing.PdfLayout;
 
@@ -31,10 +30,7 @@ public sealed partial class PrintService
         facts.AddRange(details.Where(d => d.Code != PropertyCodes.Iban).Select(d => (d.Label, d.Value)));
         Facts(section, facts);
 
-        // A line keeps its unit's name in English; the payslip is in the company's language, as the rest of it.
-        var unitIds = document.Transactions.Where(t => t.UnitId is not null).Select(t => t.UnitId!.Value).Distinct().ToList();
-        var units = (await db.Set<Gamma.Erp.Models.Units.Unit>().AsNoTracking().Where(u => unitIds.Contains(u.Id)).ToListAsync(ct).ConfigureAwait(false))
-            .ToDictionary(u => u.Id, u => (string?)u.Name.In(language));
+        var units = await UnitNamesAsync(document, language, ct).ConfigureAwait(false);
 
         foreach (var total in document.Totals)
         {
@@ -81,7 +77,7 @@ public sealed partial class PrintService
 
     /// <summary>One kind of line with its total; nothing when the payslip has none.</summary>
     private static void Block(Section section, string heading, List<TransactionDto> lines, string total, string currency, Func<string, string> word,
-        Dictionary<Guid, string?> units, CultureInfo culture)
+        Func<TransactionDto, string> units, CultureInfo culture)
     {
         if (lines.Count == 0)
         {
@@ -94,7 +90,7 @@ public sealed partial class PrintService
         title.Format.SpaceBefore = Unit.FromPoint(14);
         title.Format.SpaceAfter = Unit.FromPoint(4);
         title.Format.KeepWithNext = true;
-        var rows = lines.Select(t => ((IReadOnlyList<string>)[t.ElementName ?? "", Number(t.Quantity, culture), (t.UnitId is { } unit ? units.GetValueOrDefault(unit) : null) ?? t.UnitName ?? "", Amount(t.Price, culture), Amount(t.ValueVat, culture)], false)).ToList();
+        var rows = lines.Select(t => ((IReadOnlyList<string>)[t.ElementName ?? "", Number(t.Quantity, culture), units(t), Amount(t.Price, culture), Amount(t.ValueVat, culture)], false)).ToList();
         rows.Add(([total, "", "", "", Amount(lines.Sum(t => t.ValueVat ?? 0), culture)], true));
         Table(section, [(word("description"), 7.6, false), (word("quantity"), 2.2, true), (word("unit"), 2.4, false), (word("rate"), 2.6, true),
             ($"{word("amount")} {currency}".TrimEnd(), 3.2, true)], rows);

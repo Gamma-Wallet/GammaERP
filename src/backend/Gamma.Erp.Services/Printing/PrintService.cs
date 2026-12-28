@@ -1,7 +1,9 @@
 using Gamma.Erp.Models.Base;
 using Gamma.Erp.Models.CostCenters;
 using Gamma.Erp.Models.Documents;
+using Gamma.Erp.Models.Documents.Dto;
 using Gamma.Erp.Models.Platform;
+using Gamma.Erp.Models.Transactions.Dto;
 using Gamma.Erp.Persistence;
 using Gamma.Erp.Services.Documents;
 using Gamma.Erp.Services.Entities;
@@ -43,6 +45,7 @@ public sealed partial class PrintService(ErpDbContext db, DocumentService docume
             var mark = section.AddParagraph(Heading("notPosted"));
             mark.Format.Font.Bold = true;
             mark.Format.Font.Color = MigraDoc.DocumentObjectModel.Colors.DarkRed;
+            mark.Format.SpaceAfter = MigraDoc.DocumentObjectModel.Unit.FromPoint(6);
         }
 
         if (document.ReversedDocumentCode is { } reversed)
@@ -65,8 +68,9 @@ public sealed partial class PrintService(ErpDbContext db, DocumentService docume
 
         section.AddParagraph($"{Word(language, "from")}: {document.FromName}");
         section.AddParagraph($"{Word(language, "to")}: {document.ToName}").Format.SpaceAfter = MigraDoc.DocumentObjectModel.Unit.FromPoint(8);
+        var units = await UnitNamesAsync(document, language, ct).ConfigureAwait(false);
         var lines = document.Transactions.Select((t, i) => ((IReadOnlyList<string>)[(i + 1).ToString(culture), t.ElementName ?? "", Number(t.Quantity, culture),
-            t.UnitName ?? "", Amount(t.Price, culture), Amount(t.Value, culture), Amount(t.Vat, culture), Amount(t.ValueVat, culture)], false)).ToList();
+            units(t), Amount(t.Price, culture), Amount(t.Value, culture), Amount(t.Vat, culture), Amount(t.ValueVat, culture)], false)).ToList();
         lines.Add(([string.Empty, Word(language, "total"), "", "", "", Amount(document.Totals.Sum(t => t.Value ?? 0), culture),
             Amount(document.Totals.Sum(t => t.Vat ?? 0), culture), Amount(document.Totals.Sum(t => t.ValueVat ?? 0), culture)], true));
         Table(section, [("#", 0.8, true), (Word(language, "description"), 6.2, false), (Word(language, "quantity"), 1.6, true), (Word(language, "unit"), 1.4, false),
@@ -78,6 +82,18 @@ public sealed partial class PrintService(ErpDbContext db, DocumentService docume
 
         await FiscalBlockAsync(section, id, language, ct).ConfigureAwait(false);
         return new PdfFile(Render(pdf), $"{FileNamePart(type?.Code ?? "document")}-{FileNamePart(document.Code ?? id.ToString("N"))}.pdf");
+    }
+
+    /// <summary>
+    /// The name of a line's unit in a language. A line keeps the unit's name in English, as it was when the line was saved: it is printed in the language while
+    /// the unit still has that name, and as saved when the unit was renamed since, so a document already sent doesn't change.
+    /// </summary>
+    private async Task<Func<TransactionDto, string>> UnitNamesAsync(DocumentDto document, string language, CancellationToken ct)
+    {
+        var ids = document.Transactions.Where(t => t.UnitId is not null).Select(t => t.UnitId!.Value).Distinct().ToList();
+        var units = await db.Set<Gamma.Erp.Models.Units.Unit>().AsNoTracking().Where(u => ids.Contains(u.Id)).ToDictionaryAsync(u => u.Id, u => u.Name, ct).ConfigureAwait(false);
+        return line => (line.UnitId is { } id && units.TryGetValue(id, out var name) && (line.UnitName is null || line.UnitName == name.In(TranslatedText.DefaultLanguage))
+            ? name.In(language) : null) ?? line.UnitName ?? "";
     }
 
     public async Task<PdfFile> TrialBalanceAsync(DateOnly from, DateOnly to, Guid? chart, string language, Guid? costCenter, CancellationToken ct, Guid? company = null)

@@ -138,11 +138,12 @@ internal static class PdfLayout
     public static string Word(string language, string key) =>
         Words.TryGetValue(language, out var words) && words.TryGetValue(key, out var word) ? word : Words["en"][key];
 
+    /// <summary>How a print writes dates and numbers. English without a country is American (12/19/2026): the prints write the day first, 19/12/2026.</summary>
     public static CultureInfo Culture(string language)
     {
         try
         {
-            return CultureInfo.GetCultureInfo(language);
+            return CultureInfo.GetCultureInfo(language == "en" ? "en-GB" : language);
         }
         catch (CultureNotFoundException)
         {
