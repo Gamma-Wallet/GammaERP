@@ -12,6 +12,8 @@ export interface SelectOption<T = string> {
   label: string;
   /** A second, quieter text: a code, a balance. */
   hint?: string;
+  /** How deep it stands in a tree: 0 or none at the top. */
+  depth?: number;
   disabled?: boolean;
 }
 
@@ -62,7 +64,7 @@ const BELOW: ConnectedPosition[] = [
           @for (option of shownOptions(); track $index; let i = $index) {
             <li role="option" [id]="listId + '-' + i" [attr.aria-selected]="isChosen(option)" [attr.aria-disabled]="option.disabled || null"
               [class.active]="i === active()" (mouseenter)="active.set(i)" (mousedown)="$event.preventDefault()" (click)="pick(option)">
-              <span class="tick"><ui-icon [name]="isChosen(option) ? 'check' : null" [size]="14" /></span>
+              <span class="tick" [style.margin-inline-end.px]="query().trim() ? 0 : (option.depth ?? 0) * 16"><ui-icon [name]="isChosen(option) ? 'check' : null" [size]="14" /></span>
               <span class="label">{{ option.label }}</span>
               @if (option.hint) { <span class="hint">{{ option.hint }}</span> }
             </li>

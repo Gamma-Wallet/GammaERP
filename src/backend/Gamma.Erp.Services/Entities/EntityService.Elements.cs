@@ -15,7 +15,7 @@ public sealed partial class EntityService<TCategory, TType, TTypeCategory, TType
     public const int MaxPageSize = 500;
 
     /// <summary>
-    /// One page of the elements of a category, optionally of one type and matching a name or code. Paged in the
+    /// One page of the elements of a category and those below it, optionally of one type and matching a name or code. Paged in the
     /// database: page numbers from 1, in the order the rows were made (the ids are
     /// time-ordered), with the number of pages.
     /// </summary>
@@ -37,11 +37,6 @@ public sealed partial class EntityService<TCategory, TType, TTypeCategory, TType
         return new PageDto<ElementDto>([.. rows.Select(e => ToDto(e, [], [], [], []))], total, page, pageSize);
     }
 
-    /// <summary>
-    /// The active elements of a category the request may see (its rights on the category, its nodes — what they own, and the cost centres that
-    /// are themselves one of them (B15) — and for "read own" only the elements given to the user or one of the user's roles), matching the
-    /// search when there is one; null when it may not read the category at all.
-    /// </summary>
     /// <summary>The rows the request's nodes hold that are in no active category (a user whose roles were all switched off); administrators only.</summary>
     public async Task<IReadOnlyList<ElementDto>> WithoutCategoryAsync(CancellationToken ct)
     {
@@ -58,33 +53,68 @@ public sealed partial class EntityService<TCategory, TType, TTypeCategory, TType
         return [.. rows.Select(e => ToDto(e, [], [], [], []))];
     }
 
-    public async Task<IQueryable<TElement>?> VisibleInCategoryAsync(Guid categoryId, string? search, CancellationToken ct)
+    /// <summary>
+    /// The active elements of a category and of every category below it that the request may see (its rights on each category, its nodes — what they own, and
+    /// the cost centres that are themselves one of them (B15) — and for "read own" only the elements given to the user or one of the user's roles),
+    /// matching the search when there is one; null when it may read none of these categories.
+    /// </summary>
+    public async Task<IQueryable<TElement>?> VisibleInCategoryAsync(Guid categoryId, string? search, CancellationToken ct) =>
+        await VisibleAsync(await BelowAsync(categoryId, ct).ConfigureAwait(false), search, null, ct).ConfigureAwait(false);
+
+    /// <summary>
+    /// What a scope offers of this entity: the elements of a category and those below it, or of every category the request may read, optionally of one
+    /// type; null when it may read none of them.
+    /// </summary>
+    public async Task<IQueryable<TElement>?> ReadableAsync(Guid? categoryId, Guid? typeId, string? search, Guid? within, CancellationToken ct)
     {
-        var rights = await visibility.RightsAsync(Table, categoryId, ct).ConfigureAwait(false);
-        if (!rights.SeesAll && !rights.ReadOwn)
+        var categories = categoryId is { } one ? await BelowAsync(one, ct).ConfigureAwait(false)
+            : (await CategoriesAsync(ct).ConfigureAwait(false)).Where(c => c.Id is not null).Select(c => c.Id!.Value).ToHashSet();
+        var query = await VisibleAsync(categories, search, within, ct).ConfigureAwait(false);
+        return typeId is { } type ? query?.Where(e => e.TypeId == type) : query;
+    }
+
+    private async Task<IQueryable<TElement>?> VisibleAsync(IReadOnlyCollection<Guid> categories, string? search, Guid? within, CancellationToken ct)
+    {
+        var rights = await visibility.RightsAsync(Table, categories, ct).ConfigureAwait(false);
+        var seesAll = rights.Where(r => r.Value.SeesAll).Select(r => r.Key).ToList();
+        var readsOwn = rights.Where(r => !r.Value.SeesAll && r.Value.ReadOwn).Select(r => r.Key).ToList();
+        if (seesAll.Count == 0 && readsOwn.Count == 0)
         {
             return null;
         }
 
-        var nodes = await visibility.NodesAsync(ct).ConfigureAwait(false);
-        var inCategory = db.Set<TElementCategory>().Where(l => l.CategoryId == categoryId).Select(l => l.ElementId);
-        var query = (string.IsNullOrWhiteSpace(search) ? db.Set<TElement>() : Matching(search.Trim())).AsNoTracking()
-            .Where(e => (e.OwnerId == null || nodes.Contains(e.OwnerId.Value) || nodes.Contains(e.Id)) && inCategory.Contains(e.Id));
-        if (!rights.SeesAll)
+        var nodes = await visibility.NodesWithinAsync(within, ct).ConfigureAwait(false);
+        var userId = request.UserId;
+        var roles = request.RoleIds.ToList();
+        var inAll = db.Set<TElementCategory>().Where(l => seesAll.Contains(l.CategoryId)).Select(l => l.ElementId);
+        // Read own: only the elements given to the user or to one of the user's roles.
+        var inOwn = db.Set<TElementCategory>().Where(l => readsOwn.Contains(l.CategoryId)).Select(l => l.ElementId);
+        var given = db.Set<TAccess>().Where(a => (a.UserId != null && a.UserId == userId) || (a.RoleId != null && roles.Contains(a.RoleId.Value)))
+            .Select(a => a.ElementId);
+        return (string.IsNullOrWhiteSpace(search) ? db.Set<TElement>() : Matching(search.Trim())).AsNoTracking()
+            .Where(e => (e.OwnerId == null || nodes.Contains(e.OwnerId.Value) || nodes.Contains(e.Id)) && (inAll.Contains(e.Id) || (inOwn.Contains(e.Id) && given.Contains(e.Id))));
+    }
+
+    /// <summary>A category and every active category below it, at any depth: a list or a lookup of "Products" holds the products of its groups too, as posting reads it.</summary>
+    private async Task<HashSet<Guid>> BelowAsync(Guid categoryId, CancellationToken ct)
+    {
+        var children = (await db.Set<TCategory>().AsNoTracking().Where(c => c.Active && c.IdSup != null).Select(c => new { c.Id, Parent = c.IdSup!.Value }).ToListAsync(ct).ConfigureAwait(false))
+            .ToLookup(c => c.Parent, c => c.Id);
+        var below = new HashSet<Guid> { categoryId };
+        var queue = new Queue<Guid>([categoryId]);
+        while (queue.TryDequeue(out var category))
         {
-            // Read own: only the elements given to the user or to one of the user's roles.
-            var userId = request.UserId;
-            var roles = request.RoleIds.ToList();
-            var given = db.Set<TAccess>().Where(a => (a.UserId != null && a.UserId == userId) || (a.RoleId != null && roles.Contains(a.RoleId.Value)))
-                .Select(a => a.ElementId);
-            query = query.Where(e => given.Contains(e.Id));
+            foreach (var child in children[category].Where(below.Add))
+            {
+                queue.Enqueue(child);
+            }
         }
 
-        return query;
+        return below;
     }
 
     /// <summary>
-    /// The choices of a lookup property on this entity: the elements of one category, or of every category the
+    /// The choices of a lookup property on this entity: the elements of one category and those below it, or of every category the
     /// request may read when none is named, optionally of one type and matching a code or name; by code, a page at a time. The same rights
     /// as the lists: read all / write / forward show the category's elements, read own only those given to the user or the user's roles.
     /// <paramref name="within"/>, a node above the request's up to its company, also lists the elements owned there and below it
@@ -94,39 +124,9 @@ public sealed partial class EntityService<TCategory, TType, TTypeCategory, TType
         CancellationToken ct, Guid? within = null)
     {
         (page, pageSize) = (Math.Max(page, 1), Math.Clamp(pageSize, 1, MaxPageSize));
-        var categories = categoryId is { } one ? [one] : (await CategoriesAsync(ct).ConfigureAwait(false)).Where(c => c.Id is not null).Select(c => c.Id!.Value).ToList();
-        var seesAll = new List<Guid>();
-        var readsOwn = new List<Guid>();
-        foreach (var category in categories)
-        {
-            var rights = await visibility.RightsAsync(Table, category, ct).ConfigureAwait(false);
-            if (rights.SeesAll)
-            {
-                seesAll.Add(category);
-            }
-            else if (rights.ReadOwn)
-            {
-                readsOwn.Add(category);
-            }
-        }
-
-        if (seesAll.Count == 0 && readsOwn.Count == 0)
+        if (await ReadableAsync(categoryId, typeId, search, within, ct).ConfigureAwait(false) is not { } query)
         {
             return new PageDto<LookupOptionDto>([], 0, page, pageSize);
-        }
-
-        var nodes = await visibility.NodesWithinAsync(within, ct).ConfigureAwait(false);
-        var userId = request.UserId;
-        var roles = request.RoleIds.ToList();
-        var inAll = db.Set<TElementCategory>().Where(l => seesAll.Contains(l.CategoryId)).Select(l => l.ElementId);
-        var inOwn = db.Set<TElementCategory>().Where(l => readsOwn.Contains(l.CategoryId)).Select(l => l.ElementId);
-        var given = db.Set<TAccess>().Where(a => (a.UserId != null && a.UserId == userId) || (a.RoleId != null && roles.Contains(a.RoleId.Value)))
-            .Select(a => a.ElementId);
-        var query = (string.IsNullOrWhiteSpace(search) ? db.Set<TElement>() : Matching(search.Trim())).AsNoTracking()
-            .Where(e => (e.OwnerId == null || nodes.Contains(e.OwnerId.Value) || nodes.Contains(e.Id)) && (inAll.Contains(e.Id) || (inOwn.Contains(e.Id) && given.Contains(e.Id))));
-        if (typeId is { } t)
-        {
-            query = query.Where(e => e.TypeId == t);
         }
 
         var total = await query.CountAsync(ct).ConfigureAwait(false);

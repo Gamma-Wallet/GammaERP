@@ -104,6 +104,27 @@ Refused when:
 - "The rows of one bill say the same here, or leave it empty after the first."
 - `NotConfiguredError: no line of <type> takes the product <code>.` Use the type whose lines take it, for example the services invoice.
 
+### Bring in the payments of the system used before
+
+The step **Payments of the system used before** (`PAST_PAYMENTS`) brings old cash desk and bank payments in as history, after the old bills. A company made before 28 December 2026 gets the step from the configuration update **2026-12-28-past-payments**.
+
+One row per line of a payment. The rows of one payment carry the same **Payment**, its key in the old system. Its category (cash desk or bank), number, date, place and note go on its first row. Each row says what the line is on (**Kind** and **Code**: a client, supplier, account, staff member, bank or cash desk), its amount, and in **Covers** the key of the old bill it paid.
+
+Result:
+
+- Each payment is a posted document in the Cash desk or Bank list, with its old number and date.
+- It writes no accounting entries and no balances: the opening balances carry those, so nothing counts twice.
+- It is only read, and it is not offered when a bank statement is matched.
+- The client and supplier ledger shows the old bills as paid or not, with the payments that covered them.
+
+An amount below zero takes from the payment, as a reversed bill does. A settlement that moved no money leaves **Place** empty.
+
+Refused when:
+
+- `The payment <key> is already in, as <number>.`
+- `The old bill <key> is not in. Bring the bills in first.`
+- "The rows of one payment say the same here, or leave it empty after the first."
+
 ## Importing from a list's own screen
 
 The same Export, Template and Import show on these screens, for those with Migration in their menu:

@@ -55,24 +55,34 @@ public sealed partial class PrintService
 
     public async Task<PdfFile?> PartnerLedgerAsync(Guid partner, DateOnly from, DateOnly to, string language, CancellationToken ct)
     {
-        var name = await db.Set<Partner>().AsNoTracking().Where(p => p.Id == partner).Select(p => new { p.Code, p.Name }).FirstOrDefaultAsync(ct).ConfigureAwait(false);
-        if (name is null)
+        if (await new Partners.PartnerAccounts(db, visibility).AccountAsync(partner, from, to, language, ct).ConfigureAwait(false) is not { } account)
         {
             return null;
         }
 
-        var rows = await partners.LedgerAsync(partner, from, to, ct).ConfigureAwait(false);
         var culture = Culture(language);
         var (pdf, section) = Page(await RequestCompanyAsync(language, ct).ConfigureAwait(false),
-            $"{Word(language, "partnerLedger")} {name.Code} {name.Name.In(language)}".Trim(), Period(language, from, to, culture), language);
-        var lines = rows.Select(r => ((IReadOnlyList<string>)[Day(r.PostingDate, culture), r.Code ?? "", r.Category ?? "", Amount(r.Debit, culture), Amount(r.Credit, culture),
-            Amount(r.Balance, culture)], false))
-            .Append(([string.Empty, Word(language, "total"), "", Amount(rows.Sum(r => r.Debit), culture), Amount(rows.Sum(r => r.Credit), culture),
-                Amount(rows.Count > 0 ? rows[^1].Balance : 0, culture)], true));
-        Table(section, [(Word(language, "date"), 2.4, false), (Word(language, "document"), 3.0, false), (Word(language, "category"), 4.0, false),
-            (Word(language, "debit"), 2.6, true), (Word(language, "credit"), 2.6, true), (Word(language, "balance"), 2.8, true)], lines);
-        return new PdfFile(Render(pdf), $"partner-ledger-{FileNamePart(name.Code ?? "partner")}-{from:yyyy-MM-dd}-{to:yyyy-MM-dd}.pdf");
+            $"{Word(language, "partnerAccount")}: {account.Code} {account.Name}".Trim(), Period(language, from, to, culture), language, landscape: true);
+        string Money(decimal? value) => value is { } v ? Amount(v, culture) : string.Empty;
+        var lines = PartnerAccountLines.Of(account, language).Select(l => ((IReadOnlyList<string>)[Day(l.Date, culture), l.Document ?? "", l.Type ?? "", l.TheirNumber ?? "", Day(l.DueDate, culture),
+            Money(l.Debit), Money(l.Credit), Money(l.Paid), Money(l.Open), l.Status ?? ""], l.Heading));
+        Table(section, [(Word(language, "date"), 2.0, false), (Word(language, "document"), 2.7, false), (Word(language, "description"), 5.6, false), (Word(language, "theirNumber"), 2.4, false),
+            (Word(language, "dueDate"), 2.0, false), (Word(language, "debit"), 2.4, true), (Word(language, "credit"), 2.4, true), (Word(language, "paid"), 2.3, true), (Word(language, "openAmount"), 2.3, true),
+            (Word(language, "status"), 2.6, false)], lines);
+        return new PdfFile(Render(pdf), $"partner-ledger-{FileNamePart(account.Code ?? "partner")}-{from:yyyy-MM-dd}-{to:yyyy-MM-dd}.pdf");
     }
+
+    /// <summary>The same lines as the PDF, as an Excel sheet.</summary>
+    public async Task<byte[]?> PartnerLedgerSheetAsync(Guid partner, DateOnly from, DateOnly to, string language, CancellationToken ct) =>
+        await new Partners.PartnerAccounts(db, visibility).AccountAsync(partner, from, to, language, ct).ConfigureAwait(false) is { } account
+            ? ExcelExport.Write(PartnerAccountLines.Of(account, language).Select(l => new { l.Part, l.Date, l.Document, l.Type, l.TheirNumber, l.DueDate, l.Debit, l.Credit, l.Paid, l.Open, l.Status }),
+                "partner-ledger", new Dictionary<string, string>
+                {
+                    ["Part"] = Word(language, "account"), ["Date"] = Word(language, "date"), ["Document"] = Word(language, "document"), ["Type"] = Word(language, "description"),
+                    ["TheirNumber"] = Word(language, "theirNumber"), ["DueDate"] = Word(language, "dueDate"), ["Debit"] = Word(language, "debit"), ["Credit"] = Word(language, "credit"),
+                    ["Paid"] = Word(language, "paid"), ["Open"] = Word(language, "openAmount"), ["Status"] = Word(language, "status"),
+                })
+            : null;
 
     public async Task<PdfFile?> CostCenterLedgerAsync(Guid costCenter, DateOnly from, DateOnly to, string language, CancellationToken ct)
     {

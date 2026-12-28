@@ -1,0 +1,33 @@
+{
+ "name": "2026-12-28-past-payments",
+ "title": "Migration: the payments of the system used before",
+ "country": "MT",
+ "since": "7a425ed0",
+ "made": "2026-12-28",
+ "entries": [
+  {
+   "op": "add",
+   "model": "MigrationItem",
+   "key": "migration_item:PAST_PAYMENTS",
+   "row": {
+    "Key": "migration_item:PAST_PAYMENTS",
+    "IdSup": null,
+    "Active": true,
+    "Code": "PAST_PAYMENTS",
+    "Name": {
+     "en": "Payments of the system used before"
+    },
+    "Kind": "PastPayments",
+    "Entity": null,
+    "Requires": "PAST_BILLS",
+    "OffsetAccount": null,
+    "DocumentTypeId": null,
+    "SortOrder": 22.0
+   },
+   "match": {
+    "Code": "PAST_PAYMENTS"
+   }
+  }
+ ],
+ "anchors": {}
+}

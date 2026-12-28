@@ -1699,6 +1699,48 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/documents/types/{id}/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    to?: boolean;
+                    search?: string;
+                    all?: boolean;
+                    language?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PlaceDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/documents/payment-methods": {
         parameters: {
             query?: never;
@@ -12184,6 +12226,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/partners/{id}/account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    from: string;
+                    to: string;
+                    language?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PartnerAccountDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/statistics/partners": {
         parameters: {
             query?: never;
@@ -12237,6 +12320,7 @@ export interface paths {
                 query: {
                     from: string;
                     to: string;
+                    language?: string;
                 };
                 header?: never;
                 path: {
@@ -17735,6 +17819,66 @@ export interface components {
              */
             pageCount?: number;
         };
+        /**
+         * @description A client's or supplier's account in a period, in the company's currency: their bills with what covers each, their payments with what each covers, the
+         *     rest, and how the closing balance comes together. Client and supplier in one: the closing balance is the opening one plus the parts' debit less credit.
+         */
+        PartnerAccountDto: {
+            /** Format: uuid */
+            partnerId: string;
+            code: null | string;
+            name: null | string;
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            /** Format: double */
+            opening: number;
+            /** Format: double */
+            closing: number;
+            parts: components["schemas"]["PartnerAccountPartDto"][];
+            old: components["schemas"]["PartnerOldRowDto"][];
+            matching: components["schemas"]["PartnerMatchingDto"];
+        };
+        /** @description A part of the account: `client` (sales bills, money received), `supplier` (purchase bills, money paid) or `other` (openings, journals, the rest). */
+        PartnerAccountPartDto: {
+            part: string;
+            /** Format: double */
+            debit: number;
+            /** Format: double */
+            credit: number;
+            rows: components["schemas"]["PartnerAccountRowDto"][];
+        };
+        /**
+         * @description A posted document of the account. `Kind`: bill, payment, reversal or other. `Status`, on the last day of the period: a bill is paid, open, overdue or
+         *     reversed; a payment is matched, partlyMatched, withoutInvoice or reversed; null for a document nothing is matched to. `Before`: posted before the
+         *     period and still open or unmatched, shown for the matching and in no total of the period.
+         */
+        PartnerAccountRowDto: {
+            /** Format: uuid */
+            documentId: string;
+            code: null | string;
+            kind: string;
+            type: null | string;
+            /** Format: date */
+            date: null | string;
+            theirNumber: null | string;
+            /** Format: date */
+            dueDate: null | string;
+            /** Format: double */
+            debit: number;
+            /** Format: double */
+            credit: number;
+            /** Format: double */
+            paid: null | number;
+            /** Format: double */
+            open: null | number;
+            status: null | string;
+            /** Format: int32 */
+            daysOverdue: number;
+            before: boolean;
+            matches: components["schemas"]["PartnerMatchDto"][];
+        };
         /** @description A row of the partner's ledger: a posted document with its debit, credit and the running balance. */
         PartnerLedgerRowDto: {
             /** Format: uuid */
@@ -17749,6 +17893,62 @@ export interface components {
             credit: number;
             /** Format: double */
             balance: number;
+        };
+        /** @description The other end of a match: the payment covering a bill, or the bill a payment covers. */
+        PartnerMatchDto: {
+            /** Format: uuid */
+            documentId: string;
+            code: null | string;
+            /** Format: date */
+            date: null | string;
+            /** Format: double */
+            amount: number;
+        };
+        /**
+         * @description How the closing balance comes together: bills open to receive, less bills open to pay, less money received without an invoice, plus money paid without one,
+         *     plus everything nothing is matched to. `Difference`: what these leave unexplained.
+         */
+        PartnerMatchingDto: {
+            /** Format: double */
+            openToReceive: number;
+            /** Format: double */
+            openToPay: number;
+            /** Format: double */
+            receivedWithoutInvoice: number;
+            /** Format: double */
+            paidWithoutInvoice: number;
+            /** Format: double */
+            other: number;
+            /** Format: double */
+            difference: number;
+            /** Format: double */
+            closing: number;
+        };
+        /**
+         * @description A bill or payment brought in from the system used before: to read only, in no total, its amount already in the opening balance. A reversal is below zero.
+         *     `Kind`: bill, payment or reversal. What covers it is what was matched there: `Status` is paid, open or reversed for a bill, matched, partlyMatched or
+         *     withoutInvoice for a payment; none (and no covered and open amounts) in a company that brought in no payments, where nothing says what was paid.
+         */
+        PartnerOldRowDto: {
+            /** Format: uuid */
+            documentId: string;
+            code: null | string;
+            part: string;
+            kind: string;
+            type: null | string;
+            /** Format: date */
+            date: null | string;
+            theirNumber: null | string;
+            /** Format: date */
+            dueDate: null | string;
+            /** Format: double */
+            amount: number;
+            /** Format: double */
+            paid: null | number;
+            /** Format: double */
+            open: null | number;
+            status: null | string;
+            matches: components["schemas"]["PartnerMatchDto"][];
         };
         /** @description A partner in a ranking for one document category and period. */
         PartnerRankDto: {
@@ -17879,6 +18079,17 @@ export interface components {
             openLcu: number;
             iban: null | string;
             bic: null | string;
+        };
+        /** @description A cost centre a document's side offers, in the order of the tree; its depth counts from the highest one offered. */
+        PlaceDto: {
+            /** Format: uuid */
+            id: string;
+            code: null | string;
+            name: string;
+            /** Format: uuid */
+            idSup: null | string;
+            /** Format: int32 */
+            depth: number;
         };
         /** @description A product by its barcode, with its price, for the shop screen. */
         PosBarcodeDto: {

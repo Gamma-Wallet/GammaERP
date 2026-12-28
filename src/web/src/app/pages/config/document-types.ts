@@ -14,6 +14,7 @@ import { Tab, Tabs } from '../../ui/tabs';
 import { Toasts } from '../../ui/toast';
 import { MigrationFile } from '../operations/migration-file';
 import { ConfigTable } from './config-table';
+import { TypePlaces } from './type-places';
 import { orElse } from '../../core/async';
 
 /** The document types as a register: the type editor saves and copies their properties through /documents/types. */
@@ -44,7 +45,7 @@ export function groupTypes(categories: readonly Category[], types: readonly Elem
  */
 @Component({
   selector: 'app-document-types',
-  imports: [TranslatePipe, Button, Checkbox, ConfigTable, Field, MigrationFile, Select, Tabs],
+  imports: [TranslatePipe, Button, Checkbox, ConfigTable, Field, MigrationFile, Select, Tabs, TypePlaces],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="head"><h1>{{ 'Document types' | t }}</h1></div>
@@ -118,8 +119,10 @@ export function groupTypes(categories: readonly Category[], types: readonly Elem
             @case ('sides') {
               <h3>{{ 'From' | t }}</h3>
               <app-config-table model="document-type-from" [fixed]="{ documentTypeId: t.id! }" />
+              @if (admin()) { <app-type-places [typeId]="t.id!" /> }
               <h3>{{ 'To' | t }}</h3>
               <app-config-table model="document-type-to" [fixed]="{ documentTypeId: t.id! }" />
+              @if (admin()) { <app-type-places [typeId]="t.id!" [to]="true" /> }
             }
             @case ('lines') {
               <app-config-table model="document-type-transaction-types" [fixed]="{ documentTypeId: t.id! }" />

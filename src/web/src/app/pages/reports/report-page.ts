@@ -21,7 +21,12 @@ import { Kpi } from '../../ui/status';
 import { Column, Table } from '../../ui/table';
 import { Toasts } from '../../ui/toast';
 import { FilterKind, HOLDERS, REPORT_DEFS, ReportView, Row, Values } from './report-defs';
+import { PartnerAccountView } from './partner-account';
 import { reportPartFailed, orElse } from '../../core/async';
+
+/** The registers behind the filters that pick one row: more rows than the first ones offered are found by typing. */
+const REGISTER_OF: Partial<Record<FilterKind, string>> = { account: 'tbl_chart', costCenter: 'tbl_cost_center', company: 'tbl_cost_center', partner: 'tbl_partner', product: 'tbl_product',
+  employee: 'tbl_employee' };
 
 const MULTI: readonly FilterKind[] = ['documentCategories', 'outputCategories', 'inputCategories'];
 
@@ -92,7 +97,7 @@ export function monthsChart(months: PartnerFigures['months']): ChartSpec | null 
  */
 @Component({
   selector: 'app-report-page',
-  imports: [DateInput, TranslatePipe, Button, Chart, Field, Icon, Kpi, Select, Table],
+  imports: [DateInput, TranslatePipe, Button, Chart, Field, Icon, Kpi, PartnerAccountView, Select, Table],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './report-page.html',
   styleUrl: './report-page.scss',
@@ -189,6 +194,25 @@ export class ReportPage {
     }
   }
 
+  private readonly finds = new Latest();
+
+  /** Searches the whole register as the filter is typed in; what is chosen already stays among the choices. */
+  protected async find(kind: FilterKind, query: string): Promise<void> {
+    const scope = this.scopes.find(s => s.table === REGISTER_OF[kind] && !s.categoryId && !s.typeId);
+    if (!scope) {
+      return;
+    }
+    const current = this.finds.start();
+    const page = await this.entities.lookup(scope.id, query, 100).catch(error => (reportPartFailed(error), null));
+    if (page && current()) {
+      const found: SelectOption[] = page.items.map(o => ({ value: o.id, label: o.name || o.code || o.id, hint: o.code ?? undefined }));
+      this.options.update(all => {
+        const chosen = all[kind]?.find(o => o.value === this.one(kind));
+        return { ...all, [kind]: chosen && !found.some(o => o.value === chosen.value) ? [chosen, ...found] : found };
+      });
+    }
+  }
+
   protected set(kind: FilterKind | 'from' | 'to', value: string | string[] | null): void {
     this.values.update(v => ({ ...v, [kind]: value }));
   }
@@ -235,7 +259,13 @@ export class ReportPage {
       }
       const answer = await firstValueFrom(this.http.get(`/api/v1/${path}`, { params: http }));
       if (current()) {
-        this.view.set(def.view(answer));
+        const view = def.view(answer);
+        this.view.set(view);
+        // Opened by a link, the partner may not be among the first ones offered: named from the answer.
+        const account = view.account;
+        if (account && !this.options()['partner']?.some(o => o.value === account.partnerId)) {
+          this.options.update(all => ({ ...all, partner: [{ value: account.partnerId, label: account.name ?? account.code ?? '', hint: account.code ?? undefined }, ...(all['partner'] ?? [])] }));
+        }
       }
     } catch (error) {
       if (current()) {
@@ -281,7 +311,7 @@ export class ReportPage {
   }
 
   /** A document where it lives: a journal in its sheet, under the document's own category. */
-  private async openDocument(id: string): Promise<void> {
+  protected async openDocument(id: string): Promise<void> {
     try {
       const document = await this.documents.get(id);
       const shown = document.idSup ? await this.documents.get(document.idSup) : document;

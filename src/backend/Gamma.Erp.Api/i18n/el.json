@@ -505,5 +505,13 @@
 "{0} is not part of this company's configuration.": "Το {0} δεν είναι μέρος των ρυθμίσεων αυτής της εταιρείας.",
 "{0} is only for companies of {1}; this company's country is {2}.": "Το {0} είναι μόνο για εταιρείες από {1}· η χώρα αυτής της εταιρείας είναι {2}.",
 "{0} is not a Jinius code.": "Το {0} δεν είναι κωδικός του Jinius.",
- "Choose at least one document type that can be sent.": "Επιλέξτε τουλάχιστον έναν τύπο παραστατικού που μπορεί να σταλεί."
+ "Choose at least one document type that can be sent.": "Επιλέξτε τουλάχιστον έναν τύπο παραστατικού που μπορεί να σταλεί.",
+"line {0} needs its place: choose it on the line or at the top of the document.": "η γραμμή {0} χρειάζεται θέση: επιλέξτε την στη γραμμή ή στην αρχή του παραστατικού.",
+"This document type does not take this cost centre: choose one of its list.": "Αυτός ο τύπος παραστατικού δεν δέχεται αυτό το κέντρο κόστους: επιλέξτε ένα από τη λίστα του.",
+"This cost centre is already in the document type's list.": "Αυτό το κέντρο κόστους υπάρχει ήδη στη λίστα του τύπου παραστατικού.",
+"The payment {0} is already in, as {1}.": "Η πληρωμή {0} έχει ήδη εισαχθεί ως {1}.",
+"The rows of one payment say the same here, or leave it empty after the first.": "Οι γραμμές μιας πληρωμής λένε το ίδιο εδώ ή μένουν κενές μετά την πρώτη.",
+"The old bill {0} is not in. Bring the bills in first.": "Το παλιό τιμολόγιο {0} δεν έχει εισαχθεί. Εισαγάγετε πρώτα τα τιμολόγια.",
+"Several old bills have the key {0}.": "Πολλά παλιά τιμολόγια έχουν το κλειδί {0}.",
+"this document was brought in from the system used before and is only read here.": "αυτό το παραστατικό μεταφέρθηκε από το προηγούμενο σύστημα και εδώ μόνο διαβάζεται."
 }

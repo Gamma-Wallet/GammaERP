@@ -50,6 +50,7 @@ Kinds: Elements, Categories, DocumentTypes, Types, LineKinds, PostingGroups, Pri
 | `OPENING_ASSETS` | Opening balances: fixed assets | OpeningAssets | `PRODUCTS`, `POSTING_GROUPS`, `VAT_GROUPS` |
 | `OPENING_CHART` | Opening balances: the chart | Opening | `OPENING_PARTNERS`, `OPENING_CASH`, `OPENING_STOCK`, `OPENING_ASSETS` |
 | `PAST_BILLS` | Bills of the system used before | PastDocuments | `PARTNERS`, `PRODUCTS`, `DOCUMENT_TYPES`, `VAT_GROUPS` |
+| `PAST_PAYMENTS` | Payments of the system used before | PastPayments | `PAST_BILLS` |
 
 An opening step's balancing row takes the line kind of its document type that holds accounts and has a posting scenario.
 

@@ -505,5 +505,13 @@
 "{0} is not part of this company's configuration.": "{0} не е част от конфигурацията на тази фирма.",
 "{0} is only for companies of {1}; this company's country is {2}.": "{0} е само за фирми от {1}; държавата на тази фирма е {2}.",
 "{0} is not a Jinius code.": "{0} не е код на Jinius.",
- "Choose at least one document type that can be sent.": "Изберете поне един вид документ, който може да се изпраща."
+ "Choose at least one document type that can be sent.": "Изберете поне един вид документ, който може да се изпраща.",
+"line {0} needs its place: choose it on the line or at the top of the document.": "ред {0} изисква място: изберете го на реда или в началото на документа.",
+"This document type does not take this cost centre: choose one of its list.": "Този вид документ не приема този разходен център: изберете от неговия списък.",
+"This cost centre is already in the document type's list.": "Този разходен център вече е в списъка на вида документ.",
+"The payment {0} is already in, as {1}.": "Плащането {0} вече е въведено като {1}.",
+"The rows of one payment say the same here, or leave it empty after the first.": "Редовете на едно плащане съдържат едно и също тук или остават празни след първия.",
+"The old bill {0} is not in. Bring the bills in first.": "Старата фактура {0} не е въведена. Първо въведете фактурите.",
+"Several old bills have the key {0}.": "Няколко стари фактури имат ключ {0}.",
+"this document was brought in from the system used before and is only read here.": "този документ е пренесен от предишната система и тук само се чете."
 }

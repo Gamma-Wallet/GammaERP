@@ -55,6 +55,24 @@ Result: the engine reads the new row from the next document. Posted documents st
 
 API: `POST /config/document-type-from` with `id`, `DELETE /config/document-type-from/{id}`. The same for `document-type-to`.
 
+### Choose the places a document type takes
+
+A side that is a cost centre offers those of its scope. To offer only some, tick branches of the cost centre tree. Table `tbl_document_type_place`, model `document-type-places`.
+
+Steps:
+
+1. Choose the document type and open **From / To**.
+2. Under **Places to choose from**, tick the branches. A ticked branch brings everything under it, also what is added later.
+3. Press **Save** under the tree.
+
+Result: the document's place and the **Place** of its lines offer only the ticked branches, as a tree. The ticks replace the side's scope: they can also offer places the scope leaves out. With none ticked, the scope decides, as before. Reversals of a document keep its places.
+
+Refused when: a document names a place outside the ticked branches, on the screen, through the API and through MCP: "This document type does not take this cost centre: choose one of its list."
+
+A bill moves the stock of exactly the place chosen, not of the places under it. Tick the warehouses and leave the company out where goods are bought and sold.
+
+API: `GET /documents/types/{id}/places?to=true` (what the side offers; `all=true` for every place, administrators), `GET /config/document-type-places?documentTypeId=`, `POST /config/document-type-places` with `documentTypeId`, `isTo`, `costCenterId`, `DELETE /config/document-type-places/{id}`. MCP: `read_configuration` and `save_configuration_row`.
+
 ## Related
 
 - [Document types](document-types.md)

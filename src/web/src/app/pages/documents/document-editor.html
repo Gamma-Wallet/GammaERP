@@ -172,7 +172,7 @@
       <ng-template #sideField let-raw>
         @let which = asSide(raw);
         @if (form()?.[which]; as side) {
-          <ui-field class="side" [label]="side.name" [error]="errors()[which === 'from' ? 'fromId' : 'toId'] ?? null">
+          <ui-field class="side" [label]="sideLabel(form()!, which)" [error]="errors()[which === 'from' ? 'fromId' : 'toId'] ?? null">
             <ui-select [options]="sideOptions()[which]" [searchable]="true" [value]="which === 'from' ? d.fromId : d.toId" [disabled]="readOnly()"
               (search)="searchSide(which, $event)" (valueChange)="pickSide(which, $event)" />
             @if (balances()[which] !== null) { <button type="button" class="balance" (click)="openLedger(which)">{{ 'Balance {0}' | t: (balance(balances()[which])) }}</button> }

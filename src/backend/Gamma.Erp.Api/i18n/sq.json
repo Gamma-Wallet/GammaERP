@@ -505,5 +505,13 @@
 "{0} is not part of this company's configuration.": "{0} nuk është pjesë e konfigurimit të kësaj kompanie.",
 "{0} is only for companies of {1}; this company's country is {2}.": "{0} është vetëm për kompani të {1}; shteti i kësaj kompanie është {2}.",
 "{0} is not a Jinius code.": "{0} nuk është kod i Jinius.",
-  "Choose at least one document type that can be sent.": "Zgjidhni të paktën një lloj dokumenti që mund të dërgohet."
+  "Choose at least one document type that can be sent.": "Zgjidhni të paktën një lloj dokumenti që mund të dërgohet.",
+"line {0} needs its place: choose it on the line or at the top of the document.": "rreshti {0} kërkon vendin: zgjidheni në rresht ose në krye të dokumentit.",
+"This document type does not take this cost centre: choose one of its list.": "Ky lloj dokumenti nuk e merr këtë qendër kostoje: zgjidhni një nga lista e tij.",
+"This cost centre is already in the document type's list.": "Kjo qendër kostoje është tashmë në listën e llojit të dokumentit.",
+"The payment {0} is already in, as {1}.": "Pagesa {0} është sjellë tashmë, si {1}.",
+"The rows of one payment say the same here, or leave it empty after the first.": "Rreshtat e një pagese thonë të njëjtën gjë këtu, ose lihen bosh pas të parit.",
+"The old bill {0} is not in. Bring the bills in first.": "Fatura e vjetër {0} nuk është sjellë. Sillni më parë faturat.",
+"Several old bills have the key {0}.": "Disa fatura të vjetra kanë çelësin {0}.",
+"this document was brought in from the system used before and is only read here.": "ky dokument është sjellë nga sistemi i mëparshëm dhe këtu vetëm lexohet."
 }

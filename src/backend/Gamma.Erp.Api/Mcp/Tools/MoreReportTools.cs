@@ -27,7 +27,7 @@ public sealed class MoreReportTools(ReportService reports, StockReportService st
         - contracts: the contracts of categories in a period, optionally of one partner.
         - item-tracking: a product's movements in a period (product).
         - purchase-prices: what a product was bought at in a period (product).
-        - partner-ledger: a client's or supplier's documents and balance in a period (partner).
+        - partner-ledger: a client's or supplier's account in a period (partner): bills with what is paid, open or overdue and the payments covering each, payments with the bills they cover or without an invoice, opening and closing balance and what the closing balance is made of. Old bills brought in from the system used before are apart, in no total.
         - partner-statistics: one partner's figures (partner, optional period).
         - partner-ranking: the partners of a category ranked by their figures (categories: one partner category).
         - cost-center-ledger: a cash desk's, bank's or warehouse's movements in a period (costCenter).
@@ -78,7 +78,8 @@ public sealed class MoreReportTools(ReportService reports, StockReportService st
                     return await stock.PurchasePricesAsync(await ProductAsync(product, ct).ConfigureAwait(false), From(), To(), ct).ConfigureAwait(false);
                 case "partner-ledger":
                     await Registers.Report(visibility, ct, "partner-ledger").ConfigureAwait(false);
-                    return await partners.LedgerAsync(await PartnerAsync(partner, ct).ConfigureAwait(false), From(), To(), ct).ConfigureAwait(false);
+                    return (object?)await new PartnerAccounts(db, visibility).AccountAsync(await PartnerAsync(partner, ct).ConfigureAwait(false), From(), To(), Registers.English, ct).ConfigureAwait(false)
+                        ?? throw new McpException("There is no such partner that you may see.");
                 case "partner-statistics":
                     if (!await visibility.OpensScreenAsync(["entities", "report"], ["partners", "partner-statistics"], ct).ConfigureAwait(false)
                         && !await visibility.OpensScreenAsync("documents", ct).ConfigureAwait(false))

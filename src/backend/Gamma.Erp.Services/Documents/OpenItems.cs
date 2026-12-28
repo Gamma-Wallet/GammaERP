@@ -16,6 +16,12 @@ namespace Gamma.Erp.Services.Documents;
 public sealed record OpenItemDto(Guid Id, string? Code, DateOnly? Date, DateOnly? DueDate, Guid PartnerId, string? Partner, bool Receivable, decimal Total, decimal Open, int DaysOverdue,
     Guid? CurrencyId = null, decimal TotalInCurrency = 0, decimal OpenInCurrency = 0, string? CurrencyCode = null);
 
+/// <summary>What a payment took off an invoice, in the company's currency.</summary>
+public sealed record BillPaymentDto(Guid PaymentId, DateOnly? Date, decimal Amount);
+
+/// <summary>An invoice, open or not, with the payments that cover it and what its reversals took back.</summary>
+public sealed record BillStandingDto(OpenItemDto Item, IReadOnlyList<BillPaymentDto> Payments, decimal Reversed);
+
 /// <summary>What one partner has open, by how late it is.</summary>
 public sealed record AgeingRowDto(Guid PartnerId, string? Partner, bool Receivable, decimal NotDue, decimal Days30, decimal Days60, decimal Days90, decimal Over90, decimal Total);
 
@@ -29,7 +35,11 @@ public sealed record AgeingRowDto(Guid PartnerId, string? Partner, bool Receivab
 public sealed class OpenItems(ErpDbContext db, Visibility visibility)
 {
     /// <summary>The invoices open on a day, of one partner or all.</summary>
-    public async Task<IReadOnlyList<OpenItemDto>> ListAsync(DateOnly asOf, Guid? partnerId, CancellationToken ct)
+    public async Task<IReadOnlyList<OpenItemDto>> ListAsync(DateOnly asOf, Guid? partnerId, CancellationToken ct) =>
+        [.. (await StandingsAsync(asOf, partnerId, ct).ConfigureAwait(false)).Select(b => b.Item).Where(i => Math.Round(i.OpenInCurrency, 2) > 0).OrderBy(i => i.PartnerId).ThenBy(i => i.DueDate)];
+
+    /// <summary>Every invoice up to a day, of one partner or all, covered ones too: what is open on it that day and which payments cover it.</summary>
+    public async Task<IReadOnlyList<BillStandingDto>> StandingsAsync(DateOnly asOf, Guid? partnerId, CancellationToken ct)
     {
         var companies = await visibility.CompaniesAsync(ct).ConfigureAwait(false);
         var holding = db.Set<DocumentType>().Where(t => t.HoldsOpenItem).Select(t => t.Id);
@@ -74,16 +84,18 @@ public sealed class OpenItems(ErpDbContext db, Visibility visibility)
             var back = reversed.Where(r => r.Bill == d.Id).ToList();
             // What the payments took off what the invoice carries in the company's currency: what they brought, less a gain or plus a loss on what is owed
             // to us, the other way round on what we owe (a payment that brings more than the invoice carried gains on a receivable, loses on a payable).
-            var settled = paid.Sum(p => At(receivable ? p.Amount - p.Gain + p.Loss : p.Amount + p.Gain - p.Loss, p.PostingDate));
-            var open = total - settled - back.Sum(r => At(r.Total, r.PostingDate));
+            var settled = paid.GroupBy(p => (p.Payment, p.PostingDate))
+                .Select(g => new BillPaymentDto(g.Key.Payment, g.Key.PostingDate, g.Sum(p => At(receivable ? p.Amount - p.Gain + p.Loss : p.Amount + p.Gain - p.Loss, p.PostingDate)))).ToList();
+            var takenBack = back.Sum(r => At(r.Total, r.PostingDate));
+            var open = total - settled.Sum(p => p.Amount) - takenBack;
             var (totalIn, openIn) = currency is { } c
                 ? (rows.Sum(r => r.ValueVat), rows.Sum(r => r.ValueVat) - paid.Sum(p => p.CoveredAmount ?? (p.CurrencyId == c ? p.InCurrency : 0)) - back.Sum(r => r.InCurrency))
                 : (total, open);
             var due = d.DueDate ?? d.DocumentDate ?? d.PostingDate;
-            return (Item: new OpenItemDto(d.Id, d.Code, d.DocumentDate ?? d.PostingDate, due, partner ?? Guid.Empty, receivable ? d.ToName : d.FromName, receivable, total, open,
+            return (Bill: new BillStandingDto(new OpenItemDto(d.Id, d.Code, d.DocumentDate ?? d.PostingDate, due, partner ?? Guid.Empty, receivable ? d.ToName : d.FromName, receivable, total, open,
                 due is { } day ? Math.Max(0, asOf.DayNumber - day.DayNumber) : 0, currency, totalIn, openIn,
-                codes.GetValueOrDefault(currency ?? bases.GetValueOrDefault(d.CompanyId))), Partner: partner);
-        }).Where(x => x.Partner is not null && Math.Round(x.Item.OpenInCurrency, 2) > 0).Select(x => x.Item).OrderBy(x => x.Partner).ThenBy(x => x.DueDate)];
+                codes.GetValueOrDefault(currency ?? bases.GetValueOrDefault(d.CompanyId))), settled, takenBack), Partner: partner);
+        }).Where(x => x.Partner is not null).Select(x => x.Bill)];
     }
 
     /// <summary>Each company's base currency (the one its amounts in company currency are in).</summary>

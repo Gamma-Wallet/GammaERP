@@ -58,6 +58,15 @@ internal static class PdfLayout
             ["stock"] = "Stock", ["itemTracking"] = "Item tracking", ["lines"] = "Sales and purchase lines", ["partnerLedger"] = "Partner ledger", ["costCenterLedger"] = "Cost centre ledger", ["partnerStatistics"] = "Partners", ["costCenter"] = "Cost centre", ["item"] = "Item", ["unitCost"] = "Unit cost", ["documents"] = "Documents", ["product"] = "Product", ["documentType"] = "Document type", ["category"] = "Category",
             // The fiscal block of an easyPos bill (Fiskalizimi).
             ["fiscalCode"] = "FIC", ["issuerCode"] = "IIC", ["fiscalNumber"] = "Fiscal number", ["eic"] = "EIC", ["notFiscalised"] = "Not fiscalised",
+            // The detailed client and supplier ledger.
+            ["partnerAccount"] = "Client and supplier ledger", ["asClient"] = "As client: sales bills and money received",
+            ["asSupplier"] = "As supplier: purchase bills and payments made", ["otherMoves"] = "Opening, journals and other",
+            ["oldBills"] = "From the system used before (not in the totals)", ["openingBalance"] = "Opening balance", ["closingBalance"] = "Closing balance",
+            ["theirNumber"] = "Their number", ["dueDate"] = "Due date", ["paid"] = "Paid", ["openAmount"] = "Open", ["status"] = "Status", ["subtotal"] = "Subtotal",
+            ["st_paid"] = "Paid", ["st_open"] = "Open", ["st_overdue"] = "Overdue, {0} days", ["st_reversed"] = "Reversed", ["st_matched"] = "Matched",
+            ["st_partlyMatched"] = "Partly matched", ["st_withoutInvoice"] = "Without an invoice", ["beforePeriod"] = "before the period", ["coveredBy"] = "paid by",
+            ["coversBill"] = "covers", ["matching"] = "What the closing balance is made of", ["toReceive"] = "Bills open to receive", ["toPay"] = "Bills open to pay",
+            ["receivedAlone"] = "Money received without an invoice", ["paidAlone"] = "Money paid without an invoice", ["difference"] = "Difference",
         },
         ["sq"] = new()
         {
@@ -71,6 +80,15 @@ internal static class PdfLayout
             // Reports printed since C3 phase 6.
             ["stock"] = "Gjendja e magazinës", ["itemTracking"] = "Gjurmimi i artikullit", ["lines"] = "Rreshtat e shitjeve dhe blerjeve", ["partnerLedger"] = "Kartela e partnerit", ["costCenterLedger"] = "Kartela e qendrës së kostos", ["partnerStatistics"] = "Partnerët", ["costCenter"] = "Qendra e kostos", ["item"] = "Artikulli", ["unitCost"] = "Kosto për njësi", ["documents"] = "Dokumente", ["product"] = "Produkti", ["documentType"] = "Lloji i dokumentit", ["category"] = "Kategoria",
             ["fiscalCode"] = "NIVF", ["issuerCode"] = "NSLF", ["fiscalNumber"] = "Nr. i faturës", ["eic"] = "NIVFSH", ["notFiscalised"] = "E pafiskalizuar",
+            // The detailed client and supplier ledger.
+            ["partnerAccount"] = "Kartela e klientit dhe e furnitorit", ["asClient"] = "Si klient: faturat e shitjes dhe arkëtimet",
+            ["asSupplier"] = "Si furnitor: faturat e blerjes dhe pagesat", ["otherMoves"] = "Çelja, ditarët dhe të tjera",
+            ["oldBills"] = "Nga sistemi i mëparshëm (jashtë totaleve)", ["openingBalance"] = "Gjendja në fillim", ["closingBalance"] = "Gjendja në fund",
+            ["theirNumber"] = "Numri i tyre", ["dueDate"] = "Afati i pagesës", ["paid"] = "Paguar", ["openAmount"] = "E hapur", ["status"] = "Statusi",
+            ["subtotal"] = "Nëntotali", ["st_paid"] = "E paguar", ["st_open"] = "E hapur", ["st_overdue"] = "Me vonesë, {0} ditë", ["st_reversed"] = "E stornuar",
+            ["st_matched"] = "E lidhur me fatura", ["st_partlyMatched"] = "Pjesërisht e lidhur", ["st_withoutInvoice"] = "Pa faturë", ["beforePeriod"] = "para periudhës",
+            ["coveredBy"] = "paguar me", ["coversBill"] = "mbulon", ["matching"] = "Nga se përbëhet gjendja në fund", ["toReceive"] = "Fatura të hapura për t’u arkëtuar",
+            ["toPay"] = "Fatura të hapura për t’u paguar", ["receivedAlone"] = "Arkëtime pa faturë", ["paidAlone"] = "Pagesa pa faturë", ["difference"] = "Diferenca",
         },
         ["it"] = new()
         {
@@ -83,6 +101,15 @@ internal static class PdfLayout
             ["vatGroup"] = "Aliquota", ["noVat"] = "Senza IVA", ["reverses"] = "Storno di",
             // Reports printed since C3 phase 6.
             ["stock"] = "Giacenze", ["itemTracking"] = "Tracciabilità articolo", ["lines"] = "Righe di vendite e acquisti", ["partnerLedger"] = "Scheda partner", ["costCenterLedger"] = "Scheda centro di costo", ["partnerStatistics"] = "Partner", ["costCenter"] = "Centro di costo", ["item"] = "Articolo", ["unitCost"] = "Costo unitario", ["documents"] = "Documenti", ["product"] = "Prodotto", ["documentType"] = "Tipo di documento", ["category"] = "Categoria",
+            // The detailed client and supplier ledger.
+            ["partnerAccount"] = "Scheda cliente e fornitore", ["asClient"] = "Come cliente: fatture di vendita e incassi",
+            ["asSupplier"] = "Come fornitore: fatture di acquisto e pagamenti", ["otherMoves"] = "Apertura, prime note e altro",
+            ["oldBills"] = "Dal sistema precedente (fuori dai totali)", ["openingBalance"] = "Saldo iniziale", ["closingBalance"] = "Saldo finale",
+            ["theirNumber"] = "Loro numero", ["dueDate"] = "Scadenza", ["paid"] = "Pagato", ["openAmount"] = "Aperto", ["status"] = "Stato", ["subtotal"] = "Subtotale",
+            ["st_paid"] = "Pagata", ["st_open"] = "Aperta", ["st_overdue"] = "Scaduta da {0} giorni", ["st_reversed"] = "Stornato", ["st_matched"] = "Abbinato",
+            ["st_partlyMatched"] = "Abbinato in parte", ["st_withoutInvoice"] = "Senza fattura", ["beforePeriod"] = "prima del periodo", ["coveredBy"] = "pagata con",
+            ["coversBill"] = "copre", ["matching"] = "Di che cosa è fatto il saldo finale", ["toReceive"] = "Fatture aperte da incassare",
+            ["toPay"] = "Fatture aperte da pagare", ["receivedAlone"] = "Incassi senza fattura", ["paidAlone"] = "Pagamenti senza fattura", ["difference"] = "Differenza",
         },
         ["el"] = new()
         {
@@ -95,6 +122,16 @@ internal static class PdfLayout
             ["refundable"] = "ΦΠΑ προς επιστροφή", ["vatGroup"] = "Συντελεστής", ["noVat"] = "Χωρίς ΦΠΑ", ["reverses"] = "Αντιλογισμός του",
             // Reports printed since C3 phase 6.
             ["stock"] = "Απόθεμα", ["itemTracking"] = "Ιχνηλασία είδους", ["lines"] = "Γραμμές πωλήσεων και αγορών", ["partnerLedger"] = "Καρτέλα συναλλασσομένου", ["costCenterLedger"] = "Καρτέλα κέντρου κόστους", ["partnerStatistics"] = "Συναλλασσόμενοι", ["costCenter"] = "Κέντρο κόστους", ["item"] = "Είδος", ["unitCost"] = "Κόστος μονάδας", ["documents"] = "Παραστατικά", ["product"] = "Προϊόν", ["documentType"] = "Τύπος παραστατικού", ["category"] = "Κατηγορία",
+            // The detailed client and supplier ledger.
+            ["partnerAccount"] = "Καρτέλα πελάτη και προμηθευτή", ["asClient"] = "Ως πελάτης: τιμολόγια πώλησης και εισπράξεις",
+            ["asSupplier"] = "Ως προμηθευτής: τιμολόγια αγοράς και πληρωμές", ["otherMoves"] = "Άνοιγμα, ημερολόγια και λοιπά",
+            ["oldBills"] = "Από το προηγούμενο σύστημα (εκτός συνόλων)", ["openingBalance"] = "Αρχικό υπόλοιπο", ["closingBalance"] = "Τελικό υπόλοιπο",
+            ["theirNumber"] = "Αριθμός τους", ["dueDate"] = "Λήξη", ["paid"] = "Πληρωμένο", ["openAmount"] = "Ανοικτό", ["status"] = "Κατάσταση",
+            ["subtotal"] = "Μερικό σύνολο", ["st_paid"] = "Εξοφλημένο", ["st_open"] = "Ανοικτό", ["st_overdue"] = "Ληξιπρόθεσμο, {0} ημέρες",
+            ["st_reversed"] = "Αντιλογισμένο", ["st_matched"] = "Αντιστοιχισμένο", ["st_partlyMatched"] = "Εν μέρει αντιστοιχισμένο",
+            ["st_withoutInvoice"] = "Χωρίς τιμολόγιο", ["beforePeriod"] = "πριν από την περίοδο", ["coveredBy"] = "πληρώθηκε με", ["coversBill"] = "καλύπτει",
+            ["matching"] = "Από τι αποτελείται το τελικό υπόλοιπο", ["toReceive"] = "Ανοικτά τιμολόγια προς είσπραξη", ["toPay"] = "Ανοικτά τιμολόγια προς πληρωμή",
+            ["receivedAlone"] = "Εισπράξεις χωρίς τιμολόγιο", ["paidAlone"] = "Πληρωμές χωρίς τιμολόγιο", ["difference"] = "Διαφορά",
         },
     };
 

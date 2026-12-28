@@ -251,20 +251,25 @@ public sealed class Visibility(ErpDbContext db, RequestContext request)
     }
 
     /// <summary>The request's rights on an entity (its row in tbl_elements, named by its table) and one of its categories.</summary>
-    public async Task<Rights> RightsAsync(string table, Guid categoryId, CancellationToken ct)
+    public async Task<Rights> RightsAsync(string table, Guid categoryId, CancellationToken ct) =>
+        (await RightsAsync(table, [categoryId], ct).ConfigureAwait(false))[categoryId];
+
+    /// <summary>The request's rights on each of the categories, read at once.</summary>
+    public async Task<IReadOnlyDictionary<Guid, Rights>> RightsAsync(string table, IReadOnlyCollection<Guid> categoryIds, CancellationToken ct)
     {
+        ArgumentNullException.ThrowIfNull(categoryIds);
         if (request.IsAdministrator)
         {
-            return Rights.All;
+            return categoryIds.Distinct().ToDictionary(c => c, _ => Rights.All);
         }
 
         // Every elements row naming the whole entity (no category, type or record) stands for it: a corporate's pack brings one.
         var entity = await db.Set<Elements>().AsNoTracking().Where(e => e.Table == table && e.CategoryId == null && e.TypeId == null && e.RecordId == null)
             .Select(e => e.Id).ToListAsync(ct).ConfigureAwait(false);
-        var rows = await db.Set<ElementsAccess>().AsNoTracking()
-            .Where(a => a.ElementsId != null && entity.Contains(a.ElementsId.Value) && a.CategoryId == categoryId
+        var rows = (await db.Set<ElementsAccess>().AsNoTracking()
+            .Where(a => a.ElementsId != null && entity.Contains(a.ElementsId.Value) && a.CategoryId != null && categoryIds.Contains(a.CategoryId.Value)
                 && ((a.UserId != null && a.UserId == request.UserId) || (a.RoleId != null && request.RoleIds.Contains(a.RoleId.Value))))
-            .ToListAsync(ct).ConfigureAwait(false);
-        return rows.Aggregate(Rights.None, (r, a) => r.Or(new Rights(a.Write, a.Forward, a.ReadAll, a.ReadOwn)));
+            .ToListAsync(ct).ConfigureAwait(false)).ToLookup(a => a.CategoryId!.Value);
+        return categoryIds.Distinct().ToDictionary(c => c, c => rows[c].Aggregate(Rights.None, (r, a) => r.Or(new Rights(a.Write, a.Forward, a.ReadAll, a.ReadOwn))));
     }
 }

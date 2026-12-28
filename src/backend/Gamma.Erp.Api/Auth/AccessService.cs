@@ -51,7 +51,7 @@ public sealed class AccessService(ErpDbContext db, RequestContext request, IServ
 
     /// <summary>
     /// The signed-in user's rights per entity and category: their own and their roles', added together as the lists apply them
-    /// (<see cref="Visibility.RightsAsync"/>). An administrator gets none listed, and IsAdministrator.
+    /// (<see cref="Visibility.RightsAsync(string, Guid, CancellationToken)"/>). An administrator gets none listed, and IsAdministrator.
     /// </summary>
     public async Task<MyRightsDto> MyRightsAsync(CancellationToken ct)
     {

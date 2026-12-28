@@ -28,7 +28,7 @@
         </ui-field>
       } @else {
         <ui-field class="wide" [label]="label(f)" [required]="d.required.includes(f)">
-          <ui-select [options]="options()[f] ?? []" [searchable]="true" [value]="one(f)" (valueChange)="set(f, $event)" />
+          <ui-select [options]="options()[f] ?? []" [searchable]="true" [value]="one(f)" (search)="find(f, $event)" (valueChange)="set(f, $event)" />
         </ui-field>
       }
     }
@@ -45,8 +45,12 @@
       </section>
     }
     @if (v.chart; as c) { <ui-chart [title]="c.title" [spec]="c.spec" [height]="240" /> }
+    @if (v.account; as account) {
+      <app-partner-account [account]="account" (openDocument)="openDocument($event)" />
+    } @else {
     <ui-table class="table" [columns]="d.columns" [rows]="v.rows" [pageSize]="100" [footer]="v.footer ?? null" [ariaLabel]="title()"
       [emptyText]="(d.emptyText ?? 'Nothing in this period.') | t" (rowClick)="openRow($event)" />
+    }
     @if (report() === 'partner-statistics' && !partner()) { <p class="muted">{{ 'Choose a partner to see their months and products.' | t }}</p> }
   } @else if (!loading()) {
     <p class="muted">{{ canRun() ? ('Choose the filters and press Show.' | t) : ('Fill in the required filters, then press Show.' | t) }}</p>

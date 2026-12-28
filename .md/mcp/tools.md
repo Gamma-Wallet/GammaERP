@@ -84,7 +84,7 @@ Not covered: serial numbers on a reversal (whole or by quantity only); on a shee
 | `pick_bank_account` | Which of the accounts a bank gave this connection reads | yes |
 | `disconnect_bank_account` | Ends the connection; fetched statements stay | yes |
 | `bank_ledger_balance` | The account's balance in the books up to a day | no |
-| `save_configuration_row` | Saves a configuration row, e.g. payment methods by cost centre, point-of-sale settings, closed periods; administrators | yes |
+| `save_configuration_row` | Saves a configuration row, e.g. payment methods by cost centre, the places a document type takes (`document-type-places`), point-of-sale settings, closed periods; administrators | yes |
 | `switch_off_configuration_row` | Switches a configuration row off (kept as history); administrators | yes |
 | `list_skins`, `use_skin` | The company's skins; puts one in use; administrators | `use_skin` yes |
 

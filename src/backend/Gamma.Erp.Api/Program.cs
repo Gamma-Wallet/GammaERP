@@ -63,6 +63,7 @@ builder.Services.AddScoped<Gamma.Erp.Services.Reports.YearClosing>();
 builder.Services.AddScoped(Gamma.Erp.Api.MigrationSetup.Entities);
 builder.Services.AddScoped<Gamma.Erp.Services.Migration.MigrationService>();
 builder.Services.AddScoped<PartnerStatisticsService>();
+builder.Services.AddScoped<PartnerAccounts>();
 builder.Services.AddScoped<Gamma.Erp.Services.Reports.ReportService>();
 builder.Services.AddScoped<Gamma.Erp.Services.Reports.StockReportService>();
 builder.Services.AddScoped<Gamma.Erp.Services.Currencies.CurrencyService>();

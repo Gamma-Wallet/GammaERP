@@ -505,5 +505,13 @@
 "{0} is not part of this company's configuration.": "{0} ingår inte i det här företagets konfiguration.",
 "{0} is only for companies of {1}; this company's country is {2}.": "{0} är bara för företag från {1}; det här företagets land är {2}.",
 "{0} is not a Jinius code.": "{0} är inte en Jinius-kod.",
- "Choose at least one document type that can be sent.": "Välj minst en dokumenttyp som kan skickas."
+ "Choose at least one document type that can be sent.": "Välj minst en dokumenttyp som kan skickas.",
+"line {0} needs its place: choose it on the line or at the top of the document.": "rad {0} behöver sin plats: välj den på raden eller överst i dokumentet.",
+"This document type does not take this cost centre: choose one of its list.": "Den här dokumenttypen tar inte detta kostnadsställe: välj ett från dess lista.",
+"This cost centre is already in the document type's list.": "Det här kostnadsstället finns redan i dokumenttypens lista.",
+"The payment {0} is already in, as {1}.": "Betalningen {0} är redan inläst som {1}.",
+"The rows of one payment say the same here, or leave it empty after the first.": "Raderna i en betalning säger samma sak här eller lämnas tomma efter den första.",
+"The old bill {0} is not in. Bring the bills in first.": "Den gamla fakturan {0} är inte inläst. Läs in fakturorna först.",
+"Several old bills have the key {0}.": "Flera gamla fakturor har nyckeln {0}.",
+"this document was brought in from the system used before and is only read here.": "detta dokument kommer från det tidigare systemet och kan bara läsas här."
 }

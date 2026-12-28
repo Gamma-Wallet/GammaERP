@@ -110,7 +110,7 @@ public sealed partial class DocumentService
         }
     }
 
-    /// <summary>A bill brought in from the system used before is only read: it booked nothing here, so nothing here can take it back or follow from it.</summary>
+    /// <summary>A bill or payment brought in from the system used before is only read: it booked nothing here, so nothing here can take it back or follow from it.</summary>
     private static void NotArchived(Document document)
     {
         if (document.ArchiveReference is not null)
@@ -119,7 +119,7 @@ public sealed partial class DocumentService
         }
     }
 
-    private const string ArchivedOnly = "this bill was brought in from the system used before and is only read here.";
+    private const string ArchivedOnly = "this document was brought in from the system used before and is only read here.";
 
     /// <summary>The document's transactions, checked against the document type's configuration and worked out, not yet added.</summary>
     private async Task<List<Transaction>> LinesAsync(Guid documentTypeId, DocumentDto document, CancellationToken ct)
@@ -297,7 +297,10 @@ public sealed partial class DocumentService
         Need("unit", fill.Unit, dto.UnitId is not null, !string.IsNullOrWhiteSpace(dto.UnitName));
         if (located is not null)
         {
-            Need("location", fill.Location, located(dto), false);
+            if (fill.Location == 1 && !located(dto))
+            {
+                errors[$"{at}.location"] = $"{ErrorCodes.FillError}: line {i + 1} needs its place: choose it on the line or at the top of the document.";
+            }
         }
 
         Need("price", fill.UnitPriceWithoutVat, priced, priced);

@@ -505,5 +505,13 @@
 "{0} is not part of this company's configuration.": "{0} nie należy do konfiguracji tej firmy.",
 "{0} is only for companies of {1}; this company's country is {2}.": "{0} jest tylko dla firm z {1}; kraj tej firmy to {2}.",
 "{0} is not a Jinius code.": "{0} nie jest kodem Jinius.",
- "Choose at least one document type that can be sent.": "Wybierz co najmniej jeden typ dokumentu, który można wysłać."
+ "Choose at least one document type that can be sent.": "Wybierz co najmniej jeden typ dokumentu, który można wysłać.",
+"line {0} needs its place: choose it on the line or at the top of the document.": "wiersz {0} wymaga miejsca: wybierz je w wierszu lub na górze dokumentu.",
+"This document type does not take this cost centre: choose one of its list.": "Ten typ dokumentu nie przyjmuje tego miejsca powstawania kosztów: wybierz jedno z jego listy.",
+"This cost centre is already in the document type's list.": "To miejsce powstawania kosztów jest już na liście typu dokumentu.",
+"The payment {0} is already in, as {1}.": "Płatność {0} jest już wprowadzona jako {1}.",
+"The rows of one payment say the same here, or leave it empty after the first.": "Wiersze jednej płatności mówią tu to samo albo po pierwszym pozostają puste.",
+"The old bill {0} is not in. Bring the bills in first.": "Stara faktura {0} nie jest wprowadzona. Najpierw wprowadź faktury.",
+"Several old bills have the key {0}.": "Kilka starych faktur ma klucz {0}.",
+"this document was brought in from the system used before and is only read here.": "ten dokument przeniesiono z poprzedniego systemu i tutaj można go tylko czytać."
 }

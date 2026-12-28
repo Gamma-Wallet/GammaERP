@@ -505,5 +505,13 @@
 "{0} is not part of this company's configuration.": "{0} nu face parte din configurația acestei firme.",
 "{0} is only for companies of {1}; this company's country is {2}.": "{0} este doar pentru firme din {1}; țara acestei firme este {2}.",
 "{0} is not a Jinius code.": "{0} nu este un cod Jinius.",
- "Choose at least one document type that can be sent.": "Alegeți cel puțin un tip de document care poate fi trimis."
+ "Choose at least one document type that can be sent.": "Alegeți cel puțin un tip de document care poate fi trimis.",
+"line {0} needs its place: choose it on the line or at the top of the document.": "rândul {0} are nevoie de loc: alegeți-l pe rând sau în partea de sus a documentului.",
+"This document type does not take this cost centre: choose one of its list.": "Acest tip de document nu acceptă acest centru de cost: alegeți unul din lista sa.",
+"This cost centre is already in the document type's list.": "Acest centru de cost este deja în lista tipului de document.",
+"The payment {0} is already in, as {1}.": "Plata {0} este deja importată, ca {1}.",
+"The rows of one payment say the same here, or leave it empty after the first.": "Rândurile unei plăți spun aici același lucru sau rămân goale după primul.",
+"The old bill {0} is not in. Bring the bills in first.": "Factura veche {0} nu este importată. Importați mai întâi facturile.",
+"Several old bills have the key {0}.": "Mai multe facturi vechi au cheia {0}.",
+"this document was brought in from the system used before and is only read here.": "acest document a fost adus din sistemul anterior și aici poate fi doar citit."
 }

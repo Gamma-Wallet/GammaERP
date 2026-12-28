@@ -505,5 +505,13 @@
 "{0} is not part of this company's configuration.": "{0} nie je súčasťou konfigurácie tejto firmy.",
 "{0} is only for companies of {1}; this company's country is {2}.": "{0} je len pre firmy z krajiny {1}; krajina tejto firmy je {2}.",
 "{0} is not a Jinius code.": "{0} nie je kód Jinius.",
-  "Choose at least one document type that can be sent.": "Vyberte aspoň jeden typ dokladu, ktorý možno odoslať."
+  "Choose at least one document type that can be sent.": "Vyberte aspoň jeden typ dokladu, ktorý možno odoslať.",
+"line {0} needs its place: choose it on the line or at the top of the document.": "riadok {0} vyžaduje miesto: vyberte ho v riadku alebo v hlavičke dokladu.",
+"This document type does not take this cost centre: choose one of its list.": "Tento typ dokladu neprijíma toto stredisko: vyberte jedno z jeho zoznamu.",
+"This cost centre is already in the document type's list.": "Toto stredisko už je v zozname typu dokladu.",
+"The payment {0} is already in, as {1}.": "Platba {0} je už vložená ako {1}.",
+"The rows of one payment say the same here, or leave it empty after the first.": "Riadky jednej platby tu uvádzajú to isté alebo zostanú po prvom prázdne.",
+"The old bill {0} is not in. Bring the bills in first.": "Stará faktúra {0} nie je vložená. Najprv vložte faktúry.",
+"Several old bills have the key {0}.": "Kľúč {0} má viac starých faktúr.",
+"this document was brought in from the system used before and is only read here.": "tento doklad bol prevzatý z predchádzajúceho systému a tu sa len číta."
 }

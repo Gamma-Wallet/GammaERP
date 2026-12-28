@@ -6,6 +6,7 @@ import { Button, Input } from '../../ui/controls';
 import { formatNumber, textIn } from '../../ui/format';
 import { Icon } from '../../ui/icon';
 import { Select, SelectOption } from '../../ui/select';
+import { sideOptions } from './side-options';
 import { blankRow, journalOf, locationSide, rowOf, SheetRow, sheetTotals, withAmount } from './sheet-logic';
 import { textOf } from '../../ui/events';
 
@@ -118,7 +119,7 @@ export class SheetGrid {
       this.forms.update(all => ({ ...all, [typeId]: form }));
       const side = locationSide(form);
       if (side) {
-        await this.search(side.scope.scopeId, '');
+        await this.searchPlaces(form, '');
       }
       return form;
     } catch (error) {
@@ -134,6 +135,13 @@ export class SheetGrid {
     } catch {
       this.found.update(all => ({ ...all, [scope]: [] }));
     }
+  }
+
+  /** The places of a journal type, kept under the type: each type has its own branches of the cost centre tree. */
+  private async searchPlaces(form: DocumentForm, query: string): Promise<void> {
+    const location = locationSide(form);
+    const options = location ? await sideOptions(this.api, this.entities, form.typeId, location.side, location.scope, query).catch(() => []) : [];
+    this.found.update(all => ({ ...all, [form.typeId]: options }));
   }
 
   /** What is offered, with what the row already holds so a saved row shows its name. */
@@ -159,7 +167,7 @@ export class SheetGrid {
   }
 
   protected locationOptions(row: SheetRow): SelectOption[] {
-    return this.offered(locationSide(this.forms()[row.typeId])?.scope.scopeId, row.locationId, row.locationName);
+    return this.offered(row.typeId, row.locationId, row.locationName);
   }
 
   protected hasLocation(row: SheetRow): boolean {
@@ -176,7 +184,7 @@ export class SheetGrid {
   protected findLocation(row: SheetRow, query: string): void {
     const side = locationSide(this.forms()[row.typeId]);
     if (side) {
-      void this.search(side.scope.scopeId, query);
+      void this.searchPlaces(this.forms()[row.typeId], query);
     }
   }
 

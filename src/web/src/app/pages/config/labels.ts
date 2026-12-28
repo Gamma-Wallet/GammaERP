@@ -6,7 +6,7 @@ import { SelectOption } from '../../ui/select';
 /** The configuration models' names on the screens. */
 export const MODEL_NAMES: Record<string, string> = {
   'vat-groups': t('VAT groups'), 'payment-methods': t('Payment methods'), 'payment-method-cost-centers': t('Payment methods by cost centre'),
-  'payment-method-document-types': t('Payment methods per document type'), 'document-type-from': t('Document "from" sides'), 'document-type-to': t('Document "to" sides'),
+  'payment-method-document-types': t('Payment methods per document type'), 'document-type-from': t('Document "from" sides'), 'document-type-to': t('Document "to" sides'), 'document-type-places': t('Places of document types'),
   'document-type-transaction-types': t('Transaction types of document types'), 'document-type-vat-groups': t('VAT groups of document types'),
   'transaction-fills': t('How lines are filled'), 'transaction-type-scopes': t('Transaction scopes'), 'transaction-type-from': t('Line "from" sides'),
   'transaction-type-to': t('Line "to" sides'), scenarios: t('Posting scenarios'), 'scenario-lines': t('Scenario lines'), templates: t('Print templates'),

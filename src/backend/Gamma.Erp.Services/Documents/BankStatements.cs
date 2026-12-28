@@ -285,7 +285,7 @@ public sealed class BankStatements(ErpDbContext db, RequestContext request, Visi
     private async Task<List<Candidate>> CandidatesAsync(BankStatement statement, BankStatementLine line, CancellationToken ct)
     {
         var bank = (Guid?)statement.BankId;
-        var side = db.Set<Document>().AsNoTracking().Where(d => d.Active && d.Posted && d.CompanyId == statement.OwnerId && d.ReversedDocumentId == null);
+        var side = db.Set<Document>().AsNoTracking().Where(d => d.Active && d.Posted && d.ArchiveReference == null && d.CompanyId == statement.OwnerId && d.ReversedDocumentId == null);
         // The bank on the document's side, or on one of its lines' own side.
         var lines = db.Set<Transaction>().Where(t => t.Active);
         side = line.Amount > 0

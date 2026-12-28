@@ -39,6 +39,7 @@ public sealed partial class ConfigurationService(ErpDbContext db, RequestContext
         ["payment-method-document-types"] = typeof(InterPaymentMethodDocumentType),
         ["document-type-from"] = typeof(DocumentTypeConfFrom),
         ["document-type-to"] = typeof(DocumentTypeConfTo),
+        ["document-type-places"] = typeof(DocumentTypePlace),
         ["document-type-transaction-types"] = typeof(InterDocumentTypeTransactionType),
         ["document-type-vat-groups"] = typeof(InterDocumentTypeVatGroup),
         ["transaction-fills"] = typeof(TransactionFill),
@@ -172,6 +173,20 @@ public sealed partial class ConfigurationService(ErpDbContext db, RequestContext
         {
             // A product's own conversion may cross trees (a pack of this coffee is 250 g); one for every product may not.
             errors["toUnitId"] = "A conversion for every product is between units of one tree (cm and m, not cm and kg); name the product for one across trees.";
+        }
+
+        // A branch of the cost centre tree is ticked once per document type and side.
+        if (row is DocumentTypePlace place && errors.Count == 0)
+        {
+            if (place.DocumentTypeId is null || place.CostCenterId is null)
+            {
+                errors[place.DocumentTypeId is null ? "documentTypeId" : "costCenterId"] = "is required.";
+            }
+            else if (await db.Set<DocumentTypePlace>().AsNoTracking().AnyAsync(p => p.Active && p.Id != place.Id && p.DocumentTypeId == place.DocumentTypeId && p.IsTo == place.IsTo
+                && p.CostCenterId == place.CostCenterId, ct).ConfigureAwait(false))
+            {
+                errors["costCenterId"] = "This cost centre is already in the document type's list.";
+            }
         }
 
         // The founder (2026-11-01): a document type can be made from another only when it holds the same transactions.

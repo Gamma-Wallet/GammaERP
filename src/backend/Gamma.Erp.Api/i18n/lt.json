@@ -505,5 +505,13 @@
 "{0} is not part of this company's configuration.": "{0} nėra šios įmonės konfigūracijos dalis.",
 "{0} is only for companies of {1}; this company's country is {2}.": "{0} skirta tik įmonėms iš {1}; šios įmonės šalis yra {2}.",
 "{0} is not a Jinius code.": "{0} nėra „Jinius“ kodas.",
- "Choose at least one document type that can be sent.": "Pasirinkite bent vieną dokumento tipą, kurį galima siųsti."
+ "Choose at least one document type that can be sent.": "Pasirinkite bent vieną dokumento tipą, kurį galima siųsti.",
+"line {0} needs its place: choose it on the line or at the top of the document.": "{0} eilutei reikia vietos: pasirinkite ją eilutėje arba dokumento viršuje.",
+"This document type does not take this cost centre: choose one of its list.": "Ši dokumento rūšis nepriima šio išlaidų centro: pasirinkite iš jos sąrašo.",
+"This cost centre is already in the document type's list.": "Šis išlaidų centras jau yra dokumento rūšies sąraše.",
+"The payment {0} is already in, as {1}.": "Mokėjimas {0} jau įkeltas kaip {1}.",
+"The rows of one payment say the same here, or leave it empty after the first.": "Vieno mokėjimo eilutės čia sako tą patį arba po pirmosios lieka tuščios.",
+"The old bill {0} is not in. Bring the bills in first.": "Senoji sąskaita {0} neįkelta. Pirmiausia įkelkite sąskaitas.",
+"Several old bills have the key {0}.": "Kelios senosios sąskaitos turi raktą {0}.",
+"this document was brought in from the system used before and is only read here.": "šis dokumentas perkeltas iš ankstesnės sistemos ir čia tik skaitomas."
 }

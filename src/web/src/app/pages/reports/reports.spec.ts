@@ -118,7 +118,7 @@ describe('report rules', () => {
     const trial = REPORT_DEFS['trial-balance'].view({ rows: [{ accountId: 'a', code: '411' }], totalDebit: 120, totalCredit: 120, chart: 'SKK' });
     expect(trial.figures!.find(f => f.label === 'Difference')).toMatchObject({ value: '0.00', caption: 'Balanced' });
 
-    const ledger = REPORT_DEFS['partner-ledger'].view([{ postingDate: '2026-10-01', debit: 120, credit: 0, balance: 120 },
+    const ledger = REPORT_DEFS['staff-ledger'].view([{ postingDate: '2026-10-01', debit: 120, credit: 0, balance: 120 },
       { postingDate: '2026-10-05', debit: 0, credit: 50, balance: 70 }]);
     expect(ledger.footer).toEqual({ document: 'Total', debit: '120.00', credit: '50.00', balance: '70.00' });
     expect(ledger.chart!.spec.series[0].values).toEqual([120, 70]);

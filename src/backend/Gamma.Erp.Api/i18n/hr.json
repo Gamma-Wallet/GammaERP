@@ -505,5 +505,13 @@
 "{0} is not part of this company's configuration.": "{0} nije dio konfiguracije ove tvrtke.",
 "{0} is only for companies of {1}; this company's country is {2}.": "{0} je samo za tvrtke iz {1}; država ove tvrtke je {2}.",
 "{0} is not a Jinius code.": "{0} nije Jinius kod.",
-  "Choose at least one document type that can be sent.": "Odaberite barem jednu vrstu dokumenta koja se može poslati."
+  "Choose at least one document type that can be sent.": "Odaberite barem jednu vrstu dokumenta koja se može poslati.",
+"line {0} needs its place: choose it on the line or at the top of the document.": "redak {0} treba mjesto: odaberite ga u retku ili na vrhu dokumenta.",
+"This document type does not take this cost centre: choose one of its list.": "Ova vrsta dokumenta ne prihvaća ovo mjesto troška: odaberite jedno s njezina popisa.",
+"This cost centre is already in the document type's list.": "Ovo mjesto troška već je na popisu vrste dokumenta.",
+"The payment {0} is already in, as {1}.": "Plaćanje {0} već je uneseno kao {1}.",
+"The rows of one payment say the same here, or leave it empty after the first.": "Redci jednog plaćanja ovdje kažu isto ili ostaju prazni nakon prvoga.",
+"The old bill {0} is not in. Bring the bills in first.": "Stari račun {0} nije unesen. Najprije unesite račune.",
+"Several old bills have the key {0}.": "Više starih računa ima ključ {0}.",
+"this document was brought in from the system used before and is only read here.": "ovaj je dokument prenesen iz prethodnog sustava i ovdje se samo čita."
 }

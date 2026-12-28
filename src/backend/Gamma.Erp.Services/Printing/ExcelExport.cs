@@ -13,7 +13,8 @@ public static partial class ExcelExport
 {
     public const string ContentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
-    public static byte[] Write<T>(IEnumerable<T> rows, string sheet)
+    /// <summary>The sheet; <paramref name="headings"/>: the columns' names by property, for a list that has its own words.</summary>
+    public static byte[] Write<T>(IEnumerable<T> rows, string sheet, IReadOnlyDictionary<string, string>? headings = null)
     {
         ArgumentNullException.ThrowIfNull(rows);
         var columns = typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance)
@@ -22,7 +23,7 @@ public static partial class ExcelExport
         var ws = book.Worksheets.Add(Safe(sheet));
         for (var c = 0; c < columns.Count; c++)
         {
-            ws.Cell(1, c + 1).Value = Words().Replace(columns[c].Name, " $1").Trim();
+            ws.Cell(1, c + 1).Value = headings?.GetValueOrDefault(columns[c].Name) ?? Words().Replace(columns[c].Name, " $1").Trim();
             ws.Cell(1, c + 1).Style.Font.Bold = true;
         }
 

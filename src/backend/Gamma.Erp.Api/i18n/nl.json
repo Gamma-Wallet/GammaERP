@@ -505,5 +505,13 @@
 "{0} is not part of this company's configuration.": "{0} hoort niet bij de configuratie van dit bedrijf.",
 "{0} is only for companies of {1}; this company's country is {2}.": "{0} is alleen voor bedrijven uit {1}; het land van dit bedrijf is {2}.",
 "{0} is not a Jinius code.": "{0} is geen Jinius-code.",
- "Choose at least one document type that can be sent.": "Kies ten minste één documenttype dat verzonden kan worden."
+ "Choose at least one document type that can be sent.": "Kies ten minste één documenttype dat verzonden kan worden.",
+"line {0} needs its place: choose it on the line or at the top of the document.": "regel {0} heeft een plaats nodig: kies die op de regel of bovenaan het document.",
+"This document type does not take this cost centre: choose one of its list.": "Dit documenttype neemt deze kostenplaats niet aan: kies er een uit de lijst.",
+"This cost centre is already in the document type's list.": "Deze kostenplaats staat al in de lijst van het documenttype.",
+"The payment {0} is already in, as {1}.": "De betaling {0} is al ingelezen, als {1}.",
+"The rows of one payment say the same here, or leave it empty after the first.": "De regels van één betaling zeggen hier hetzelfde of blijven na de eerste leeg.",
+"The old bill {0} is not in. Bring the bills in first.": "De oude factuur {0} is niet ingelezen. Lees eerst de facturen in.",
+"Several old bills have the key {0}.": "Meerdere oude facturen hebben de sleutel {0}.",
+"this document was brought in from the system used before and is only read here.": "dit document komt uit het vorige systeem en is hier alleen te lezen."
 }

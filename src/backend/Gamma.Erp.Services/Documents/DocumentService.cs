@@ -205,6 +205,12 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
             throw ValidationException.For("typeId", $"{ErrorCodes.ReversalError}: a reversal is made only by reversing the document it reverses.");
         }
 
+        // Its places are of the branches ticked for the document type; a reversal takes the places of the document it reverses.
+        if (_mode.Reversing is null && await new DocumentPlaces(db, request, visibility).ErrorsAsync(dto, ct).ConfigureAwait(false) is { Count: > 0 } misplaced)
+        {
+            throw new ValidationException(misplaced);
+        }
+
         // A payment method is one the document type allows (when it names any).
         if (dto.PaymentMethodId is { } method)
         {

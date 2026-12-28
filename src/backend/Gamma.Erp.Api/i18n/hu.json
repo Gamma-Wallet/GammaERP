@@ -505,5 +505,13 @@
 "{0} is not part of this company's configuration.": "A(z) {0} nem része a cég beállításainak.",
 "{0} is only for companies of {1}; this company's country is {2}.": "A(z) {0} csak a következő országok cégeinek szól: {1}; ennek a cégnek az országa: {2}.",
 "{0} is not a Jinius code.": "A(z) {0} nem Jinius-kód.",
-  "Choose at least one document type that can be sent.": "Válasszon legalább egy elküldhető bizonylattípust."
+  "Choose at least one document type that can be sent.": "Válasszon legalább egy elküldhető bizonylattípust.",
+"line {0} needs its place: choose it on the line or at the top of the document.": "a(z) {0}. sorhoz hely szükséges: válassza ki a sorban vagy a bizonylat tetején.",
+"This document type does not take this cost centre: choose one of its list.": "Ez a bizonylattípus nem fogadja el ezt a költséghelyet: válasszon egyet a listájából.",
+"This cost centre is already in the document type's list.": "Ez a költséghely már szerepel a bizonylattípus listáján.",
+"The payment {0} is already in, as {1}.": "A(z) {0} fizetés már be van töltve mint {1}.",
+"The rows of one payment say the same here, or leave it empty after the first.": "Egy fizetés sorai itt ugyanazt mondják, vagy az első után üresek.",
+"The old bill {0} is not in. Bring the bills in first.": "A(z) {0} régi számla nincs betöltve. Először a számlákat töltse be.",
+"Several old bills have the key {0}.": "Több régi számla kulcsa {0}.",
+"this document was brought in from the system used before and is only read here.": "ez a bizonylat a korábbi rendszerből származik, és itt csak olvasható."
 }

@@ -96,11 +96,16 @@ public static partial class Endpoints
             }).ChecksInside("the filter above: the partner register, the Client statistics report, or a documents screen");
         api.MapGet("/partners/{id:guid}/ledger", (PartnerStatisticsService s, Guid id, DateOnly from, DateOnly to, CancellationToken ct) => s.LedgerAsync(id, from, to, ct))
             .WithTags("statistics").RequireReport("partner-ledger");
+        // The report itself: bills with what covers each, payments with what each covers, and what the closing balance is made of.
+        api.MapGet("/partners/{id:guid}/account", async (PartnerAccounts s, Guid id, DateOnly from, DateOnly to, string? language, CancellationToken ct) =>
+            await s.AccountAsync(id, from, to, language ?? "en", ct) is { } account ? Results.Ok(account) : Results.NotFound()).Produces<Gamma.Erp.Models.Partners.Dto.PartnerAccountDto>()
+            .WithTags("statistics").RequireReport("partner-ledger");
         api.MapGet("/statistics/partners", (PartnerStatisticsService s, Guid category, DateOnly? from, DateOnly? to, int? page, int? pageSize, CancellationToken ct) =>
             s.RankingAsync(category, from, to, page ?? 1, pageSize ?? 50, ct)).WithTags("statistics").RequireReport("partner-statistics");
         // B8 / B9 (C3 phase 6): the partner ledger and the partners' ranking as Excel and PDF.
-        api.MapGet("/partners/{id:guid}/ledger/xlsx", async (PartnerStatisticsService s, Guid id, DateOnly from, DateOnly to, CancellationToken ct) =>
-            Xlsx(await s.LedgerAsync(id, from, to, ct), "partner-ledger")).WithTags("statistics").RequireReport("partner-ledger");
+        api.MapGet("/partners/{id:guid}/ledger/xlsx", async (Gamma.Erp.Services.Printing.PrintService s, Guid id, DateOnly from, DateOnly to, string? language, CancellationToken ct) =>
+            await s.PartnerLedgerSheetAsync(id, from, to, language ?? "en", ct) is { } sheet
+                ? Results.File(sheet, Gamma.Erp.Services.Printing.ExcelExport.ContentType, "partner-ledger.xlsx") : Results.NotFound()).WithTags("statistics").RequireReport("partner-ledger");
         api.MapGet("/partners/{id:guid}/ledger/pdf", async (Gamma.Erp.Services.Printing.PrintService s, Guid id, DateOnly from, DateOnly to, string? language,
             CancellationToken ct) => await s.PartnerLedgerAsync(id, from, to, language ?? "en", ct) is { } pdf ? Pdf(pdf) : Results.NotFound()).WithTags("statistics").RequireReport("partner-ledger");
         api.MapGet("/statistics/partners/xlsx", async (PartnerStatisticsService s, Guid category, DateOnly? from, DateOnly? to, CancellationToken ct) =>

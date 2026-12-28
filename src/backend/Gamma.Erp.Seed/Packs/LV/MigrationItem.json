@@ -430,5 +430,21 @@
   "OffsetAccount": null,
   "DocumentTypeId": null,
   "SortOrder": 21.0
+ },
+ {
+  "Key": "migration_item:PAST_PAYMENTS",
+  "IdSup": null,
+  "Active": true,
+  "Code": "PAST_PAYMENTS",
+  "Name": {
+   "en": "Payments of the system used before",
+   "lv": "Iepriekšējās sistēmas maksājumi"
+  },
+  "Kind": "PastPayments",
+  "Entity": null,
+  "Requires": "PAST_BILLS",
+  "OffsetAccount": null,
+  "DocumentTypeId": null,
+  "SortOrder": 22.0
  }
 ]

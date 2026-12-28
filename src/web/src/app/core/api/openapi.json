@@ -1559,6 +1559,67 @@
         }
       }
     },
+    "/api/v1/documents/types/{id}/places": {
+      "get": {
+        "tags": [
+          "documents"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "all",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlaceDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/documents/payment-methods": {
       "get": {
         "tags": [
@@ -12065,6 +12126,61 @@
         }
       }
     },
+    "/api/v1/partners/{id}/account": {
+      "get": {
+        "tags": [
+          "statistics"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerAccountDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/statistics/partners": {
       "get": {
         "tags": [
@@ -12158,6 +12274,13 @@
             "schema": {
               "type": "string",
               "format": "date"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -23241,6 +23364,203 @@
         },
         "description": "One page of a list, and how many there are in all."
       },
+      "PartnerAccountDto": {
+        "required": [
+          "partnerId",
+          "code",
+          "name",
+          "from",
+          "to",
+          "opening",
+          "closing",
+          "parts",
+          "old",
+          "matching"
+        ],
+        "type": "object",
+        "properties": {
+          "partnerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "opening": {
+            "type": "number",
+            "format": "double"
+          },
+          "closing": {
+            "type": "number",
+            "format": "double"
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnerAccountPartDto"
+            }
+          },
+          "old": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnerOldRowDto"
+            }
+          },
+          "matching": {
+            "$ref": "#/components/schemas/PartnerMatchingDto"
+          }
+        },
+        "description": "A client's or supplier's account in a period, in the company's currency: their bills with what covers each, their payments with what each covers, the\r\nrest, and how the closing balance comes together. Client and supplier in one: the closing balance is the opening one plus the parts' debit less credit."
+      },
+      "PartnerAccountPartDto": {
+        "required": [
+          "part",
+          "debit",
+          "credit",
+          "rows"
+        ],
+        "type": "object",
+        "properties": {
+          "part": {
+            "type": "string"
+          },
+          "debit": {
+            "type": "number",
+            "format": "double"
+          },
+          "credit": {
+            "type": "number",
+            "format": "double"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnerAccountRowDto"
+            }
+          }
+        },
+        "description": "A part of the account: `client` (sales bills, money received), `supplier` (purchase bills, money paid) or `other` (openings, journals, the rest)."
+      },
+      "PartnerAccountRowDto": {
+        "required": [
+          "documentId",
+          "code",
+          "kind",
+          "type",
+          "date",
+          "theirNumber",
+          "dueDate",
+          "debit",
+          "credit",
+          "paid",
+          "open",
+          "status",
+          "daysOverdue",
+          "before",
+          "matches"
+        ],
+        "type": "object",
+        "properties": {
+          "documentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "date": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "theirNumber": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "dueDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "debit": {
+            "type": "number",
+            "format": "double"
+          },
+          "credit": {
+            "type": "number",
+            "format": "double"
+          },
+          "paid": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "open": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "status": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "daysOverdue": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "before": {
+            "type": "boolean"
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnerMatchDto"
+            }
+          }
+        },
+        "description": "A posted document of the account. `Kind`: bill, payment, reversal or other. `Status`, on the last day of the period: a bill is paid, open, overdue or\r\nreversed; a payment is matched, partlyMatched, withoutInvoice or reversed; null for a document nothing is matched to. `Before`: posted before the\r\nperiod and still open or unmatched, shown for the matching and in no total of the period."
+      },
       "PartnerLedgerRowDto": {
         "required": [
           "documentId",
@@ -23293,6 +23613,175 @@
           }
         },
         "description": "A row of the partner's ledger: a posted document with its debit, credit and the running balance."
+      },
+      "PartnerMatchDto": {
+        "required": [
+          "documentId",
+          "code",
+          "date",
+          "amount"
+        ],
+        "type": "object",
+        "properties": {
+          "documentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "date": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "description": "The other end of a match: the payment covering a bill, or the bill a payment covers."
+      },
+      "PartnerMatchingDto": {
+        "required": [
+          "openToReceive",
+          "openToPay",
+          "receivedWithoutInvoice",
+          "paidWithoutInvoice",
+          "other",
+          "difference",
+          "closing"
+        ],
+        "type": "object",
+        "properties": {
+          "openToReceive": {
+            "type": "number",
+            "format": "double"
+          },
+          "openToPay": {
+            "type": "number",
+            "format": "double"
+          },
+          "receivedWithoutInvoice": {
+            "type": "number",
+            "format": "double"
+          },
+          "paidWithoutInvoice": {
+            "type": "number",
+            "format": "double"
+          },
+          "other": {
+            "type": "number",
+            "format": "double"
+          },
+          "difference": {
+            "type": "number",
+            "format": "double"
+          },
+          "closing": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "description": "How the closing balance comes together: bills open to receive, less bills open to pay, less money received without an invoice, plus money paid without one,\r\nplus everything nothing is matched to. `Difference`: what these leave unexplained."
+      },
+      "PartnerOldRowDto": {
+        "required": [
+          "documentId",
+          "code",
+          "part",
+          "kind",
+          "type",
+          "date",
+          "theirNumber",
+          "dueDate",
+          "amount",
+          "paid",
+          "open",
+          "status",
+          "matches"
+        ],
+        "type": "object",
+        "properties": {
+          "documentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "part": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "date": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "theirNumber": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "dueDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          },
+          "paid": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "open": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "status": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnerMatchDto"
+            }
+          }
+        },
+        "description": "A bill or payment brought in from the system used before: to read only, in no total, its amount already in the opening balance. A reversal is below zero.\r\n`Kind`: bill, payment or reversal. What covers it is what was matched there: `Status` is paid, open or reversed for a bill, matched, partlyMatched or\r\nwithoutInvoice for a payment; none (and no covered and open amounts) in a company that brought in no payments, where nothing says what was paid."
       },
       "PartnerRankDto": {
         "required": [
@@ -23734,6 +24223,43 @@
           }
         },
         "description": "One open supplier invoice a payment run can pay: what is open in its own currency (and in the company's), when it falls due, and the supplier's\r\nbank details as the supplier's properties hold them."
+      },
+      "PlaceDto": {
+        "required": [
+          "id",
+          "code",
+          "name",
+          "idSup",
+          "depth"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "idSup": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "depth": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "description": "A cost centre a document's side offers, in the order of the tree; its depth counts from the highest one offered."
       },
       "PosBarcodeDto": {
         "required": [

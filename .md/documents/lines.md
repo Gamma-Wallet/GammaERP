@@ -59,7 +59,7 @@ Totals below the grid show Discount, Net, VAT and Total.
 The **Place** column shows when a side of the document is a cost centre: the From side when the document takes stock out of one, else the To side. It lets one line use another place than the document's.
 
 Steps:
-1. In **Place**, search and pick a cost centre. The choices are those the document's side offers.
+1. In **Place**, search and pick a cost centre. The choices are those the document's side offers, as a tree: the branches ticked for the document type, see [Document type sides](../system-settings/document-type-sides.md).
 2. Leave it empty to use the document's place: the box then shows "The document's place".
 
 Result: the line's own From (or To) is that place, and the stock and cost checks read it for that line. Changing the From place clears the lots chosen on the line. On a read-only document the column is read only.

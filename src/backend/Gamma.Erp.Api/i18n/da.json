@@ -505,5 +505,13 @@
 "{0} is not part of this company's configuration.": "{0} er ikke en del af denne virksomheds konfiguration.",
 "{0} is only for companies of {1}; this company's country is {2}.": "{0} er kun for virksomheder fra {1}; denne virksomheds land er {2}.",
 "{0} is not a Jinius code.": "{0} er ikke en Jinius-kode.",
- "Choose at least one document type that can be sent.": "Vælg mindst én dokumenttype, der kan sendes."
+ "Choose at least one document type that can be sent.": "Vælg mindst én dokumenttype, der kan sendes.",
+"line {0} needs its place: choose it on the line or at the top of the document.": "linje {0} kræver et sted: vælg det på linjen eller øverst i bilaget.",
+"This document type does not take this cost centre: choose one of its list.": "Denne bilagstype tager ikke dette omkostningssted: vælg et fra dens liste.",
+"This cost centre is already in the document type's list.": "Dette omkostningssted er allerede på bilagstypens liste.",
+"The payment {0} is already in, as {1}.": "Betalingen {0} er allerede indlæst som {1}.",
+"The rows of one payment say the same here, or leave it empty after the first.": "Rækkerne i én betaling siger det samme her eller er tomme efter den første.",
+"The old bill {0} is not in. Bring the bills in first.": "Den gamle faktura {0} er ikke indlæst. Indlæs fakturaerne først.",
+"Several old bills have the key {0}.": "Flere gamle fakturaer har nøglen {0}.",
+"this document was brought in from the system used before and is only read here.": "dette bilag er hentet fra det tidligere system og kan kun læses her."
 }

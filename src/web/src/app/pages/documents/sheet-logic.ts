@@ -1,3 +1,4 @@
+import { COST_CENTERS } from './side-options';
 import { blankDocument, DocumentData, DocumentForm, Side } from '../../core/documents';
 
 /** A row of a sheet's grid: one journal under the sheet with its one transaction. */
@@ -17,7 +18,6 @@ export interface SheetRow {
   description: string;
 }
 
-const COST_CENTERS = 'tbl_cost_center';
 
 /** The side of a journal type that holds its location, a cost centre: the same one the server reads. */
 export function locationSide(form: DocumentForm | undefined): { side: 'from' | 'to'; scope: Side } | null {

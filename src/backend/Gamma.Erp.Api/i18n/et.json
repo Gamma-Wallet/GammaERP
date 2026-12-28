@@ -505,5 +505,13 @@
 "{0} is not part of this company's configuration.": "{0} ei kuulu selle ettevõtte seadistusse.",
 "{0} is only for companies of {1}; this company's country is {2}.": "{0} on ainult ettevõtetele riigist {1}; selle ettevõtte riik on {2}.",
 "{0} is not a Jinius code.": "{0} ei ole Jiniuse kood.",
-  "Choose at least one document type that can be sent.": "Valige vähemalt üks dokumendiliik, mida saab saata."
+  "Choose at least one document type that can be sent.": "Valige vähemalt üks dokumendiliik, mida saab saata.",
+"line {0} needs its place: choose it on the line or at the top of the document.": "rida {0} vajab kohta: valige see real või dokumendi päises.",
+"This document type does not take this cost centre: choose one of its list.": "See dokumendiliik ei kasuta seda kulukohta: valige üks selle loendist.",
+"This cost centre is already in the document type's list.": "See kulukoht on juba dokumendiliigi loendis.",
+"The payment {0} is already in, as {1}.": "Makse {0} on juba sisestatud kui {1}.",
+"The rows of one payment say the same here, or leave it empty after the first.": "Ühe makse read ütlevad siin sama või jäävad pärast esimest tühjaks.",
+"The old bill {0} is not in. Bring the bills in first.": "Vana arvet {0} pole sisestatud. Sisestage enne arved.",
+"Several old bills have the key {0}.": "Mitmel vanal arvel on võti {0}.",
+"this document was brought in from the system used before and is only read here.": "see dokument toodi üle eelmisest süsteemist ja on siin ainult loetav."
 }

@@ -54,10 +54,17 @@ public sealed class PastDocumentList(ErpDbContext db, RequestContext request, Vi
     private List<VatGroup> _vat = [];
     private CostCenter? _company;
 
+    // The payments brought in from there are another step (PastPaymentList).
+    private IQueryable<Document> Bills()
+    {
+        var payments = PastPaymentList.Of(db).Select(d => d.Id);
+        return db.Set<Document>().Where(d => d.ArchiveReference != null && !payments.Contains(d.Id));
+    }
+
     public override async Task<int> CountAsync(CancellationToken ct)
     {
         var companies = await visibility.CompaniesAsync(ct).ConfigureAwait(false);
-        return await db.Set<Document>().AsNoTracking().CountAsync(d => d.ArchiveReference != null && companies.Contains(d.CompanyId), ct).ConfigureAwait(false);
+        return await Bills().AsNoTracking().CountAsync(d => companies.Contains(d.CompanyId), ct).ConfigureAwait(false);
     }
 
     public override async Task<IReadOnlyList<MigrationColumn>> ColumnsAsync(CancellationToken ct)
@@ -83,14 +90,14 @@ public sealed class PastDocumentList(ErpDbContext db, RequestContext request, Vi
     public override async Task<IReadOnlyList<Dictionary<string, object?>>> RowsAsync(CancellationToken ct)
     {
         var companies = await visibility.CompaniesAsync(ct).ConfigureAwait(false);
-        var bills = await db.Set<Document>().AsNoTracking().Where(d => d.ArchiveReference != null && companies.Contains(d.CompanyId)).OrderBy(d => d.PostingDate).ThenBy(d => d.Id).ToListAsync(ct).ConfigureAwait(false);
+        var bills = await Bills().AsNoTracking().Where(d => companies.Contains(d.CompanyId)).OrderBy(d => d.PostingDate).ThenBy(d => d.Id).ToListAsync(ct).ConfigureAwait(false);
         if (bills.Count == 0)
         {
             return [];
         }
 
         await PrepareAsync(ct).ConfigureAwait(false);
-        var past = db.Set<Document>().Where(d => d.ArchiveReference != null && companies.Contains(d.CompanyId)).Select(d => (Guid?)d.Id);
+        var past = Bills().Where(d => companies.Contains(d.CompanyId)).Select(d => (Guid?)d.Id);
         var lines = (await db.Set<Transaction>().AsNoTracking().Where(t => past.Contains(t.DocumentId)).ToListAsync(ct).ConfigureAwait(false)).ToLookup(t => t.DocumentId);
         var receipts = (await db.Set<FiscalReceipt>().AsNoTracking().Where(r => r.FiscalProviderId == null && past.Contains(r.DocumentId)).ToListAsync(ct).ConfigureAwait(false)).ToLookup(r => r.DocumentId);
         var types = _kinds.Values.ToDictionary(k => k.Type.Id);
@@ -137,7 +144,7 @@ public sealed class PastDocumentList(ErpDbContext db, RequestContext request, Vi
         _units = Index(await db.Set<Unit>().AsNoTracking().Where(p => p.OwnerId == null || settings.Contains(p.OwnerId.Value)).ToListAsync(ct).ConfigureAwait(false));
         _currencies = await currencies.CurrenciesAsync(Language, ct).ConfigureAwait(false);
         _vat = await VatLookups.GroupsAsync(db, visibility, ct).ConfigureAwait(false);
-        _known = (await db.Set<Document>().AsNoTracking().Where(d => d.CompanyId == company && d.ArchiveReference != null).Select(d => new { d.Id, d.TypeId, d.ArchiveReference, d.Code }).ToListAsync(ct).ConfigureAwait(false))
+        _known = (await Bills().AsNoTracking().Where(d => d.CompanyId == company).Select(d => new { d.Id, d.TypeId, d.ArchiveReference, d.Code }).ToListAsync(ct).ConfigureAwait(false))
             .ToDictionary(d => (d.TypeId, d.ArchiveReference!), d => (d.Id, d.Code));
     }
 

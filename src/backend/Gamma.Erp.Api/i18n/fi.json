@@ -505,5 +505,13 @@
 "{0} is not part of this company's configuration.": "{0} ei kuulu tämän yrityksen määrityksiin.",
 "{0} is only for companies of {1}; this company's country is {2}.": "{0} on vain yrityksille maasta {1}; tämän yrityksen maa on {2}.",
 "{0} is not a Jinius code.": "{0} ei ole Jinius-koodi.",
- "Choose at least one document type that can be sent.": "Valitse vähintään yksi tositelaji, jonka voi lähettää."
+ "Choose at least one document type that can be sent.": "Valitse vähintään yksi tositelaji, jonka voi lähettää.",
+"line {0} needs its place: choose it on the line or at the top of the document.": "rivi {0} tarvitsee paikan: valitse se rivillä tai asiakirjan yläosassa.",
+"This document type does not take this cost centre: choose one of its list.": "Tämä asiakirjatyyppi ei hyväksy tätä kustannuspaikkaa: valitse yksi sen luettelosta.",
+"This cost centre is already in the document type's list.": "Tämä kustannuspaikka on jo asiakirjatyypin luettelossa.",
+"The payment {0} is already in, as {1}.": "Maksu {0} on jo tuotu numerolla {1}.",
+"The rows of one payment say the same here, or leave it empty after the first.": "Saman maksun rivit sanovat tässä saman tai jäävät tyhjiksi ensimmäisen jälkeen.",
+"The old bill {0} is not in. Bring the bills in first.": "Vanhaa laskua {0} ei ole tuotu. Tuo ensin laskut.",
+"Several old bills have the key {0}.": "Usealla vanhalla laskulla on avain {0}.",
+"this document was brought in from the system used before and is only read here.": "tämä tosite on tuotu edellisestä järjestelmästä, ja se on täällä vain luettavissa."
 }

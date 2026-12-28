@@ -119,6 +119,17 @@ public sealed partial class DocumentService
             kinds, await db.Set<DocumentType>().AsNoTracking().AnyAsync(t => t.Active && t.ReversedDocumentTypeId == typeId, ct).ConfigureAwait(false));
     }
 
+    /// <summary>The cost centres a side of the document type offers, as a tree; <paramref name="all"/>: every one, for an administrator ticking the branches.</summary>
+    public async Task<IReadOnlyList<PlaceDto>> PlacesAsync(Guid typeId, bool isTo, string? search, bool all, string language, CancellationToken ct)
+    {
+        if (!request.IsAdministrator)
+        {
+            await AllowedTypeAsync(typeId, ct).ConfigureAwait(false);
+        }
+
+        return await new DocumentPlaces(db, request, visibility).ListAsync(typeId, isTo, search, all && request.IsAdministrator, language, ct).ConfigureAwait(false);
+    }
+
     /// <summary>
     /// The units and the proposed price of a product on a line of the document type (B5, C3 phase 4). Sale prices are matched from the most
     /// particular (the partner's type and category, the unit, the currency) to the general, the latest first; a purchase proposes the

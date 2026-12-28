@@ -97,6 +97,15 @@ export interface Option {
   name: string;
 }
 
+/** A cost centre a document's side offers, in the order of the tree. */
+export interface Place {
+  id: string;
+  code: string | null;
+  name: string;
+  idSup: string | null;
+  depth: number;
+}
+
 export interface Side {
   scopeId: string;
   table: string | null;
@@ -369,6 +378,11 @@ export class DocumentApi {
 
   form(type: string): Promise<DocumentForm> {
     return firstValueFrom(this.http.get<DocumentForm>(`${this.base}/types/${type}/form`));
+  }
+
+  /** The cost centres a type takes on its from or to side, as a tree; `all`: every one, for choosing its branches (administrators). */
+  places(type: string, to: boolean, search = '', all = false): Promise<Place[]> {
+    return firstValueFrom(this.http.get<Place[]>(`${this.base}/types/${type}/places`, { params: { to, search, all } }));
   }
 
   /** The document's e-invoicing (Jinius): may it be sent, and what the network last said of it. */

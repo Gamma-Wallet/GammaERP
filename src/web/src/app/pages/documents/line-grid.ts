@@ -2,7 +2,7 @@ import { DateInput } from '../../ui/date-input';
 import { TranslatePipe } from '../../core/t.pipe';
 import { t } from '../../core/i18n';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
-import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, computed, inject, input, output, signal, Injector } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, computed, effect, inject, input, output, signal, untracked, Injector } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { DocumentApi, DocumentForm, HeldLot, Line, LineFill, LineKind, LineSerial } from '../../core/documents';
 import { EntityApi } from '../../core/entities';
@@ -14,7 +14,8 @@ import { Select, SelectOption } from '../../ui/select';
 import { SerialDialog, SerialDialogData } from './serial-dialog';
 import { Toasts } from '../../ui/toast';
 import { textOf } from '../../ui/events';
-import { orElse } from '../../core/async';
+import { sideOptions } from './side-options';
+import { orElse, reportPartFailed } from '../../core/async';
 
 /** A line on the screen: the API's line, a key to track it, and the names its pickers show. */
 export interface LineDraft extends Line {
@@ -263,6 +264,14 @@ export class LineGrid {
   readonly fromId = input<string | null>(null);
   readonly linesChange = output<LineDraft[]>();
 
+  constructor() {
+    // Here, not by the screen around it: the grid is made anew each time its tab is opened, and its pickers must open filled.
+    effect(() => {
+      this.form();
+      untracked(() => void this.preload());
+    });
+  }
+
   /** The choices found per lookup scope, and the names of the elements already on lines. */
   private readonly found = signal<Record<string, SelectOption[]>>({});
   protected readonly cols = computed(() => columnsOf(this.form().lineKinds));
@@ -452,19 +461,22 @@ export class LineGrid {
   }
 
   /** Loads the first choices of every kind's scope, so a picker opens with them, and the places a line may name. */
-  preload(): Promise<void> {
+  private preload(): Promise<void> {
     const scopes = new Set(this.form().lineKinds.flatMap(k => k.scopes.map(s => s.scopeId).filter((s): s is string => !!s)));
     return Promise.all([...[...scopes].map(scope => this.searchScope(scope, '')), this.searchPlaces('')]).then(() => undefined);
   }
 
   protected async searchPlaces(query: string): Promise<void> {
     const side = this.placeSide();
-    const scope = side === 'from' ? this.form().from?.scopeId : side === 'to' ? this.form().to?.scopeId : null;
-    if (!scope) {
+    const form = this.form();
+    const scope = side && form[side];
+    if (!side || !scope) {
       return;
     }
-    const page = await this.entities.lookup(scope, query, 50).catch(orElse(null));
-    this.places.set(page?.items.map(o => ({ value: o.id, label: o.name || o.code || o.id, hint: o.code ?? undefined })) ?? []);
+    const places = await sideOptions(this.api, this.entities, form.typeId, side, scope, query).catch(error => (reportPartFailed(error), []));
+    if (this.form() === form) {
+      this.places.set(places);
+    }
   }
 
   protected placeOptions(line: Line): SelectOption[] {

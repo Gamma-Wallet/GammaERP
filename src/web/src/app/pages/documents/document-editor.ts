@@ -30,6 +30,7 @@ import { Tab, Tabs } from '../../ui/tabs';
 import { Toasts } from '../../ui/toast';
 import { EmailDialog, EmailResult, RepeatDialog, RepeatResult, ReverseData, ReverseDialog, ReverseResult } from './document-dialogs';
 import { LineDraft, LineGrid, draftOf, totalsOf } from './line-grid';
+import { COST_CENTERS, sideLabel, sideOptions } from './side-options';
 import { SheetGrid } from './sheet-grid';
 import { DocumentLinks } from './document-links';
 import { DocumentPosting } from './document-posting';
@@ -109,6 +110,7 @@ export class DocumentEditor {
   protected readonly preview = signal<PostingRow[] | null>(null);
   /** E-invoicing: null when the document can't go to a network. */
   protected readonly einvoice = signal<EInvoiceState | null>(null);
+  protected readonly sideLabel = sideLabel;
   protected readonly sideOptions = signal<{ from: SelectOption[]; to: SelectOption[] }>({ from: [], to: [] });
   protected readonly balances = signal<{ from: number | null; to: number | null }>({ from: null, to: null });
   protected readonly currencyId = signal<string | null>(null);
@@ -342,7 +344,6 @@ export class DocumentEditor {
         this.neighbours.set({ previous: null, next: null });
       }
       void this.loadSides();
-      void this.grid()?.preload();
     } catch (error) {
       if (current()) {
         this.message.set(errorsOf(error).message);
@@ -610,25 +611,37 @@ export class DocumentEditor {
     if (!form || !document) {
       return;
     }
-    const load = async (side: Side | null, id: string | null, name: string | null, query = ''): Promise<SelectOption[]> => {
+    const load = async (side: Side | null, id: string | null, name: string | null): Promise<SelectOption[]> => {
       if (!side) {
         return [];
       }
-      const options = (await this.entities.lookup(side.scopeId, query, 50).catch(error => (reportPartFailed(error), ({ items: [] })))).items
-        .map(o => ({ value: o.id, label: o.name || o.code || o.id, hint: o.code ?? undefined }));
+      const options = await sideOptions(this.api, this.entities, form.typeId, side === form.from ? 'from' : 'to', side).catch(error => (reportPartFailed(error), []));
       return id && !options.some(o => o.value === id) ? [{ value: id, label: name ?? '' }, ...options] : options;
     };
     const [from, to] = await Promise.all([load(form.from, document.fromId, document.fromName), load(form.to, document.toId, document.toName)]);
+    if (this.form() !== form) {
+      return;
+    }
     this.sideOptions.set({ from, to });
+    // A new document whose place can only be one takes it.
+    const only = (side: Side | null, id: string | null | undefined, options: SelectOption[]) => side?.table === COST_CENTERS && !id && options.length === 1 ? options[0] : null;
+    if (this.isNew()) {
+      const [onlyFrom, onlyTo] = [only(form.from, document.fromId, from), only(form.to, document.toId, to)];
+      this.document.update(d => d && ({ ...d, ...(onlyFrom && !d.fromId ? { fromId: onlyFrom.value, fromName: onlyFrom.label } : {}),
+        ...(onlyTo && !d.toId ? { toId: onlyTo.value, toName: onlyTo.label } : {}) }));
+      if (onlyFrom || onlyTo) {
+        void this.loadBalances();
+      }
+    }
   }
 
   protected async searchSide(which: 'from' | 'to', query: string): Promise<void> {
-    const side = this.form()?.[which];
-    if (!side) {
+    const form = this.form();
+    const side = form?.[which];
+    if (!form || !side) {
       return;
     }
-    const page = await this.entities.lookup(side.scopeId, query, 50).catch(error => (reportPartFailed(error), ({ items: [] })));
-    const options = page.items.map(o => ({ value: o.id, label: o.name || o.code || o.id, hint: o.code ?? undefined }));
+    const options = await sideOptions(this.api, this.entities, form.typeId, which, side, query).catch(error => (reportPartFailed(error), []));
     this.sideOptions.update(all => ({ ...all, [which]: options }));
   }
 

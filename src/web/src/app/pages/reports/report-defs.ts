@@ -3,6 +3,7 @@ import { t } from '../../core/i18n';
 import { ChartSpec } from '../../ui/chart-option';
 import { formatNumber } from '../../ui/format';
 import { Column } from '../../ui/table';
+import { PartnerAccount, dailyBalance } from './partner-account';
 
 /** A filter a report takes; a lookup picks from a register's scope, a category from a register's categories. */
 export type FilterKind = 'period' | 'day' | 'stage' | 'account' | 'costCenter' | 'partner' | 'product' | 'documentCategories' | 'outputCategories' | 'inputCategories'
@@ -22,6 +23,8 @@ export interface ReportView {
   footer?: Record<string, string>;
   figures?: Figure[];
   chart?: { title: string; spec: ChartSpec };
+  /** A client's or supplier's account, shown in place of the table. */
+  account?: PartnerAccount;
 }
 
 export type Values = Partial<Record<FilterKind, string | string[] | null>> & { from?: string; to?: string };
@@ -55,7 +58,7 @@ export interface ReportDef {
 const money = (n: unknown) => formatNumber(Number(n ?? 0));
 const num = (key: string, label: string, width = '130px'): Column<Row> => ({ key, label: t(label), format: 'number', width, sortable: true });
 const text = (key: string, label: string, width?: string): Column<Row> => ({ key, label: t(label), width, sortable: true });
-const date = (key: string, label = 'Date'): Column<Row> => ({ key, label, format: 'date', width: '110px', sortable: true });
+const date = (key: string, label = 'Date'): Column<Row> => ({ key, label: t(label), format: 'date', width: '110px', sortable: true });
 
 /** A query string from filters: arrays repeat their key (category=a&category=b), empty ones are left out. */
 export function query(params: Record<string, string | string[] | null | undefined>): string {
@@ -93,7 +96,7 @@ const statementColumns: Column<Row>[] = [text('code', 'Line', '90px'), text('nam
 /** A running balance as a line chart over the posting dates. */
 function balanceChart(rows: Record<string, unknown>[], title: string): ReportView['chart'] {
   const points = rows.filter(r => r['postingDate']);
-  return points.length > 1 ? { title, spec: { kind: 'line', categories: points.map(r => String(r['postingDate'])), series: [{ name: 'Balance',
+  return points.length > 1 ? { title, spec: { kind: 'line', categories: points.map(r => String(r['postingDate'])), series: [{ name: t('Balance'),
     values: points.map(r => Number(r['balance'] ?? 0)) }], decimals: 2 } } : undefined;
 }
 
@@ -105,7 +108,18 @@ function ledgerView(lines: Record<string, unknown>[], extra: Figure[] = []): Rep
     rows: ids(lines),
     footer: { document: t('Total'), debit: money(debit), credit: money(credit), balance: money(closing) },
     figures: [...extra, { label: t('Debit'), value: money(debit) }, { label: t('Credit'), value: money(credit) }, { label: t('Closing balance'), value: money(closing) }],
-    chart: balanceChart(lines, 'Balance over the period'),
+    chart: balanceChart(lines, t('Balance over the period')),
+  };
+}
+
+/** A client's or supplier's account: what is open each way, the closing balance and its course. */
+function accountView(account: PartnerAccount): ReportView {
+  const m = account.matching;
+  return {
+    rows: [], account,
+    figures: [{ label: t('Opening balance'), value: money(account.opening) }, { label: t('Bills open to receive'), value: money(m.openToReceive) },
+      { label: t('Bills open to pay'), value: money(m.openToPay) }, { label: t('Closing balance'), value: money(account.closing) }],
+    chart: balanceChart(dailyBalance(account).map(p => ({ postingDate: p.day, balance: p.balance })), t('Balance over the period')),
   };
 }
 
@@ -171,11 +185,11 @@ export const REPORT_DEFS: Record<string, ReportDef> = {
   },
   'partner-ledger': {
     key: 'partner-ledger', filters: ['partner', 'period'], required: ['partner'],
-    data: v => ({ path: `partners/${v.partner}/ledger`, params: period(v) }),
+    data: v => ({ path: `partners/${v.partner}/account`, params: period(v) }),
     xlsx: v => `partners/${v.partner}/ledger/xlsx?${query(period(v))}`,
     pdf: v => `partners/${v.partner}/ledger/pdf?${query(period(v))}`,
-    columns: [date('postingDate'), text('code', 'Document', '130px'), text('category', 'Category'), num('debit', 'Debit'), num('credit', 'Credit'), num('balance', 'Balance')],
-    view: data => ledgerView(data as Record<string, unknown>[]),
+    columns: [],
+    view: data => accountView(data as PartnerAccount),
   },
   'staff-ledger': {
     key: 'staff-ledger', filters: ['employee', 'period'], required: ['employee'],
