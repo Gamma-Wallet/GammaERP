@@ -3,6 +3,7 @@
 Every action a person can do in Gamma ERP, by feature, in the same order as the menu. Each page says where the action is, who may do it, the steps, the result, what is refused, and the API call.
 
 - [Architecture](architecture.md): how the system is built.
+- [Import from Bilanc](system-settings/import-from-bilanc/README.md): bringing a company's data from the Bilanc accounting system.
 - [Open points](open-points.md): what is incomplete or still to decide, collected from every page.
 
 ## Features

@@ -35,3 +35,8 @@ the whole menu whatever module the side menu shows.
 
 The CI runs them only when started by hand (Actions › Checks › Run workflow, "e2e" ticked). Still to come: the point of sale's screens, period
 close, a depreciation run, the skins, accessibility checks and screenshot comparisons of `/kit`.
+
+## Related
+
+- [Start here](../../AGENTS.md): the map of this repository
+- [Architecture](../../.md/architecture.md)

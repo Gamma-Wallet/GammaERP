@@ -42,4 +42,4 @@ On **Claude Desktop**, use the same connector, or the token as above.
 
 ## What it can do
 
-The full list of tools, prompts and rules is in the user guide: `.md/mcp/`.
+The full list of tools, prompts and rules is in the user guide: [Gamma ERP with Claude](../../.md/mcp/README.md). The skill is [SKILL.md](skills/gamma-erp/SKILL.md).

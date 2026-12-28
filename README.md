@@ -33,17 +33,19 @@ There is no public sign-up. The first company and its administrator are made on 
 
 | Path | What |
 |---|---|
-| `src/backend` | The API: .NET 10, ASP.NET Core, EF Core on PostgreSQL, OpenIddict for sign-in. The MCP server is in `Gamma.Erp.Api/Mcp`. |
+| `src/backend` | The API: .NET 11, ASP.NET Core, EF Core on PostgreSQL, OpenIddict for sign-in. The MCP server is in `Gamma.Erp.Api/Mcp`. |
 | `src/web` | The screens: Angular 21 with its own components on the Angular CDK. |
-| `src/mcp-plugin` | A Claude Code plugin: the MCP connection and a skill. |
+| [`src/mcp-plugin`](src/mcp-plugin/README.md) | A Claude Code plugin: the MCP connection and a skill. |
 | `tools/starter-packs` | The scripts that build each country's configuration pack. |
 | `tests` | Unit, integration and end-to-end tests. |
-| `.md` | The user guide: every screen and action, with its rights, results, refusals and API. |
+| [`.md`](.md/README.md) | The user guide: every screen and action, with its rights, results, refusals and API. |
+| [`ER-Diagram`](ER-Diagram/README.md) | The database diagram. |
+| [`AGENTS.md`](AGENTS.md) | Where to find what, for AI assistants and new contributors. |
 | `deploy` | Docker images, compose file and settings. |
 
 ## Develop
 
-- **Backend:** `dotnet build src/backend/Gamma.Erp.Api/Gamma.Erp.Api.csproj`. The database schema is one EF Core migration in `src/backend/Gamma.Erp.Migrations`.
+- **Backend:** `dotnet build src/backend/Gamma.Erp.Api/Gamma.Erp.Api.csproj`. The database schema is the EF Core migrations in `src/backend/Gamma.Erp.Migrations`.
 - **Web:** `cd src/web && npm install && npx ng serve`. The development server sends API calls to `http://localhost:5080`.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before sending a change.

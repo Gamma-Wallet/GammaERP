@@ -140,6 +140,7 @@ The same Export, Template and Import show on these screens, for those with Migra
 
 ## Related
 
+- [Import from Bilanc](import-from-bilanc/README.md)
 - [Migration steps](migration-steps.md)
 - [Document types](document-types.md)
 - [Create a company](../getting-started/create-a-company.md)

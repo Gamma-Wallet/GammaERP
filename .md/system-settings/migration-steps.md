@@ -92,5 +92,6 @@ API: `GET /config/migration-items`, `POST /config/migration-items`, `DELETE /con
 
 ## Related
 
+- [Import from Bilanc](import-from-bilanc/README.md)
 - [Migration](migration.md)
 - [Configuration screens](configuration-screens.md)

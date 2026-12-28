@@ -48,4 +48,4 @@ Only administrators set up a company. A brand-new organisation is made on the se
 6. Point-of-sale settings.
 7. The skin.
 
-Opening balances and stock come in on the Migration screen.
+Opening balances and stock come in on the Migration screen, or with the `migration` tool: read `system-settings/migration.md` with `read_guide` first. For a company that used Bilanc, read `system-settings/import-from-bilanc/README.md`.

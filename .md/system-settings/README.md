@@ -7,6 +7,7 @@ The System settings menu: how data comes in, how documents are configured, and h
 | [configuration-screens.md](configuration-screens.md) | The table and form every configuration list shares. |
 | [migration.md](migration.md) | The Migration screen: Export, Template, Import, Confirm. |
 | [migration-steps.md](migration-steps.md) | Migration steps: the configured list of steps and their order. |
+| [import-from-bilanc/](import-from-bilanc/README.md) | Bringing a company's data from the Bilanc accounting system. |
 | [document-types.md](document-types.md) | Document types: General and Users tabs. |
 | [document-type-sides.md](document-type-sides.md) | Document types: From / To tab. |
 | [document-type-transactions.md](document-type-transactions.md) | Document types: Transaction types, VAT groups and Payment methods tabs. |
