@@ -93,6 +93,7 @@ public static class RowLevelSecurity
     /// company set, only <c>tenant_isolation</c> lets rows through. Made again when present, so it can run on any table.
     /// </summary>
     public static string FreePolicySql(string schema, string table) => $"""
+        {FreeRoleSql()}
         DROP POLICY IF EXISTS {FreePolicy} ON {schema}.{table};
         CREATE POLICY {FreePolicy} ON {schema}.{table} TO {FreeRole}
           USING (NULLIF(current_setting('{TenantConnectionInterceptor.TenantSetting}', true), '') IS NULL)

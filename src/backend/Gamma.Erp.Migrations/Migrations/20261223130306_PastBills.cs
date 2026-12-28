@@ -11,14 +11,8 @@ public partial class PastBills : Migration
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.AlterColumn<Guid>(
-            name: "fiscal_provider_id",
-            schema: "payments",
-            table: "tbl_fiscal_receipt",
-            type: "uuid",
-            nullable: true,
-            oldClrType: typeof(Guid),
-            oldType: "uuid");
+        // IF EXISTS: a database made by 0.1.5-gamma has no fiscal tables yet; its schema repair (SCHEMA_REPAIR=true) adds them after the migrations.
+        migrationBuilder.Sql("ALTER TABLE IF EXISTS payments.tbl_fiscal_receipt ALTER COLUMN fiscal_provider_id DROP NOT NULL;");
 
         migrationBuilder.AddColumn<string>(
             name: "archive_reference",
