@@ -176,6 +176,11 @@ public sealed partial class EntityService<TCategory, TType, TTypeCategory, TType
                     property.Active) =
                 (Text(dto.Name) ?? throw ValidationException.For($"properties[{i}].name", "A name is required."), Text(dto.Description), dto.Required, dto.Kind,
                  dto.SortOrder == 0 ? i + 1 : dto.SortOrder, dto.ElementsId, dto.IsFile, dto.ShownForChoiceId, dto.Active);
+            if ((object)property is Gamma.Erp.Models.Employees.EmployeeTypeInfo staff)
+            {
+                staff.ShownOnPayslip = dto.ShownOnPayslip && Gamma.Erp.Models.Employees.EmployeeTypeInfo.Prints(dto.Kind);
+            }
+
             TranslatedText.Complete(property, await visibility.CompanyLanguageAsync(ct).ConfigureAwait(false));
             await db.SaveChangesAsync(ct).ConfigureAwait(false);
 

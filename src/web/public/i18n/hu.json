@@ -1685,5 +1685,6 @@
 "New pay setting": "Új bérbeállítás",
 "Leave the pay rate empty to stop paying the item from this day.": "Hagyja üresen a bérdíjat, ha ettől a naptól nem fizeti a bérelemet.",
 "Take out this pay setting?": "Kiveszi ezt a bérbeállítást?",
-"The setting before it is in force again. Payslips already made do not change.": "Az előző beállítás lesz újra érvényes. A már elkészült bérjegyzékek nem változnak."
+"The setting before it is in force again. Payslips already made do not change.": "Az előző beállítás lesz újra érvényes. A már elkészült bérjegyzékek nem változnak.",
+"Show on the payslip": "Megjelenítés a bérjegyzéken"
 }

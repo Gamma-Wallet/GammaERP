@@ -160,6 +160,11 @@ export class TypeEditor {
     });
   }
 
+  /** A payslip prints texts, numbers, dates and choices; not a picture, a place on the map or another row. */
+  protected prints(p: PropertyDraft): boolean {
+    return ![PropertyKind.Photo, PropertyKind.Location, PropertyKind.Lookup].includes(p.kind);
+  }
+
   protected hasChoices(p: PropertyDraft): boolean {
     return HAS_CHOICES.includes(p.kind);
   }

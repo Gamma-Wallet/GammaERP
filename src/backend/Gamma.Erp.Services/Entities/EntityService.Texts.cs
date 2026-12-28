@@ -48,6 +48,7 @@ public sealed partial class EntityService<TCategory, TType, TTypeCategory, TType
         {
             Id = p.Id, OwnerId = p.OwnerId, Active = p.Active, Name = Values(p.Name), Code = p.Code, UsedByErp = PropertyCodes.UsedByErp(p.Code), Description = p.Description is null ? null : Values(p.Description), Required = p.Required,
             Kind = p.Kind, SortOrder = p.SortOrder, ElementsId = p.ElementsId, IsFile = p.IsFile, ShownForChoiceId = p.ShownForChoiceId,
+            ShownOnPayslip = p is Gamma.Erp.Models.Employees.EmployeeTypeInfo { ShownOnPayslip: true },
             Choices = [.. choices[p.Id].Select(c => new TypeInfoChoiceDto { Id = c.Id, Active = c.Active, Name = Values(c.Name), Description = c.Description is null ? null : Values(c.Description) })],
         })],
     };

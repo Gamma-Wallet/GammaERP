@@ -1685,5 +1685,6 @@
 "New pay setting": "Nieuwe looninstelling",
 "Leave the pay rate empty to stop paying the item from this day.": "Laat het loontarief leeg om de component vanaf deze dag niet meer te betalen.",
 "Take out this pay setting?": "Deze looninstelling eruit halen?",
-"The setting before it is in force again. Payslips already made do not change.": "De vorige instelling geldt weer. Al gemaakte loonstroken veranderen niet."
+"The setting before it is in force again. Payslips already made do not change.": "De vorige instelling geldt weer. Al gemaakte loonstroken veranderen niet.",
+"Show on the payslip": "Tonen op de loonstrook"
 }

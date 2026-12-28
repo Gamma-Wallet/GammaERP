@@ -1685,5 +1685,6 @@
 "New pay setting": "Neue Lohneinstellung",
 "Leave the pay rate empty to stop paying the item from this day.": "Lassen Sie den Lohnsatz leer, um die Lohnart ab diesem Tag nicht mehr zu zahlen.",
 "Take out this pay setting?": "Diese Lohneinstellung herausnehmen?",
-"The setting before it is in force again. Payslips already made do not change.": "Die vorherige Einstellung gilt wieder. Bereits erstellte Abrechnungen ändern sich nicht."
+"The setting before it is in force again. Payslips already made do not change.": "Die vorherige Einstellung gilt wieder. Bereits erstellte Abrechnungen ändern sich nicht.",
+"Show on the payslip": "Auf der Lohnabrechnung zeigen"
 }

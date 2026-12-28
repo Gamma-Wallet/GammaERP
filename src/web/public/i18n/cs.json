@@ -1685,5 +1685,6 @@
 "New pay setting": "Nové nastavení mzdy",
 "Leave the pay rate empty to stop paying the item from this day.": "Nechte sazbu prázdnou, pokud se složka od tohoto dne nemá platit.",
 "Take out this pay setting?": "Odebrat toto nastavení mzdy?",
-"The setting before it is in force again. Payslips already made do not change.": "Znovu platí předchozí nastavení. Už vytvořené výplatní pásky se nemění."
+"The setting before it is in force again. Payslips already made do not change.": "Znovu platí předchozí nastavení. Už vytvořené výplatní pásky se nemění.",
+"Show on the payslip": "Zobrazit na výplatní pásce"
 }

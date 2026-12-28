@@ -22,6 +22,7 @@ Accounts, VAT rates, posting groups, document types, numbering, pay items, menus
 | Lines of the balance sheet or profit and loss | [statement lines](accounting/statement-lines.md) | the same |
 | What a document type does, or who uses it | [document types](system-settings/document-types.md), [document flows](system-settings/document-flows.md) | the same, and `document_types` |
 | Pay items and payslips | [payroll](payroll/README.md) | `save_register_row`, `register_setup` |
+| Staff details, and what a payslip prints | [employees](company/employees.md) | `save_register_type`, `save_register_row` |
 | What an employee is paid | [pay settings](payroll/pay-settings.md) | `pay_settings`, `set_pay_settings` |
 | Types, categories and properties of a register | [types and categories](system-settings/types-and-categories.md) | `register_setup`, `save_register_type`, `save_register_category` |
 | The menu | [menu](system-settings/menu.md) | `save_configuration_row` |

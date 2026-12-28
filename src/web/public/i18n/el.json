@@ -1685,5 +1685,6 @@
 "New pay setting": "Νέα ρύθμιση αμοιβής",
 "Leave the pay rate empty to stop paying the item from this day.": "Αφήστε κενή την αμοιβή για να σταματήσει η πληρωμή του στοιχείου από αυτή την ημέρα.",
 "Take out this pay setting?": "Να αφαιρεθεί αυτή η ρύθμιση αμοιβής;",
-"The setting before it is in force again. Payslips already made do not change.": "Η προηγούμενη ρύθμιση ισχύει ξανά. Οι αποδείξεις μισθοδοσίας που έγιναν δεν αλλάζουν."
+"The setting before it is in force again. Payslips already made do not change.": "Η προηγούμενη ρύθμιση ισχύει ξανά. Οι αποδείξεις μισθοδοσίας που έγιναν δεν αλλάζουν.",
+"Show on the payslip": "Εμφάνιση στην απόδειξη μισθοδοσίας"
 }

@@ -1685,5 +1685,6 @@
 "New pay setting": "Нова настройка на заплатата",
 "Leave the pay rate empty to stop paying the item from this day.": "Оставете ставката празна, за да спре плащането на елемента от този ден.",
 "Take out this pay setting?": "Да се премахне ли тази настройка?",
-"The setting before it is in force again. Payslips already made do not change.": "Предишната настройка отново е в сила. Вече направените фишове не се променят."
+"The setting before it is in force again. Payslips already made do not change.": "Предишната настройка отново е в сила. Вече направените фишове не се променят.",
+"Show on the payslip": "Показвай във фиша за заплата"
 }

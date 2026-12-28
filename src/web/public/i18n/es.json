@@ -1685,5 +1685,6 @@
 "New pay setting": "Nuevo ajuste de nómina",
 "Leave the pay rate empty to stop paying the item from this day.": "Deje la tarifa vacía para dejar de pagar el concepto desde este día.",
 "Take out this pay setting?": "¿Quitar este ajuste de nómina?",
-"The setting before it is in force again. Payslips already made do not change.": "El ajuste anterior vuelve a estar en vigor. Las nóminas ya hechas no cambian."
+"The setting before it is in force again. Payslips already made do not change.": "El ajuste anterior vuelve a estar en vigor. Las nóminas ya hechas no cambian.",
+"Show on the payslip": "Mostrar en la nómina"
 }

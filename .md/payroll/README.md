@@ -12,8 +12,8 @@ The Payroll menu: what employees are paid, their payslips, and what is owed to t
 
 All of it is configuration. Nothing here needs a change in the code.
 
-1. **Existing companies only:** apply the [configuration updates](../system-settings/configuration-updates.md) `2026-12-28-payslips`, then `2026-12-28-pay-settings`. A company made later has both.
-2. **Employees:** add them under [Employees](../company/employees.md).
+1. **Existing companies only:** apply the [configuration updates](../system-settings/configuration-updates.md) `2026-12-28-payslips`, then `2026-12-28-pay-settings`, then `2026-12-28-staff-details`. A company made later has them.
+2. **Employees:** add them under [Employees](../company/employees.md), with their personal number, social insurance number, IBAN and the other details. [Choose which ones the payslip prints](../company/employees.md#choose-the-details-and-what-a-payslip-prints).
 3. **Pay items:** in Products and services, add a product of type Pay item for each thing on a payslip, with its category and unit.
 
    | Category | For example | Unit |
@@ -32,7 +32,8 @@ All of it is configuration. Nothing here needs a change in the code.
 1. Make a [payslip](../documents/categories/payslips.md) for each employee: one payslip, one line per pay item. The rate comes from the pay settings.
 2. Type the insurance and tax amounts. The ERP does not work them out yet.
 3. Check, and post.
-4. Pay with a Wage payment. The staff ledger shows what is still owed.
+4. [Print](../documents/categories/payslips.md#print-it) the payslip for the employee.
+5. Pay with a Wage payment. The staff ledger shows what is still owed.
 
 ## With Claude
 

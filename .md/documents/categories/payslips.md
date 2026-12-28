@@ -44,6 +44,22 @@ Refused when:
 - `NotConfiguredError`: the pay item is in another category than the kind of line holds, e.g. a salary on a deduction line.
 - `NoScenarioError`: the pay item's category has no posting group.
 
+### Print it
+
+Press **More › Print** on the payslip. It is in the company's language and shows:
+
+- the company's name, logo and details;
+- the month of the document date, and the employee with the details ticked [Show on the payslip](../../company/employees.md#choose-the-details-and-what-a-payslip-prints) that are filled in;
+- the earnings, with quantity, rate and amount, and the gross pay;
+- the deductions and their total;
+- the **net to pay**, and the IBAN it goes to;
+- the employer costs, apart, because they are not taken from the pay;
+- the closing text of the [print template](../../system-settings/print-templates.md), if there is one.
+
+A draft prints the employee's details as they are now. Posting keeps a copy with the payslip (`tbl_payslip_detail`), so a new IBAN or address never changes a payslip already posted. Its reversal prints the same details. A payslip posted before this was added prints none.
+
+API: `GET /documents/{id}/pdf`
+
 ### Pay it
 
 Make a [Wage payment](cash-desk.md) to the employee. The payslip and the payment meet on the employee's balance: see the staff ledger in Payroll. A payment does not name the payslip it pays.

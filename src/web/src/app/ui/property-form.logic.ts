@@ -36,6 +36,8 @@ export interface Property {
   /** For a lookup: the entity it picks from. */
   elementsId?: string | null;
   isFile?: boolean;
+  /** For an employee's property: printed on the payslips. */
+  shownOnPayslip?: boolean;
   /** The activating-list choice that shows this property; empty: always shown. */
   shownForChoiceId?: string | null;
   /** A fixed key the engine finds the property by, e.g. BARCODE. */

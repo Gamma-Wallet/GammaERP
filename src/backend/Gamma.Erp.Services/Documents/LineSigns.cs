@@ -26,6 +26,8 @@ public sealed class LineSigns
     public int Of(Transaction line)
     {
         ArgumentNullException.ThrowIfNull(line);
-        return signs.GetValueOrDefault(line.TypeId, 1);
+        return Of(line.TypeId);
     }
+
+    public int Of(Guid lineType) => signs.GetValueOrDefault(lineType, 1);
 }

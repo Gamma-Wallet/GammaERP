@@ -151,7 +151,11 @@ public sealed partial class EntityService<TCategory, TType, TTypeCategory, TType
             return null;
         }
 
-        var values = await db.Set<TInfo>().AsNoTracking().Where(v => v.ElementId == id).ToListAsync(ct).ConfigureAwait(false);
+        // An employee's details (social insurance number, IBAN…) are for those who keep the staff register: whoever only picks staff on another screen
+        // (a cashier) sees the name.
+        var values = typeof(TElement) == typeof(Gamma.Erp.Models.Employees.Employee) && !await MayWriteElementAsync(id, ct).ConfigureAwait(false)
+            && !await visibility.OpensScreenAsync(["entities"], ["employees"], ct).ConfigureAwait(false)
+            ? [] : await db.Set<TInfo>().AsNoTracking().Where(v => v.ElementId == id).ToListAsync(ct).ConfigureAwait(false);
         return ToDto(element, categories, values, access.Where(a => a.UserId is not null).Select(a => a.UserId!.Value), access.Where(a => a.RoleId is not null).Select(a => a.RoleId!.Value));
     }
 

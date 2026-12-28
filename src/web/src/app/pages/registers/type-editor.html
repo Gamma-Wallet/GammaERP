@@ -87,7 +87,12 @@
             }
           </div>
           <div class="property-side">
-            <ui-checkbox [checked]="p.required" (checkedChange)="setProperty(i, { required: $event })">{{ 'Required' | t }}</ui-checkbox>
+            <div class="property-ticks">
+              <ui-checkbox [checked]="p.required" (checkedChange)="setProperty(i, { required: $event })">{{ 'Required' | t }}</ui-checkbox>
+              @if (data.register.key === 'employees' && prints(p)) {
+                <ui-checkbox [checked]="!!p.shownOnPayslip" (checkedChange)="setProperty(i, { shownOnPayslip: $event })">{{ 'Show on the payslip' | t }}</ui-checkbox>
+              }
+            </div>
             <div class="row-buttons">
               <button uiButton variant="quiet" size="small" [iconOnly]="true" [attr.aria-label]="'Move up' | t" [disabled]="first" (click)="move(i, -1)"><ui-icon name="arrow-up" [size]="14" /></button>
               <button uiButton variant="quiet" size="small" [iconOnly]="true" [attr.aria-label]="'Move down' | t" [disabled]="last" (click)="move(i, 1)"><ui-icon name="arrow-down" [size]="14" /></button>

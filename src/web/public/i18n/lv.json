@@ -1685,5 +1685,6 @@
 "New pay setting": "Jauns algas iestatījums",
 "Leave the pay rate empty to stop paying the item from this day.": "Atstājiet likmi tukšu, lai no šīs dienas elementu vairs nemaksātu.",
 "Take out this pay setting?": "Izņemt šo algas iestatījumu?",
-"The setting before it is in force again. Payslips already made do not change.": "Atkal ir spēkā iepriekšējais iestatījums. Jau izveidotās algas lapas nemainās."
+"The setting before it is in force again. Payslips already made do not change.": "Atkal ir spēkā iepriekšējais iestatījums. Jau izveidotās algas lapas nemainās.",
+"Show on the payslip": "Rādīt algas lapā"
 }

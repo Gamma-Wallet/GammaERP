@@ -28314,6 +28314,10 @@
           "isFile": {
             "type": "boolean"
           },
+          "shownOnPayslip": {
+            "type": "boolean",
+            "description": "For an employee's property: printed on the employee's payslips."
+          },
           "shownForChoiceId": {
             "type": [
               "null",

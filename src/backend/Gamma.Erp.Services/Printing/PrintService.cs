@@ -34,18 +34,33 @@ public sealed partial class PrintService(ErpDbContext db, DocumentService docume
         var type = await db.Set<DocumentType>().AsNoTracking().FirstOrDefaultAsync(t => t.Id == document.TypeId, ct).ConfigureAwait(false);
         var template = await db.Set<Template>().AsNoTracking().Where(t => t.DocumentTypeId == document.TypeId && t.Active).FirstOrDefaultAsync(ct).ConfigureAwait(false);
         var title = $"{template?.LongName ?? type?.Name.In(language) ?? Word(language, "document")} {document.Code}".Trim();
+        var payslipOf = await new Payroll.PayslipDetails(db, visibility).EmployeeAsync(document.TypeId, document.FromId, document.ToId, ct).ConfigureAwait(false);
+        string Heading(string key) => payslipOf is null ? Word(language, key) : PayslipWords.Word(language, key);
         var (pdf, section) = Page(await CompanyNameAsync(document.CompanyId, language, ct).ConfigureAwait(false), title,
-            $"{Word(language, "date")}: {Day(document.DocumentDate ?? document.PostingDate, culture)}", language);
+            $"{Heading("date")}: {Day(document.DocumentDate ?? document.PostingDate, culture)}", language, pageWord: Heading("page"));
         if (!document.Posted)
         {
-            var mark = section.AddParagraph(Word(language, "notPosted"));
+            var mark = section.AddParagraph(Heading("notPosted"));
             mark.Format.Font.Bold = true;
             mark.Format.Font.Color = MigraDoc.DocumentObjectModel.Colors.DarkRed;
         }
 
         if (document.ReversedDocumentCode is { } reversed)
         {
-            section.AddParagraph($"{Word(language, "reverses")}: {reversed}").Format.Font.Bold = true;
+            var reverses = section.AddParagraph($"{Heading("reverses")}: {reversed}");
+            reverses.Format.Font.Bold = true;
+            reverses.Format.SpaceAfter = MigraDoc.DocumentObjectModel.Unit.FromPoint(6);
+        }
+
+        if (payslipOf is { } employee)
+        {
+            await PayslipAsync(section, document, employee, language, culture, ct).ConfigureAwait(false);
+            if (!string.IsNullOrWhiteSpace(template?.Body))
+            {
+                section.AddParagraph(template.Body).Format.SpaceBefore = MigraDoc.DocumentObjectModel.Unit.FromPoint(12);
+            }
+
+            return new PdfFile(Render(pdf), $"{FileNamePart(type?.Code ?? "document")}-{FileNamePart(document.Code ?? id.ToString("N"))}.pdf");
         }
 
         section.AddParagraph($"{Word(language, "from")}: {document.FromName}");

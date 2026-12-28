@@ -1,0 +1,1616 @@
+{
+ "name": "2026-12-28-staff-details",
+ "title": "Staff details: personal and social insurance numbers, bank account and more, printed on the payslip",
+ "country": "DE",
+ "since": "HEAD",
+ "made": "2026-12-28",
+ "entries": [
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:ADMINISTRATOR_JOB_TITLE",
+   "row": {
+    "Key": "employee_type_info:staff:ADMINISTRATOR_JOB_TITLE",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:ADMINISTRATOR",
+    "Name": {
+     "en": "Job title",
+     "de": "Berufsbezeichnung"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 1.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "JOB_TITLE",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "JOB_TITLE",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 1.0,
+    "TypeId": "employee_type:ADMINISTRATOR"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:ADMINISTRATOR_PERSONAL_NUMBER",
+   "row": {
+    "Key": "employee_type_info:staff:ADMINISTRATOR_PERSONAL_NUMBER",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:ADMINISTRATOR",
+    "Name": {
+     "en": "Personal number",
+     "de": "Personennummer"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 2.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "PERSONAL_NUMBER",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "PERSONAL_NUMBER",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 2.0,
+    "TypeId": "employee_type:ADMINISTRATOR"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:ADMINISTRATOR_SOCIAL_INSURANCE_NUMBER",
+   "row": {
+    "Key": "employee_type_info:staff:ADMINISTRATOR_SOCIAL_INSURANCE_NUMBER",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:ADMINISTRATOR",
+    "Name": {
+     "en": "Social insurance number",
+     "de": "Sozialversicherungsnummer"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 3.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "SOCIAL_INSURANCE_NUMBER",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "SOCIAL_INSURANCE_NUMBER",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 3.0,
+    "TypeId": "employee_type:ADMINISTRATOR"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:ADMINISTRATOR_PERSONAL_TAX_NUMBER",
+   "row": {
+    "Key": "employee_type_info:staff:ADMINISTRATOR_PERSONAL_TAX_NUMBER",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:ADMINISTRATOR",
+    "Name": {
+     "en": "Personal tax number",
+     "de": "Persönliche Steuernummer"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 4.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "PERSONAL_TAX_NUMBER",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "PERSONAL_TAX_NUMBER",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 4.0,
+    "TypeId": "employee_type:ADMINISTRATOR"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:ADMINISTRATOR_HOME_ADDRESS",
+   "row": {
+    "Key": "employee_type_info:staff:ADMINISTRATOR_HOME_ADDRESS",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:ADMINISTRATOR",
+    "Name": {
+     "en": "Address",
+     "de": "Anschrift"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 5.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "HOME_ADDRESS",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "HOME_ADDRESS",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 5.0,
+    "TypeId": "employee_type:ADMINISTRATOR"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:ADMINISTRATOR_EMPLOYED_SINCE",
+   "row": {
+    "Key": "employee_type_info:staff:ADMINISTRATOR_EMPLOYED_SINCE",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:ADMINISTRATOR",
+    "Name": {
+     "en": "Employed since",
+     "de": "Beschäftigt seit"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 4,
+    "SortOrder": 6.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "EMPLOYED_SINCE",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "EMPLOYED_SINCE",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 4,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 6.0,
+    "TypeId": "employee_type:ADMINISTRATOR"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:ADMINISTRATOR_BANK_NAME",
+   "row": {
+    "Key": "employee_type_info:staff:ADMINISTRATOR_BANK_NAME",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:ADMINISTRATOR",
+    "Name": {
+     "en": "Bank",
+     "de": "Bank"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 7.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "BANK_NAME",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "BANK_NAME",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 7.0,
+    "TypeId": "employee_type:ADMINISTRATOR"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:ADMINISTRATOR_IBAN",
+   "row": {
+    "Key": "employee_type_info:staff:ADMINISTRATOR_IBAN",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:ADMINISTRATOR",
+    "Name": {
+     "en": "IBAN",
+     "de": "IBAN"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 8.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "IBAN",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "IBAN",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 8.0,
+    "TypeId": "employee_type:ADMINISTRATOR"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:ADMINISTRATOR_BIC",
+   "row": {
+    "Key": "employee_type_info:staff:ADMINISTRATOR_BIC",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:ADMINISTRATOR",
+    "Name": {
+     "en": "BIC",
+     "de": "BIC"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 9.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "BIC",
+    "ShownOnPayslip": false
+   },
+   "match": {
+    "Code": "BIC",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": false,
+    "SortOrder": 9.0,
+    "TypeId": "employee_type:ADMINISTRATOR"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:FINANCIER_JOB_TITLE",
+   "row": {
+    "Key": "employee_type_info:staff:FINANCIER_JOB_TITLE",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:FINANCIER",
+    "Name": {
+     "en": "Job title",
+     "de": "Berufsbezeichnung"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 1.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "JOB_TITLE",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "JOB_TITLE",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 1.0,
+    "TypeId": "employee_type:FINANCIER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:FINANCIER_PERSONAL_NUMBER",
+   "row": {
+    "Key": "employee_type_info:staff:FINANCIER_PERSONAL_NUMBER",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:FINANCIER",
+    "Name": {
+     "en": "Personal number",
+     "de": "Personennummer"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 2.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "PERSONAL_NUMBER",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "PERSONAL_NUMBER",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 2.0,
+    "TypeId": "employee_type:FINANCIER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:FINANCIER_SOCIAL_INSURANCE_NUMBER",
+   "row": {
+    "Key": "employee_type_info:staff:FINANCIER_SOCIAL_INSURANCE_NUMBER",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:FINANCIER",
+    "Name": {
+     "en": "Social insurance number",
+     "de": "Sozialversicherungsnummer"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 3.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "SOCIAL_INSURANCE_NUMBER",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "SOCIAL_INSURANCE_NUMBER",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 3.0,
+    "TypeId": "employee_type:FINANCIER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:FINANCIER_PERSONAL_TAX_NUMBER",
+   "row": {
+    "Key": "employee_type_info:staff:FINANCIER_PERSONAL_TAX_NUMBER",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:FINANCIER",
+    "Name": {
+     "en": "Personal tax number",
+     "de": "Persönliche Steuernummer"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 4.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "PERSONAL_TAX_NUMBER",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "PERSONAL_TAX_NUMBER",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 4.0,
+    "TypeId": "employee_type:FINANCIER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:FINANCIER_HOME_ADDRESS",
+   "row": {
+    "Key": "employee_type_info:staff:FINANCIER_HOME_ADDRESS",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:FINANCIER",
+    "Name": {
+     "en": "Address",
+     "de": "Anschrift"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 5.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "HOME_ADDRESS",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "HOME_ADDRESS",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 5.0,
+    "TypeId": "employee_type:FINANCIER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:FINANCIER_EMPLOYED_SINCE",
+   "row": {
+    "Key": "employee_type_info:staff:FINANCIER_EMPLOYED_SINCE",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:FINANCIER",
+    "Name": {
+     "en": "Employed since",
+     "de": "Beschäftigt seit"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 4,
+    "SortOrder": 6.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "EMPLOYED_SINCE",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "EMPLOYED_SINCE",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 4,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 6.0,
+    "TypeId": "employee_type:FINANCIER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:FINANCIER_BANK_NAME",
+   "row": {
+    "Key": "employee_type_info:staff:FINANCIER_BANK_NAME",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:FINANCIER",
+    "Name": {
+     "en": "Bank",
+     "de": "Bank"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 7.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "BANK_NAME",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "BANK_NAME",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 7.0,
+    "TypeId": "employee_type:FINANCIER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:FINANCIER_IBAN",
+   "row": {
+    "Key": "employee_type_info:staff:FINANCIER_IBAN",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:FINANCIER",
+    "Name": {
+     "en": "IBAN",
+     "de": "IBAN"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 8.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "IBAN",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "IBAN",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 8.0,
+    "TypeId": "employee_type:FINANCIER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:FINANCIER_BIC",
+   "row": {
+    "Key": "employee_type_info:staff:FINANCIER_BIC",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:FINANCIER",
+    "Name": {
+     "en": "BIC",
+     "de": "BIC"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 9.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "BIC",
+    "ShownOnPayslip": false
+   },
+   "match": {
+    "Code": "BIC",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": false,
+    "SortOrder": 9.0,
+    "TypeId": "employee_type:FINANCIER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WAREHOUSE_JOB_TITLE",
+   "row": {
+    "Key": "employee_type_info:staff:WAREHOUSE_JOB_TITLE",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WAREHOUSE",
+    "Name": {
+     "en": "Job title",
+     "de": "Berufsbezeichnung"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 1.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "JOB_TITLE",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "JOB_TITLE",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 1.0,
+    "TypeId": "employee_type:WAREHOUSE"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WAREHOUSE_PERSONAL_NUMBER",
+   "row": {
+    "Key": "employee_type_info:staff:WAREHOUSE_PERSONAL_NUMBER",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WAREHOUSE",
+    "Name": {
+     "en": "Personal number",
+     "de": "Personennummer"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 2.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "PERSONAL_NUMBER",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "PERSONAL_NUMBER",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 2.0,
+    "TypeId": "employee_type:WAREHOUSE"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WAREHOUSE_SOCIAL_INSURANCE_NUMBER",
+   "row": {
+    "Key": "employee_type_info:staff:WAREHOUSE_SOCIAL_INSURANCE_NUMBER",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WAREHOUSE",
+    "Name": {
+     "en": "Social insurance number",
+     "de": "Sozialversicherungsnummer"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 3.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "SOCIAL_INSURANCE_NUMBER",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "SOCIAL_INSURANCE_NUMBER",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 3.0,
+    "TypeId": "employee_type:WAREHOUSE"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WAREHOUSE_PERSONAL_TAX_NUMBER",
+   "row": {
+    "Key": "employee_type_info:staff:WAREHOUSE_PERSONAL_TAX_NUMBER",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WAREHOUSE",
+    "Name": {
+     "en": "Personal tax number",
+     "de": "Persönliche Steuernummer"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 4.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "PERSONAL_TAX_NUMBER",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "PERSONAL_TAX_NUMBER",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 4.0,
+    "TypeId": "employee_type:WAREHOUSE"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WAREHOUSE_HOME_ADDRESS",
+   "row": {
+    "Key": "employee_type_info:staff:WAREHOUSE_HOME_ADDRESS",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WAREHOUSE",
+    "Name": {
+     "en": "Address",
+     "de": "Anschrift"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 5.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "HOME_ADDRESS",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "HOME_ADDRESS",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 5.0,
+    "TypeId": "employee_type:WAREHOUSE"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WAREHOUSE_EMPLOYED_SINCE",
+   "row": {
+    "Key": "employee_type_info:staff:WAREHOUSE_EMPLOYED_SINCE",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WAREHOUSE",
+    "Name": {
+     "en": "Employed since",
+     "de": "Beschäftigt seit"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 4,
+    "SortOrder": 6.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "EMPLOYED_SINCE",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "EMPLOYED_SINCE",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 4,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 6.0,
+    "TypeId": "employee_type:WAREHOUSE"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WAREHOUSE_BANK_NAME",
+   "row": {
+    "Key": "employee_type_info:staff:WAREHOUSE_BANK_NAME",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WAREHOUSE",
+    "Name": {
+     "en": "Bank",
+     "de": "Bank"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 7.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "BANK_NAME",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "BANK_NAME",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 7.0,
+    "TypeId": "employee_type:WAREHOUSE"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WAREHOUSE_IBAN",
+   "row": {
+    "Key": "employee_type_info:staff:WAREHOUSE_IBAN",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WAREHOUSE",
+    "Name": {
+     "en": "IBAN",
+     "de": "IBAN"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 8.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "IBAN",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "IBAN",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 8.0,
+    "TypeId": "employee_type:WAREHOUSE"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WAREHOUSE_BIC",
+   "row": {
+    "Key": "employee_type_info:staff:WAREHOUSE_BIC",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WAREHOUSE",
+    "Name": {
+     "en": "BIC",
+     "de": "BIC"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 9.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "BIC",
+    "ShownOnPayslip": false
+   },
+   "match": {
+    "Code": "BIC",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": false,
+    "SortOrder": 9.0,
+    "TypeId": "employee_type:WAREHOUSE"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:DRIVER_JOB_TITLE",
+   "row": {
+    "Key": "employee_type_info:staff:DRIVER_JOB_TITLE",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:DRIVER",
+    "Name": {
+     "en": "Job title",
+     "de": "Berufsbezeichnung"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 1.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "JOB_TITLE",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "JOB_TITLE",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 1.0,
+    "TypeId": "employee_type:DRIVER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:DRIVER_PERSONAL_NUMBER",
+   "row": {
+    "Key": "employee_type_info:staff:DRIVER_PERSONAL_NUMBER",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:DRIVER",
+    "Name": {
+     "en": "Personal number",
+     "de": "Personennummer"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 2.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "PERSONAL_NUMBER",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "PERSONAL_NUMBER",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 2.0,
+    "TypeId": "employee_type:DRIVER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:DRIVER_SOCIAL_INSURANCE_NUMBER",
+   "row": {
+    "Key": "employee_type_info:staff:DRIVER_SOCIAL_INSURANCE_NUMBER",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:DRIVER",
+    "Name": {
+     "en": "Social insurance number",
+     "de": "Sozialversicherungsnummer"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 3.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "SOCIAL_INSURANCE_NUMBER",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "SOCIAL_INSURANCE_NUMBER",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 3.0,
+    "TypeId": "employee_type:DRIVER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:DRIVER_PERSONAL_TAX_NUMBER",
+   "row": {
+    "Key": "employee_type_info:staff:DRIVER_PERSONAL_TAX_NUMBER",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:DRIVER",
+    "Name": {
+     "en": "Personal tax number",
+     "de": "Persönliche Steuernummer"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 4.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "PERSONAL_TAX_NUMBER",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "PERSONAL_TAX_NUMBER",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 4.0,
+    "TypeId": "employee_type:DRIVER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:DRIVER_HOME_ADDRESS",
+   "row": {
+    "Key": "employee_type_info:staff:DRIVER_HOME_ADDRESS",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:DRIVER",
+    "Name": {
+     "en": "Address",
+     "de": "Anschrift"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 5.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "HOME_ADDRESS",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "HOME_ADDRESS",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 5.0,
+    "TypeId": "employee_type:DRIVER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:DRIVER_EMPLOYED_SINCE",
+   "row": {
+    "Key": "employee_type_info:staff:DRIVER_EMPLOYED_SINCE",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:DRIVER",
+    "Name": {
+     "en": "Employed since",
+     "de": "Beschäftigt seit"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 4,
+    "SortOrder": 6.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "EMPLOYED_SINCE",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "EMPLOYED_SINCE",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 4,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 6.0,
+    "TypeId": "employee_type:DRIVER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:DRIVER_BANK_NAME",
+   "row": {
+    "Key": "employee_type_info:staff:DRIVER_BANK_NAME",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:DRIVER",
+    "Name": {
+     "en": "Bank",
+     "de": "Bank"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 7.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "BANK_NAME",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "BANK_NAME",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 7.0,
+    "TypeId": "employee_type:DRIVER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:DRIVER_IBAN",
+   "row": {
+    "Key": "employee_type_info:staff:DRIVER_IBAN",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:DRIVER",
+    "Name": {
+     "en": "IBAN",
+     "de": "IBAN"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 8.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "IBAN",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "IBAN",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 8.0,
+    "TypeId": "employee_type:DRIVER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:DRIVER_BIC",
+   "row": {
+    "Key": "employee_type_info:staff:DRIVER_BIC",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:DRIVER",
+    "Name": {
+     "en": "BIC",
+     "de": "BIC"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 9.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "BIC",
+    "ShownOnPayslip": false
+   },
+   "match": {
+    "Code": "BIC",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": false,
+    "SortOrder": 9.0,
+    "TypeId": "employee_type:DRIVER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WORKER_JOB_TITLE",
+   "row": {
+    "Key": "employee_type_info:staff:WORKER_JOB_TITLE",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WORKER",
+    "Name": {
+     "en": "Job title",
+     "de": "Berufsbezeichnung"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 1.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "JOB_TITLE",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "JOB_TITLE",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 1.0,
+    "TypeId": "employee_type:WORKER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WORKER_PERSONAL_NUMBER",
+   "row": {
+    "Key": "employee_type_info:staff:WORKER_PERSONAL_NUMBER",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WORKER",
+    "Name": {
+     "en": "Personal number",
+     "de": "Personennummer"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 2.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "PERSONAL_NUMBER",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "PERSONAL_NUMBER",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 2.0,
+    "TypeId": "employee_type:WORKER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WORKER_SOCIAL_INSURANCE_NUMBER",
+   "row": {
+    "Key": "employee_type_info:staff:WORKER_SOCIAL_INSURANCE_NUMBER",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WORKER",
+    "Name": {
+     "en": "Social insurance number",
+     "de": "Sozialversicherungsnummer"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 3.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "SOCIAL_INSURANCE_NUMBER",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "SOCIAL_INSURANCE_NUMBER",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 3.0,
+    "TypeId": "employee_type:WORKER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WORKER_PERSONAL_TAX_NUMBER",
+   "row": {
+    "Key": "employee_type_info:staff:WORKER_PERSONAL_TAX_NUMBER",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WORKER",
+    "Name": {
+     "en": "Personal tax number",
+     "de": "Persönliche Steuernummer"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 4.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "PERSONAL_TAX_NUMBER",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "PERSONAL_TAX_NUMBER",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 4.0,
+    "TypeId": "employee_type:WORKER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WORKER_HOME_ADDRESS",
+   "row": {
+    "Key": "employee_type_info:staff:WORKER_HOME_ADDRESS",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WORKER",
+    "Name": {
+     "en": "Address",
+     "de": "Anschrift"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 5.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "HOME_ADDRESS",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "HOME_ADDRESS",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 5.0,
+    "TypeId": "employee_type:WORKER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WORKER_EMPLOYED_SINCE",
+   "row": {
+    "Key": "employee_type_info:staff:WORKER_EMPLOYED_SINCE",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WORKER",
+    "Name": {
+     "en": "Employed since",
+     "de": "Beschäftigt seit"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 4,
+    "SortOrder": 6.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "EMPLOYED_SINCE",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "EMPLOYED_SINCE",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 4,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 6.0,
+    "TypeId": "employee_type:WORKER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WORKER_BANK_NAME",
+   "row": {
+    "Key": "employee_type_info:staff:WORKER_BANK_NAME",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WORKER",
+    "Name": {
+     "en": "Bank",
+     "de": "Bank"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 7.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "BANK_NAME",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "BANK_NAME",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 7.0,
+    "TypeId": "employee_type:WORKER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WORKER_IBAN",
+   "row": {
+    "Key": "employee_type_info:staff:WORKER_IBAN",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WORKER",
+    "Name": {
+     "en": "IBAN",
+     "de": "IBAN"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 8.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "IBAN",
+    "ShownOnPayslip": true
+   },
+   "match": {
+    "Code": "IBAN",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": true,
+    "SortOrder": 8.0,
+    "TypeId": "employee_type:WORKER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "EmployeeTypeInfo",
+   "key": "employee_type_info:staff:WORKER_BIC",
+   "row": {
+    "Key": "employee_type_info:staff:WORKER_BIC",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "employee_type:WORKER",
+    "Name": {
+     "en": "BIC",
+     "de": "BIC"
+    },
+    "Description": null,
+    "Required": false,
+    "Kind": 1,
+    "SortOrder": 9.0,
+    "ElementsId": null,
+    "IsFile": false,
+    "Code": "BIC",
+    "ShownOnPayslip": false
+   },
+   "match": {
+    "Code": "BIC",
+    "Description": null,
+    "ElementsId": null,
+    "IdSup": null,
+    "IsFile": false,
+    "Kind": 1,
+    "Required": false,
+    "ShownOnPayslip": false,
+    "SortOrder": 9.0,
+    "TypeId": "employee_type:WORKER"
+   }
+  }
+ ],
+ "anchors": {
+  "employee_type:ADMINISTRATOR": {
+   "model": "EmployeeType",
+   "match": {
+    "Code": "ADMINISTRATOR"
+   }
+  },
+  "employee_type:FINANCIER": {
+   "model": "EmployeeType",
+   "match": {
+    "Code": "FINANCIER"
+   }
+  },
+  "employee_type:WAREHOUSE": {
+   "model": "EmployeeType",
+   "match": {
+    "Code": "WAREHOUSE"
+   }
+  },
+  "employee_type:DRIVER": {
+   "model": "EmployeeType",
+   "match": {
+    "Code": "DRIVER"
+   }
+  },
+  "employee_type:WORKER": {
+   "model": "EmployeeType",
+   "match": {
+    "Code": "WORKER"
+   }
+  }
+ }
+}

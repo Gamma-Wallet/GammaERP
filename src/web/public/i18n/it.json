@@ -1685,5 +1685,6 @@
 "New pay setting": "Nuova impostazione paga",
 "Leave the pay rate empty to stop paying the item from this day.": "Lascia vuota la tariffa per smettere di pagare la voce da questo giorno.",
 "Take out this pay setting?": "Togliere questa impostazione paga?",
-"The setting before it is in force again. Payslips already made do not change.": "Torna in vigore l'impostazione precedente. Le buste paga già fatte non cambiano."
+"The setting before it is in force again. Payslips already made do not change.": "Torna in vigore l'impostazione precedente. Le buste paga già fatte non cambiano.",
+"Show on the payslip": "Mostra sulla busta paga"
 }

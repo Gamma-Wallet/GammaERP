@@ -127,6 +127,7 @@ The engine finds the properties it reads by their **Code**, never by their name.
 | `TAX_NUMBER` | Clients and suppliers | The partner's tax number in the VAT books and reports. |
 | `CITY` | Clients and suppliers | The partner's city in the VAT books and reports. |
 | `IBAN`, `BIC` | Clients and suppliers | Where a payment run's SEPA transfers go. See [Payment runs](../currencies-and-payments/payment-runs.md). |
+| `IBAN` | Employees | The account named next to the net pay on a payslip. See [Payslips](../documents/categories/payslips.md). |
 | `NEGATIVE_STOCK_COST_CENTERS`, `NEGATIVE_STOCK_PARTNERS`, `NEGATIVE_STOCK_EMPLOYEES` | Cost centres (Company) | Negative stock allowed, one setting per entity. The engine reads any code that starts with `NEGATIVE_STOCK` (a company that has not applied the 2026-12-22 update still has `NEGATIVE_STOCK` on all three). See [Negative stock](../stock/negative-stock.md). |
 | `FISCAL_YEAR_START` | Cost centres (Company) | The month the fiscal year starts in (1 to 12; January when empty). Before the 2026-12-22 update the property had no code and was found by its English name, which still works. See [Year closing](../accounting/year-closing.md). |
 | `WEBSITE` | Cost centres (Company) | Not read by the engine; the code lets Claude and imports set it. |

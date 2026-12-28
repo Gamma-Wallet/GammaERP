@@ -161,7 +161,7 @@ internal static class PdfLayout
     public sealed record Letterhead(string Name, byte[]? Logo = null, IReadOnlyList<string>? Details = null);
 
     /// <summary>An A4 page with the company's logo and name above the title, and the page number in the footer.</summary>
-    public static (Document Document, Section Section) Page(Letterhead company, string title, string? subtitle, string language, bool landscape = false)
+    public static (Document Document, Section Section) Page(Letterhead company, string title, string? subtitle, string language, bool landscape = false, string? pageWord = null)
     {
         EmbeddedFonts.Install();
         var document = new Document();
@@ -205,7 +205,7 @@ internal static class PdfLayout
         footer.AddHyperlink("https://www.gamma-wallet.com", HyperlinkType.Web).AddText("www.gamma-wallet.com");
         footer.Format.TabStops.AddTabStop(section.PageSetup.PageWidth - section.PageSetup.LeftMargin - section.PageSetup.RightMargin, TabAlignment.Right);
         footer.AddTab();
-        footer.AddText($"{Word(language, "page")} ");
+        footer.AddText($"{pageWord ?? Word(language, "page")} ");
         footer.AddPageField();
         footer.AddText(" / ");
         footer.AddNumPagesField();

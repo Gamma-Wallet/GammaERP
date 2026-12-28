@@ -19410,6 +19410,8 @@ export interface components {
              */
             elementsId?: null | string;
             isFile?: boolean;
+            /** @description For an employee's property: printed on the employee's payslips. */
+            shownOnPayslip?: boolean;
             /**
              * Format: uuid
              * @description The activating-list choice of the same type that shows this property (empty: always shown).

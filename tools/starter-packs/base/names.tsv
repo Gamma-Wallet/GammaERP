@@ -1163,3 +1163,48 @@ menu:payroll:PAYSLIPS	Name	Payslips	Fletë pagash	Buste paga	Αποδείξει�
 menu:payroll:PAY_SETTINGS	Name	Pay settings	Cilësimet e pagave	Impostazioni paga	Ρυθμίσεις αμοιβών
 menu:payroll:PAYROLL_EMPLOYEES	Name	Employees	Punonjës	Dipendenti	Εργαζόμενοι
 menu:payroll:PAYROLL_STAFF_LEDGER	Name	Staff ledger	Kartela e personelit	Partitario del personale	Καρτέλα προσωπικού
+employee_type_info:staff:ADMINISTRATOR_JOB_TITLE	Name	Job title	Pozicioni i punës	Mansione	Θέση εργασίας
+employee_type_info:staff:ADMINISTRATOR_PERSONAL_NUMBER	Name	Personal number	Numri personal	Codice personale	Αριθμός ταυτότητας
+employee_type_info:staff:ADMINISTRATOR_SOCIAL_INSURANCE_NUMBER	Name	Social insurance number	Numri i sigurimeve shoqërore	Numero di previdenza sociale	Αριθμός κοινωνικής ασφάλισης
+employee_type_info:staff:ADMINISTRATOR_PERSONAL_TAX_NUMBER	Name	Personal tax number	Numri tatimor personal	Codice fiscale personale	Προσωπικός φορολογικός αριθμός
+employee_type_info:staff:ADMINISTRATOR_HOME_ADDRESS	Name	Address	Adresa	Indirizzo	Διεύθυνση
+employee_type_info:staff:ADMINISTRATOR_EMPLOYED_SINCE	Name	Employed since	I punësuar që nga	Assunto dal	Ημερομηνία πρόσληψης
+employee_type_info:staff:ADMINISTRATOR_BANK_NAME	Name	Bank	Banka	Banca	Τράπεζα
+employee_type_info:staff:ADMINISTRATOR_IBAN	Name	IBAN	IBAN	IBAN	IBAN
+employee_type_info:staff:ADMINISTRATOR_BIC	Name	BIC	BIC	BIC	BIC
+employee_type_info:staff:FINANCIER_JOB_TITLE	Name	Job title	Pozicioni i punës	Mansione	Θέση εργασίας
+employee_type_info:staff:FINANCIER_PERSONAL_NUMBER	Name	Personal number	Numri personal	Codice personale	Αριθμός ταυτότητας
+employee_type_info:staff:FINANCIER_SOCIAL_INSURANCE_NUMBER	Name	Social insurance number	Numri i sigurimeve shoqërore	Numero di previdenza sociale	Αριθμός κοινωνικής ασφάλισης
+employee_type_info:staff:FINANCIER_PERSONAL_TAX_NUMBER	Name	Personal tax number	Numri tatimor personal	Codice fiscale personale	Προσωπικός φορολογικός αριθμός
+employee_type_info:staff:FINANCIER_HOME_ADDRESS	Name	Address	Adresa	Indirizzo	Διεύθυνση
+employee_type_info:staff:FINANCIER_EMPLOYED_SINCE	Name	Employed since	I punësuar që nga	Assunto dal	Ημερομηνία πρόσληψης
+employee_type_info:staff:FINANCIER_BANK_NAME	Name	Bank	Banka	Banca	Τράπεζα
+employee_type_info:staff:FINANCIER_IBAN	Name	IBAN	IBAN	IBAN	IBAN
+employee_type_info:staff:FINANCIER_BIC	Name	BIC	BIC	BIC	BIC
+employee_type_info:staff:WAREHOUSE_JOB_TITLE	Name	Job title	Pozicioni i punës	Mansione	Θέση εργασίας
+employee_type_info:staff:WAREHOUSE_PERSONAL_NUMBER	Name	Personal number	Numri personal	Codice personale	Αριθμός ταυτότητας
+employee_type_info:staff:WAREHOUSE_SOCIAL_INSURANCE_NUMBER	Name	Social insurance number	Numri i sigurimeve shoqërore	Numero di previdenza sociale	Αριθμός κοινωνικής ασφάλισης
+employee_type_info:staff:WAREHOUSE_PERSONAL_TAX_NUMBER	Name	Personal tax number	Numri tatimor personal	Codice fiscale personale	Προσωπικός φορολογικός αριθμός
+employee_type_info:staff:WAREHOUSE_HOME_ADDRESS	Name	Address	Adresa	Indirizzo	Διεύθυνση
+employee_type_info:staff:WAREHOUSE_EMPLOYED_SINCE	Name	Employed since	I punësuar që nga	Assunto dal	Ημερομηνία πρόσληψης
+employee_type_info:staff:WAREHOUSE_BANK_NAME	Name	Bank	Banka	Banca	Τράπεζα
+employee_type_info:staff:WAREHOUSE_IBAN	Name	IBAN	IBAN	IBAN	IBAN
+employee_type_info:staff:WAREHOUSE_BIC	Name	BIC	BIC	BIC	BIC
+employee_type_info:staff:DRIVER_JOB_TITLE	Name	Job title	Pozicioni i punës	Mansione	Θέση εργασίας
+employee_type_info:staff:DRIVER_PERSONAL_NUMBER	Name	Personal number	Numri personal	Codice personale	Αριθμός ταυτότητας
+employee_type_info:staff:DRIVER_SOCIAL_INSURANCE_NUMBER	Name	Social insurance number	Numri i sigurimeve shoqërore	Numero di previdenza sociale	Αριθμός κοινωνικής ασφάλισης
+employee_type_info:staff:DRIVER_PERSONAL_TAX_NUMBER	Name	Personal tax number	Numri tatimor personal	Codice fiscale personale	Προσωπικός φορολογικός αριθμός
+employee_type_info:staff:DRIVER_HOME_ADDRESS	Name	Address	Adresa	Indirizzo	Διεύθυνση
+employee_type_info:staff:DRIVER_EMPLOYED_SINCE	Name	Employed since	I punësuar që nga	Assunto dal	Ημερομηνία πρόσληψης
+employee_type_info:staff:DRIVER_BANK_NAME	Name	Bank	Banka	Banca	Τράπεζα
+employee_type_info:staff:DRIVER_IBAN	Name	IBAN	IBAN	IBAN	IBAN
+employee_type_info:staff:DRIVER_BIC	Name	BIC	BIC	BIC	BIC
+employee_type_info:staff:WORKER_JOB_TITLE	Name	Job title	Pozicioni i punës	Mansione	Θέση εργασίας
+employee_type_info:staff:WORKER_PERSONAL_NUMBER	Name	Personal number	Numri personal	Codice personale	Αριθμός ταυτότητας
+employee_type_info:staff:WORKER_SOCIAL_INSURANCE_NUMBER	Name	Social insurance number	Numri i sigurimeve shoqërore	Numero di previdenza sociale	Αριθμός κοινωνικής ασφάλισης
+employee_type_info:staff:WORKER_PERSONAL_TAX_NUMBER	Name	Personal tax number	Numri tatimor personal	Codice fiscale personale	Προσωπικός φορολογικός αριθμός
+employee_type_info:staff:WORKER_HOME_ADDRESS	Name	Address	Adresa	Indirizzo	Διεύθυνση
+employee_type_info:staff:WORKER_EMPLOYED_SINCE	Name	Employed since	I punësuar që nga	Assunto dal	Ημερομηνία πρόσληψης
+employee_type_info:staff:WORKER_BANK_NAME	Name	Bank	Banka	Banca	Τράπεζα
+employee_type_info:staff:WORKER_IBAN	Name	IBAN	IBAN	IBAN	IBAN
+employee_type_info:staff:WORKER_BIC	Name	BIC	BIC	BIC	BIC

@@ -1685,5 +1685,6 @@
 "New pay setting": "Nova definição salarial",
 "Leave the pay rate empty to stop paying the item from this day.": "Deixe o valor vazio para deixar de pagar a rubrica a partir deste dia.",
 "Take out this pay setting?": "Retirar esta definição salarial?",
-"The setting before it is in force again. Payslips already made do not change.": "A definição anterior volta a estar em vigor. Os recibos já feitos não mudam."
+"The setting before it is in force again. Payslips already made do not change.": "A definição anterior volta a estar em vigor. Os recibos já feitos não mudam.",
+"Show on the payslip": "Mostrar no recibo de vencimento"
 }

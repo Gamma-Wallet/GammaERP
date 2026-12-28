@@ -1685,5 +1685,6 @@
 "New pay setting": "Нова поставка за плата",
 "Leave the pay rate empty to stop paying the item from this day.": "Оставете го износот празен за ставката да не се плаќа од овој ден.",
 "Take out this pay setting?": "Да се извади оваа поставка за плата?",
-"The setting before it is in force again. Payslips already made do not change.": "Претходната поставка повторно е во сила. Веќе направените платни листови не се менуваат."
+"The setting before it is in force again. Payslips already made do not change.": "Претходната поставка повторно е во сила. Веќе направените платни листови не се менуваат.",
+"Show on the payslip": "Прикажи на платниот лист"
 }

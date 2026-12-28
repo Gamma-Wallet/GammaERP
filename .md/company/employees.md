@@ -11,7 +11,23 @@ From the starter pack:
 | Categories | Finance, Staff |
 | Types | Administrator, Financier, Warehouse keeper, Driver, Worker |
 
-The pack gives these types no properties. Add them in System settings › Types and categories › Employees.
+Every type has these properties, none of them required:
+
+| Property | Code | On the payslip |
+|---|---|---|
+| Job title | `JOB_TITLE` | Yes |
+| Personal number | `PERSONAL_NUMBER` | Yes |
+| Social insurance number | `SOCIAL_INSURANCE_NUMBER` | Yes |
+| Personal tax number | `PERSONAL_TAX_NUMBER` | Yes |
+| Address | `HOME_ADDRESS` | Yes |
+| Employed since | `EMPLOYED_SINCE` | Yes |
+| Bank | `BANK_NAME` | Yes |
+| IBAN | `IBAN` | Yes, beside the net to pay |
+| BIC | `BIC` | No |
+
+Companies made before 28 December 2026 get them with the [configuration update](../system-settings/configuration-updates.md) `2026-12-28-staff-details`.
+
+**Who sees them:** administrators, whoever may write the employee's category, and whoever has the Employees screen in their menu. Others who only pick staff, such as a cashier, get the name and code without the details.
 
 ## Actions
 
@@ -39,6 +55,21 @@ API: `POST /employees`
 See [Register rows](register-rows.md).
 
 API: `POST /employees`, `DELETE /employees/{id}`
+
+### Choose the details, and what a payslip prints
+
+Who: whoever has System settings › Types and categories › Employees in their menu.
+
+Steps:
+
+1. Open System settings › Types and categories › Employees and open the type, e.g. Worker.
+2. Press **Property** to add a detail, or change one. See [Add a property to a type](../system-settings/types-and-categories.md#add-a-property-to-a-type).
+3. Tick **Show on the payslip** for each one the payslip must print.
+4. Press **Save**. Do the same for the other types: each type has its own properties.
+
+A photo, a location and a lookup can't be printed, so they have no tick. IBAN and BIC are used by the ERP: they can be renamed and unticked, but not removed.
+
+Claude: `register_setup` shows `shownOnPayslip`; `save_register_type` sets it; `save_register_row` fills in an employee's details by code.
 
 ### Read an employee's ledger
 

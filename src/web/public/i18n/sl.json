@@ -1685,5 +1685,6 @@
 "New pay setting": "Nova nastavitev plače",
 "Leave the pay rate empty to stop paying the item from this day.": "Pustite znesek prazen, če se postavka od tega dne ne plačuje več.",
 "Take out this pay setting?": "Vzeti to nastavitev plače ven?",
-"The setting before it is in force again. Payslips already made do not change.": "Spet velja prejšnja nastavitev. Že narejene plačilne liste se ne spremenijo."
+"The setting before it is in force again. Payslips already made do not change.": "Spet velja prejšnja nastavitev. Že narejene plačilne liste se ne spremenijo.",
+"Show on the payslip": "Prikaži na plačilni listi"
 }

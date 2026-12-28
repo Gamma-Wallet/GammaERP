@@ -515,6 +515,7 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
         posting.Write(document, entries);
         await movements.ApplyAsync(ct).ConfigureAwait(false);
         await assets.CloseAsync(document, lines, ct).ConfigureAwait(false);
+        await new Payroll.PayslipDetails(db, visibility).KeepAsync(document, ct).ConfigureAwait(false);
         document.Posted = true;
         foreach (var line in lines)
         {

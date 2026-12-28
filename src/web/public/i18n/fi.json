@@ -1685,5 +1685,6 @@
 "New pay setting": "Uusi palkka-asetus",
 "Leave the pay rate empty to stop paying the item from this day.": "Jätä palkkataksa tyhjäksi, jos palkkalajia ei enää makseta tästä päivästä alkaen.",
 "Take out this pay setting?": "Otetaanko tämä palkka-asetus pois?",
-"The setting before it is in force again. Payslips already made do not change.": "Edellinen asetus on taas voimassa. Jo tehdyt palkkalaskelmat eivät muutu."
+"The setting before it is in force again. Payslips already made do not change.": "Edellinen asetus on taas voimassa. Jo tehdyt palkkalaskelmat eivät muutu.",
+"Show on the payslip": "Näytä palkkalaskelmassa"
 }

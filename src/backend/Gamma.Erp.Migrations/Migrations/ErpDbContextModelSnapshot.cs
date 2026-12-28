@@ -16,7 +16,7 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261228100905_EmployeePayRates";
+    public override string LastMigrationId => "20261228103701_PayslipDetails";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -6591,6 +6591,10 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("uuid")
                     .HasColumnName("shown_for_choice_id");
 
+                b.Property<bool>("ShownOnPayslip")
+                    .HasColumnType("boolean")
+                    .HasColumnName("shown_on_payslip");
+
                 b.Property<double>("SortOrder")
                     .HasColumnType("double precision")
                     .HasColumnName("sort_order");
@@ -6849,6 +6853,104 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
                     .HasDatabaseName("ix_tbl_inter_employee_type_category_type_id");
 
                 b.ToTable("tbl_inter_employee_type_category", "employees");
+            });
+
+        modelBuilder.Entity("Gamma.Erp.Models.Employees.PayslipDetail", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<bool>("Active")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("boolean")
+                    .HasDefaultValue(true)
+                    .HasColumnName("active");
+
+                b.Property<string>("Code")
+                    .HasColumnType("text")
+                    .HasColumnName("code");
+
+                b.Property<Guid>("CompanyId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("company_id");
+
+                b.Property<Guid?>("CreatedBy")
+                    .HasColumnType("uuid")
+                    .HasColumnName("created_by");
+
+                b.Property<DateTimeOffset>("CreatedOn")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("created_on");
+
+                b.Property<Guid>("DocumentId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("document_id");
+
+                b.Property<Guid>("EmployeeId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("employee_id");
+
+                b.Property<Guid?>("IdChange")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uuid")
+                    .HasColumnName("id_change");
+
+                b.Property<Guid?>("IdSup")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id_sup");
+
+                b.Property<string>("Label")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("label");
+
+                b.Property<Guid?>("OwnerId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("owner_id");
+
+                b.Property<double>("SortOrder")
+                    .HasColumnType("double precision")
+                    .HasColumnName("sort_order");
+
+                b.Property<Guid>("TenantId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("tenant_id");
+
+                b.Property<string>("Value")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("value");
+
+                b.HasKey("Id")
+                    .HasName("pk_tbl_payslip_detail");
+
+                b.HasIndex("CompanyId")
+                    .HasDatabaseName("ix_tbl_payslip_detail_company_id");
+
+                b.HasIndex("CreatedBy")
+                    .HasDatabaseName("ix_tbl_payslip_detail_created_by");
+
+                b.HasIndex("DocumentId")
+                    .HasDatabaseName("ix_payslip_detail_document")
+                    .HasFilter("active");
+
+                b.HasIndex("EmployeeId")
+                    .HasDatabaseName("ix_tbl_payslip_detail_employee_id");
+
+                b.HasIndex("IdChange")
+                    .HasDatabaseName("ix_tbl_payslip_detail_id_change");
+
+                b.HasIndex("IdSup")
+                    .HasDatabaseName("ix_tbl_payslip_detail_id_sup");
+
+                b.HasIndex("OwnerId")
+                    .HasDatabaseName("ix_tbl_payslip_detail_owner_id");
+
+                b.HasIndex("TenantId")
+                    .HasDatabaseName("ix_tbl_payslip_detail_tenant_id");
+
+                b.ToTable("tbl_payslip_detail", "employees");
             });
 
         modelBuilder.Entity("Gamma.Erp.Models.Opportunities.InterOpportunityCategory", b =>
@@ -22486,6 +22588,54 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired()
                     .HasConstraintName("fk_tbl_inter_employee_type_category_type_id");
+            });
+
+        modelBuilder.Entity("Gamma.Erp.Models.Employees.PayslipDetail", b =>
+            {
+                b.HasOne("Gamma.Erp.Models.CostCenters.CostCenter", null)
+                    .WithMany()
+                    .HasForeignKey("CompanyId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired()
+                    .HasConstraintName("fk_tbl_payslip_detail_company_id");
+
+                b.HasOne("Gamma.Erp.Models.Users.User", null)
+                    .WithMany()
+                    .HasForeignKey("CreatedBy")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_payslip_detail_created_by");
+
+                b.HasOne("Gamma.Erp.Models.Documents.Document", null)
+                    .WithMany()
+                    .HasForeignKey("DocumentId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired()
+                    .HasConstraintName("fk_tbl_payslip_detail_document_id");
+
+                b.HasOne("Gamma.Erp.Models.Employees.Employee", null)
+                    .WithMany()
+                    .HasForeignKey("EmployeeId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired()
+                    .HasConstraintName("fk_tbl_payslip_detail_employee_id");
+
+                b.HasOne("Gamma.Erp.Models.Employees.PayslipDetail", null)
+                    .WithMany()
+                    .HasForeignKey("IdChange")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_payslip_detail_id_change");
+
+                b.HasOne("Gamma.Erp.Models.Employees.PayslipDetail", null)
+                    .WithMany()
+                    .HasForeignKey("IdSup")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_payslip_detail_id_sup");
+
+                b.HasOne("Gamma.Erp.Models.CostCenters.CostCenter", null)
+                    .WithMany()
+                    .HasForeignKey("OwnerId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_payslip_detail_owner_id");
             });
 
         modelBuilder.Entity("Gamma.Erp.Models.Opportunities.InterOpportunityCategory", b =>

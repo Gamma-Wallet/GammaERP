@@ -1685,5 +1685,6 @@
 "New pay setting": "Nouveau paramètre de paie",
 "Leave the pay rate empty to stop paying the item from this day.": "Laissez le taux vide pour ne plus payer la rubrique à partir de ce jour.",
 "Take out this pay setting?": "Enlever ce paramètre de paie ?",
-"The setting before it is in force again. Payslips already made do not change.": "Le paramètre précédent est de nouveau en vigueur. Les bulletins déjà faits ne changent pas."
+"The setting before it is in force again. Payslips already made do not change.": "Le paramètre précédent est de nouveau en vigueur. Les bulletins déjà faits ne changent pas.",
+"Show on the payslip": "Afficher sur le bulletin de paie"
 }

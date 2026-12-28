@@ -89,6 +89,12 @@
   display: flex;
 }
 
+.property-ticks {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
 .property-error {
   grid-column: 1 / -1;
   margin: 0;

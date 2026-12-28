@@ -1685,5 +1685,6 @@
 "New pay setting": "Setare de salarizare nouă",
 "Leave the pay rate empty to stop paying the item from this day.": "Lăsați tariful gol pentru a nu mai plăti elementul din această zi.",
 "Take out this pay setting?": "Scoateți această setare de salarizare?",
-"The setting before it is in force again. Payslips already made do not change.": "Setarea anterioară este din nou în vigoare. Fluturașii deja făcuți nu se schimbă."
+"The setting before it is in force again. Payslips already made do not change.": "Setarea anterioară este din nou în vigoare. Fluturașii deja făcuți nu se schimbă.",
+"Show on the payslip": "Arată pe fluturașul de salariu"
 }

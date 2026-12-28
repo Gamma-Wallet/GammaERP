@@ -20,7 +20,8 @@ public sealed record TypeProperty(
     [property: Description("Its kind: Text, Number, DateTime, Date, Photo, List, MultiList, Location or MultiText. Left out: the existing property's, or Text.")] string? Kind = null,
     [property: Description("Optional: whether every row of the type must have it.")] bool? Required = null,
     [property: Description("For a List or MultiList: all its choices, by name; existing choices left out are switched off. Left out: the choices stay as they are.")] IReadOnlyList<string>? Choices = null,
-    [property: Description("True switches the property off.")] bool Remove = false);
+    [property: Description("True switches the property off.")] bool Remove = false,
+    [property: Description("Employees only: whether the property is printed on the employee's payslips (not a Photo, Location or Lookup). Left out: as it is.")] bool? ShownOnPayslip = null);
 
 /// <summary>
 /// The registers as their screens keep them (partners, products, accounts, units, cost centres): their set-up (categories, types and their
@@ -498,6 +499,7 @@ public sealed class RegisterTools(ErpDbContext db, RequestContext request, Visib
                 Code = string.IsNullOrWhiteSpace(wanted.Code) ? old?.Code : wanted.Code.Trim(),
                 Kind = kind,
                 Required = wanted.Required ?? old?.Required ?? false,
+                ShownOnPayslip = wanted.ShownOnPayslip ?? old?.ShownOnPayslip ?? false,
                 Choices = choices,
             };
             if (i < 0)

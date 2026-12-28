@@ -73,6 +73,9 @@ public record TypeInfoDto : RowDto
 
     public bool IsFile { get; init; }
 
+    /// <summary>For an employee's property: printed on the employee's payslips.</summary>
+    public bool ShownOnPayslip { get; init; }
+
     /// <summary>The activating-list choice of the same type that shows this property (empty: always shown).</summary>
     public Guid? ShownForChoiceId { get; init; }
 

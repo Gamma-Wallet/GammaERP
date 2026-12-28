@@ -1685,5 +1685,6 @@
 "New pay setting": "Naujas atlyginimo nustatymas",
 "Leave the pay rate empty to stop paying the item from this day.": "Palikite įkainį tuščią, jei nuo šios dienos elementas nebemokamas.",
 "Take out this pay setting?": "Išimti šį atlyginimo nustatymą?",
-"The setting before it is in force again. Payslips already made do not change.": "Vėl galioja ankstesnis nustatymas. Jau parengti atlyginimo lapeliai nesikeičia."
+"The setting before it is in force again. Payslips already made do not change.": "Vėl galioja ankstesnis nustatymas. Jau parengti atlyginimo lapeliai nesikeičia.",
+"Show on the payslip": "Rodyti atlyginimo lapelyje"
 }

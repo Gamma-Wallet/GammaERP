@@ -1685,5 +1685,6 @@
 "New pay setting": "Ny lønindstilling",
 "Leave the pay rate empty to stop paying the item from this day.": "Lad lønsatsen være tom for at stoppe betalingen fra denne dag.",
 "Take out this pay setting?": "Fjern denne lønindstilling?",
-"The setting before it is in force again. Payslips already made do not change.": "Den forrige indstilling gælder igen. Lønsedler, der allerede er lavet, ændres ikke."
+"The setting before it is in force again. Payslips already made do not change.": "Den forrige indstilling gælder igen. Lønsedler, der allerede er lavet, ændres ikke.",
+"Show on the payslip": "Vis på lønsedlen"
 }

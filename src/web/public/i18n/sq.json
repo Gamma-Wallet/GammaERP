@@ -1686,5 +1686,6 @@
 "New pay setting": "Cilësim i ri page",
 "Leave the pay rate empty to stop paying the item from this day.": "Lëreni tarifën bosh për të ndaluar pagesën e zërit nga kjo ditë.",
 "Take out this pay setting?": "Të hiqet ky cilësim page?",
-"The setting before it is in force again. Payslips already made do not change.": "Cilësimi i mëparshëm hyn sërish në fuqi. Fletët e pagave të bëra nuk ndryshojnë."
+"The setting before it is in force again. Payslips already made do not change.": "Cilësimi i mëparshëm hyn sërish në fuqi. Fletët e pagave të bëra nuk ndryshojnë.",
+"Show on the payslip": "Shfaqe në fletën e pagës"
 }
