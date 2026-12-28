@@ -146,6 +146,7 @@ public sealed class MovementService(ErpDbContext db)
         }
 
         var errors = new Dictionary<string, string>();
+        var signs = await Documents.LineSigns.ReadAsync(db, document.TypeId, ct).ConfigureAwait(false);
         bool? backdatedAllowed = null;
         var stock = new Dictionary<(IEntityType Table, Guid Holder, Guid Product, Guid Unit), (decimal Change, List<int> Lines, string? Name, bool Checks)>();
         foreach (var (isFrom, entity, balance, productValue, checks, layers) in sides)
@@ -168,8 +169,13 @@ public sealed class MovementService(ErpDbContext db)
                 var rate = t.ExchangeRate is > 0 ? t.ExchangeRate.Value : 1;
                 if (balance is { } b && balanceTable is not null && amounts.TryGetValue(b, out var readBalance))
                 {
-                    var lcu = readBalance(t);
-                    plan.Balance(balanceTable, element, holder, t, isFrom ? 0 : lcu / rate, isFrom ? lcu / rate : 0, isFrom ? 0 : lcu, isFrom ? lcu : 0);
+                    // A line that takes away from the total goes on the other side of the balance; one that stays out of it moves nothing here.
+                    var (lcu, credits) = (signs.Of(t) == 0 ? 0 : readBalance(t), signs.Of(t) < 0 ? !isFrom : isFrom);
+                    if (signs.Of(t) != 0)
+                    {
+                        plan.Balance(balanceTable, element, holder, t, credits ? 0 : lcu / rate, credits ? lcu / rate : 0, credits ? 0 : lcu, credits ? lcu : 0);
+                    }
+
                     var difference = (t.ExchangeGainLcu ?? 0) - (t.ExchangeLossLcu ?? 0);
                     if (difference != 0 && paidPartners.Contains(holder))
                     {

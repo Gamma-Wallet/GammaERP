@@ -202,5 +202,21 @@
    "da": "Reparationer"
   },
   "SortOrder": 9.5
+ },
+ {
+  "Key": "document_category:PAYSLIPS",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": true,
+  "Code": "PAYSLIPS",
+  "Name": {
+   "en": "Payslips",
+   "da": "Lønsedler"
+  },
+  "Description": {
+   "en": "Payslips",
+   "da": "Lønsedler"
+  },
+  "SortOrder": 9.7
  }
 ]

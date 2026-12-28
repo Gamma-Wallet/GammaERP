@@ -492,5 +492,62 @@
    "bg": "Отписани стоки"
   },
   "SortOrder": 43.0
+ },
+ {
+  "Key": "transaction_type:EARNING",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "EARNING",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Earning",
+   "bg": "Начисление"
+  },
+  "Description": {
+   "en": "Earning",
+   "bg": "Начисление"
+  },
+  "SortOrder": 50.0
+ },
+ {
+  "Key": "transaction_type:DEDUCTION",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "DEDUCTION",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Deduction",
+   "bg": "Удръжка"
+  },
+  "Description": {
+   "en": "Deduction",
+   "bg": "Удръжка"
+  },
+  "SortOrder": 51.0
+ },
+ {
+  "Key": "transaction_type:EMPLOYER_COST",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "EMPLOYER_COST",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Employer cost",
+   "bg": "Разход на работодателя"
+  },
+  "Description": {
+   "en": "Employer cost",
+   "bg": "Разход на работодателя"
+  },
+  "SortOrder": 52.0
  }
 ]

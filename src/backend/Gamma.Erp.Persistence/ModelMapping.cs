@@ -108,6 +108,10 @@ public static class ModelMapping
         modelBuilder.Entity<Gamma.Erp.Models.Payments.BankNotice>().HasIndex(n => new { n.CardProviderId, n.ExternalId }).IsUnique()
             .HasFilter("active AND card_provider_id IS NOT NULL").HasDatabaseName("ux_bank_notice_card_external");
 
+        // An employee has one rate for a pay item and unit from a day on.
+        modelBuilder.Entity<Gamma.Erp.Models.Employees.EmployeePayRate>().HasIndex(r => new { r.CompanyId, r.EmployeeId, r.ProductId, r.UnitId, r.ValidFrom }).IsUnique()
+            .HasFilter("active").HasDatabaseName("ux_employee_pay_rate_day");
+
         // A payment link's address is one link's only.
         // A bill of the system used before comes in once.
         modelBuilder.Entity<Gamma.Erp.Models.Documents.Document>().HasIndex(d => new { d.ArchiveReference, d.CompanyId, d.TypeId }).IsUnique()

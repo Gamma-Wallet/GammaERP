@@ -1,0 +1,39 @@
+# Payroll
+
+The Payroll menu: what employees are paid, their payslips, and what is owed to them.
+
+| File | What it covers |
+|---|---|
+| [pay-settings.md](pay-settings.md) | What each employee is paid per pay item, from a day on: the grid of everyone and the contract of one |
+| [payslips.md](../documents/categories/payslips.md) | Payslips: lines, posting, payment, reversal |
+| [employees.md](../company/employees.md) | The register of employees |
+
+## Set it up
+
+All of it is configuration. Nothing here needs a change in the code.
+
+1. **Existing companies only:** apply the [configuration updates](../system-settings/configuration-updates.md) `2026-12-28-payslips`, then `2026-12-28-pay-settings`. A company made later has both.
+2. **Employees:** add them under [Employees](../company/employees.md).
+3. **Pay items:** in Products and services, add a product of type Pay item for each thing on a payslip, with its category and unit.
+
+   | Category | For example | Unit |
+   |---|---|---|
+   | Earnings | Monthly salary, day shift, night shift, overtime | Month, shift, hour |
+   | Employee insurance | The employee's share of insurance | Piece |
+   | Employee income tax | Tax on salary | Piece |
+   | Employer costs | The employer's share of insurance | Piece |
+
+4. **Accounts:** check in [posting scenarios](../accounting/posting-scenarios.md) that each category posts to the accounts your accountant wants.
+5. **Rights:** give the Payroll menu and the payslip category only to those who may see pay.
+6. **Pay:** set what each employee earns in [Pay settings](pay-settings.md).
+
+## Every month
+
+1. Make a [payslip](../documents/categories/payslips.md) for each employee: one payslip, one line per pay item. The rate comes from the pay settings.
+2. Type the insurance and tax amounts. The ERP does not work them out yet.
+3. Check, and post.
+4. Pay with a Wage payment. The staff ledger shows what is still owed.
+
+## With Claude
+
+`pay_settings` and `set_pay_settings` for what people earn, `save_draft_document` and `post_document` for payslips. Every change needs the user's yes.

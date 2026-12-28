@@ -513,5 +513,15 @@
 "The rows of one payment say the same here, or leave it empty after the first.": "Rândurile unei plăți spun aici același lucru sau rămân goale după primul.",
 "The old bill {0} is not in. Bring the bills in first.": "Factura veche {0} nu este importată. Importați mai întâi facturile.",
 "Several old bills have the key {0}.": "Mai multe facturi vechi au cheia {0}.",
-"this document was brought in from the system used before and is only read here.": "acest document a fost adus din sistemul anterior și aici poate fi doar citit."
+"this document was brought in from the system used before and is only read here.": "acest document a fost adus din sistemul anterior și aici poate fi doar citit.",
+"Choose the day the pay settings start.": "Alegeți ziua din care încep setările de salarizare.",
+"There is no pay setting to save.": "Nu există nicio setare de salarizare de salvat.",
+"A pay rate can't be below 0.": "Un tarif salarial nu poate fi sub 0.",
+"The same pay setting is given twice.": "Aceeași setare de salarizare este dată de două ori.",
+"The employee does not exist.": "Angajatul nu există.",
+"The pay item does not exist.": "Elementul de salariu nu există.",
+"{0} is not offered in this unit.": "{0} nu este oferit în această unitate.",
+"The pay setting does not exist.": "Setarea de salarizare nu există.",
+"Pay settings belong to a company: choose one of its nodes.": "Setările de salarizare aparțin unei companii: alegeți unul dintre nodurile ei.",
+"the company has no product category {0}, which holds the pay items.": "compania nu are categoria de produse {0}, care conține elementele de salariu."
 }

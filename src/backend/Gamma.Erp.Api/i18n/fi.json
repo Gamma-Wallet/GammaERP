@@ -513,5 +513,15 @@
 "The rows of one payment say the same here, or leave it empty after the first.": "Saman maksun rivit sanovat tässä saman tai jäävät tyhjiksi ensimmäisen jälkeen.",
 "The old bill {0} is not in. Bring the bills in first.": "Vanhaa laskua {0} ei ole tuotu. Tuo ensin laskut.",
 "Several old bills have the key {0}.": "Usealla vanhalla laskulla on avain {0}.",
-"this document was brought in from the system used before and is only read here.": "tämä tosite on tuotu edellisestä järjestelmästä, ja se on täällä vain luettavissa."
+"this document was brought in from the system used before and is only read here.": "tämä tosite on tuotu edellisestä järjestelmästä, ja se on täällä vain luettavissa.",
+"Choose the day the pay settings start.": "Valitse päivä, josta palkka-asetukset alkavat.",
+"There is no pay setting to save.": "Tallennettavia palkka-asetuksia ei ole.",
+"A pay rate can't be below 0.": "Palkkataksa ei voi olla alle 0.",
+"The same pay setting is given twice.": "Sama palkka-asetus on annettu kahdesti.",
+"The employee does not exist.": "Työntekijää ei ole.",
+"The pay item does not exist.": "Palkkalajia ei ole.",
+"{0} is not offered in this unit.": "{0} ei ole saatavilla tässä yksikössä.",
+"The pay setting does not exist.": "Palkka-asetusta ei ole.",
+"Pay settings belong to a company: choose one of its nodes.": "Palkka-asetukset kuuluvat yritykselle: valitse jokin sen solmuista.",
+"the company has no product category {0}, which holds the pay items.": "yrityksellä ei ole tuoteluokkaa {0}, joka sisältää palkkalajit."
 }

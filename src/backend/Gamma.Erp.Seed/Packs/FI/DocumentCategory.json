@@ -202,5 +202,21 @@
    "fi": "Korjaukset"
   },
   "SortOrder": 9.5
+ },
+ {
+  "Key": "document_category:PAYSLIPS",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": true,
+  "Code": "PAYSLIPS",
+  "Name": {
+   "en": "Payslips",
+   "fi": "Palkkalaskelmat"
+  },
+  "Description": {
+   "en": "Payslips",
+   "fi": "Palkkalaskelmat"
+  },
+  "SortOrder": 9.7
  }
 ]

@@ -118,5 +118,77 @@
    "et": "Immateriaalne põhivara"
   },
   "SortOrder": 70
+ },
+ {
+  "Key": "product_category:PAY_ITEMS",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "PAY_ITEMS",
+  "Name": {
+   "en": "Pay items",
+   "et": "Palgaliigid"
+  },
+  "SortOrder": 40
+ },
+ {
+  "Key": "product_category:EARNINGS",
+  "IdSup": "product_category:PAY_ITEMS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "EARNINGS",
+  "Name": {
+   "en": "Earnings",
+   "et": "Tasud"
+  },
+  "SortOrder": 50
+ },
+ {
+  "Key": "product_category:DEDUCTIONS",
+  "IdSup": "product_category:PAY_ITEMS",
+  "Active": true,
+  "IsElement": false,
+  "Code": "DEDUCTIONS",
+  "Name": {
+   "en": "Deductions",
+   "et": "Kinnipidamised"
+  },
+  "SortOrder": 60
+ },
+ {
+  "Key": "product_category:EMPLOYEE_INSURANCE",
+  "IdSup": "product_category:DEDUCTIONS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "EMPLOYEE_INSURANCE",
+  "Name": {
+   "en": "Employee insurance",
+   "et": "Töötaja kindlustus"
+  },
+  "SortOrder": 70
+ },
+ {
+  "Key": "product_category:EMPLOYEE_TAX",
+  "IdSup": "product_category:DEDUCTIONS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "EMPLOYEE_TAX",
+  "Name": {
+   "en": "Employee income tax",
+   "et": "Töötaja tulumaks"
+  },
+  "SortOrder": 80
+ },
+ {
+  "Key": "product_category:EMPLOYER_COSTS",
+  "IdSup": "product_category:PAY_ITEMS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "EMPLOYER_COSTS",
+  "Name": {
+   "en": "Employer costs",
+   "et": "Tööandja kulud"
+  },
+  "SortOrder": 90
  }
 ]

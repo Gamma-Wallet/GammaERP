@@ -2937,5 +2937,63 @@
   "NeedsApproval": false,
   "SellsAssets": false,
   "AllowsPartialReversal": false
+ },
+ {
+  "Key": "document_type:PAYSLIP",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "PPL",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Payslip",
+   "pl": "Pasek płacowy"
+  },
+  "Description": {
+   "en": "Payslip",
+   "pl": "Pasek płacowy"
+  },
+  "SortOrder": 70.0,
+  "MenuId": null,
+  "IsReversal": false,
+  "ReversedDocumentTypeId": null,
+  "NeverPosted": false,
+  "HoldsOpenItem": false,
+  "PaysOpenItems": false,
+  "BillsByPlan": false,
+  "NeedsApproval": false,
+  "SellsAssets": false,
+  "AllowsPartialReversal": false
+ },
+ {
+  "Key": "document_type:REVERSAL_PAYSLIP",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "RPPL",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Reversal of payslip",
+   "pl": "Storno: Pasek płacowy"
+  },
+  "Description": {
+   "en": "Reversal of payslip",
+   "pl": "Storno: Pasek płacowy"
+  },
+  "SortOrder": 70.5,
+  "MenuId": null,
+  "IsReversal": true,
+  "ReversedDocumentTypeId": "document_type:PAYSLIP",
+  "NeverPosted": false,
+  "HoldsOpenItem": false,
+  "PaysOpenItems": false,
+  "BillsByPlan": false,
+  "NeedsApproval": false,
+  "SellsAssets": false,
+  "AllowsPartialReversal": false
  }
 ]

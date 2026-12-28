@@ -492,5 +492,62 @@
    "nl": "Afgeboekte goederen"
   },
   "SortOrder": 43.0
+ },
+ {
+  "Key": "transaction_type:EARNING",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "EARNING",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Earning",
+   "nl": "Beloning"
+  },
+  "Description": {
+   "en": "Earning",
+   "nl": "Beloning"
+  },
+  "SortOrder": 50.0
+ },
+ {
+  "Key": "transaction_type:DEDUCTION",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "DEDUCTION",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Deduction",
+   "nl": "Inhouding"
+  },
+  "Description": {
+   "en": "Deduction",
+   "nl": "Inhouding"
+  },
+  "SortOrder": 51.0
+ },
+ {
+  "Key": "transaction_type:EMPLOYER_COST",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "EMPLOYER_COST",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Employer cost",
+   "nl": "Werkgeverslast"
+  },
+  "Description": {
+   "en": "Employer cost",
+   "nl": "Werkgeverslast"
+  },
+  "SortOrder": 52.0
  }
 ]

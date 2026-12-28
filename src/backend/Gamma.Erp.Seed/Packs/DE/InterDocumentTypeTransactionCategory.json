@@ -719,5 +719,19 @@
   "Active": true,
   "DocumentTypeId": "document_type:REVERSAL_WRITE_OFF",
   "TransactionCategoryId": "transaction_category:LINES"
+ },
+ {
+  "Key": "inter_document_type_transaction_category:payroll:PAYSLIP",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:PAYSLIP",
+  "TransactionCategoryId": "transaction_category:LINES"
+ },
+ {
+  "Key": "inter_document_type_transaction_category:payroll:REVERSAL_PAYSLIP",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+  "TransactionCategoryId": "transaction_category:LINES"
  }
 ]

@@ -19,5 +19,12 @@
   "Active": true,
   "TypeId": "product_type:ASSET",
   "CategoryId": "product_category:ASSET"
+ },
+ {
+  "Key": "inter_product_type_category:payroll:PAY_ITEM",
+  "IdSup": null,
+  "Active": true,
+  "TypeId": "product_type:PAY_ITEM",
+  "CategoryId": "product_category:PAY_ITEMS"
  }
 ]

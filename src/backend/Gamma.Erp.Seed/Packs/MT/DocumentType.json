@@ -2743,5 +2743,59 @@
   "NeedsApproval": false,
   "SellsAssets": false,
   "AllowsPartialReversal": false
+ },
+ {
+  "Key": "document_type:PAYSLIP",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "PSL",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Payslip"
+  },
+  "Description": {
+   "en": "Payslip"
+  },
+  "SortOrder": 70.0,
+  "MenuId": null,
+  "IsReversal": false,
+  "ReversedDocumentTypeId": null,
+  "NeverPosted": false,
+  "HoldsOpenItem": false,
+  "PaysOpenItems": false,
+  "BillsByPlan": false,
+  "NeedsApproval": false,
+  "SellsAssets": false,
+  "AllowsPartialReversal": false
+ },
+ {
+  "Key": "document_type:REVERSAL_PAYSLIP",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "RPSL",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Reversal of payslip"
+  },
+  "Description": {
+   "en": "Reversal of payslip"
+  },
+  "SortOrder": 70.5,
+  "MenuId": null,
+  "IsReversal": true,
+  "ReversedDocumentTypeId": "document_type:PAYSLIP",
+  "NeverPosted": false,
+  "HoldsOpenItem": false,
+  "PaysOpenItems": false,
+  "BillsByPlan": false,
+  "NeedsApproval": false,
+  "SellsAssets": false,
+  "AllowsPartialReversal": false
  }
 ]

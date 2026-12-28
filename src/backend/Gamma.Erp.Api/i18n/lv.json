@@ -513,5 +513,15 @@
 "The rows of one payment say the same here, or leave it empty after the first.": "Viena maksājuma rindas šeit saka to pašu vai pēc pirmās paliek tukšas.",
 "The old bill {0} is not in. Bring the bills in first.": "Vecais rēķins {0} nav ievests. Vispirms ievediet rēķinus.",
 "Several old bills have the key {0}.": "Vairākiem vecajiem rēķiniem ir atslēga {0}.",
-"this document was brought in from the system used before and is only read here.": "šis dokuments pārnests no iepriekšējās sistēmas un šeit ir tikai lasāms."
+"this document was brought in from the system used before and is only read here.": "šis dokuments pārnests no iepriekšējās sistēmas un šeit ir tikai lasāms.",
+"Choose the day the pay settings start.": "Izvēlieties dienu, no kuras ir spēkā algu iestatījumi.",
+"There is no pay setting to save.": "Nav algas iestatījuma, ko saglabāt.",
+"A pay rate can't be below 0.": "Algas likme nevar būt zem 0.",
+"The same pay setting is given twice.": "Viens un tas pats algas iestatījums norādīts divreiz.",
+"The employee does not exist.": "Darbinieks neeksistē.",
+"The pay item does not exist.": "Algas elements neeksistē.",
+"{0} is not offered in this unit.": "{0} netiek piedāvāts šajā mērvienībā.",
+"The pay setting does not exist.": "Algas iestatījums neeksistē.",
+"Pay settings belong to a company: choose one of its nodes.": "Algu iestatījumi pieder uzņēmumam: izvēlieties vienu no tā mezgliem.",
+"the company has no product category {0}, which holds the pay items.": "uzņēmumam nav preču kategorijas {0}, kurā ir algas elementi."
 }

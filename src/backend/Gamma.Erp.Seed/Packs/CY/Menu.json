@@ -2397,6 +2397,91 @@
   "AdminOnly": true
  },
  {
+  "Key": "menu:payroll:PAYROLL",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "PAYROLL",
+  "Name": {
+   "en": "Payroll",
+   "el": "Μισθοδοσία"
+  },
+  "SortOrder": 55,
+  "Screen": null,
+  "Parameter": null,
+  "DocumentCategoryId": null,
+  "Icon": "id-card",
+  "AdminOnly": false
+ },
+ {
+  "Key": "menu:payroll:PAYSLIPS",
+  "IdSup": "menu:payroll:PAYROLL",
+  "Active": true,
+  "IsElement": true,
+  "Code": "PAYSLIPS",
+  "Name": {
+   "en": "Payslips",
+   "el": "Αποδείξεις μισθοδοσίας"
+  },
+  "SortOrder": 10,
+  "Screen": "documents",
+  "Parameter": null,
+  "DocumentCategoryId": "document_category:PAYSLIPS",
+  "Icon": "file-text",
+  "AdminOnly": false
+ },
+ {
+  "Key": "menu:payroll:PAY_SETTINGS",
+  "IdSup": "menu:payroll:PAYROLL",
+  "Active": true,
+  "IsElement": true,
+  "Code": "PAY_SETTINGS",
+  "Name": {
+   "en": "Pay settings",
+   "el": "Ρυθμίσεις αμοιβών"
+  },
+  "SortOrder": 15,
+  "Screen": "pay-rates",
+  "Parameter": "PAY_ITEMS",
+  "DocumentCategoryId": null,
+  "Icon": "credit-card",
+  "AdminOnly": false
+ },
+ {
+  "Key": "menu:payroll:PAYROLL_EMPLOYEES",
+  "IdSup": "menu:payroll:PAYROLL",
+  "Active": true,
+  "IsElement": true,
+  "Code": "PAYROLL_EMPLOYEES",
+  "Name": {
+   "en": "Employees",
+   "el": "Εργαζόμενοι"
+  },
+  "SortOrder": 20,
+  "Screen": "entities",
+  "Parameter": "employees",
+  "DocumentCategoryId": null,
+  "Icon": "id-card",
+  "AdminOnly": false
+ },
+ {
+  "Key": "menu:payroll:PAYROLL_STAFF_LEDGER",
+  "IdSup": "menu:payroll:PAYROLL",
+  "Active": true,
+  "IsElement": true,
+  "Code": "PAYROLL_STAFF_LEDGER",
+  "Name": {
+   "en": "Staff ledger",
+   "el": "Καρτέλα προσωπικού"
+  },
+  "SortOrder": 30,
+  "Screen": "report",
+  "Parameter": "staff-ledger",
+  "DocumentCategoryId": null,
+  "Icon": "book-open",
+  "AdminOnly": false
+ },
+ {
   "Key": "menu:JINIUS:jinius",
   "IdSup": "menu:CURRENCIES_AREA",
   "Active": true,

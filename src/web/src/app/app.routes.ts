@@ -56,6 +56,9 @@ export const routes: Routes = [
       { path: 'jinius', loadComponent: () => import('./pages/config/jinius').then(m => m.Jinius), canActivate: [menuScreenGuard] },
       { path: 'approvals', loadComponent: () => import('./pages/operations/approvals').then(m => m.Approvals), canActivate: [menuScreenGuard] },
       { path: 'invoice-run', loadComponent: () => import('./pages/operations/invoice-run').then(m => m.InvoiceRun), canActivate: [menuScreenGuard] },
+      // Pay settings: every employee against every pay item (the menu item names the category of pay items), and one employee's contract on the same rows.
+      { path: 'pay-rates/:category', loadComponent: () => import('./pages/payroll/pay-settings').then(m => m.PaySettings), canActivate: [menuScreenGuard], canDeactivate: [unsavedGuard] },
+      { path: 'pay-rates/:category/:employee', loadComponent: () => import('./pages/payroll/pay-contract').then(m => m.PayContractPage), canActivate: [menuScreenGuard] },
       { path: 'renewals', loadComponent: () => import('./pages/operations/renewals').then(m => m.Renewals), canActivate: [menuScreenGuard] },
       { path: 'year-closing', loadComponent: () => import('./pages/operations/year-closing').then(m => m.YearClosing), canActivate: [menuScreenGuard] },
       { path: 'asset-value', loadComponent: () => import('./pages/operations/asset-value').then(m => m.AssetValue), canActivate: [menuScreenGuard] },

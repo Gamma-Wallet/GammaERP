@@ -1,0 +1,2166 @@
+{
+ "name": "2026-12-28-payslips",
+ "title": "Payslips: employment pay as a document, with its lines, posting groups and menu",
+ "country": "EE",
+ "since": "HEAD",
+ "made": "2026-12-28",
+ "entries": [
+  {
+   "op": "add",
+   "model": "DocumentCategory",
+   "key": "document_category:PAYSLIPS",
+   "row": {
+    "Key": "document_category:PAYSLIPS",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": true,
+    "Code": "PAYSLIPS",
+    "Name": {
+     "en": "Payslips",
+     "et": "Palgalehed"
+    },
+    "Description": {
+     "en": "Payslips",
+     "et": "Palgalehed"
+    },
+    "SortOrder": 9.7
+   },
+   "match": {
+    "Code": "PAYSLIPS"
+   }
+  },
+  {
+   "op": "add",
+   "model": "DocumentType",
+   "key": "document_type:PAYSLIP",
+   "row": {
+    "Key": "document_type:PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": false,
+    "Code": "PL",
+    "CodeStart": 0,
+    "CodeEnd": 9999,
+    "CodeCurrent": 0,
+    "Name": {
+     "en": "Payslip",
+     "et": "Palgaleht"
+    },
+    "Description": {
+     "en": "Payslip",
+     "et": "Palgaleht"
+    },
+    "SortOrder": 70.0,
+    "MenuId": null,
+    "IsReversal": false,
+    "ReversedDocumentTypeId": null,
+    "NeverPosted": false,
+    "HoldsOpenItem": false,
+    "PaysOpenItems": false,
+    "BillsByPlan": false,
+    "NeedsApproval": false,
+    "SellsAssets": false,
+    "AllowsPartialReversal": false
+   },
+   "match": {
+    "Code": "PL"
+   }
+  },
+  {
+   "op": "add",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_PAYSLIP",
+   "row": {
+    "Key": "document_type:REVERSAL_PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": false,
+    "Code": "RPL",
+    "CodeStart": 0,
+    "CodeEnd": 9999,
+    "CodeCurrent": 0,
+    "Name": {
+     "en": "Reversal of payslip",
+     "et": "Tühistamine: Palgaleht"
+    },
+    "Description": {
+     "en": "Reversal of payslip",
+     "et": "Tühistamine: Palgaleht"
+    },
+    "SortOrder": 70.5,
+    "MenuId": null,
+    "IsReversal": true,
+    "ReversedDocumentTypeId": "document_type:PAYSLIP",
+    "NeverPosted": false,
+    "HoldsOpenItem": false,
+    "PaysOpenItems": false,
+    "BillsByPlan": false,
+    "NeedsApproval": false,
+    "SellsAssets": false,
+    "AllowsPartialReversal": false
+   },
+   "match": {
+    "Code": "RPL"
+   }
+  },
+  {
+   "op": "add",
+   "model": "DocumentTypeConfFrom",
+   "key": "document_type_conf_from:payroll:PAYSLIP",
+   "row": {
+    "Key": "document_type_conf_from:payroll:PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "ElementsId": "elements:payroll:STAFF",
+    "BalanceValueElementsId": "elements:180",
+    "CostLayers": 0
+   },
+   "match": {
+    "BalanceValueElementsId": "elements:180",
+    "CostLayers": 0,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "ElementsId": "elements:payroll:STAFF",
+    "IdSup": null,
+    "ProductValueElementsId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "DocumentTypeConfFrom",
+   "key": "document_type_conf_from:payroll:REVERSAL_PAYSLIP",
+   "row": {
+    "Key": "document_type_conf_from:payroll:REVERSAL_PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "ElementsId": "elements:payroll:PLACE",
+    "CostLayers": 0
+   },
+   "match": {
+    "BalanceValueElementsId": null,
+    "CostLayers": 0,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "ElementsId": "elements:payroll:PLACE",
+    "IdSup": null,
+    "ProductValueElementsId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "DocumentTypeConfTo",
+   "key": "document_type_conf_to:payroll:PAYSLIP",
+   "row": {
+    "Key": "document_type_conf_to:payroll:PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "ElementsId": "elements:payroll:PLACE",
+    "CostLayers": 0
+   },
+   "match": {
+    "BalanceValueElementsId": null,
+    "CostLayers": 0,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "ElementsId": "elements:payroll:PLACE",
+    "IdSup": null,
+    "ProductValueElementsId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "DocumentTypeConfTo",
+   "key": "document_type_conf_to:payroll:REVERSAL_PAYSLIP",
+   "row": {
+    "Key": "document_type_conf_to:payroll:REVERSAL_PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "ElementsId": "elements:payroll:STAFF",
+    "BalanceValueElementsId": "elements:180",
+    "CostLayers": 0
+   },
+   "match": {
+    "BalanceValueElementsId": "elements:180",
+    "CostLayers": 0,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "ElementsId": "elements:payroll:STAFF",
+    "IdSup": null,
+    "ProductValueElementsId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Elements",
+   "key": "elements:payroll:EARNINGS",
+   "row": {
+    "Key": "elements:payroll:EARNINGS",
+    "IdSup": null,
+    "Active": true,
+    "ElementsTypeId": "elements_type:5",
+    "Name": {
+     "en": "Earnings",
+     "et": "Tasud"
+    },
+    "Table": "tbl_product",
+    "CategoryId": "product_category:EARNINGS",
+    "TypeId": null,
+    "RecordId": null
+   },
+   "match": {
+    "CategoryId": "product_category:EARNINGS",
+    "Code": null,
+    "ElementsTypeId": "elements_type:5",
+    "IdSup": null,
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_product",
+    "TypeId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Elements",
+   "key": "elements:payroll:DEDUCTIONS",
+   "row": {
+    "Key": "elements:payroll:DEDUCTIONS",
+    "IdSup": null,
+    "Active": true,
+    "ElementsTypeId": "elements_type:5",
+    "Name": {
+     "en": "Deductions",
+     "et": "Kinnipidamised"
+    },
+    "Table": "tbl_product",
+    "CategoryId": "product_category:DEDUCTIONS",
+    "TypeId": null,
+    "RecordId": null
+   },
+   "match": {
+    "CategoryId": "product_category:DEDUCTIONS",
+    "Code": null,
+    "ElementsTypeId": "elements_type:5",
+    "IdSup": null,
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_product",
+    "TypeId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Elements",
+   "key": "elements:payroll:EMPLOYEE_INSURANCE",
+   "row": {
+    "Key": "elements:payroll:EMPLOYEE_INSURANCE",
+    "IdSup": null,
+    "Active": true,
+    "ElementsTypeId": "elements_type:5",
+    "Name": {
+     "en": "Employee insurance",
+     "et": "Töötaja kindlustus"
+    },
+    "Table": "tbl_product",
+    "CategoryId": "product_category:EMPLOYEE_INSURANCE",
+    "TypeId": null,
+    "RecordId": null
+   },
+   "match": {
+    "CategoryId": "product_category:EMPLOYEE_INSURANCE",
+    "Code": null,
+    "ElementsTypeId": "elements_type:5",
+    "IdSup": null,
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_product",
+    "TypeId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Elements",
+   "key": "elements:payroll:EMPLOYEE_TAX",
+   "row": {
+    "Key": "elements:payroll:EMPLOYEE_TAX",
+    "IdSup": null,
+    "Active": true,
+    "ElementsTypeId": "elements_type:5",
+    "Name": {
+     "en": "Employee income tax",
+     "et": "Töötaja tulumaks"
+    },
+    "Table": "tbl_product",
+    "CategoryId": "product_category:EMPLOYEE_TAX",
+    "TypeId": null,
+    "RecordId": null
+   },
+   "match": {
+    "CategoryId": "product_category:EMPLOYEE_TAX",
+    "Code": null,
+    "ElementsTypeId": "elements_type:5",
+    "IdSup": null,
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_product",
+    "TypeId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Elements",
+   "key": "elements:payroll:EMPLOYER_COSTS",
+   "row": {
+    "Key": "elements:payroll:EMPLOYER_COSTS",
+    "IdSup": null,
+    "Active": true,
+    "ElementsTypeId": "elements_type:5",
+    "Name": {
+     "en": "Employer costs",
+     "et": "Tööandja kulud"
+    },
+    "Table": "tbl_product",
+    "CategoryId": "product_category:EMPLOYER_COSTS",
+    "TypeId": null,
+    "RecordId": null
+   },
+   "match": {
+    "CategoryId": "product_category:EMPLOYER_COSTS",
+    "Code": null,
+    "ElementsTypeId": "elements_type:5",
+    "IdSup": null,
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_product",
+    "TypeId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Elements",
+   "key": "elements:payroll:STAFF",
+   "row": {
+    "Key": "elements:payroll:STAFF",
+    "IdSup": null,
+    "Active": true,
+    "ElementsTypeId": "elements_type:7",
+    "Name": {
+     "en": "Staff",
+     "et": "Personal"
+    },
+    "Table": "tbl_employee",
+    "CategoryId": "employee_category:STAFF",
+    "TypeId": null,
+    "RecordId": null
+   },
+   "match": {
+    "CategoryId": "employee_category:STAFF",
+    "Code": null,
+    "ElementsTypeId": "elements_type:7",
+    "IdSup": null,
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_employee",
+    "TypeId": null,
+    "Name": {
+     "en": "Staff"
+    }
+   }
+  },
+  {
+   "op": "add",
+   "model": "Elements",
+   "key": "elements:payroll:PLACE",
+   "row": {
+    "Key": "elements:payroll:PLACE",
+    "IdSup": null,
+    "Active": true,
+    "ElementsTypeId": "elements_type:7",
+    "Name": {
+     "en": "cost centres",
+     "et": "kulukohad"
+    },
+    "Table": "tbl_cost_center",
+    "CategoryId": "cost_center_category:COMPANIES",
+    "TypeId": null,
+    "RecordId": null
+   },
+   "match": {
+    "CategoryId": "cost_center_category:COMPANIES",
+    "Code": null,
+    "ElementsTypeId": "elements_type:7",
+    "IdSup": null,
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_cost_center",
+    "TypeId": null,
+    "Name": {
+     "en": "cost centres"
+    }
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeCategory",
+   "key": "inter_document_type_category:payroll:PAYSLIP",
+   "row": {
+    "Key": "inter_document_type_category:payroll:PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "document_type:PAYSLIP",
+    "CategoryId": "document_category:PAYSLIPS"
+   },
+   "match": {
+    "CategoryId": "document_category:PAYSLIPS",
+    "IdSup": null,
+    "TypeId": "document_type:PAYSLIP"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeCategory",
+   "key": "inter_document_type_category:payroll:REVERSAL_PAYSLIP",
+   "row": {
+    "Key": "inter_document_type_category:payroll:REVERSAL_PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "document_type:REVERSAL_PAYSLIP",
+    "CategoryId": "document_category:REVERSALS"
+   },
+   "match": {
+    "CategoryId": "document_category:REVERSALS",
+    "IdSup": null,
+    "TypeId": "document_type:REVERSAL_PAYSLIP"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeTransactionCategory",
+   "key": "inter_document_type_transaction_category:payroll:PAYSLIP",
+   "row": {
+    "Key": "inter_document_type_transaction_category:payroll:PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "TransactionCategoryId": "transaction_category:LINES"
+   },
+   "match": {
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "IdSup": null,
+    "TransactionCategoryId": "transaction_category:LINES"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeTransactionCategory",
+   "key": "inter_document_type_transaction_category:payroll:REVERSAL_PAYSLIP",
+   "row": {
+    "Key": "inter_document_type_transaction_category:payroll:REVERSAL_PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "TransactionCategoryId": "transaction_category:LINES"
+   },
+   "match": {
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "IdSup": null,
+    "TransactionCategoryId": "transaction_category:LINES"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeTransactionType",
+   "key": "inter_document_type_transaction_type:payroll:PAYSLIP:EARNING",
+   "row": {
+    "Key": "inter_document_type_transaction_type:payroll:PAYSLIP:EARNING",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "TransactionTypeId": "transaction_type:EARNING",
+    "ElementDebitValueElementsId": null,
+    "ElementCreditValueElementsId": null,
+    "TotalSign": 1
+   },
+   "match": {
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "ElementCreditValueElementsId": null,
+    "ElementDebitValueElementsId": null,
+    "IdSup": null,
+    "RevaluesReceivables": null,
+    "TotalSign": 1,
+    "TransactionTypeId": "transaction_type:EARNING"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeTransactionType",
+   "key": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+   "row": {
+    "Key": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "TransactionTypeId": "transaction_type:DEDUCTION",
+    "ElementDebitValueElementsId": null,
+    "ElementCreditValueElementsId": null,
+    "TotalSign": -1
+   },
+   "match": {
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "ElementCreditValueElementsId": null,
+    "ElementDebitValueElementsId": null,
+    "IdSup": null,
+    "RevaluesReceivables": null,
+    "TotalSign": -1,
+    "TransactionTypeId": "transaction_type:DEDUCTION"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeTransactionType",
+   "key": "inter_document_type_transaction_type:payroll:PAYSLIP:EMPLOYER_COST",
+   "row": {
+    "Key": "inter_document_type_transaction_type:payroll:PAYSLIP:EMPLOYER_COST",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "TransactionTypeId": "transaction_type:EMPLOYER_COST",
+    "ElementDebitValueElementsId": null,
+    "ElementCreditValueElementsId": null,
+    "TotalSign": 0
+   },
+   "match": {
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "ElementCreditValueElementsId": null,
+    "ElementDebitValueElementsId": null,
+    "IdSup": null,
+    "RevaluesReceivables": null,
+    "TotalSign": 0,
+    "TransactionTypeId": "transaction_type:EMPLOYER_COST"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeTransactionType",
+   "key": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EARNING",
+   "row": {
+    "Key": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EARNING",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "TransactionTypeId": "transaction_type:EARNING",
+    "ElementDebitValueElementsId": null,
+    "ElementCreditValueElementsId": null,
+    "TotalSign": 1
+   },
+   "match": {
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "ElementCreditValueElementsId": null,
+    "ElementDebitValueElementsId": null,
+    "IdSup": null,
+    "RevaluesReceivables": null,
+    "TotalSign": 1,
+    "TransactionTypeId": "transaction_type:EARNING"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeTransactionType",
+   "key": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+   "row": {
+    "Key": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "TransactionTypeId": "transaction_type:DEDUCTION",
+    "ElementDebitValueElementsId": null,
+    "ElementCreditValueElementsId": null,
+    "TotalSign": -1
+   },
+   "match": {
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "ElementCreditValueElementsId": null,
+    "ElementDebitValueElementsId": null,
+    "IdSup": null,
+    "RevaluesReceivables": null,
+    "TotalSign": -1,
+    "TransactionTypeId": "transaction_type:DEDUCTION"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeTransactionType",
+   "key": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+   "row": {
+    "Key": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "TransactionTypeId": "transaction_type:EMPLOYER_COST",
+    "ElementDebitValueElementsId": null,
+    "ElementCreditValueElementsId": null,
+    "TotalSign": 0
+   },
+   "match": {
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "ElementCreditValueElementsId": null,
+    "ElementDebitValueElementsId": null,
+    "IdSup": null,
+    "RevaluesReceivables": null,
+    "TotalSign": 0,
+    "TransactionTypeId": "transaction_type:EMPLOYER_COST"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeVatGroup",
+   "key": "inter_document_type_vat_group:payroll:PAYSLIP:0",
+   "row": {
+    "Key": "inter_document_type_vat_group:payroll:PAYSLIP:0",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "VatGroupId": "vat_group:EE_0"
+   },
+   "match": {
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "IdSup": null,
+    "VatGroupId": "vat_group:EE_0"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeVatGroup",
+   "key": "inter_document_type_vat_group:payroll:REVERSAL_PAYSLIP:0",
+   "row": {
+    "Key": "inter_document_type_vat_group:payroll:REVERSAL_PAYSLIP:0",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "VatGroupId": "vat_group:EE_0"
+   },
+   "match": {
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "IdSup": null,
+    "VatGroupId": "vat_group:EE_0"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterProductTypeCategory",
+   "key": "inter_product_type_category:payroll:PAY_ITEM",
+   "row": {
+    "Key": "inter_product_type_category:payroll:PAY_ITEM",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "product_type:PAY_ITEM",
+    "CategoryId": "product_category:PAY_ITEMS"
+   },
+   "match": {
+    "CategoryId": "product_category:PAY_ITEMS",
+    "IdSup": null,
+    "TypeId": "product_type:PAY_ITEM"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterTransactionTypeCategory",
+   "key": "inter_transaction_type_category:payroll:EARNING",
+   "row": {
+    "Key": "inter_transaction_type_category:payroll:EARNING",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "transaction_type:EARNING",
+    "CategoryId": "transaction_category:LINES"
+   },
+   "match": {
+    "CategoryId": "transaction_category:LINES",
+    "IdSup": null,
+    "TypeId": "transaction_type:EARNING"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterTransactionTypeCategory",
+   "key": "inter_transaction_type_category:payroll:DEDUCTION",
+   "row": {
+    "Key": "inter_transaction_type_category:payroll:DEDUCTION",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "transaction_type:DEDUCTION",
+    "CategoryId": "transaction_category:LINES"
+   },
+   "match": {
+    "CategoryId": "transaction_category:LINES",
+    "IdSup": null,
+    "TypeId": "transaction_type:DEDUCTION"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterTransactionTypeCategory",
+   "key": "inter_transaction_type_category:payroll:EMPLOYER_COST",
+   "row": {
+    "Key": "inter_transaction_type_category:payroll:EMPLOYER_COST",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "transaction_type:EMPLOYER_COST",
+    "CategoryId": "transaction_category:LINES"
+   },
+   "match": {
+    "CategoryId": "transaction_category:LINES",
+    "IdSup": null,
+    "TypeId": "transaction_type:EMPLOYER_COST"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterUnitCategory",
+   "key": "inter_unit_category:payroll:SHIFT",
+   "row": {
+    "Key": "inter_unit_category:payroll:SHIFT",
+    "IdSup": null,
+    "Active": true,
+    "ElementId": "unit:SHIFT",
+    "CategoryId": "unit_category:TIME"
+   },
+   "match": {
+    "CategoryId": "unit_category:TIME",
+    "ElementId": "unit:SHIFT",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Menu",
+   "key": "menu:payroll:PAYROLL",
+   "row": {
+    "Key": "menu:payroll:PAYROLL",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": false,
+    "Code": "PAYROLL",
+    "Name": {
+     "en": "Payroll",
+     "et": "Palgaarvestus"
+    },
+    "SortOrder": 55,
+    "Screen": null,
+    "Parameter": null,
+    "DocumentCategoryId": null,
+    "Icon": "id-card",
+    "AdminOnly": false
+   },
+   "match": {
+    "Code": "PAYROLL"
+   }
+  },
+  {
+   "op": "add",
+   "model": "Menu",
+   "key": "menu:payroll:PAYSLIPS",
+   "row": {
+    "Key": "menu:payroll:PAYSLIPS",
+    "IdSup": "menu:payroll:PAYROLL",
+    "Active": true,
+    "IsElement": true,
+    "Code": "PAYSLIPS",
+    "Name": {
+     "en": "Payslips",
+     "et": "Palgalehed"
+    },
+    "SortOrder": 10,
+    "Screen": "documents",
+    "Parameter": null,
+    "DocumentCategoryId": "document_category:PAYSLIPS",
+    "Icon": "file-text",
+    "AdminOnly": false
+   },
+   "match": {
+    "Code": "PAYSLIPS"
+   }
+  },
+  {
+   "op": "add",
+   "model": "Menu",
+   "key": "menu:payroll:PAYROLL_EMPLOYEES",
+   "row": {
+    "Key": "menu:payroll:PAYROLL_EMPLOYEES",
+    "IdSup": "menu:payroll:PAYROLL",
+    "Active": true,
+    "IsElement": true,
+    "Code": "PAYROLL_EMPLOYEES",
+    "Name": {
+     "en": "Employees",
+     "et": "Töötajad"
+    },
+    "SortOrder": 20,
+    "Screen": "entities",
+    "Parameter": "employees",
+    "DocumentCategoryId": null,
+    "Icon": "id-card",
+    "AdminOnly": false
+   },
+   "match": {
+    "Code": "PAYROLL_EMPLOYEES"
+   }
+  },
+  {
+   "op": "add",
+   "model": "Menu",
+   "key": "menu:payroll:PAYROLL_STAFF_LEDGER",
+   "row": {
+    "Key": "menu:payroll:PAYROLL_STAFF_LEDGER",
+    "IdSup": "menu:payroll:PAYROLL",
+    "Active": true,
+    "IsElement": true,
+    "Code": "PAYROLL_STAFF_LEDGER",
+    "Name": {
+     "en": "Staff ledger",
+     "et": "Töötaja konto"
+    },
+    "SortOrder": 30,
+    "Screen": "report",
+    "Parameter": "staff-ledger",
+    "DocumentCategoryId": null,
+    "Icon": "book-open",
+    "AdminOnly": false
+   },
+   "match": {
+    "Code": "PAYROLL_STAFF_LEDGER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ProductCategory",
+   "key": "product_category:PAY_ITEMS",
+   "row": {
+    "Key": "product_category:PAY_ITEMS",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": false,
+    "Code": "PAY_ITEMS",
+    "Name": {
+     "en": "Pay items",
+     "et": "Palgaliigid"
+    },
+    "SortOrder": 40
+   },
+   "match": {
+    "Code": "PAY_ITEMS"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ProductCategory",
+   "key": "product_category:EARNINGS",
+   "row": {
+    "Key": "product_category:EARNINGS",
+    "IdSup": "product_category:PAY_ITEMS",
+    "Active": true,
+    "IsElement": true,
+    "Code": "EARNINGS",
+    "Name": {
+     "en": "Earnings",
+     "et": "Tasud"
+    },
+    "SortOrder": 50
+   },
+   "match": {
+    "Code": "EARNINGS"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ProductCategory",
+   "key": "product_category:DEDUCTIONS",
+   "row": {
+    "Key": "product_category:DEDUCTIONS",
+    "IdSup": "product_category:PAY_ITEMS",
+    "Active": true,
+    "IsElement": false,
+    "Code": "DEDUCTIONS",
+    "Name": {
+     "en": "Deductions",
+     "et": "Kinnipidamised"
+    },
+    "SortOrder": 60
+   },
+   "match": {
+    "Code": "DEDUCTIONS"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ProductCategory",
+   "key": "product_category:EMPLOYEE_INSURANCE",
+   "row": {
+    "Key": "product_category:EMPLOYEE_INSURANCE",
+    "IdSup": "product_category:DEDUCTIONS",
+    "Active": true,
+    "IsElement": true,
+    "Code": "EMPLOYEE_INSURANCE",
+    "Name": {
+     "en": "Employee insurance",
+     "et": "Töötaja kindlustus"
+    },
+    "SortOrder": 70
+   },
+   "match": {
+    "Code": "EMPLOYEE_INSURANCE"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ProductCategory",
+   "key": "product_category:EMPLOYEE_TAX",
+   "row": {
+    "Key": "product_category:EMPLOYEE_TAX",
+    "IdSup": "product_category:DEDUCTIONS",
+    "Active": true,
+    "IsElement": true,
+    "Code": "EMPLOYEE_TAX",
+    "Name": {
+     "en": "Employee income tax",
+     "et": "Töötaja tulumaks"
+    },
+    "SortOrder": 80
+   },
+   "match": {
+    "Code": "EMPLOYEE_TAX"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ProductCategory",
+   "key": "product_category:EMPLOYER_COSTS",
+   "row": {
+    "Key": "product_category:EMPLOYER_COSTS",
+    "IdSup": "product_category:PAY_ITEMS",
+    "Active": true,
+    "IsElement": true,
+    "Code": "EMPLOYER_COSTS",
+    "Name": {
+     "en": "Employer costs",
+     "et": "Tööandja kulud"
+    },
+    "SortOrder": 90
+   },
+   "match": {
+    "Code": "EMPLOYER_COSTS"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ProductType",
+   "key": "product_type:PAY_ITEM",
+   "row": {
+    "Key": "product_type:PAY_ITEM",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": true,
+    "Code": "PAY_ITEM",
+    "Name": {
+     "en": "Pay item",
+     "et": "Palgaliik"
+    },
+    "SortOrder": 40,
+    "TracksLot": false,
+    "RefusesExpired": true
+   },
+   "match": {
+    "Code": "PAY_ITEM"
+   }
+  },
+  {
+   "op": "add",
+   "model": "Scenario",
+   "key": "scenario:payroll:PAYSLIP:EARNINGS",
+   "row": {
+    "Key": "scenario:payroll:PAYSLIP:EARNINGS",
+    "IdSup": null,
+    "Active": true,
+    "Name": {
+     "en": "Earnings",
+     "et": "Tasud"
+    },
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EARNING",
+    "ElementsId": "elements:payroll:EARNINGS"
+   },
+   "match": {
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EARNING",
+    "ElementsId": "elements:payroll:EARNINGS",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Scenario",
+   "key": "scenario:payroll:PAYSLIP:EMPLOYEE_INSURANCE",
+   "row": {
+    "Key": "scenario:payroll:PAYSLIP:EMPLOYEE_INSURANCE",
+    "IdSup": null,
+    "Active": true,
+    "Name": {
+     "en": "Employee insurance",
+     "et": "Töötaja kindlustus"
+    },
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+    "ElementsId": "elements:payroll:EMPLOYEE_INSURANCE"
+   },
+   "match": {
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+    "ElementsId": "elements:payroll:EMPLOYEE_INSURANCE",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Scenario",
+   "key": "scenario:payroll:PAYSLIP:EMPLOYEE_TAX",
+   "row": {
+    "Key": "scenario:payroll:PAYSLIP:EMPLOYEE_TAX",
+    "IdSup": null,
+    "Active": true,
+    "Name": {
+     "en": "Employee income tax",
+     "et": "Töötaja tulumaks"
+    },
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+    "ElementsId": "elements:payroll:EMPLOYEE_TAX"
+   },
+   "match": {
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+    "ElementsId": "elements:payroll:EMPLOYEE_TAX",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Scenario",
+   "key": "scenario:payroll:PAYSLIP:EMPLOYER_COSTS",
+   "row": {
+    "Key": "scenario:payroll:PAYSLIP:EMPLOYER_COSTS",
+    "IdSup": null,
+    "Active": true,
+    "Name": {
+     "en": "Employer costs",
+     "et": "Tööandja kulud"
+    },
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EMPLOYER_COST",
+    "ElementsId": "elements:payroll:EMPLOYER_COSTS"
+   },
+   "match": {
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EMPLOYER_COST",
+    "ElementsId": "elements:payroll:EMPLOYER_COSTS",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Scenario",
+   "key": "scenario:payroll:REVERSAL_PAYSLIP:EARNINGS",
+   "row": {
+    "Key": "scenario:payroll:REVERSAL_PAYSLIP:EARNINGS",
+    "IdSup": null,
+    "Active": true,
+    "Name": {
+     "en": "Earnings",
+     "et": "Tasud"
+    },
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EARNING",
+    "ElementsId": "elements:payroll:EARNINGS"
+   },
+   "match": {
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EARNING",
+    "ElementsId": "elements:payroll:EARNINGS",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Scenario",
+   "key": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE",
+   "row": {
+    "Key": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE",
+    "IdSup": null,
+    "Active": true,
+    "Name": {
+     "en": "Employee insurance",
+     "et": "Töötaja kindlustus"
+    },
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+    "ElementsId": "elements:payroll:EMPLOYEE_INSURANCE"
+   },
+   "match": {
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+    "ElementsId": "elements:payroll:EMPLOYEE_INSURANCE",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Scenario",
+   "key": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX",
+   "row": {
+    "Key": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX",
+    "IdSup": null,
+    "Active": true,
+    "Name": {
+     "en": "Employee income tax",
+     "et": "Töötaja tulumaks"
+    },
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+    "ElementsId": "elements:payroll:EMPLOYEE_TAX"
+   },
+   "match": {
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+    "ElementsId": "elements:payroll:EMPLOYEE_TAX",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Scenario",
+   "key": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS",
+   "row": {
+    "Key": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS",
+    "IdSup": null,
+    "Active": true,
+    "Name": {
+     "en": "Employer costs",
+     "et": "Tööandja kulud"
+    },
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+    "ElementsId": "elements:payroll:EMPLOYER_COSTS"
+   },
+   "match": {
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+    "ElementsId": "elements:payroll:EMPLOYER_COSTS",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:PAYSLIP:EARNINGS:1",
+   "row": {
+    "Key": "scenario_conf:payroll:PAYSLIP:EARNINGS:1",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EARNINGS",
+    "ChartId": "chart:7001",
+    "ChartName": "Palgakulu",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 2
+   },
+   "match": {
+    "ChartId": "chart:7001",
+    "ChartName": "Palgakulu",
+    "CostCenterPlace": 2,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EARNINGS",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:PAYSLIP:EARNINGS:2",
+   "row": {
+    "Key": "scenario_conf:payroll:PAYSLIP:EARNINGS:2",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EARNINGS",
+    "ChartId": "chart:4203",
+    "ChartName": "Võlad töövõtjatele",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 2
+   },
+   "match": {
+    "ChartId": "chart:4203",
+    "ChartName": "Võlad töövõtjatele",
+    "CostCenterPlace": 2,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EARNINGS",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:PAYSLIP:EMPLOYEE_INSURANCE:1",
+   "row": {
+    "Key": "scenario_conf:payroll:PAYSLIP:EMPLOYEE_INSURANCE:1",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYEE_INSURANCE",
+    "ChartId": "chart:4203",
+    "ChartName": "Võlad töövõtjatele",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 2
+   },
+   "match": {
+    "ChartId": "chart:4203",
+    "ChartName": "Võlad töövõtjatele",
+    "CostCenterPlace": 2,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYEE_INSURANCE",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:PAYSLIP:EMPLOYEE_INSURANCE:2",
+   "row": {
+    "Key": "scenario_conf:payroll:PAYSLIP:EMPLOYEE_INSURANCE:2",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYEE_INSURANCE",
+    "ChartId": "chart:4204",
+    "ChartName": "Sotsiaalmaksu võlad",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 2
+   },
+   "match": {
+    "ChartId": "chart:4204",
+    "ChartName": "Sotsiaalmaksu võlad",
+    "CostCenterPlace": 2,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYEE_INSURANCE",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:PAYSLIP:EMPLOYEE_TAX:1",
+   "row": {
+    "Key": "scenario_conf:payroll:PAYSLIP:EMPLOYEE_TAX:1",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYEE_TAX",
+    "ChartId": "chart:4203",
+    "ChartName": "Võlad töövõtjatele",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 2
+   },
+   "match": {
+    "ChartId": "chart:4203",
+    "ChartName": "Võlad töövõtjatele",
+    "CostCenterPlace": 2,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYEE_TAX",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:PAYSLIP:EMPLOYEE_TAX:2",
+   "row": {
+    "Key": "scenario_conf:payroll:PAYSLIP:EMPLOYEE_TAX:2",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYEE_TAX",
+    "ChartId": "chart:4404",
+    "ChartName": "Kinnipeetud tulumaks",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 2
+   },
+   "match": {
+    "ChartId": "chart:4404",
+    "ChartName": "Kinnipeetud tulumaks",
+    "CostCenterPlace": 2,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYEE_TAX",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:PAYSLIP:EMPLOYER_COSTS:1",
+   "row": {
+    "Key": "scenario_conf:payroll:PAYSLIP:EMPLOYER_COSTS:1",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYER_COSTS",
+    "ChartId": "chart:7002",
+    "ChartName": "Sotsiaalmaks",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 2
+   },
+   "match": {
+    "ChartId": "chart:7002",
+    "ChartName": "Sotsiaalmaks",
+    "CostCenterPlace": 2,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYER_COSTS",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:PAYSLIP:EMPLOYER_COSTS:2",
+   "row": {
+    "Key": "scenario_conf:payroll:PAYSLIP:EMPLOYER_COSTS:2",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYER_COSTS",
+    "ChartId": "chart:4204",
+    "ChartName": "Sotsiaalmaksu võlad",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 2
+   },
+   "match": {
+    "ChartId": "chart:4204",
+    "ChartName": "Sotsiaalmaksu võlad",
+    "CostCenterPlace": 2,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYER_COSTS",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EARNINGS:1",
+   "row": {
+    "Key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EARNINGS:1",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EARNINGS",
+    "ChartId": "chart:7001",
+    "ChartName": "Palgakulu",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 1
+   },
+   "match": {
+    "ChartId": "chart:7001",
+    "ChartName": "Palgakulu",
+    "CostCenterPlace": 1,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EARNINGS",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EARNINGS:2",
+   "row": {
+    "Key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EARNINGS:2",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EARNINGS",
+    "ChartId": "chart:4203",
+    "ChartName": "Võlad töövõtjatele",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 1
+   },
+   "match": {
+    "ChartId": "chart:4203",
+    "ChartName": "Võlad töövõtjatele",
+    "CostCenterPlace": 1,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EARNINGS",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE:1",
+   "row": {
+    "Key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE:1",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE",
+    "ChartId": "chart:4203",
+    "ChartName": "Võlad töövõtjatele",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 1
+   },
+   "match": {
+    "ChartId": "chart:4203",
+    "ChartName": "Võlad töövõtjatele",
+    "CostCenterPlace": 1,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE:2",
+   "row": {
+    "Key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE:2",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE",
+    "ChartId": "chart:4204",
+    "ChartName": "Sotsiaalmaksu võlad",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 1
+   },
+   "match": {
+    "ChartId": "chart:4204",
+    "ChartName": "Sotsiaalmaksu võlad",
+    "CostCenterPlace": 1,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX:1",
+   "row": {
+    "Key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX:1",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX",
+    "ChartId": "chart:4203",
+    "ChartName": "Võlad töövõtjatele",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 1
+   },
+   "match": {
+    "ChartId": "chart:4203",
+    "ChartName": "Võlad töövõtjatele",
+    "CostCenterPlace": 1,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX:2",
+   "row": {
+    "Key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX:2",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX",
+    "ChartId": "chart:4404",
+    "ChartName": "Kinnipeetud tulumaks",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 1
+   },
+   "match": {
+    "ChartId": "chart:4404",
+    "ChartName": "Kinnipeetud tulumaks",
+    "CostCenterPlace": 1,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS:1",
+   "row": {
+    "Key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS:1",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS",
+    "ChartId": "chart:7002",
+    "ChartName": "Sotsiaalmaks",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 1
+   },
+   "match": {
+    "ChartId": "chart:7002",
+    "ChartName": "Sotsiaalmaks",
+    "CostCenterPlace": 1,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS:2",
+   "row": {
+    "Key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS:2",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS",
+    "ChartId": "chart:4204",
+    "ChartName": "Sotsiaalmaksu võlad",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 1
+   },
+   "match": {
+    "ChartId": "chart:4204",
+    "ChartName": "Sotsiaalmaksu võlad",
+    "CostCenterPlace": 1,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionFill",
+   "key": "transaction_fill:payroll:PAYSLIP:EARNING",
+   "row": {
+    "Key": "transaction_fill:payroll:PAYSLIP:EARNING",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EARNING",
+    "TransactionType": 1,
+    "VatGroup": 2,
+    "Element": 1,
+    "Unit": 1,
+    "Location": 2,
+    "UnitPriceWithoutVat": 0,
+    "Discount": 2,
+    "Quantity": 0,
+    "PriceWithoutVat": 0,
+    "Vat": 2,
+    "DefaultQuantity": 1,
+    "DefaultDiscount": 0
+   },
+   "match": {
+    "DefaultDiscount": 0,
+    "DefaultQuantity": 1,
+    "Discount": 2,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EARNING",
+    "Element": 1,
+    "IdSup": null,
+    "Location": 2,
+    "PriceWithoutVat": 0,
+    "Quantity": 0,
+    "TransactionType": 1,
+    "Unit": 1,
+    "UnitPriceWithoutVat": 0,
+    "Vat": 2,
+    "VatGroup": 2
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionFill",
+   "key": "transaction_fill:payroll:PAYSLIP:DEDUCTION",
+   "row": {
+    "Key": "transaction_fill:payroll:PAYSLIP:DEDUCTION",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+    "TransactionType": 1,
+    "VatGroup": 2,
+    "Element": 1,
+    "Unit": 1,
+    "Location": 2,
+    "UnitPriceWithoutVat": 0,
+    "Discount": 2,
+    "Quantity": 0,
+    "PriceWithoutVat": 0,
+    "Vat": 2,
+    "DefaultQuantity": 1,
+    "DefaultDiscount": 0
+   },
+   "match": {
+    "DefaultDiscount": 0,
+    "DefaultQuantity": 1,
+    "Discount": 2,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+    "Element": 1,
+    "IdSup": null,
+    "Location": 2,
+    "PriceWithoutVat": 0,
+    "Quantity": 0,
+    "TransactionType": 1,
+    "Unit": 1,
+    "UnitPriceWithoutVat": 0,
+    "Vat": 2,
+    "VatGroup": 2
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionFill",
+   "key": "transaction_fill:payroll:PAYSLIP:EMPLOYER_COST",
+   "row": {
+    "Key": "transaction_fill:payroll:PAYSLIP:EMPLOYER_COST",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EMPLOYER_COST",
+    "TransactionType": 1,
+    "VatGroup": 2,
+    "Element": 1,
+    "Unit": 1,
+    "Location": 2,
+    "UnitPriceWithoutVat": 0,
+    "Discount": 2,
+    "Quantity": 0,
+    "PriceWithoutVat": 0,
+    "Vat": 2,
+    "DefaultQuantity": 1,
+    "DefaultDiscount": 0
+   },
+   "match": {
+    "DefaultDiscount": 0,
+    "DefaultQuantity": 1,
+    "Discount": 2,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EMPLOYER_COST",
+    "Element": 1,
+    "IdSup": null,
+    "Location": 2,
+    "PriceWithoutVat": 0,
+    "Quantity": 0,
+    "TransactionType": 1,
+    "Unit": 1,
+    "UnitPriceWithoutVat": 0,
+    "Vat": 2,
+    "VatGroup": 2
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionFill",
+   "key": "transaction_fill:payroll:REVERSAL_PAYSLIP:EARNING",
+   "row": {
+    "Key": "transaction_fill:payroll:REVERSAL_PAYSLIP:EARNING",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EARNING",
+    "TransactionType": 1,
+    "VatGroup": 2,
+    "Element": 1,
+    "Unit": 1,
+    "Location": 2,
+    "UnitPriceWithoutVat": 0,
+    "Discount": 2,
+    "Quantity": 0,
+    "PriceWithoutVat": 0,
+    "Vat": 2,
+    "DefaultQuantity": 1,
+    "DefaultDiscount": 0
+   },
+   "match": {
+    "DefaultDiscount": 0,
+    "DefaultQuantity": 1,
+    "Discount": 2,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EARNING",
+    "Element": 1,
+    "IdSup": null,
+    "Location": 2,
+    "PriceWithoutVat": 0,
+    "Quantity": 0,
+    "TransactionType": 1,
+    "Unit": 1,
+    "UnitPriceWithoutVat": 0,
+    "Vat": 2,
+    "VatGroup": 2
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionFill",
+   "key": "transaction_fill:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+   "row": {
+    "Key": "transaction_fill:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+    "TransactionType": 1,
+    "VatGroup": 2,
+    "Element": 1,
+    "Unit": 1,
+    "Location": 2,
+    "UnitPriceWithoutVat": 0,
+    "Discount": 2,
+    "Quantity": 0,
+    "PriceWithoutVat": 0,
+    "Vat": 2,
+    "DefaultQuantity": 1,
+    "DefaultDiscount": 0
+   },
+   "match": {
+    "DefaultDiscount": 0,
+    "DefaultQuantity": 1,
+    "Discount": 2,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+    "Element": 1,
+    "IdSup": null,
+    "Location": 2,
+    "PriceWithoutVat": 0,
+    "Quantity": 0,
+    "TransactionType": 1,
+    "Unit": 1,
+    "UnitPriceWithoutVat": 0,
+    "Vat": 2,
+    "VatGroup": 2
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionFill",
+   "key": "transaction_fill:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+   "row": {
+    "Key": "transaction_fill:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+    "TransactionType": 1,
+    "VatGroup": 2,
+    "Element": 1,
+    "Unit": 1,
+    "Location": 2,
+    "UnitPriceWithoutVat": 0,
+    "Discount": 2,
+    "Quantity": 0,
+    "PriceWithoutVat": 0,
+    "Vat": 2,
+    "DefaultQuantity": 1,
+    "DefaultDiscount": 0
+   },
+   "match": {
+    "DefaultDiscount": 0,
+    "DefaultQuantity": 1,
+    "Discount": 2,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+    "Element": 1,
+    "IdSup": null,
+    "Location": 2,
+    "PriceWithoutVat": 0,
+    "Quantity": 0,
+    "TransactionType": 1,
+    "Unit": 1,
+    "UnitPriceWithoutVat": 0,
+    "Vat": 2,
+    "VatGroup": 2
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionType",
+   "key": "transaction_type:EARNING",
+   "row": {
+    "Key": "transaction_type:EARNING",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": false,
+    "Code": "EARNING",
+    "CodeStart": 0,
+    "CodeEnd": 9999,
+    "CodeCurrent": 0,
+    "Name": {
+     "en": "Earning",
+     "et": "Tasu"
+    },
+    "Description": {
+     "en": "Earning",
+     "et": "Tasu"
+    },
+    "SortOrder": 50.0
+   },
+   "match": {
+    "Code": "EARNING"
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionType",
+   "key": "transaction_type:DEDUCTION",
+   "row": {
+    "Key": "transaction_type:DEDUCTION",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": false,
+    "Code": "DEDUCTION",
+    "CodeStart": 0,
+    "CodeEnd": 9999,
+    "CodeCurrent": 0,
+    "Name": {
+     "en": "Deduction",
+     "et": "Kinnipidamine"
+    },
+    "Description": {
+     "en": "Deduction",
+     "et": "Kinnipidamine"
+    },
+    "SortOrder": 51.0
+   },
+   "match": {
+    "Code": "DEDUCTION"
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionType",
+   "key": "transaction_type:EMPLOYER_COST",
+   "row": {
+    "Key": "transaction_type:EMPLOYER_COST",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": false,
+    "Code": "EMPLOYER_COST",
+    "CodeStart": 0,
+    "CodeEnd": 9999,
+    "CodeCurrent": 0,
+    "Name": {
+     "en": "Employer cost",
+     "et": "Tööandja kulu"
+    },
+    "Description": {
+     "en": "Employer cost",
+     "et": "Tööandja kulu"
+    },
+    "SortOrder": 52.0
+   },
+   "match": {
+    "Code": "EMPLOYER_COST"
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionTypeConf",
+   "key": "transaction_type_conf:payroll:EARNING",
+   "row": {
+    "Key": "transaction_type_conf:payroll:EARNING",
+    "IdSup": null,
+    "Active": true,
+    "TransactionTypeId": "transaction_type:EARNING",
+    "ElementsId": "elements:payroll:EARNINGS",
+    "StockDirection": 0
+   },
+   "match": {
+    "ElementsId": "elements:payroll:EARNINGS",
+    "IdSup": null,
+    "StockDirection": 0,
+    "TransactionTypeId": "transaction_type:EARNING"
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionTypeConf",
+   "key": "transaction_type_conf:payroll:DEDUCTION",
+   "row": {
+    "Key": "transaction_type_conf:payroll:DEDUCTION",
+    "IdSup": null,
+    "Active": true,
+    "TransactionTypeId": "transaction_type:DEDUCTION",
+    "ElementsId": "elements:payroll:DEDUCTIONS",
+    "StockDirection": 0
+   },
+   "match": {
+    "ElementsId": "elements:payroll:DEDUCTIONS",
+    "IdSup": null,
+    "StockDirection": 0,
+    "TransactionTypeId": "transaction_type:DEDUCTION"
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionTypeConf",
+   "key": "transaction_type_conf:payroll:EMPLOYER_COST",
+   "row": {
+    "Key": "transaction_type_conf:payroll:EMPLOYER_COST",
+    "IdSup": null,
+    "Active": true,
+    "TransactionTypeId": "transaction_type:EMPLOYER_COST",
+    "ElementsId": "elements:payroll:EMPLOYER_COSTS",
+    "StockDirection": 0
+   },
+   "match": {
+    "ElementsId": "elements:payroll:EMPLOYER_COSTS",
+    "IdSup": null,
+    "StockDirection": 0,
+    "TransactionTypeId": "transaction_type:EMPLOYER_COST"
+   }
+  },
+  {
+   "op": "add",
+   "model": "Unit",
+   "key": "unit:SHIFT",
+   "row": {
+    "Key": "unit:SHIFT",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "unit_type:TIME",
+    "Code": "SHIFT",
+    "Name": {
+     "en": "Shift",
+     "et": "Vahetus"
+    },
+    "Description": null
+   },
+   "match": {
+    "Code": "SHIFT"
+   }
+  }
+ ],
+ "anchors": {
+  "elements:180": {
+   "model": "Elements",
+   "match": {
+    "Code": 7
+   }
+  },
+  "elements_type:5": {
+   "model": "ElementsType",
+   "match": {
+    "Name": {
+     "en": "line configuration"
+    }
+   }
+  },
+  "elements_type:7": {
+   "model": "ElementsType",
+   "match": {
+    "Name": {
+     "en": "document configuration"
+    }
+   }
+  },
+  "employee_category:STAFF": {
+   "model": "EmployeeCategory",
+   "match": {
+    "Code": "STAFF"
+   }
+  },
+  "cost_center_category:COMPANIES": {
+   "organisation": "CompanyCategory"
+  },
+  "document_category:REVERSALS": {
+   "model": "DocumentCategory",
+   "match": {
+    "Code": "REVERSALS"
+   }
+  },
+  "transaction_category:LINES": {
+   "model": "TransactionCategory",
+   "match": {
+    "Code": "LINES"
+   }
+  },
+  "vat_group:EE_0": {
+   "model": "VatGroup",
+   "match": {
+    "Code": null,
+    "Depreciation": false,
+    "Description": null,
+    "IdSup": null,
+    "Rate": 0.0
+   }
+  },
+  "unit_category:TIME": {
+   "model": "UnitCategory",
+   "match": {
+    "Code": "TIME"
+   }
+  },
+  "chart:7001": {
+   "model": "Chart",
+   "match": {
+    "Code": "7001"
+   }
+  },
+  "elements:174": {
+   "model": "Elements",
+   "match": {
+    "Code": 1
+   }
+  },
+  "chart:4203": {
+   "model": "Chart",
+   "match": {
+    "Code": "4203"
+   }
+  },
+  "chart:4204": {
+   "model": "Chart",
+   "match": {
+    "Code": "4204"
+   }
+  },
+  "chart:4404": {
+   "model": "Chart",
+   "match": {
+    "Code": "4404"
+   }
+  },
+  "chart:7002": {
+   "model": "Chart",
+   "match": {
+    "Code": "7002"
+   }
+  },
+  "unit_type:TIME": {
+   "model": "UnitType",
+   "match": {
+    "Code": "TIME"
+   }
+  }
+ }
+}

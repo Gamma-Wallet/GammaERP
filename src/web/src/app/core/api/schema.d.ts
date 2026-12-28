@@ -15471,6 +15471,146 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/pay-rates/{category}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    day?: string;
+                    language?: string;
+                };
+                header?: never;
+                path: {
+                    category: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PayRateGridDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    category: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SavePayRatesRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PayRatesSavedDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pay-rates/{category}/employees/{employee}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    language?: string;
+                };
+                header?: never;
+                path: {
+                    category: string;
+                    employee: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PayContractDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pay-rates/rows/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -17255,7 +17395,7 @@ export interface components {
             /** Format: uuid */
             id?: null | string;
         };
-        /** @description A kind of line the document type takes: a transaction type with what it picks, how it is filled, and the line's own sides. */
+        /** @description A kind of line the document type takes: a transaction type with what it picks, how it is filled, the line's own sides, and whether it adds to the total (1), takes away (-1) or stays out of it (0). */
         LineKindDto: {
             /** Format: uuid */
             transactionTypeId: string;
@@ -17265,6 +17405,11 @@ export interface components {
             fill: null | components["schemas"]["LineFillDto"];
             from: null | components["schemas"]["DocumentSideDto"];
             to: null | components["schemas"]["DocumentSideDto"];
+            /**
+             * Format: int32
+             * @default 1
+             */
+            totalSign: number;
         };
         /**
          * @description What a line proposes once its product is picked: the product's units (the one asked for, else the first) and a price, which the person may
@@ -18002,6 +18147,31 @@ export interface components {
             bankLine: components["schemas"]["BankPaymentLine"];
             open?: null | components["schemas"]["OpenGammaBill"];
         };
+        /** @description One employee's contract: every setting there was, is and will be, the newest first. */
+        PayContractDto: {
+            employee: components["schemas"]["PayEmployeeDto"];
+            currency: null | string;
+            items: components["schemas"]["PayItemDto"][];
+            rates: components["schemas"]["PayRateRowDto"][];
+        };
+        PayEmployeeDto: {
+            /** Format: uuid */
+            id: string;
+            code: null | string;
+            name: string;
+            typeName: null | string;
+        };
+        /** @description A pay item: its category (earnings, deductions…) and the units it is offered in, the default first. */
+        PayItemDto: {
+            /** Format: uuid */
+            id: string;
+            code: null | string;
+            name: string;
+            /** Format: uuid */
+            categoryId: null | string;
+            categoryName: null | string;
+            units: components["schemas"]["PayUnitDto"][];
+        };
         /** @description What the payment link page shows: no personal data, only the shop, the amount, the bills' codes, the state and how it can be paid. */
         PaymentLinkView: {
             payToken: string;
@@ -18079,6 +18249,66 @@ export interface components {
             openLcu: number;
             iban: null | string;
             bic: null | string;
+        };
+        /** @description Every employee's pay settings on a day. */
+        PayRateGridDto: {
+            /** Format: date */
+            day: string;
+            currency: null | string;
+            items: components["schemas"]["PayItemDto"][];
+            employees: components["schemas"]["PayEmployeeDto"][];
+            rates: components["schemas"]["PayRateInForceDto"][];
+        };
+        /** @description A setting in force on the day asked, and the next change after it, if one is already entered. */
+        PayRateInForceDto: {
+            /** Format: uuid */
+            employeeId: string;
+            /** Format: uuid */
+            productId: string;
+            /** Format: uuid */
+            unitId: string;
+            /** Format: double */
+            rate: null | number;
+            /** Format: date */
+            validFrom: null | string;
+            /** Format: double */
+            nextRate: null | number;
+            /** Format: date */
+            nextFrom: null | string;
+        };
+        /** @description A setting to save; no rate: the item is no longer paid from that day on. */
+        PayRateInput: {
+            /** Format: uuid */
+            employeeId: string;
+            /** Format: uuid */
+            productId: string;
+            /** Format: uuid */
+            unitId: string;
+            /** Format: double */
+            rate: null | number;
+        };
+        /** @description One setting of an employee's contract, past, in force or to come. */
+        PayRateRowDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            productId: string;
+            /** Format: uuid */
+            unitId: string;
+            unitName: null | string;
+            /** Format: double */
+            rate: null | number;
+            /** Format: date */
+            validFrom: string;
+        };
+        PayRatesSavedDto: {
+            /** Format: int32 */
+            saved: number;
+        };
+        PayUnitDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
         };
         /** @description A cost centre a document's side offers, in the order of the tree; its depth counts from the highest one offered. */
         PlaceDto: {
@@ -18618,6 +18848,8 @@ export interface components {
             /** Format: double */
             left: number;
             serials: string[];
+            /** @default false */
+            whole: boolean;
         };
         /** @description A right on one category of an entity: read all, read own, write, forward. */
         RightDto: {
@@ -18646,6 +18878,12 @@ export interface components {
             id: null | string;
             code: null | string;
             name: null | string;
+        };
+        /** @description Settings that all start on one day. */
+        SavePayRatesRequest: {
+            /** Format: date */
+            validFrom: string;
+            rates: components["schemas"]["PayRateInput"][];
         };
         /** @description What to send a document to: up to int MailService.MaxRecipients addresses, an optional subject and message. */
         SendDocumentRequest: {

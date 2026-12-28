@@ -328,6 +328,7 @@
 "debit {0} ≠ credit {1}.": "debi {0} ≠ kredi {1}.",
 "documents of this type (an offer, a contract) are kept, never posted.": "dokumentet e këtij lloji (ofertë, kontratë) ruhen, nuk kontabilizohen kurrë.",
 "documents of this type are only reversed whole.": "dokumentet e këtij lloji stornohen vetëm të plota.",
+"a bill sent to easyPos is reversed in full; make a new bill for what the customer keeps.": "fatura e dërguar në easyPos stornohet e plotë; bëni një faturë të re për atë që mban klienti.",
 "each line posts the run's amount, so it needs as many debit lines as credit lines.": "çdo rresht kontabilizon shumën e amortizimit, ndaj duhen aq rreshta debi sa rreshta kredi.",
 "files of type {0} are not accepted.": "skedarët e llojit {0} nuk pranohen.",
 "in chart {0}, {1} has more than one.": "në planin kontabël {0}, {1} ka më shumë se një.",
@@ -513,5 +514,15 @@
 "The rows of one payment say the same here, or leave it empty after the first.": "Rreshtat e një pagese thonë të njëjtën gjë këtu, ose lihen bosh pas të parit.",
 "The old bill {0} is not in. Bring the bills in first.": "Fatura e vjetër {0} nuk është sjellë. Sillni më parë faturat.",
 "Several old bills have the key {0}.": "Disa fatura të vjetra kanë çelësin {0}.",
-"this document was brought in from the system used before and is only read here.": "ky dokument është sjellë nga sistemi i mëparshëm dhe këtu vetëm lexohet."
+"this document was brought in from the system used before and is only read here.": "ky dokument është sjellë nga sistemi i mëparshëm dhe këtu vetëm lexohet.",
+"Choose the day the pay settings start.": "Zgjidhni ditën kur fillojnë cilësimet e pagave.",
+"There is no pay setting to save.": "Nuk ka cilësim page për të ruajtur.",
+"A pay rate can't be below 0.": "Tarifa e pagës nuk mund të jetë nën 0.",
+"The same pay setting is given twice.": "I njëjti cilësim page është dhënë dy herë.",
+"The employee does not exist.": "Punonjësi nuk ekziston.",
+"The pay item does not exist.": "Zëri i pagës nuk ekziston.",
+"{0} is not offered in this unit.": "{0} nuk ofrohet në këtë njësi.",
+"The pay setting does not exist.": "Cilësimi i pagës nuk ekziston.",
+"Pay settings belong to a company: choose one of its nodes.": "Cilësimet e pagave i përkasin një kompanie: zgjidhni një nga nyjat e saj.",
+"the company has no product category {0}, which holds the pay items.": "kompania nuk ka kategorinë e produkteve {0}, që mban zërat e pagës."
 }

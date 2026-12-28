@@ -143,6 +143,8 @@ export interface LineKind {
   fill: LineFill | null;
   from: Side | null;
   to: Side | null;
+  /** What its lines do to the total: 1 adds, -1 takes away, 0 stays out of it. */
+  totalSign?: number;
 }
 
 export interface DocumentForm {
@@ -472,8 +474,8 @@ export class DocumentApi {
   }
 
   /** What is left to reverse of each line: its quantity and the serial numbers not yet back. */
-  reversible(id: string): Promise<{ id: string; left: number; serials: string[] }[]> {
-    return firstValueFrom(this.http.get<{ id: string; left: number; serials: string[] }[]>(`${this.base}/${id}/reversible`));
+  reversible(id: string): Promise<{ id: string; left: number; serials: string[]; whole: boolean }[]> {
+    return firstValueFrom(this.http.get<{ id: string; left: number; serials: string[]; whole: boolean }[]>(`${this.base}/${id}/reversible`));
   }
 
   reverse(id: string, postingDate: string, quantities: Record<string, number> | null, serials: Record<string, string[]> | null = null): Promise<DocumentData> {
@@ -548,6 +550,12 @@ export class DocumentApi {
     if (table === 'tbl_partner') {
       const statistics = await firstValueFrom(this.http.get<{ currencies: SideBalance[] }>(`/api/v1/partners/${id}/statistics`));
       return statistics.currencies;
+    }
+    if (table === 'tbl_employee') {
+      // The staff ledger's last line, later postings too; whoever has no staff ledger in their menu sees no balance.
+      const rows = await firstValueFrom(this.http.get<{ balance: number }[]>(`/api/v1/employees/${id}/ledger`, { params: { from: localToday(), to: '9999-12-31' } }));
+      const balance = rows.at(-1)?.balance ?? 0;
+      return [{ currencyId: null, debit: 0, credit: 0, debitLcu: Math.max(balance, 0), creditLcu: Math.max(-balance, 0) }];
     }
     return null;
   }

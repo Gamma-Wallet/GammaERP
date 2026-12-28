@@ -222,5 +222,19 @@
   "Active": true,
   "DocumentTypeId": "document_type:REVERSAL_WRITE_OFF",
   "VatGroupId": "vat_group:ZERO"
+ },
+ {
+  "Key": "inter_document_type_vat_group:payroll:PAYSLIP",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:PAYSLIP",
+  "VatGroupId": "vat_group:ZERO"
+ },
+ {
+  "Key": "inter_document_type_vat_group:payroll:REVERSAL_PAYSLIP",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+  "VatGroupId": "vat_group:ZERO"
  }
 ]

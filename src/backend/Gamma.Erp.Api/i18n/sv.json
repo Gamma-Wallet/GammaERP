@@ -513,5 +513,15 @@
 "The rows of one payment say the same here, or leave it empty after the first.": "Raderna i en betalning säger samma sak här eller lämnas tomma efter den första.",
 "The old bill {0} is not in. Bring the bills in first.": "Den gamla fakturan {0} är inte inläst. Läs in fakturorna först.",
 "Several old bills have the key {0}.": "Flera gamla fakturor har nyckeln {0}.",
-"this document was brought in from the system used before and is only read here.": "detta dokument kommer från det tidigare systemet och kan bara läsas här."
+"this document was brought in from the system used before and is only read here.": "detta dokument kommer från det tidigare systemet och kan bara läsas här.",
+"Choose the day the pay settings start.": "Välj dagen då löneinställningarna börjar gälla.",
+"There is no pay setting to save.": "Det finns ingen löneinställning att spara.",
+"A pay rate can't be below 0.": "En lönesats kan inte vara under 0.",
+"The same pay setting is given twice.": "Samma löneinställning anges två gånger.",
+"The employee does not exist.": "Den anställda finns inte.",
+"The pay item does not exist.": "Lönearten finns inte.",
+"{0} is not offered in this unit.": "{0} erbjuds inte i den här enheten.",
+"The pay setting does not exist.": "Löneinställningen finns inte.",
+"Pay settings belong to a company: choose one of its nodes.": "Löneinställningar hör till ett företag: välj en av dess noder.",
+"the company has no product category {0}, which holds the pay items.": "företaget har ingen produktkategori {0}, som innehåller lönearterna."
 }

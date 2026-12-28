@@ -118,5 +118,77 @@
    "lv": "Nemateriālie ieguldījumi"
   },
   "SortOrder": 70
+ },
+ {
+  "Key": "product_category:PAY_ITEMS",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "PAY_ITEMS",
+  "Name": {
+   "en": "Pay items",
+   "lv": "Algas elementi"
+  },
+  "SortOrder": 40
+ },
+ {
+  "Key": "product_category:EARNINGS",
+  "IdSup": "product_category:PAY_ITEMS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "EARNINGS",
+  "Name": {
+   "en": "Earnings",
+   "lv": "Piemaksas"
+  },
+  "SortOrder": 50
+ },
+ {
+  "Key": "product_category:DEDUCTIONS",
+  "IdSup": "product_category:PAY_ITEMS",
+  "Active": true,
+  "IsElement": false,
+  "Code": "DEDUCTIONS",
+  "Name": {
+   "en": "Deductions",
+   "lv": "Ieturējumi"
+  },
+  "SortOrder": 60
+ },
+ {
+  "Key": "product_category:EMPLOYEE_INSURANCE",
+  "IdSup": "product_category:DEDUCTIONS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "EMPLOYEE_INSURANCE",
+  "Name": {
+   "en": "Employee insurance",
+   "lv": "Darbinieka apdrošināšana"
+  },
+  "SortOrder": 70
+ },
+ {
+  "Key": "product_category:EMPLOYEE_TAX",
+  "IdSup": "product_category:DEDUCTIONS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "EMPLOYEE_TAX",
+  "Name": {
+   "en": "Employee income tax",
+   "lv": "Darbinieka ienākuma nodoklis"
+  },
+  "SortOrder": 80
+ },
+ {
+  "Key": "product_category:EMPLOYER_COSTS",
+  "IdSup": "product_category:PAY_ITEMS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "EMPLOYER_COSTS",
+  "Name": {
+   "en": "Employer costs",
+   "lv": "Darba devēja izmaksas"
+  },
+  "SortOrder": 90
  }
 ]

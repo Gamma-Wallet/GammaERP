@@ -15245,6 +15245,155 @@
           }
         }
       }
+    },
+    "/api/v1/pay-rates/{category}": {
+      "get": {
+        "tags": [
+          "payroll"
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "day",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayRateGridDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "payroll"
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavePayRatesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayRatesSavedDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pay-rates/{category}/employees/{employee}": {
+      "get": {
+        "tags": [
+          "payroll"
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "employee",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayContractDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pay-rates/rows/{id}": {
+      "delete": {
+        "tags": [
+          "payroll"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -21521,9 +21670,14 @@
                 "$ref": "#/components/schemas/DocumentSideDto"
               }
             ]
+          },
+          "totalSign": {
+            "type": "integer",
+            "format": "int32",
+            "default": 1
           }
         },
-        "description": "A kind of line the document type takes: a transaction type with what it picks, how it is filled, and the line's own sides."
+        "description": "A kind of line the document type takes: a transaction type with what it picks, how it is filled, the line's own sides, and whether it adds to the total (1), takes away (-1) or stays out of it (0)."
       },
       "LineProposalDto": {
         "required": [
@@ -23946,6 +24100,115 @@
         },
         "description": "Paying bills by a bank line the cashier chose after Check bank: the till's usual payment, and that line."
       },
+      "PayContractDto": {
+        "required": [
+          "employee",
+          "currency",
+          "items",
+          "rates"
+        ],
+        "type": "object",
+        "properties": {
+          "employee": {
+            "$ref": "#/components/schemas/PayEmployeeDto"
+          },
+          "currency": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PayItemDto"
+            }
+          },
+          "rates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PayRateRowDto"
+            }
+          }
+        },
+        "description": "One employee's contract: every setting there was, is and will be, the newest first."
+      },
+      "PayEmployeeDto": {
+        "required": [
+          "id",
+          "code",
+          "name",
+          "typeName"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "typeName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "PayItemDto": {
+        "required": [
+          "id",
+          "code",
+          "name",
+          "categoryId",
+          "categoryName",
+          "units"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "categoryId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "categoryName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "units": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PayUnitDto"
+            }
+          }
+        },
+        "description": "A pay item: its category (earnings, deductions…) and the units it is offered in, the default first."
+      },
       "PaymentLinkView": {
         "required": [
           "payToken",
@@ -24223,6 +24486,204 @@
           }
         },
         "description": "One open supplier invoice a payment run can pay: what is open in its own currency (and in the company's), when it falls due, and the supplier's\r\nbank details as the supplier's properties hold them."
+      },
+      "PayRateGridDto": {
+        "required": [
+          "day",
+          "currency",
+          "items",
+          "employees",
+          "rates"
+        ],
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "currency": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PayItemDto"
+            }
+          },
+          "employees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PayEmployeeDto"
+            }
+          },
+          "rates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PayRateInForceDto"
+            }
+          }
+        },
+        "description": "Every employee's pay settings on a day."
+      },
+      "PayRateInForceDto": {
+        "required": [
+          "employeeId",
+          "productId",
+          "unitId",
+          "rate",
+          "validFrom",
+          "nextRate",
+          "nextFrom"
+        ],
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "unitId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rate": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "validFrom": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "nextRate": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "nextFrom": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          }
+        },
+        "description": "A setting in force on the day asked, and the next change after it, if one is already entered."
+      },
+      "PayRateInput": {
+        "required": [
+          "employeeId",
+          "productId",
+          "unitId",
+          "rate"
+        ],
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "unitId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rate": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          }
+        },
+        "description": "A setting to save; no rate: the item is no longer paid from that day on."
+      },
+      "PayRateRowDto": {
+        "required": [
+          "id",
+          "productId",
+          "unitId",
+          "unitName",
+          "rate",
+          "validFrom"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "unitId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "unitName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "rate": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "description": "One setting of an employee's contract, past, in force or to come."
+      },
+      "PayRatesSavedDto": {
+        "required": [
+          "saved"
+        ],
+        "type": "object",
+        "properties": {
+          "saved": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "PayUnitDto": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
       },
       "PlaceDto": {
         "required": [
@@ -26085,6 +26546,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "whole": {
+            "type": "boolean",
+            "default": false
           }
         },
         "description": "            Financial documents with their transactions and totals, with these rules:\r\n            * A document is an element of the documents entity: its type's tree, its categories, the type's next code; a\r\n            name and code are unique under the same parent and type. It is made in a company (or one of its cost centres) and starts unposted.\r\n* A user uses only the document types given to the user or to one of the user's roles.\r\n* Transactions are never updated: every save switches the document's transactions and totals off and writes them again.\r\n            Each transaction type, configuration and VAT group must\r\n            be in the document type's configuration.\r\n* A line: value = (price − discount per unit) × quantity, VAT = value × the VAT group's rate / 100, each rounded to the cent, value with VAT =\r\n            value + VAT, discount 0 and quantity 1 by default; each amount in the local currency is the amount × the exchange rate.\r\n* Posting is final: a posted document and its transactions never change or are switched off; a correction is a new document.\r\n* A user editing a document holds it: others may read it but not change it until it is released or the hold\r\n            runs out; holding one releases the user's others.\r\n* Switching a document off switches off the documents under it and all their transactions."
@@ -26200,6 +26665,26 @@
           }
         },
         "description": "A new currency (no id: its code and name) or a currency renamed (its id: the name; a code stays what it is)."
+      },
+      "SavePayRatesRequest": {
+        "required": [
+          "validFrom",
+          "rates"
+        ],
+        "type": "object",
+        "properties": {
+          "validFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "rates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PayRateInput"
+            }
+          }
+        },
+        "description": "Settings that all start on one day."
       },
       "SendDocumentRequest": {
         "required": [
@@ -28763,6 +29248,9 @@
     },
     {
       "name": "partners"
+    },
+    {
+      "name": "payroll"
     },
     {
       "name": "pos"

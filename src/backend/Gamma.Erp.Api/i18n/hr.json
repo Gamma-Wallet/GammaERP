@@ -513,5 +513,15 @@
 "The rows of one payment say the same here, or leave it empty after the first.": "Redci jednog plaćanja ovdje kažu isto ili ostaju prazni nakon prvoga.",
 "The old bill {0} is not in. Bring the bills in first.": "Stari račun {0} nije unesen. Najprije unesite račune.",
 "Several old bills have the key {0}.": "Više starih računa ima ključ {0}.",
-"this document was brought in from the system used before and is only read here.": "ovaj je dokument prenesen iz prethodnog sustava i ovdje se samo čita."
+"this document was brought in from the system used before and is only read here.": "ovaj je dokument prenesen iz prethodnog sustava i ovdje se samo čita.",
+"Choose the day the pay settings start.": "Odaberite dan od kojeg vrijede postavke plaća.",
+"There is no pay setting to save.": "Nema postavke plaće za spremanje.",
+"A pay rate can't be below 0.": "Iznos plaće ne može biti manji od 0.",
+"The same pay setting is given twice.": "Ista postavka plaće navedena je dvaput.",
+"The employee does not exist.": "Radnik ne postoji.",
+"The pay item does not exist.": "Stavka plaće ne postoji.",
+"{0} is not offered in this unit.": "{0} se ne nudi u ovoj jedinici.",
+"The pay setting does not exist.": "Postavka plaće ne postoji.",
+"Pay settings belong to a company: choose one of its nodes.": "Postavke plaća pripadaju tvrtki: odaberite jedan od njezinih čvorova.",
+"the company has no product category {0}, which holds the pay items.": "tvrtka nema kategoriju proizvoda {0}, koja sadrži stavke plaće."
 }

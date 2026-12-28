@@ -513,5 +513,15 @@
 "The rows of one payment say the same here, or leave it empty after the first.": "Οι γραμμές μιας πληρωμής λένε το ίδιο εδώ ή μένουν κενές μετά την πρώτη.",
 "The old bill {0} is not in. Bring the bills in first.": "Το παλιό τιμολόγιο {0} δεν έχει εισαχθεί. Εισαγάγετε πρώτα τα τιμολόγια.",
 "Several old bills have the key {0}.": "Πολλά παλιά τιμολόγια έχουν το κλειδί {0}.",
-"this document was brought in from the system used before and is only read here.": "αυτό το παραστατικό μεταφέρθηκε από το προηγούμενο σύστημα και εδώ μόνο διαβάζεται."
+"this document was brought in from the system used before and is only read here.": "αυτό το παραστατικό μεταφέρθηκε από το προηγούμενο σύστημα και εδώ μόνο διαβάζεται.",
+"Choose the day the pay settings start.": "Επιλέξτε την ημέρα που ξεκινούν οι ρυθμίσεις αμοιβών.",
+"There is no pay setting to save.": "Δεν υπάρχει ρύθμιση αμοιβής για αποθήκευση.",
+"A pay rate can't be below 0.": "Μια αμοιβή δεν μπορεί να είναι κάτω από 0.",
+"The same pay setting is given twice.": "Η ίδια ρύθμιση αμοιβής δόθηκε δύο φορές.",
+"The employee does not exist.": "Ο εργαζόμενος δεν υπάρχει.",
+"The pay item does not exist.": "Το στοιχείο μισθοδοσίας δεν υπάρχει.",
+"{0} is not offered in this unit.": "{0}: δεν προσφέρεται σε αυτή τη μονάδα.",
+"The pay setting does not exist.": "Η ρύθμιση αμοιβής δεν υπάρχει.",
+"Pay settings belong to a company: choose one of its nodes.": "Οι ρυθμίσεις αμοιβών ανήκουν σε εταιρεία: επιλέξτε έναν από τους κόμβους της.",
+"the company has no product category {0}, which holds the pay items.": "η εταιρεία δεν έχει την κατηγορία προϊόντων {0}, που περιέχει τα στοιχεία μισθοδοσίας."
 }

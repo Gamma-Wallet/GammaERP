@@ -122,7 +122,11 @@
     "asset_sale_income": "5103",
     "asset_sale_cost": "7702",
     "exchange_gain": "5203",
-    "exchange_loss": "7503"
+    "exchange_loss": "7503",
+    "wage_expense": "7001",
+    "employer_insurance_expense": "7002",
+    "social_insurance_payable": "4204",
+    "employee_tax_payable": "4404"
   },
   "cash_account": "2801",
   "bank_account": "2803",
@@ -316,7 +320,9 @@
     "REVERSAL_GOODS_TRANSFER_FROM_CLIENT": "ΑDNKC",
     "REVERSAL_GOODS_TRANSFER_STAFF_TO_CLIENT": "ΑDNSK",
     "WRITE_OFF": "ΔΙΑ",
-    "REVERSAL_WRITE_OFF": "ΑWOF"
+    "REVERSAL_WRITE_OFF": "ΑWOF",
+    "PAYSLIP": "ΑΜ",
+    "REVERSAL_PAYSLIP": "ΑΑΜ"
   },
   "document_descriptions": {}
 }

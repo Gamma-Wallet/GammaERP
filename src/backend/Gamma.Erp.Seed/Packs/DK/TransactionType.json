@@ -492,5 +492,62 @@
    "da": "Nedskrevne varer"
   },
   "SortOrder": 43.0
+ },
+ {
+  "Key": "transaction_type:EARNING",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "EARNING",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Earning",
+   "da": "Løntillæg"
+  },
+  "Description": {
+   "en": "Earning",
+   "da": "Løntillæg"
+  },
+  "SortOrder": 50.0
+ },
+ {
+  "Key": "transaction_type:DEDUCTION",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "DEDUCTION",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Deduction",
+   "da": "Fradrag i løn"
+  },
+  "Description": {
+   "en": "Deduction",
+   "da": "Fradrag i løn"
+  },
+  "SortOrder": 51.0
+ },
+ {
+  "Key": "transaction_type:EMPLOYER_COST",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "EMPLOYER_COST",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Employer cost",
+   "da": "Arbejdsgiveromkostning"
+  },
+  "Description": {
+   "en": "Employer cost",
+   "da": "Arbejdsgiveromkostning"
+  },
+  "SortOrder": 52.0
  }
 ]

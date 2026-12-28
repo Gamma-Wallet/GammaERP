@@ -1,6 +1,6 @@
 # Employees
 
-The company's staff as a register. An employee is not a user: a user signs in, an employee is a person the books and jobs name. HR is out of scope, so there is no payroll here.
+The company's staff as a register. An employee is not a user: a user signs in, an employee is a person the books and jobs name. What they are paid is under [Payroll](../payroll/README.md).
 
 **Where:** Company › Employees. **Who:** read and Write on the category of `tbl_employee`. See [Rights](../users-and-rights/rights.md). The screen and its generic actions are in [Register rows](register-rows.md).
 

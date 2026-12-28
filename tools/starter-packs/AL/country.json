@@ -122,7 +122,11 @@
     "asset_sale_income": "772",
     "asset_sale_cost": "672",
     "exchange_gain": "76902",
-    "exchange_loss": "66902"
+    "exchange_loss": "66902",
+    "wage_expense": "6413",
+    "employer_insurance_expense": "6443",
+    "social_insurance_payable": "431",
+    "employee_tax_payable": "442"
   },
   "cash_account": "5311",
   "bank_account": "5121",
@@ -310,7 +314,9 @@
     "REVERSAL_GOODS_TRANSFER_FROM_CLIENT": "KFTKQ",
     "REVERSAL_GOODS_TRANSFER_STAFF_TO_CLIENT": "KFTPK",
     "WRITE_OFF": "ASG",
-    "REVERSAL_WRITE_OFF": "KASG"
+    "REVERSAL_WRITE_OFF": "KASG",
+    "PAYSLIP": "FPG",
+    "REVERSAL_PAYSLIP": "KFPG"
   },
   "document_descriptions": {},
   "vat_return": [

@@ -513,5 +513,15 @@
 "The rows of one payment say the same here, or leave it empty after the first.": "Wiersze jednej płatności mówią tu to samo albo po pierwszym pozostają puste.",
 "The old bill {0} is not in. Bring the bills in first.": "Stara faktura {0} nie jest wprowadzona. Najpierw wprowadź faktury.",
 "Several old bills have the key {0}.": "Kilka starych faktur ma klucz {0}.",
-"this document was brought in from the system used before and is only read here.": "ten dokument przeniesiono z poprzedniego systemu i tutaj można go tylko czytać."
+"this document was brought in from the system used before and is only read here.": "ten dokument przeniesiono z poprzedniego systemu i tutaj można go tylko czytać.",
+"Choose the day the pay settings start.": "Wybierz dzień, od którego obowiązują ustawienia płac.",
+"There is no pay setting to save.": "Nie ma ustawienia płacy do zapisania.",
+"A pay rate can't be below 0.": "Stawka płacy nie może być niższa niż 0.",
+"The same pay setting is given twice.": "To samo ustawienie płacy podano dwa razy.",
+"The employee does not exist.": "Pracownik nie istnieje.",
+"The pay item does not exist.": "Składnik płacy nie istnieje.",
+"{0} is not offered in this unit.": "{0} nie jest dostępne w tej jednostce.",
+"The pay setting does not exist.": "Ustawienie płacy nie istnieje.",
+"Pay settings belong to a company: choose one of its nodes.": "Ustawienia płac należą do firmy: wybierz jeden z jej węzłów.",
+"the company has no product category {0}, which holds the pay items.": "firma nie ma kategorii produktów {0}, która zawiera składniki płacy."
 }

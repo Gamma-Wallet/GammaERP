@@ -58,7 +58,9 @@
   "REPAIR_OFFER",
   "SALES_OFFER_GOODS",
   "REVERSAL_WRITE_OFF",
-  "WRITE_OFF"
+  "WRITE_OFF",
+  "PAYSLIP",
+  "REVERSAL_PAYSLIP"
  ],
  "CostCenterType": [
   "BASE",

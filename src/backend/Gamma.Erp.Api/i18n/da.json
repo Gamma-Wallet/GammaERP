@@ -513,5 +513,15 @@
 "The rows of one payment say the same here, or leave it empty after the first.": "Rækkerne i én betaling siger det samme her eller er tomme efter den første.",
 "The old bill {0} is not in. Bring the bills in first.": "Den gamle faktura {0} er ikke indlæst. Indlæs fakturaerne først.",
 "Several old bills have the key {0}.": "Flere gamle fakturaer har nøglen {0}.",
-"this document was brought in from the system used before and is only read here.": "dette bilag er hentet fra det tidligere system og kan kun læses her."
+"this document was brought in from the system used before and is only read here.": "dette bilag er hentet fra det tidligere system og kan kun læses her.",
+"Choose the day the pay settings start.": "Vælg den dag, lønindstillingerne starter.",
+"There is no pay setting to save.": "Der er ingen lønindstilling at gemme.",
+"A pay rate can't be below 0.": "En lønsats kan ikke være under 0.",
+"The same pay setting is given twice.": "Den samme lønindstilling er angivet to gange.",
+"The employee does not exist.": "Medarbejderen findes ikke.",
+"The pay item does not exist.": "Lønarten findes ikke.",
+"{0} is not offered in this unit.": "{0} tilbydes ikke i denne enhed.",
+"The pay setting does not exist.": "Lønindstillingen findes ikke.",
+"Pay settings belong to a company: choose one of its nodes.": "Lønindstillinger hører til en virksomhed: vælg en af dens enheder.",
+"the company has no product category {0}, which holds the pay items.": "virksomheden har ingen produktkategori {0}, som indeholder lønarterne."
 }

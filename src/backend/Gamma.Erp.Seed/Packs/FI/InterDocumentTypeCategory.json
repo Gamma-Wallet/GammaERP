@@ -782,5 +782,19 @@
   "Active": true,
   "TypeId": "document_type:REVERSAL_WRITE_OFF",
   "CategoryId": "document_category:REVERSALS"
+ },
+ {
+  "Key": "inter_document_type_category:payroll:PAYSLIP",
+  "IdSup": null,
+  "Active": true,
+  "TypeId": "document_type:PAYSLIP",
+  "CategoryId": "document_category:PAYSLIPS"
+ },
+ {
+  "Key": "inter_document_type_category:payroll:REVERSAL_PAYSLIP",
+  "IdSup": null,
+  "Active": true,
+  "TypeId": "document_type:REVERSAL_PAYSLIP",
+  "CategoryId": "document_category:REVERSALS"
  }
 ]

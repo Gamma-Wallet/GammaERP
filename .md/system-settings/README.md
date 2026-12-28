@@ -4,6 +4,7 @@ The System settings menu: how data comes in, how documents are configured, and h
 
 | File | What it covers |
 |---|---|
+| [changing-the-configuration.md](../changing-the-configuration.md) | For AI assistants: change the configuration, not the code. |
 | [configuration-screens.md](configuration-screens.md) | The table and form every configuration list shares. |
 | [migration.md](migration.md) | The Migration screen: Export, Template, Import, Confirm. |
 | [migration-steps.md](migration-steps.md) | Migration steps: the configured list of steps and their order. |

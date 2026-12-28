@@ -513,5 +513,15 @@
 "The rows of one payment say the same here, or leave it empty after the first.": "Редовете на едно плащане съдържат едно и също тук или остават празни след първия.",
 "The old bill {0} is not in. Bring the bills in first.": "Старата фактура {0} не е въведена. Първо въведете фактурите.",
 "Several old bills have the key {0}.": "Няколко стари фактури имат ключ {0}.",
-"this document was brought in from the system used before and is only read here.": "този документ е пренесен от предишната система и тук само се чете."
+"this document was brought in from the system used before and is only read here.": "този документ е пренесен от предишната система и тук само се чете.",
+"Choose the day the pay settings start.": "Изберете деня, от който започват настройките на заплатите.",
+"There is no pay setting to save.": "Няма настройка на заплатата за запазване.",
+"A pay rate can't be below 0.": "Ставката не може да е под 0.",
+"The same pay setting is given twice.": "Една и съща настройка е дадена два пъти.",
+"The employee does not exist.": "Служителят не съществува.",
+"The pay item does not exist.": "Елементът на заплатата не съществува.",
+"{0} is not offered in this unit.": "{0} не се предлага в тази единица.",
+"The pay setting does not exist.": "Настройката на заплатата не съществува.",
+"Pay settings belong to a company: choose one of its nodes.": "Настройките на заплатите принадлежат на фирма: изберете един от нейните възли.",
+"the company has no product category {0}, which holds the pay items.": "фирмата няма продуктова категория {0}, която съдържа елементите на заплатата."
 }

@@ -202,5 +202,21 @@
    "sv": "Reparationer"
   },
   "SortOrder": 9.5
+ },
+ {
+  "Key": "document_category:PAYSLIPS",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": true,
+  "Code": "PAYSLIPS",
+  "Name": {
+   "en": "Payslips",
+   "sv": "Lönebesked (flera)"
+  },
+  "Description": {
+   "en": "Payslips",
+   "sv": "Lönebesked (flera)"
+  },
+  "SortOrder": 9.7
  }
 ]

@@ -1,0 +1,102 @@
+@use '../operations/operations';
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.grid-wrap {
+  max-height: calc(100vh - 330px);
+  min-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+
+  table {
+    width: auto;
+    min-width: 100%;
+    border: 0;
+  }
+
+  th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: auto;
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+
+    small {
+      display: block;
+      font-weight: 400;
+    }
+  }
+
+  td {
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tick {
+    width: 40px;
+  }
+
+  // The employee stays in view while the pay items scroll sideways.
+  .who {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 200px;
+    background: var(--surface);
+
+    small {
+      display: block;
+      color: var(--muted);
+    }
+  }
+
+  th.who {
+    z-index: 3;
+    background: var(--surface-2);
+  }
+
+  .rate {
+    min-width: 128px;
+    vertical-align: top;
+
+    input {
+      width: 100%;
+      min-width: 104px;
+    }
+
+    small {
+      display: block;
+      color: var(--muted);
+      font-size: var(--text-xs);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    &.changed input {
+      border-color: var(--primary);
+      background: var(--selected);
+    }
+
+    &.wrong input {
+      border-color: var(--critical);
+    }
+  }
+}
+
+.wide {
+  width: 280px !important;
+}
+
+.stopped {
+  color: var(--muted);
+}

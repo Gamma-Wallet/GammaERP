@@ -54,11 +54,12 @@ If what is left can't be read, the dialog shows the lines as they are on the doc
 
 Refused when:
 - `ReversalError`: documents of this type are only reversed whole.
+- `ReversalError`: a bill sent to easyPos is reversed in full; make a new bill for what the customer keeps. The dialog says so and shows no quantities. See [Fiskalizimi](../currencies-and-payments/fiskalizimi.md).
 - `ReversalError`: line n has x left to reverse.
 - `ReversalError`: line n reverses x: name that many of its serial numbers.
 - `ReversalError`: a line to reverse is not a line of the document.
 
-API: as above, with `quantities` as line id → quantity and `serials` as line id → list of numbers. A line not named in `quantities` reverses what is left of it; a line named with 0 is left out. What is left: `GET documents/{id}/reversible` gives, per line, `{ id, left, serials }`: the quantity not reversed yet and the serial numbers not yet back. It reads nothing for a document you may not read.
+API: as above, with `quantities` as line id → quantity and `serials` as line id → list of numbers. A line not named in `quantities` reverses what is left of it; a line named with 0 is left out. What is left: `GET documents/{id}/reversible` gives, per line, `{ id, left, serials, whole }`: the quantity not reversed yet, the serial numbers not yet back, and whether the document is only reversed in full. It reads nothing for a document you may not read.
 
 ### Reverse a sheet
 

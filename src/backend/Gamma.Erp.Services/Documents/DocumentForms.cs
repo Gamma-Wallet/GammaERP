@@ -31,9 +31,9 @@ public sealed record LineScopeDto(Guid ConfId, Guid? ScopeId, string? Table, str
 public sealed record LineFillDto(int? VatGroup, int? Element, int? Unit, int? Location, int? UnitPrice, int? Discount, int? Quantity, int? Value, int? Vat,
     decimal? DefaultQuantity, decimal? DefaultDiscount);
 
-/// <summary>A kind of line the document type takes: a transaction type with what it picks, how it is filled, and the line's own sides.</summary>
+/// <summary>A kind of line the document type takes: a transaction type with what it picks, how it is filled, the line's own sides, and whether it adds to the total (1), takes away (-1) or stays out of it (0).</summary>
 public sealed record LineKindDto(Guid TransactionTypeId, string? Code, string Name, IReadOnlyList<LineScopeDto> Scopes, LineFillDto? Fill, DocumentSideDto? From,
-    DocumentSideDto? To);
+    DocumentSideDto? To, int TotalSign = 1);
 
 /// <summary>Everything a document editor needs about one document type, read from its configuration (no rule of its own).</summary>
 public sealed record DocumentFormDto(Guid TypeId, string? Code, string Name, bool NeverPosted, bool AllowsPartialReversal, bool IsReversal, bool HoldsOpenItem, bool PaysOpenItems, bool BillsByPlan, DocumentSideDto? From,
@@ -60,6 +60,7 @@ public sealed partial class DocumentService
 {
     public const string SalePriceSource = "sale price";
     public const string PurchasePriceSource = "last purchase price";
+    public const string PayRateSource = "pay setting";
 
     /// <summary>The document type's form (B4, C3 phase 4): its sides, payment methods, VAT groups, currencies and kinds of line.</summary>
     public async Task<DocumentFormDto> FormAsync(Guid typeId, string language, CancellationToken ct)
@@ -109,7 +110,7 @@ public sealed partial class DocumentService
                 [.. confs[transactionType.Id].Select(c => new LineScopeDto(c.Id, c.ElementsId, Side(c.ElementsId)?.Table, Side(c.ElementsId)?.Name ?? "", c.StockDirection))],
                 fill is null ? null : new LineFillDto(fill.VatGroup, fill.Element, fill.Unit, fill.Location, fill.UnitPriceWithoutVat, fill.Discount, fill.Quantity,
                     fill.PriceWithoutVat, fill.Vat, fill.DefaultQuantity, fill.DefaultDiscount),
-                Side(lineFrom.GetValueOrDefault(l.Id)), Side(lineTo.GetValueOrDefault(l.Id)));
+                Side(lineFrom.GetValueOrDefault(l.Id)), Side(lineTo.GetValueOrDefault(l.Id)), Math.Sign(l.TotalSign ?? 1));
         }).ToList();
 
         return new DocumentFormDto(typeId, allowed.Code, type.Name.In(language) ?? "", type.NeverPosted, type.AllowsPartialReversal, type.IsReversal, type.HoldsOpenItem, type.PaysOpenItems, type.BillsByPlan, Side(from), Side(to),
@@ -234,6 +235,17 @@ public sealed partial class DocumentService
             var price = paid?.DocumentId is { } bill ? await db.Set<Transaction>().AsNoTracking()
                 .Where(t => t.DocumentId == bill && t.ElementId == productId && t.UnitId == unit).Select(t => t.Price).FirstOrDefaultAsync(ct).ConfigureAwait(false) : null;
             return new LineProposalDto(units, unit, price, paid?.CurrencyId, paid?.VatGroupId, price is null ? null : PurchasePriceSource, scopes);
+        }
+
+        // A document that owes the employee on its from side (its balance is kept there) proposes the employee's pay setting on the document's day.
+        // Any other document with an employee on it proposes none, so a goods transfer never shows what somebody earns.
+        if (company is { } payer && partnerId is { } employee && scopes.Count > 0 && fromSide == db.Model.FindEntityType(typeof(Gamma.Erp.Models.Employees.Employee))!.GetTableName()
+            && await db.Set<DocumentTypeConfFrom>().AsNoTracking().AnyAsync(c => c.DocumentTypeId == typeId && c.BalanceValueElementsId != null, ct).ConfigureAwait(false)
+            && await Payroll.PayRates.InForceAsync(db, payer, employee, productId, unitId, unitIds, day, ct).ConfigureAwait(false) is { } set)
+        {
+            var own = await db.Set<Currency>().AsNoTracking().Where(c => c.IsBase && c.OwnerId == company).Select(c => (Guid?)c.Id).FirstOrDefaultAsync(ct).ConfigureAwait(false);
+            var rate = own is { } o ? await Currencies.PriceConversion.ConvertAsync(db, set.Rate, o, currencyId ?? o, o, day, ct).ConfigureAwait(false) : set.Rate;
+            return new LineProposalDto(units, set.UnitId, rate, currencyId ?? own, null, rate is null ? null : PayRateSource, scopes);
         }
 
         return new LineProposalDto(units, unit, null, null, null, null, scopes);

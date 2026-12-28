@@ -2828,6 +2828,66 @@
   "RevaluesReceivables": false
  },
  {
+  "Key": "inter_document_type_transaction_type:payroll:PAYSLIP:EARNING",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:PAYSLIP",
+  "TransactionTypeId": "transaction_type:EARNING",
+  "ElementDebitValueElementsId": null,
+  "ElementCreditValueElementsId": null,
+  "TotalSign": 1
+ },
+ {
+  "Key": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:PAYSLIP",
+  "TransactionTypeId": "transaction_type:DEDUCTION",
+  "ElementDebitValueElementsId": null,
+  "ElementCreditValueElementsId": null,
+  "TotalSign": -1
+ },
+ {
+  "Key": "inter_document_type_transaction_type:payroll:PAYSLIP:EMPLOYER_COST",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:PAYSLIP",
+  "TransactionTypeId": "transaction_type:EMPLOYER_COST",
+  "ElementDebitValueElementsId": null,
+  "ElementCreditValueElementsId": null,
+  "TotalSign": 0
+ },
+ {
+  "Key": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EARNING",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+  "TransactionTypeId": "transaction_type:EARNING",
+  "ElementDebitValueElementsId": null,
+  "ElementCreditValueElementsId": null,
+  "TotalSign": 1
+ },
+ {
+  "Key": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+  "TransactionTypeId": "transaction_type:DEDUCTION",
+  "ElementDebitValueElementsId": null,
+  "ElementCreditValueElementsId": null,
+  "TotalSign": -1
+ },
+ {
+  "Key": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+  "TransactionTypeId": "transaction_type:EMPLOYER_COST",
+  "ElementDebitValueElementsId": null,
+  "ElementCreditValueElementsId": null,
+  "TotalSign": 0
+ },
+ {
   "IdSup": null,
   "Active": true,
   "Key": "inter_document_type_transaction_type:OPENING_STOCK",

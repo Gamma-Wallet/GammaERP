@@ -12,6 +12,7 @@ using Gamma.Erp.Models.Transactions.Dto;
 using Gamma.Erp.Models.Units;
 using Gamma.Erp.Persistence;
 using Gamma.Erp.Services.Entities;
+using Gamma.Erp.Services.Fiscalisation;
 using Gamma.Erp.Services.Posting;
 using Microsoft.EntityFrameworkCore;
 
@@ -131,6 +132,13 @@ public sealed partial class DocumentService
             throw ValidationException.For("quantities", $"{ErrorCodes.ReversalError}: nothing is left to reverse.");
         }
 
+        // easyPos takes back a whole bill only (the founder, 2026-12-23); what an earlier partial reversal left is still reversed, all of it.
+        var taken = copies.ToDictionary(c => c.IdSup!.Value, c => c.Quantity ?? 0);
+        if (lines.Any(l => (l.Quantity ?? 0) - reversed.GetValueOrDefault(l.Id) > taken.GetValueOrDefault(l.Id)) && await ReversedWholeAsync(id, ct).ConfigureAwait(false))
+        {
+            throw ValidationException.For("quantities", $"{ErrorCodes.ReversalError}: a bill sent to easyPos is reversed in full; make a new bill for what the customer keeps.");
+        }
+
         var categories = await db.Set<InterDocumentTypeCategory>().AsNoTracking().Where(l => l.TypeId == reversalType).Select(l => l.CategoryId).ToListAsync(ct).ConfigureAwait(false);
         DocumentDto reversal;
         using (Within(_mode with { Reversing = original }))
@@ -165,7 +173,17 @@ public sealed partial class DocumentService
         return reversal;
     }
 
-    /// <summary>What is left to reverse of each line of a posted document the user sees: its quantity and the serial numbers not yet back.</summary>
+    /// <summary>Whether the document is a bill reported through easyPos (also by a connection switched off since), which takes back whole bills only.</summary>
+    private Task<bool> ReversedWholeAsync(Guid id, CancellationToken ct) =>
+        (from r in db.Set<FiscalReceipt>().AsNoTracking().IgnoreQueryFilters()
+         join p in db.Set<FiscalProvider>().AsNoTracking() on r.FiscalProviderId equals p.Id
+         where r.Active && r.DocumentId == id && r.Operation == "Invoice" && p.Kind == EasyPosFiscalisation.Kind
+         select r.Id).AnyAsync(ct);
+
+    /// <summary>
+    /// What is left to reverse of each line of a posted document the user sees: its quantity, the serial numbers not yet back, and whether it can only be
+    /// reversed all at once.
+    /// </summary>
     public async Task<IReadOnlyList<ReversibleLineDto>> ReversibleAsync(Guid id, CancellationToken ct)
     {
         if (await Entities.ElementAsync(id, ct).ConfigureAwait(false) is null)
@@ -181,8 +199,9 @@ public sealed partial class DocumentService
         var back = (await (from c in db.Set<Transaction>().AsNoTracking() join s in db.Set<TransactionSerial>().AsNoTracking() on c.Id equals s.TransactionId
                            where c.IdSup != null && lineIds.Contains(c.IdSup.Value) && c.Posted select new { Line = c.IdSup!.Value, s.Serial }).ToListAsync(ct).ConfigureAwait(false))
             .ToLookup(b => b.Line, b => b.Serial);
+        var whole = await ReversedWholeAsync(id, ct).ConfigureAwait(false);
         return [.. lines.Select(l => new ReversibleLineDto(l.Id, (l.Quantity ?? 0) - reversed.GetValueOrDefault(l.Id),
-            [.. numbers[l.Id].Select(s => s.Serial).Where(s => !back[l.Id].Contains(s))]))];
+            [.. numbers[l.Id].Select(s => s.Serial).Where(s => !back[l.Id].Contains(s))], whole))];
     }
 
     /// <summary>The documents linked to an opportunity, those the user sees (the opportunity's own visibility is checked by the caller).</summary>

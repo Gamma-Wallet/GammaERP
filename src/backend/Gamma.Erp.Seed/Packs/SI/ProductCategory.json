@@ -118,5 +118,77 @@
    "sl": "Neopredmetena sredstva"
   },
   "SortOrder": 70
+ },
+ {
+  "Key": "product_category:PAY_ITEMS",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "PAY_ITEMS",
+  "Name": {
+   "en": "Pay items",
+   "sl": "Postavke plače"
+  },
+  "SortOrder": 40
+ },
+ {
+  "Key": "product_category:EARNINGS",
+  "IdSup": "product_category:PAY_ITEMS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "EARNINGS",
+  "Name": {
+   "en": "Earnings",
+   "sl": "Prejemki"
+  },
+  "SortOrder": 50
+ },
+ {
+  "Key": "product_category:DEDUCTIONS",
+  "IdSup": "product_category:PAY_ITEMS",
+  "Active": true,
+  "IsElement": false,
+  "Code": "DEDUCTIONS",
+  "Name": {
+   "en": "Deductions",
+   "sl": "Odtegljaji"
+  },
+  "SortOrder": 60
+ },
+ {
+  "Key": "product_category:EMPLOYEE_INSURANCE",
+  "IdSup": "product_category:DEDUCTIONS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "EMPLOYEE_INSURANCE",
+  "Name": {
+   "en": "Employee insurance",
+   "sl": "Prispevki zaposlenega"
+  },
+  "SortOrder": 70
+ },
+ {
+  "Key": "product_category:EMPLOYEE_TAX",
+  "IdSup": "product_category:DEDUCTIONS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "EMPLOYEE_TAX",
+  "Name": {
+   "en": "Employee income tax",
+   "sl": "Dohodnina zaposlenega"
+  },
+  "SortOrder": 80
+ },
+ {
+  "Key": "product_category:EMPLOYER_COSTS",
+  "IdSup": "product_category:PAY_ITEMS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "EMPLOYER_COSTS",
+  "Name": {
+   "en": "Employer costs",
+   "sl": "Stroški delodajalca"
+  },
+  "SortOrder": 90
  }
 ]

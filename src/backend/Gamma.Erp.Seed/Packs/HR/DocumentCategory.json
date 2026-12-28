@@ -202,5 +202,21 @@
    "hr": "Popravci"
   },
   "SortOrder": 9.5
+ },
+ {
+  "Key": "document_category:PAYSLIPS",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": true,
+  "Code": "PAYSLIPS",
+  "Name": {
+   "en": "Payslips",
+   "hr": "Platne liste"
+  },
+  "Description": {
+   "en": "Payslips",
+   "hr": "Platne liste"
+  },
+  "SortOrder": 9.7
  }
 ]

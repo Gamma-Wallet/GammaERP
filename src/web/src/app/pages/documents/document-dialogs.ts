@@ -17,6 +17,8 @@ export interface ReverseData {
   code: string;
   lines: ReverseLine[];
   partial: boolean;
+  /** A bill sent to easyPos: only reversed in full, and the dialog says so. */
+  whole?: boolean;
 }
 
 /** What a reversal is: its posting date, and (where the type allows it) how much of each line. */
@@ -48,6 +50,9 @@ export function changedQuantities(lines: readonly Line[], typed: Record<string, 
       <div class="grid">
         <p>{{ 'A reversal document is made and posted on the date below. {0} stays as it is, marked as reversed.' | t: (data.code) }}</p>
         <ui-field [label]="'Posting date' | t" [required]="true"><ui-date [value]="date()" (valueChange)="date.set($event)" /></ui-field>
+        @if (data.whole) {
+          <p>{{ 'A bill sent to easyPos is reversed in full. Make a new bill for what the customer keeps.' | t }}</p>
+        }
         @if (data.partial) {
           <table>
             <thead><tr><th>{{ 'Line' | t }}</th><th class="num">{{ 'Quantity' | t }}</th><th class="num">{{ 'Left' | t }}</th><th class="num">{{ 'Reverse' | t }}</th></tr></thead>

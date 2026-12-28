@@ -1,0 +1,3178 @@
+{
+ "name": "2026-12-28-payslips",
+ "title": "Payslips: employment pay as a document, with its lines, posting groups and menu",
+ "country": "CY",
+ "since": "HEAD",
+ "made": "2026-12-28",
+ "entries": [
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:A",
+   "row": {
+    "Key": "chart_assets_liabilities:A",
+    "IdSup": null,
+    "Active": true,
+    "Code": "A",
+    "Name": {
+     "en": "Assets",
+     "el": "Περιουσιακά στοιχεία"
+    },
+    "SortOrder": 10,
+    "Accounts": null,
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "A"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:A1",
+   "row": {
+    "Key": "chart_assets_liabilities:A1",
+    "IdSup": "chart_assets_liabilities:A",
+    "Active": true,
+    "Code": "A1",
+    "Name": {
+     "en": "Non-current assets",
+     "el": "Μη κυκλοφορούντα περιουσιακά στοιχεία"
+    },
+    "SortOrder": 20,
+    "Accounts": null,
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "A1"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:A11",
+   "row": {
+    "Key": "chart_assets_liabilities:A11",
+    "IdSup": "chart_assets_liabilities:A1",
+    "Active": true,
+    "Code": "A11",
+    "Name": {
+     "en": "Property, plant and equipment",
+     "el": "Ακίνητα, εγκαταστάσεις και εξοπλισμός"
+    },
+    "SortOrder": 30,
+    "Accounts": "11, 12",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "A11"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:A12",
+   "row": {
+    "Key": "chart_assets_liabilities:A12",
+    "IdSup": "chart_assets_liabilities:A1",
+    "Active": true,
+    "Code": "A12",
+    "Name": {
+     "en": "Intangible assets",
+     "el": "Άυλα περιουσιακά στοιχεία"
+    },
+    "SortOrder": 40,
+    "Accounts": "13, 14",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "A12"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:A13",
+   "row": {
+    "Key": "chart_assets_liabilities:A13",
+    "IdSup": "chart_assets_liabilities:A1",
+    "Active": true,
+    "Code": "A13",
+    "Name": {
+     "en": "Investment property",
+     "el": "Επενδύσεις σε ακίνητα"
+    },
+    "SortOrder": 50,
+    "Accounts": "15",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "A13"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:A14",
+   "row": {
+    "Key": "chart_assets_liabilities:A14",
+    "IdSup": "chart_assets_liabilities:A1",
+    "Active": true,
+    "Code": "A14",
+    "Name": {
+     "en": "Financial assets",
+     "el": "Χρηματοοικονομικά περιουσιακά στοιχεία"
+    },
+    "SortOrder": 60,
+    "Accounts": "16",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "A14"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:A15",
+   "row": {
+    "Key": "chart_assets_liabilities:A15",
+    "IdSup": "chart_assets_liabilities:A1",
+    "Active": true,
+    "Code": "A15",
+    "Name": {
+     "en": "Deferred tax assets",
+     "el": "Αναβαλλόμενες φορολογικές απαιτήσεις"
+    },
+    "SortOrder": 70,
+    "Accounts": "17",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "A15"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:A2",
+   "row": {
+    "Key": "chart_assets_liabilities:A2",
+    "IdSup": "chart_assets_liabilities:A",
+    "Active": true,
+    "Code": "A2",
+    "Name": {
+     "en": "Current assets",
+     "el": "Κυκλοφορούντα περιουσιακά στοιχεία"
+    },
+    "SortOrder": 80,
+    "Accounts": null,
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "A2"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:A21",
+   "row": {
+    "Key": "chart_assets_liabilities:A21",
+    "IdSup": "chart_assets_liabilities:A2",
+    "Active": true,
+    "Code": "A21",
+    "Name": {
+     "en": "Inventories",
+     "el": "Αποθέματα"
+    },
+    "SortOrder": 90,
+    "Accounts": "20",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "A21"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:A22",
+   "row": {
+    "Key": "chart_assets_liabilities:A22",
+    "IdSup": "chart_assets_liabilities:A2",
+    "Active": true,
+    "Code": "A22",
+    "Name": {
+     "en": "Trade receivables",
+     "el": "Εμπορικές απαιτήσεις"
+    },
+    "SortOrder": 100,
+    "Accounts": "22",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "A22"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:A23",
+   "row": {
+    "Key": "chart_assets_liabilities:A23",
+    "IdSup": "chart_assets_liabilities:A2",
+    "Active": true,
+    "Code": "A23",
+    "Name": {
+     "en": "Other receivables",
+     "el": "Λοιπές απαιτήσεις"
+    },
+    "SortOrder": 110,
+    "Accounts": "23",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "A23"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:A24",
+   "row": {
+    "Key": "chart_assets_liabilities:A24",
+    "IdSup": "chart_assets_liabilities:A2",
+    "Active": true,
+    "Code": "A24",
+    "Name": {
+     "en": "Tax receivables",
+     "el": "Φορολογικές απαιτήσεις"
+    },
+    "SortOrder": 120,
+    "Accounts": "24",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "A24"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:A25",
+   "row": {
+    "Key": "chart_assets_liabilities:A25",
+    "IdSup": "chart_assets_liabilities:A2",
+    "Active": true,
+    "Code": "A25",
+    "Name": {
+     "en": "Cash and cash equivalents",
+     "el": "Μετρητά και ισοδύναμα μετρητών"
+    },
+    "SortOrder": 130,
+    "Accounts": "28",
+    "BalanceSide": 1,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "A25"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:P",
+   "row": {
+    "Key": "chart_assets_liabilities:P",
+    "IdSup": null,
+    "Active": true,
+    "Code": "P",
+    "Name": {
+     "en": "Equity and liabilities",
+     "el": "Ίδια κεφάλαια και υποχρεώσεις"
+    },
+    "SortOrder": 140,
+    "Accounts": null,
+    "BalanceSide": 0,
+    "CreditSide": true,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "P"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:P1",
+   "row": {
+    "Key": "chart_assets_liabilities:P1",
+    "IdSup": "chart_assets_liabilities:P",
+    "Active": true,
+    "Code": "P1",
+    "Name": {
+     "en": "Equity",
+     "el": "Ίδια κεφάλαια"
+    },
+    "SortOrder": 150,
+    "Accounts": null,
+    "BalanceSide": 0,
+    "CreditSide": true,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "P1"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:P11",
+   "row": {
+    "Key": "chart_assets_liabilities:P11",
+    "IdSup": "chart_assets_liabilities:P1",
+    "Active": true,
+    "Code": "P11",
+    "Name": {
+     "en": "Share capital and premium",
+     "el": "Μετοχικό κεφάλαιο και απόθεμα υπέρ το άρτιο"
+    },
+    "SortOrder": 160,
+    "Accounts": "30",
+    "BalanceSide": 0,
+    "CreditSide": true,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "P11"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:P12",
+   "row": {
+    "Key": "chart_assets_liabilities:P12",
+    "IdSup": "chart_assets_liabilities:P1",
+    "Active": true,
+    "Code": "P12",
+    "Name": {
+     "en": "Reserves",
+     "el": "Αποθεματικά"
+    },
+    "SortOrder": 170,
+    "Accounts": "31",
+    "BalanceSide": 0,
+    "CreditSide": true,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "P12"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:P13",
+   "row": {
+    "Key": "chart_assets_liabilities:P13",
+    "IdSup": "chart_assets_liabilities:P1",
+    "Active": true,
+    "Code": "P13",
+    "Name": {
+     "en": "Retained earnings",
+     "el": "Κέρδη εις νέον"
+    },
+    "SortOrder": 180,
+    "Accounts": "32",
+    "BalanceSide": 0,
+    "CreditSide": true,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "P13"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:P14",
+   "row": {
+    "Key": "chart_assets_liabilities:P14",
+    "IdSup": "chart_assets_liabilities:P1",
+    "Active": true,
+    "Code": "P14",
+    "Name": {
+     "en": "Results of earlier years not yet closed",
+     "el": "Αποτελέσματα προηγούμενων ετών που δεν έχουν κλείσει"
+    },
+    "SortOrder": 190,
+    "Accounts": null,
+    "BalanceSide": 0,
+    "CreditSide": true,
+    "ResultKind": 2
+   },
+   "match": {
+    "Code": "P14"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:P15",
+   "row": {
+    "Key": "chart_assets_liabilities:P15",
+    "IdSup": "chart_assets_liabilities:P1",
+    "Active": true,
+    "Code": "P15",
+    "Name": {
+     "en": "Result for the period",
+     "el": "Αποτέλεσμα της περιόδου"
+    },
+    "SortOrder": 200,
+    "Accounts": null,
+    "BalanceSide": 0,
+    "CreditSide": true,
+    "ResultKind": 1
+   },
+   "match": {
+    "Code": "P15"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:P2",
+   "row": {
+    "Key": "chart_assets_liabilities:P2",
+    "IdSup": "chart_assets_liabilities:P",
+    "Active": true,
+    "Code": "P2",
+    "Name": {
+     "en": "Non-current liabilities",
+     "el": "Μη τρέχουσες υποχρεώσεις"
+    },
+    "SortOrder": 210,
+    "Accounts": "40",
+    "BalanceSide": 0,
+    "CreditSide": true,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "P2"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:P3",
+   "row": {
+    "Key": "chart_assets_liabilities:P3",
+    "IdSup": "chart_assets_liabilities:P",
+    "Active": true,
+    "Code": "P3",
+    "Name": {
+     "en": "Current liabilities",
+     "el": "Τρέχουσες υποχρεώσεις"
+    },
+    "SortOrder": 220,
+    "Accounts": null,
+    "BalanceSide": 0,
+    "CreditSide": true,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "P3"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:P31",
+   "row": {
+    "Key": "chart_assets_liabilities:P31",
+    "IdSup": "chart_assets_liabilities:P3",
+    "Active": true,
+    "Code": "P31",
+    "Name": {
+     "en": "Trade payables",
+     "el": "Εμπορικές υποχρεώσεις"
+    },
+    "SortOrder": 230,
+    "Accounts": "41",
+    "BalanceSide": 0,
+    "CreditSide": true,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "P31"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:P32",
+   "row": {
+    "Key": "chart_assets_liabilities:P32",
+    "IdSup": "chart_assets_liabilities:P3",
+    "Active": true,
+    "Code": "P32",
+    "Name": {
+     "en": "Other payables",
+     "el": "Λοιπές υποχρεώσεις"
+    },
+    "SortOrder": 240,
+    "Accounts": "42",
+    "BalanceSide": 0,
+    "CreditSide": true,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "P32"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:P33",
+   "row": {
+    "Key": "chart_assets_liabilities:P33",
+    "IdSup": "chart_assets_liabilities:P3",
+    "Active": true,
+    "Code": "P33",
+    "Name": {
+     "en": "Borrowings and bank overdrafts",
+     "el": "Δανεισμός και τραπεζικά παρατραβήγματα"
+    },
+    "SortOrder": 250,
+    "Accounts": "43",
+    "BalanceSide": 0,
+    "CreditSide": true,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "P33"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:P34",
+   "row": {
+    "Key": "chart_assets_liabilities:P34",
+    "IdSup": "chart_assets_liabilities:P3",
+    "Active": true,
+    "Code": "P34",
+    "Name": {
+     "en": "Tax payables",
+     "el": "Φορολογικές υποχρεώσεις"
+    },
+    "SortOrder": 260,
+    "Accounts": "44",
+    "BalanceSide": 0,
+    "CreditSide": true,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "P34"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartAssetsLiabilities",
+   "key": "chart_assets_liabilities:P35",
+   "row": {
+    "Key": "chart_assets_liabilities:P35",
+    "IdSup": "chart_assets_liabilities:P3",
+    "Active": true,
+    "Code": "P35",
+    "Name": {
+     "en": "Bank accounts in credit",
+     "el": "Τραπεζικοί λογαριασμοί με πιστωτικό υπόλοιπο"
+    },
+    "SortOrder": 270,
+    "Accounts": "28",
+    "BalanceSide": 2,
+    "CreditSide": true,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "P35"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartProfitLoss",
+   "key": "chart_profit_loss:I",
+   "row": {
+    "Key": "chart_profit_loss:I",
+    "IdSup": null,
+    "Active": true,
+    "Code": "I",
+    "Name": {
+     "en": "Income",
+     "el": "Έσοδα"
+    },
+    "SortOrder": 10,
+    "Accounts": null,
+    "BalanceSide": 0,
+    "CreditSide": true,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "I"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartProfitLoss",
+   "key": "chart_profit_loss:I1",
+   "row": {
+    "Key": "chart_profit_loss:I1",
+    "IdSup": "chart_profit_loss:I",
+    "Active": true,
+    "Code": "I1",
+    "Name": {
+     "en": "Revenue",
+     "el": "Έσοδα από πωλήσεις και υπηρεσίες"
+    },
+    "SortOrder": 20,
+    "Accounts": "50",
+    "BalanceSide": 0,
+    "CreditSide": true,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "I1"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartProfitLoss",
+   "key": "chart_profit_loss:I2",
+   "row": {
+    "Key": "chart_profit_loss:I2",
+    "IdSup": "chart_profit_loss:I",
+    "Active": true,
+    "Code": "I2",
+    "Name": {
+     "en": "Other income",
+     "el": "Λοιπά έσοδα"
+    },
+    "SortOrder": 30,
+    "Accounts": "51",
+    "BalanceSide": 0,
+    "CreditSide": true,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "I2"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartProfitLoss",
+   "key": "chart_profit_loss:I3",
+   "row": {
+    "Key": "chart_profit_loss:I3",
+    "IdSup": "chart_profit_loss:I",
+    "Active": true,
+    "Code": "I3",
+    "Name": {
+     "en": "Finance income",
+     "el": "Χρηματοοικονομικά έσοδα"
+    },
+    "SortOrder": 40,
+    "Accounts": "52",
+    "BalanceSide": 0,
+    "CreditSide": true,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "I3"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartProfitLoss",
+   "key": "chart_profit_loss:E",
+   "row": {
+    "Key": "chart_profit_loss:E",
+    "IdSup": null,
+    "Active": true,
+    "Code": "E",
+    "Name": {
+     "en": "Expenses",
+     "el": "Έξοδα"
+    },
+    "SortOrder": 50,
+    "Accounts": null,
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "E"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartProfitLoss",
+   "key": "chart_profit_loss:E1",
+   "row": {
+    "Key": "chart_profit_loss:E1",
+    "IdSup": "chart_profit_loss:E",
+    "Active": true,
+    "Code": "E1",
+    "Name": {
+     "en": "Cost of sales",
+     "el": "Κόστος πωλήσεων"
+    },
+    "SortOrder": 60,
+    "Accounts": null,
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "E1"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartProfitLoss",
+   "key": "chart_profit_loss:E11",
+   "row": {
+    "Key": "chart_profit_loss:E11",
+    "IdSup": "chart_profit_loss:E1",
+    "Active": true,
+    "Code": "E11",
+    "Name": {
+     "en": "Purchases",
+     "el": "Αγορές"
+    },
+    "SortOrder": 70,
+    "Accounts": "60",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "E11"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartProfitLoss",
+   "key": "chart_profit_loss:E12",
+   "row": {
+    "Key": "chart_profit_loss:E12",
+    "IdSup": "chart_profit_loss:E1",
+    "Active": true,
+    "Code": "E12",
+    "Name": {
+     "en": "Change in inventories",
+     "el": "Μεταβολή αποθεμάτων"
+    },
+    "SortOrder": 80,
+    "Accounts": "61",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "E12"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartProfitLoss",
+   "key": "chart_profit_loss:E2",
+   "row": {
+    "Key": "chart_profit_loss:E2",
+    "IdSup": "chart_profit_loss:E",
+    "Active": true,
+    "Code": "E2",
+    "Name": {
+     "en": "Staff costs",
+     "el": "Κόστος προσωπικού"
+    },
+    "SortOrder": 90,
+    "Accounts": "70",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "E2"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartProfitLoss",
+   "key": "chart_profit_loss:E3",
+   "row": {
+    "Key": "chart_profit_loss:E3",
+    "IdSup": "chart_profit_loss:E",
+    "Active": true,
+    "Code": "E3",
+    "Name": {
+     "en": "Premises",
+     "el": "Έξοδα υποστατικών"
+    },
+    "SortOrder": 100,
+    "Accounts": "71",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "E3"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartProfitLoss",
+   "key": "chart_profit_loss:E4",
+   "row": {
+    "Key": "chart_profit_loss:E4",
+    "IdSup": "chart_profit_loss:E",
+    "Active": true,
+    "Code": "E4",
+    "Name": {
+     "en": "Administrative expenses",
+     "el": "Έξοδα διοίκησης"
+    },
+    "SortOrder": 110,
+    "Accounts": "72",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "E4"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartProfitLoss",
+   "key": "chart_profit_loss:E5",
+   "row": {
+    "Key": "chart_profit_loss:E5",
+    "IdSup": "chart_profit_loss:E",
+    "Active": true,
+    "Code": "E5",
+    "Name": {
+     "en": "Selling expenses",
+     "el": "Έξοδα πωλήσεων"
+    },
+    "SortOrder": 120,
+    "Accounts": "73",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "E5"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartProfitLoss",
+   "key": "chart_profit_loss:E6",
+   "row": {
+    "Key": "chart_profit_loss:E6",
+    "IdSup": "chart_profit_loss:E",
+    "Active": true,
+    "Code": "E6",
+    "Name": {
+     "en": "Vehicle expenses",
+     "el": "Έξοδα οχημάτων"
+    },
+    "SortOrder": 130,
+    "Accounts": "74",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "E6"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartProfitLoss",
+   "key": "chart_profit_loss:E7",
+   "row": {
+    "Key": "chart_profit_loss:E7",
+    "IdSup": "chart_profit_loss:E",
+    "Active": true,
+    "Code": "E7",
+    "Name": {
+     "en": "Depreciation and amortisation",
+     "el": "Αποσβέσεις"
+    },
+    "SortOrder": 140,
+    "Accounts": "76",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "E7"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartProfitLoss",
+   "key": "chart_profit_loss:E8",
+   "row": {
+    "Key": "chart_profit_loss:E8",
+    "IdSup": "chart_profit_loss:E",
+    "Active": true,
+    "Code": "E8",
+    "Name": {
+     "en": "Other expenses",
+     "el": "Λοιπά έξοδα"
+    },
+    "SortOrder": 150,
+    "Accounts": "77",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "E8"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartProfitLoss",
+   "key": "chart_profit_loss:E9",
+   "row": {
+    "Key": "chart_profit_loss:E9",
+    "IdSup": "chart_profit_loss:E",
+    "Active": true,
+    "Code": "E9",
+    "Name": {
+     "en": "Finance costs",
+     "el": "Χρηματοοικονομικά έξοδα"
+    },
+    "SortOrder": 160,
+    "Accounts": "75",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "E9"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ChartProfitLoss",
+   "key": "chart_profit_loss:E10",
+   "row": {
+    "Key": "chart_profit_loss:E10",
+    "IdSup": "chart_profit_loss:E",
+    "Active": true,
+    "Code": "E10",
+    "Name": {
+     "en": "Income tax",
+     "el": "Φόρος εισοδήματος"
+    },
+    "SortOrder": 170,
+    "Accounts": "80",
+    "BalanceSide": 0,
+    "CreditSide": false,
+    "ResultKind": 0
+   },
+   "match": {
+    "Code": "E10"
+   }
+  },
+  {
+   "op": "add",
+   "model": "DocumentCategory",
+   "key": "document_category:PAYSLIPS",
+   "row": {
+    "Key": "document_category:PAYSLIPS",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": true,
+    "Code": "PAYSLIPS",
+    "Name": {
+     "en": "Payslips",
+     "el": "Αποδείξεις μισθοδοσίας"
+    },
+    "Description": {
+     "en": "Payslips",
+     "el": "Αποδείξεις μισθοδοσίας"
+    },
+    "SortOrder": 9.7
+   },
+   "match": {
+    "Code": "PAYSLIPS"
+   }
+  },
+  {
+   "op": "add",
+   "model": "DocumentType",
+   "key": "document_type:PAYSLIP",
+   "row": {
+    "Key": "document_type:PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": false,
+    "Code": "ΑΜ",
+    "CodeStart": 0,
+    "CodeEnd": 9999,
+    "CodeCurrent": 0,
+    "Name": {
+     "en": "Payslip",
+     "el": "Απόδειξη μισθοδοσίας"
+    },
+    "Description": {
+     "en": "Payslip",
+     "el": "Απόδειξη μισθοδοσίας"
+    },
+    "SortOrder": 70.0,
+    "MenuId": null,
+    "IsReversal": false,
+    "ReversedDocumentTypeId": null,
+    "NeverPosted": false,
+    "HoldsOpenItem": false,
+    "PaysOpenItems": false,
+    "BillsByPlan": false,
+    "NeedsApproval": false,
+    "SellsAssets": false,
+    "AllowsPartialReversal": false
+   },
+   "match": {
+    "Code": "ΑΜ"
+   }
+  },
+  {
+   "op": "add",
+   "model": "DocumentType",
+   "key": "document_type:REVERSAL_PAYSLIP",
+   "row": {
+    "Key": "document_type:REVERSAL_PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": false,
+    "Code": "ΑΑΜ",
+    "CodeStart": 0,
+    "CodeEnd": 9999,
+    "CodeCurrent": 0,
+    "Name": {
+     "en": "Reversal of payslip",
+     "el": "Αντιλογισμός: Απόδειξη μισθοδοσίας"
+    },
+    "Description": {
+     "en": "Reversal of payslip",
+     "el": "Αντιλογισμός: Απόδειξη μισθοδοσίας"
+    },
+    "SortOrder": 70.5,
+    "MenuId": null,
+    "IsReversal": true,
+    "ReversedDocumentTypeId": "document_type:PAYSLIP",
+    "NeverPosted": false,
+    "HoldsOpenItem": false,
+    "PaysOpenItems": false,
+    "BillsByPlan": false,
+    "NeedsApproval": false,
+    "SellsAssets": false,
+    "AllowsPartialReversal": false
+   },
+   "match": {
+    "Code": "ΑΑΜ"
+   }
+  },
+  {
+   "op": "add",
+   "model": "DocumentTypeConfFrom",
+   "key": "document_type_conf_from:payroll:PAYSLIP",
+   "row": {
+    "Key": "document_type_conf_from:payroll:PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "ElementsId": "elements:payroll:STAFF",
+    "BalanceValueElementsId": "elements:180",
+    "CostLayers": 0
+   },
+   "match": {
+    "BalanceValueElementsId": "elements:180",
+    "CostLayers": 0,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "ElementsId": "elements:payroll:STAFF",
+    "IdSup": null,
+    "ProductValueElementsId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "DocumentTypeConfFrom",
+   "key": "document_type_conf_from:payroll:REVERSAL_PAYSLIP",
+   "row": {
+    "Key": "document_type_conf_from:payroll:REVERSAL_PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "ElementsId": "elements:payroll:PLACE",
+    "CostLayers": 0
+   },
+   "match": {
+    "BalanceValueElementsId": null,
+    "CostLayers": 0,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "ElementsId": "elements:payroll:PLACE",
+    "IdSup": null,
+    "ProductValueElementsId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "DocumentTypeConfTo",
+   "key": "document_type_conf_to:payroll:PAYSLIP",
+   "row": {
+    "Key": "document_type_conf_to:payroll:PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "ElementsId": "elements:payroll:PLACE",
+    "CostLayers": 0
+   },
+   "match": {
+    "BalanceValueElementsId": null,
+    "CostLayers": 0,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "ElementsId": "elements:payroll:PLACE",
+    "IdSup": null,
+    "ProductValueElementsId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "DocumentTypeConfTo",
+   "key": "document_type_conf_to:payroll:REVERSAL_PAYSLIP",
+   "row": {
+    "Key": "document_type_conf_to:payroll:REVERSAL_PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "ElementsId": "elements:payroll:STAFF",
+    "BalanceValueElementsId": "elements:180",
+    "CostLayers": 0
+   },
+   "match": {
+    "BalanceValueElementsId": "elements:180",
+    "CostLayers": 0,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "ElementsId": "elements:payroll:STAFF",
+    "IdSup": null,
+    "ProductValueElementsId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Elements",
+   "key": "elements:payroll:EARNINGS",
+   "row": {
+    "Key": "elements:payroll:EARNINGS",
+    "IdSup": null,
+    "Active": true,
+    "ElementsTypeId": "elements_type:5",
+    "Name": {
+     "en": "Earnings",
+     "el": "Αποδοχές"
+    },
+    "Table": "tbl_product",
+    "CategoryId": "product_category:EARNINGS",
+    "TypeId": null,
+    "RecordId": null
+   },
+   "match": {
+    "CategoryId": "product_category:EARNINGS",
+    "Code": null,
+    "ElementsTypeId": "elements_type:5",
+    "IdSup": null,
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_product",
+    "TypeId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Elements",
+   "key": "elements:payroll:DEDUCTIONS",
+   "row": {
+    "Key": "elements:payroll:DEDUCTIONS",
+    "IdSup": null,
+    "Active": true,
+    "ElementsTypeId": "elements_type:5",
+    "Name": {
+     "en": "Deductions",
+     "el": "Κρατήσεις"
+    },
+    "Table": "tbl_product",
+    "CategoryId": "product_category:DEDUCTIONS",
+    "TypeId": null,
+    "RecordId": null
+   },
+   "match": {
+    "CategoryId": "product_category:DEDUCTIONS",
+    "Code": null,
+    "ElementsTypeId": "elements_type:5",
+    "IdSup": null,
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_product",
+    "TypeId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Elements",
+   "key": "elements:payroll:EMPLOYEE_INSURANCE",
+   "row": {
+    "Key": "elements:payroll:EMPLOYEE_INSURANCE",
+    "IdSup": null,
+    "Active": true,
+    "ElementsTypeId": "elements_type:5",
+    "Name": {
+     "en": "Employee insurance",
+     "el": "Ασφάλιση εργαζομένου"
+    },
+    "Table": "tbl_product",
+    "CategoryId": "product_category:EMPLOYEE_INSURANCE",
+    "TypeId": null,
+    "RecordId": null
+   },
+   "match": {
+    "CategoryId": "product_category:EMPLOYEE_INSURANCE",
+    "Code": null,
+    "ElementsTypeId": "elements_type:5",
+    "IdSup": null,
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_product",
+    "TypeId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Elements",
+   "key": "elements:payroll:EMPLOYEE_TAX",
+   "row": {
+    "Key": "elements:payroll:EMPLOYEE_TAX",
+    "IdSup": null,
+    "Active": true,
+    "ElementsTypeId": "elements_type:5",
+    "Name": {
+     "en": "Employee income tax",
+     "el": "Φόρος εισοδήματος εργαζομένου"
+    },
+    "Table": "tbl_product",
+    "CategoryId": "product_category:EMPLOYEE_TAX",
+    "TypeId": null,
+    "RecordId": null
+   },
+   "match": {
+    "CategoryId": "product_category:EMPLOYEE_TAX",
+    "Code": null,
+    "ElementsTypeId": "elements_type:5",
+    "IdSup": null,
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_product",
+    "TypeId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Elements",
+   "key": "elements:payroll:EMPLOYER_COSTS",
+   "row": {
+    "Key": "elements:payroll:EMPLOYER_COSTS",
+    "IdSup": null,
+    "Active": true,
+    "ElementsTypeId": "elements_type:5",
+    "Name": {
+     "en": "Employer costs",
+     "el": "Εργοδοτικά κόστη"
+    },
+    "Table": "tbl_product",
+    "CategoryId": "product_category:EMPLOYER_COSTS",
+    "TypeId": null,
+    "RecordId": null
+   },
+   "match": {
+    "CategoryId": "product_category:EMPLOYER_COSTS",
+    "Code": null,
+    "ElementsTypeId": "elements_type:5",
+    "IdSup": null,
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_product",
+    "TypeId": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Elements",
+   "key": "elements:payroll:STAFF",
+   "row": {
+    "Key": "elements:payroll:STAFF",
+    "IdSup": null,
+    "Active": true,
+    "ElementsTypeId": "elements_type:7",
+    "Name": {
+     "en": "Staff",
+     "el": "Προσωπικό"
+    },
+    "Table": "tbl_employee",
+    "CategoryId": "employee_category:STAFF",
+    "TypeId": null,
+    "RecordId": null
+   },
+   "match": {
+    "CategoryId": "employee_category:STAFF",
+    "Code": null,
+    "ElementsTypeId": "elements_type:7",
+    "IdSup": null,
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_employee",
+    "TypeId": null,
+    "Name": {
+     "en": "Staff"
+    }
+   }
+  },
+  {
+   "op": "add",
+   "model": "Elements",
+   "key": "elements:payroll:PLACE",
+   "row": {
+    "Key": "elements:payroll:PLACE",
+    "IdSup": null,
+    "Active": true,
+    "ElementsTypeId": "elements_type:7",
+    "Name": {
+     "en": "cost centres",
+     "el": "κέντρα κόστους"
+    },
+    "Table": "tbl_cost_center",
+    "CategoryId": "cost_center_category:COMPANIES",
+    "TypeId": null,
+    "RecordId": null
+   },
+   "match": {
+    "CategoryId": "cost_center_category:COMPANIES",
+    "Code": null,
+    "ElementsTypeId": "elements_type:7",
+    "IdSup": null,
+    "Record": null,
+    "RecordId": null,
+    "Table": "tbl_cost_center",
+    "TypeId": null,
+    "Name": {
+     "en": "cost centres"
+    }
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeCategory",
+   "key": "inter_document_type_category:payroll:PAYSLIP",
+   "row": {
+    "Key": "inter_document_type_category:payroll:PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "document_type:PAYSLIP",
+    "CategoryId": "document_category:PAYSLIPS"
+   },
+   "match": {
+    "CategoryId": "document_category:PAYSLIPS",
+    "IdSup": null,
+    "TypeId": "document_type:PAYSLIP"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeCategory",
+   "key": "inter_document_type_category:payroll:REVERSAL_PAYSLIP",
+   "row": {
+    "Key": "inter_document_type_category:payroll:REVERSAL_PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "document_type:REVERSAL_PAYSLIP",
+    "CategoryId": "document_category:REVERSALS"
+   },
+   "match": {
+    "CategoryId": "document_category:REVERSALS",
+    "IdSup": null,
+    "TypeId": "document_type:REVERSAL_PAYSLIP"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeTransactionCategory",
+   "key": "inter_document_type_transaction_category:payroll:PAYSLIP",
+   "row": {
+    "Key": "inter_document_type_transaction_category:payroll:PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "TransactionCategoryId": "transaction_category:LINES"
+   },
+   "match": {
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "IdSup": null,
+    "TransactionCategoryId": "transaction_category:LINES"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeTransactionCategory",
+   "key": "inter_document_type_transaction_category:payroll:REVERSAL_PAYSLIP",
+   "row": {
+    "Key": "inter_document_type_transaction_category:payroll:REVERSAL_PAYSLIP",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "TransactionCategoryId": "transaction_category:LINES"
+   },
+   "match": {
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "IdSup": null,
+    "TransactionCategoryId": "transaction_category:LINES"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeTransactionType",
+   "key": "inter_document_type_transaction_type:payroll:PAYSLIP:EARNING",
+   "row": {
+    "Key": "inter_document_type_transaction_type:payroll:PAYSLIP:EARNING",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "TransactionTypeId": "transaction_type:EARNING",
+    "ElementDebitValueElementsId": null,
+    "ElementCreditValueElementsId": null,
+    "TotalSign": 1
+   },
+   "match": {
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "ElementCreditValueElementsId": null,
+    "ElementDebitValueElementsId": null,
+    "IdSup": null,
+    "RevaluesReceivables": null,
+    "TotalSign": 1,
+    "TransactionTypeId": "transaction_type:EARNING"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeTransactionType",
+   "key": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+   "row": {
+    "Key": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "TransactionTypeId": "transaction_type:DEDUCTION",
+    "ElementDebitValueElementsId": null,
+    "ElementCreditValueElementsId": null,
+    "TotalSign": -1
+   },
+   "match": {
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "ElementCreditValueElementsId": null,
+    "ElementDebitValueElementsId": null,
+    "IdSup": null,
+    "RevaluesReceivables": null,
+    "TotalSign": -1,
+    "TransactionTypeId": "transaction_type:DEDUCTION"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeTransactionType",
+   "key": "inter_document_type_transaction_type:payroll:PAYSLIP:EMPLOYER_COST",
+   "row": {
+    "Key": "inter_document_type_transaction_type:payroll:PAYSLIP:EMPLOYER_COST",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "TransactionTypeId": "transaction_type:EMPLOYER_COST",
+    "ElementDebitValueElementsId": null,
+    "ElementCreditValueElementsId": null,
+    "TotalSign": 0
+   },
+   "match": {
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "ElementCreditValueElementsId": null,
+    "ElementDebitValueElementsId": null,
+    "IdSup": null,
+    "RevaluesReceivables": null,
+    "TotalSign": 0,
+    "TransactionTypeId": "transaction_type:EMPLOYER_COST"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeTransactionType",
+   "key": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EARNING",
+   "row": {
+    "Key": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EARNING",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "TransactionTypeId": "transaction_type:EARNING",
+    "ElementDebitValueElementsId": null,
+    "ElementCreditValueElementsId": null,
+    "TotalSign": 1
+   },
+   "match": {
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "ElementCreditValueElementsId": null,
+    "ElementDebitValueElementsId": null,
+    "IdSup": null,
+    "RevaluesReceivables": null,
+    "TotalSign": 1,
+    "TransactionTypeId": "transaction_type:EARNING"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeTransactionType",
+   "key": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+   "row": {
+    "Key": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "TransactionTypeId": "transaction_type:DEDUCTION",
+    "ElementDebitValueElementsId": null,
+    "ElementCreditValueElementsId": null,
+    "TotalSign": -1
+   },
+   "match": {
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "ElementCreditValueElementsId": null,
+    "ElementDebitValueElementsId": null,
+    "IdSup": null,
+    "RevaluesReceivables": null,
+    "TotalSign": -1,
+    "TransactionTypeId": "transaction_type:DEDUCTION"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeTransactionType",
+   "key": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+   "row": {
+    "Key": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "TransactionTypeId": "transaction_type:EMPLOYER_COST",
+    "ElementDebitValueElementsId": null,
+    "ElementCreditValueElementsId": null,
+    "TotalSign": 0
+   },
+   "match": {
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "ElementCreditValueElementsId": null,
+    "ElementDebitValueElementsId": null,
+    "IdSup": null,
+    "RevaluesReceivables": null,
+    "TotalSign": 0,
+    "TransactionTypeId": "transaction_type:EMPLOYER_COST"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeVatGroup",
+   "key": "inter_document_type_vat_group:payroll:PAYSLIP:0",
+   "row": {
+    "Key": "inter_document_type_vat_group:payroll:PAYSLIP:0",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "VatGroupId": "vat_group:CY_0"
+   },
+   "match": {
+    "DocumentTypeId": "document_type:PAYSLIP",
+    "IdSup": null,
+    "VatGroupId": "vat_group:CY_0"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterDocumentTypeVatGroup",
+   "key": "inter_document_type_vat_group:payroll:REVERSAL_PAYSLIP:0",
+   "row": {
+    "Key": "inter_document_type_vat_group:payroll:REVERSAL_PAYSLIP:0",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "VatGroupId": "vat_group:CY_0"
+   },
+   "match": {
+    "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+    "IdSup": null,
+    "VatGroupId": "vat_group:CY_0"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterProductTypeCategory",
+   "key": "inter_product_type_category:payroll:PAY_ITEM",
+   "row": {
+    "Key": "inter_product_type_category:payroll:PAY_ITEM",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "product_type:PAY_ITEM",
+    "CategoryId": "product_category:PAY_ITEMS"
+   },
+   "match": {
+    "CategoryId": "product_category:PAY_ITEMS",
+    "IdSup": null,
+    "TypeId": "product_type:PAY_ITEM"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterTransactionTypeCategory",
+   "key": "inter_transaction_type_category:payroll:EARNING",
+   "row": {
+    "Key": "inter_transaction_type_category:payroll:EARNING",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "transaction_type:EARNING",
+    "CategoryId": "transaction_category:LINES"
+   },
+   "match": {
+    "CategoryId": "transaction_category:LINES",
+    "IdSup": null,
+    "TypeId": "transaction_type:EARNING"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterTransactionTypeCategory",
+   "key": "inter_transaction_type_category:payroll:DEDUCTION",
+   "row": {
+    "Key": "inter_transaction_type_category:payroll:DEDUCTION",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "transaction_type:DEDUCTION",
+    "CategoryId": "transaction_category:LINES"
+   },
+   "match": {
+    "CategoryId": "transaction_category:LINES",
+    "IdSup": null,
+    "TypeId": "transaction_type:DEDUCTION"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterTransactionTypeCategory",
+   "key": "inter_transaction_type_category:payroll:EMPLOYER_COST",
+   "row": {
+    "Key": "inter_transaction_type_category:payroll:EMPLOYER_COST",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "transaction_type:EMPLOYER_COST",
+    "CategoryId": "transaction_category:LINES"
+   },
+   "match": {
+    "CategoryId": "transaction_category:LINES",
+    "IdSup": null,
+    "TypeId": "transaction_type:EMPLOYER_COST"
+   }
+  },
+  {
+   "op": "add",
+   "model": "InterUnitCategory",
+   "key": "inter_unit_category:payroll:SHIFT",
+   "row": {
+    "Key": "inter_unit_category:payroll:SHIFT",
+    "IdSup": null,
+    "Active": true,
+    "ElementId": "unit:SHIFT",
+    "CategoryId": "unit_category:TIME"
+   },
+   "match": {
+    "CategoryId": "unit_category:TIME",
+    "ElementId": "unit:SHIFT",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Menu",
+   "key": "menu:payroll:PAYROLL",
+   "row": {
+    "Key": "menu:payroll:PAYROLL",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": false,
+    "Code": "PAYROLL",
+    "Name": {
+     "en": "Payroll",
+     "el": "Μισθοδοσία"
+    },
+    "SortOrder": 55,
+    "Screen": null,
+    "Parameter": null,
+    "DocumentCategoryId": null,
+    "Icon": "id-card",
+    "AdminOnly": false
+   },
+   "match": {
+    "Code": "PAYROLL"
+   }
+  },
+  {
+   "op": "add",
+   "model": "Menu",
+   "key": "menu:payroll:PAYSLIPS",
+   "row": {
+    "Key": "menu:payroll:PAYSLIPS",
+    "IdSup": "menu:payroll:PAYROLL",
+    "Active": true,
+    "IsElement": true,
+    "Code": "PAYSLIPS",
+    "Name": {
+     "en": "Payslips",
+     "el": "Αποδείξεις μισθοδοσίας"
+    },
+    "SortOrder": 10,
+    "Screen": "documents",
+    "Parameter": null,
+    "DocumentCategoryId": "document_category:PAYSLIPS",
+    "Icon": "file-text",
+    "AdminOnly": false
+   },
+   "match": {
+    "Code": "PAYSLIPS"
+   }
+  },
+  {
+   "op": "add",
+   "model": "Menu",
+   "key": "menu:payroll:PAYROLL_EMPLOYEES",
+   "row": {
+    "Key": "menu:payroll:PAYROLL_EMPLOYEES",
+    "IdSup": "menu:payroll:PAYROLL",
+    "Active": true,
+    "IsElement": true,
+    "Code": "PAYROLL_EMPLOYEES",
+    "Name": {
+     "en": "Employees",
+     "el": "Εργαζόμενοι"
+    },
+    "SortOrder": 20,
+    "Screen": "entities",
+    "Parameter": "employees",
+    "DocumentCategoryId": null,
+    "Icon": "id-card",
+    "AdminOnly": false
+   },
+   "match": {
+    "Code": "PAYROLL_EMPLOYEES"
+   }
+  },
+  {
+   "op": "add",
+   "model": "Menu",
+   "key": "menu:payroll:PAYROLL_STAFF_LEDGER",
+   "row": {
+    "Key": "menu:payroll:PAYROLL_STAFF_LEDGER",
+    "IdSup": "menu:payroll:PAYROLL",
+    "Active": true,
+    "IsElement": true,
+    "Code": "PAYROLL_STAFF_LEDGER",
+    "Name": {
+     "en": "Staff ledger",
+     "el": "Καρτέλα προσωπικού"
+    },
+    "SortOrder": 30,
+    "Screen": "report",
+    "Parameter": "staff-ledger",
+    "DocumentCategoryId": null,
+    "Icon": "book-open",
+    "AdminOnly": false
+   },
+   "match": {
+    "Code": "PAYROLL_STAFF_LEDGER"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ProductCategory",
+   "key": "product_category:PAY_ITEMS",
+   "row": {
+    "Key": "product_category:PAY_ITEMS",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": false,
+    "Code": "PAY_ITEMS",
+    "Name": {
+     "en": "Pay items",
+     "el": "Στοιχεία μισθοδοσίας"
+    },
+    "SortOrder": 40
+   },
+   "match": {
+    "Code": "PAY_ITEMS"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ProductCategory",
+   "key": "product_category:EARNINGS",
+   "row": {
+    "Key": "product_category:EARNINGS",
+    "IdSup": "product_category:PAY_ITEMS",
+    "Active": true,
+    "IsElement": true,
+    "Code": "EARNINGS",
+    "Name": {
+     "en": "Earnings",
+     "el": "Αποδοχές"
+    },
+    "SortOrder": 50
+   },
+   "match": {
+    "Code": "EARNINGS"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ProductCategory",
+   "key": "product_category:DEDUCTIONS",
+   "row": {
+    "Key": "product_category:DEDUCTIONS",
+    "IdSup": "product_category:PAY_ITEMS",
+    "Active": true,
+    "IsElement": false,
+    "Code": "DEDUCTIONS",
+    "Name": {
+     "en": "Deductions",
+     "el": "Κρατήσεις"
+    },
+    "SortOrder": 60
+   },
+   "match": {
+    "Code": "DEDUCTIONS"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ProductCategory",
+   "key": "product_category:EMPLOYEE_INSURANCE",
+   "row": {
+    "Key": "product_category:EMPLOYEE_INSURANCE",
+    "IdSup": "product_category:DEDUCTIONS",
+    "Active": true,
+    "IsElement": true,
+    "Code": "EMPLOYEE_INSURANCE",
+    "Name": {
+     "en": "Employee insurance",
+     "el": "Ασφάλιση εργαζομένου"
+    },
+    "SortOrder": 70
+   },
+   "match": {
+    "Code": "EMPLOYEE_INSURANCE"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ProductCategory",
+   "key": "product_category:EMPLOYEE_TAX",
+   "row": {
+    "Key": "product_category:EMPLOYEE_TAX",
+    "IdSup": "product_category:DEDUCTIONS",
+    "Active": true,
+    "IsElement": true,
+    "Code": "EMPLOYEE_TAX",
+    "Name": {
+     "en": "Employee income tax",
+     "el": "Φόρος εισοδήματος εργαζομένου"
+    },
+    "SortOrder": 80
+   },
+   "match": {
+    "Code": "EMPLOYEE_TAX"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ProductCategory",
+   "key": "product_category:EMPLOYER_COSTS",
+   "row": {
+    "Key": "product_category:EMPLOYER_COSTS",
+    "IdSup": "product_category:PAY_ITEMS",
+    "Active": true,
+    "IsElement": true,
+    "Code": "EMPLOYER_COSTS",
+    "Name": {
+     "en": "Employer costs",
+     "el": "Εργοδοτικά κόστη"
+    },
+    "SortOrder": 90
+   },
+   "match": {
+    "Code": "EMPLOYER_COSTS"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ProductType",
+   "key": "product_type:PAY_ITEM",
+   "row": {
+    "Key": "product_type:PAY_ITEM",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": true,
+    "Code": "PAY_ITEM",
+    "Name": {
+     "en": "Pay item",
+     "el": "Στοιχείο μισθοδοσίας"
+    },
+    "SortOrder": 40,
+    "TracksLot": false,
+    "RefusesExpired": true
+   },
+   "match": {
+    "Code": "PAY_ITEM"
+   }
+  },
+  {
+   "op": "add",
+   "model": "Scenario",
+   "key": "scenario:payroll:PAYSLIP:EARNINGS",
+   "row": {
+    "Key": "scenario:payroll:PAYSLIP:EARNINGS",
+    "IdSup": null,
+    "Active": true,
+    "Name": {
+     "en": "Earnings",
+     "el": "Αποδοχές"
+    },
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EARNING",
+    "ElementsId": "elements:payroll:EARNINGS"
+   },
+   "match": {
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EARNING",
+    "ElementsId": "elements:payroll:EARNINGS",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Scenario",
+   "key": "scenario:payroll:PAYSLIP:EMPLOYEE_INSURANCE",
+   "row": {
+    "Key": "scenario:payroll:PAYSLIP:EMPLOYEE_INSURANCE",
+    "IdSup": null,
+    "Active": true,
+    "Name": {
+     "en": "Employee insurance",
+     "el": "Ασφάλιση εργαζομένου"
+    },
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+    "ElementsId": "elements:payroll:EMPLOYEE_INSURANCE"
+   },
+   "match": {
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+    "ElementsId": "elements:payroll:EMPLOYEE_INSURANCE",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Scenario",
+   "key": "scenario:payroll:PAYSLIP:EMPLOYEE_TAX",
+   "row": {
+    "Key": "scenario:payroll:PAYSLIP:EMPLOYEE_TAX",
+    "IdSup": null,
+    "Active": true,
+    "Name": {
+     "en": "Employee income tax",
+     "el": "Φόρος εισοδήματος εργαζομένου"
+    },
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+    "ElementsId": "elements:payroll:EMPLOYEE_TAX"
+   },
+   "match": {
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+    "ElementsId": "elements:payroll:EMPLOYEE_TAX",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Scenario",
+   "key": "scenario:payroll:PAYSLIP:EMPLOYER_COSTS",
+   "row": {
+    "Key": "scenario:payroll:PAYSLIP:EMPLOYER_COSTS",
+    "IdSup": null,
+    "Active": true,
+    "Name": {
+     "en": "Employer costs",
+     "el": "Εργοδοτικά κόστη"
+    },
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EMPLOYER_COST",
+    "ElementsId": "elements:payroll:EMPLOYER_COSTS"
+   },
+   "match": {
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EMPLOYER_COST",
+    "ElementsId": "elements:payroll:EMPLOYER_COSTS",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Scenario",
+   "key": "scenario:payroll:REVERSAL_PAYSLIP:EARNINGS",
+   "row": {
+    "Key": "scenario:payroll:REVERSAL_PAYSLIP:EARNINGS",
+    "IdSup": null,
+    "Active": true,
+    "Name": {
+     "en": "Earnings",
+     "el": "Αποδοχές"
+    },
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EARNING",
+    "ElementsId": "elements:payroll:EARNINGS"
+   },
+   "match": {
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EARNING",
+    "ElementsId": "elements:payroll:EARNINGS",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Scenario",
+   "key": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE",
+   "row": {
+    "Key": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE",
+    "IdSup": null,
+    "Active": true,
+    "Name": {
+     "en": "Employee insurance",
+     "el": "Ασφάλιση εργαζομένου"
+    },
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+    "ElementsId": "elements:payroll:EMPLOYEE_INSURANCE"
+   },
+   "match": {
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+    "ElementsId": "elements:payroll:EMPLOYEE_INSURANCE",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Scenario",
+   "key": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX",
+   "row": {
+    "Key": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX",
+    "IdSup": null,
+    "Active": true,
+    "Name": {
+     "en": "Employee income tax",
+     "el": "Φόρος εισοδήματος εργαζομένου"
+    },
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+    "ElementsId": "elements:payroll:EMPLOYEE_TAX"
+   },
+   "match": {
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+    "ElementsId": "elements:payroll:EMPLOYEE_TAX",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "Scenario",
+   "key": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS",
+   "row": {
+    "Key": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS",
+    "IdSup": null,
+    "Active": true,
+    "Name": {
+     "en": "Employer costs",
+     "el": "Εργοδοτικά κόστη"
+    },
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+    "ElementsId": "elements:payroll:EMPLOYER_COSTS"
+   },
+   "match": {
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+    "ElementsId": "elements:payroll:EMPLOYER_COSTS",
+    "IdSup": null
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:PAYSLIP:EARNINGS:1",
+   "row": {
+    "Key": "scenario_conf:payroll:PAYSLIP:EARNINGS:1",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EARNINGS",
+    "ChartId": "chart:7001",
+    "ChartName": "Μισθοί και ημερομίσθια",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 2
+   },
+   "match": {
+    "ChartId": "chart:7001",
+    "ChartName": "Μισθοί και ημερομίσθια",
+    "CostCenterPlace": 2,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EARNINGS",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:PAYSLIP:EARNINGS:2",
+   "row": {
+    "Key": "scenario_conf:payroll:PAYSLIP:EARNINGS:2",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EARNINGS",
+    "ChartId": "chart:4203",
+    "ChartName": "Μισθοί πληρωτέοι",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 2
+   },
+   "match": {
+    "ChartId": "chart:4203",
+    "ChartName": "Μισθοί πληρωτέοι",
+    "CostCenterPlace": 2,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EARNINGS",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:PAYSLIP:EMPLOYEE_INSURANCE:1",
+   "row": {
+    "Key": "scenario_conf:payroll:PAYSLIP:EMPLOYEE_INSURANCE:1",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYEE_INSURANCE",
+    "ChartId": "chart:4203",
+    "ChartName": "Μισθοί πληρωτέοι",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 2
+   },
+   "match": {
+    "ChartId": "chart:4203",
+    "ChartName": "Μισθοί πληρωτέοι",
+    "CostCenterPlace": 2,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYEE_INSURANCE",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:PAYSLIP:EMPLOYEE_INSURANCE:2",
+   "row": {
+    "Key": "scenario_conf:payroll:PAYSLIP:EMPLOYEE_INSURANCE:2",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYEE_INSURANCE",
+    "ChartId": "chart:4204",
+    "ChartName": "Κοινωνικές ασφαλίσεις πληρωτέες",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 2
+   },
+   "match": {
+    "ChartId": "chart:4204",
+    "ChartName": "Κοινωνικές ασφαλίσεις πληρωτέες",
+    "CostCenterPlace": 2,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYEE_INSURANCE",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:PAYSLIP:EMPLOYEE_TAX:1",
+   "row": {
+    "Key": "scenario_conf:payroll:PAYSLIP:EMPLOYEE_TAX:1",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYEE_TAX",
+    "ChartId": "chart:4203",
+    "ChartName": "Μισθοί πληρωτέοι",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 2
+   },
+   "match": {
+    "ChartId": "chart:4203",
+    "ChartName": "Μισθοί πληρωτέοι",
+    "CostCenterPlace": 2,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYEE_TAX",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:PAYSLIP:EMPLOYEE_TAX:2",
+   "row": {
+    "Key": "scenario_conf:payroll:PAYSLIP:EMPLOYEE_TAX:2",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYEE_TAX",
+    "ChartId": "chart:4404",
+    "ChartName": "Φόρος εισοδήματος υπαλλήλων πληρωτέος",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 2
+   },
+   "match": {
+    "ChartId": "chart:4404",
+    "ChartName": "Φόρος εισοδήματος υπαλλήλων πληρωτέος",
+    "CostCenterPlace": 2,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYEE_TAX",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:PAYSLIP:EMPLOYER_COSTS:1",
+   "row": {
+    "Key": "scenario_conf:payroll:PAYSLIP:EMPLOYER_COSTS:1",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYER_COSTS",
+    "ChartId": "chart:7002",
+    "ChartName": "Κοινωνικές ασφαλίσεις εργοδότη",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 2
+   },
+   "match": {
+    "ChartId": "chart:7002",
+    "ChartName": "Κοινωνικές ασφαλίσεις εργοδότη",
+    "CostCenterPlace": 2,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYER_COSTS",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:PAYSLIP:EMPLOYER_COSTS:2",
+   "row": {
+    "Key": "scenario_conf:payroll:PAYSLIP:EMPLOYER_COSTS:2",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYER_COSTS",
+    "ChartId": "chart:4204",
+    "ChartName": "Κοινωνικές ασφαλίσεις πληρωτέες",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 2
+   },
+   "match": {
+    "ChartId": "chart:4204",
+    "ChartName": "Κοινωνικές ασφαλίσεις πληρωτέες",
+    "CostCenterPlace": 2,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:PAYSLIP:EMPLOYER_COSTS",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EARNINGS:1",
+   "row": {
+    "Key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EARNINGS:1",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EARNINGS",
+    "ChartId": "chart:7001",
+    "ChartName": "Μισθοί και ημερομίσθια",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 1
+   },
+   "match": {
+    "ChartId": "chart:7001",
+    "ChartName": "Μισθοί και ημερομίσθια",
+    "CostCenterPlace": 1,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EARNINGS",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EARNINGS:2",
+   "row": {
+    "Key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EARNINGS:2",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EARNINGS",
+    "ChartId": "chart:4203",
+    "ChartName": "Μισθοί πληρωτέοι",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 1
+   },
+   "match": {
+    "ChartId": "chart:4203",
+    "ChartName": "Μισθοί πληρωτέοι",
+    "CostCenterPlace": 1,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EARNINGS",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE:1",
+   "row": {
+    "Key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE:1",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE",
+    "ChartId": "chart:4203",
+    "ChartName": "Μισθοί πληρωτέοι",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 1
+   },
+   "match": {
+    "ChartId": "chart:4203",
+    "ChartName": "Μισθοί πληρωτέοι",
+    "CostCenterPlace": 1,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE:2",
+   "row": {
+    "Key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE:2",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE",
+    "ChartId": "chart:4204",
+    "ChartName": "Κοινωνικές ασφαλίσεις πληρωτέες",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 1
+   },
+   "match": {
+    "ChartId": "chart:4204",
+    "ChartName": "Κοινωνικές ασφαλίσεις πληρωτέες",
+    "CostCenterPlace": 1,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX:1",
+   "row": {
+    "Key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX:1",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX",
+    "ChartId": "chart:4203",
+    "ChartName": "Μισθοί πληρωτέοι",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 1
+   },
+   "match": {
+    "ChartId": "chart:4203",
+    "ChartName": "Μισθοί πληρωτέοι",
+    "CostCenterPlace": 1,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX:2",
+   "row": {
+    "Key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX:2",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX",
+    "ChartId": "chart:4404",
+    "ChartName": "Φόρος εισοδήματος υπαλλήλων πληρωτέος",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 1
+   },
+   "match": {
+    "ChartId": "chart:4404",
+    "ChartName": "Φόρος εισοδήματος υπαλλήλων πληρωτέος",
+    "CostCenterPlace": 1,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS:1",
+   "row": {
+    "Key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS:1",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS",
+    "ChartId": "chart:7002",
+    "ChartName": "Κοινωνικές ασφαλίσεις εργοδότη",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 1
+   },
+   "match": {
+    "ChartId": "chart:7002",
+    "ChartName": "Κοινωνικές ασφαλίσεις εργοδότη",
+    "CostCenterPlace": 1,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS",
+    "Side": true,
+    "SideValue": "Credit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "ScenarioConf",
+   "key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS:2",
+   "row": {
+    "Key": "scenario_conf:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS:2",
+    "IdSup": null,
+    "Active": true,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS",
+    "ChartId": "chart:4204",
+    "ChartName": "Κοινωνικές ασφαλίσεις πληρωτέες",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueName": "Line value",
+    "ValueElementsId": "elements:174",
+    "Place": null,
+    "CostCenterPlace": 1
+   },
+   "match": {
+    "ChartId": "chart:4204",
+    "ChartName": "Κοινωνικές ασφαλίσεις πληρωτέες",
+    "CostCenterPlace": 1,
+    "IdSup": null,
+    "Place": null,
+    "ScenarioId": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS",
+    "Side": false,
+    "SideValue": "Debit",
+    "Value": 1,
+    "ValueElementsId": "elements:174",
+    "ValueName": "Line value"
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionFill",
+   "key": "transaction_fill:payroll:PAYSLIP:EARNING",
+   "row": {
+    "Key": "transaction_fill:payroll:PAYSLIP:EARNING",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EARNING",
+    "TransactionType": 1,
+    "VatGroup": 2,
+    "Element": 1,
+    "Unit": 1,
+    "Location": 2,
+    "UnitPriceWithoutVat": 0,
+    "Discount": 2,
+    "Quantity": 0,
+    "PriceWithoutVat": 0,
+    "Vat": 2,
+    "DefaultQuantity": 1,
+    "DefaultDiscount": 0
+   },
+   "match": {
+    "DefaultDiscount": 0,
+    "DefaultQuantity": 1,
+    "Discount": 2,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EARNING",
+    "Element": 1,
+    "IdSup": null,
+    "Location": 2,
+    "PriceWithoutVat": 0,
+    "Quantity": 0,
+    "TransactionType": 1,
+    "Unit": 1,
+    "UnitPriceWithoutVat": 0,
+    "Vat": 2,
+    "VatGroup": 2
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionFill",
+   "key": "transaction_fill:payroll:PAYSLIP:DEDUCTION",
+   "row": {
+    "Key": "transaction_fill:payroll:PAYSLIP:DEDUCTION",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+    "TransactionType": 1,
+    "VatGroup": 2,
+    "Element": 1,
+    "Unit": 1,
+    "Location": 2,
+    "UnitPriceWithoutVat": 0,
+    "Discount": 2,
+    "Quantity": 0,
+    "PriceWithoutVat": 0,
+    "Vat": 2,
+    "DefaultQuantity": 1,
+    "DefaultDiscount": 0
+   },
+   "match": {
+    "DefaultDiscount": 0,
+    "DefaultQuantity": 1,
+    "Discount": 2,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+    "Element": 1,
+    "IdSup": null,
+    "Location": 2,
+    "PriceWithoutVat": 0,
+    "Quantity": 0,
+    "TransactionType": 1,
+    "Unit": 1,
+    "UnitPriceWithoutVat": 0,
+    "Vat": 2,
+    "VatGroup": 2
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionFill",
+   "key": "transaction_fill:payroll:PAYSLIP:EMPLOYER_COST",
+   "row": {
+    "Key": "transaction_fill:payroll:PAYSLIP:EMPLOYER_COST",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EMPLOYER_COST",
+    "TransactionType": 1,
+    "VatGroup": 2,
+    "Element": 1,
+    "Unit": 1,
+    "Location": 2,
+    "UnitPriceWithoutVat": 0,
+    "Discount": 2,
+    "Quantity": 0,
+    "PriceWithoutVat": 0,
+    "Vat": 2,
+    "DefaultQuantity": 1,
+    "DefaultDiscount": 0
+   },
+   "match": {
+    "DefaultDiscount": 0,
+    "DefaultQuantity": 1,
+    "Discount": 2,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EMPLOYER_COST",
+    "Element": 1,
+    "IdSup": null,
+    "Location": 2,
+    "PriceWithoutVat": 0,
+    "Quantity": 0,
+    "TransactionType": 1,
+    "Unit": 1,
+    "UnitPriceWithoutVat": 0,
+    "Vat": 2,
+    "VatGroup": 2
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionFill",
+   "key": "transaction_fill:payroll:REVERSAL_PAYSLIP:EARNING",
+   "row": {
+    "Key": "transaction_fill:payroll:REVERSAL_PAYSLIP:EARNING",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EARNING",
+    "TransactionType": 1,
+    "VatGroup": 2,
+    "Element": 1,
+    "Unit": 1,
+    "Location": 2,
+    "UnitPriceWithoutVat": 0,
+    "Discount": 2,
+    "Quantity": 0,
+    "PriceWithoutVat": 0,
+    "Vat": 2,
+    "DefaultQuantity": 1,
+    "DefaultDiscount": 0
+   },
+   "match": {
+    "DefaultDiscount": 0,
+    "DefaultQuantity": 1,
+    "Discount": 2,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EARNING",
+    "Element": 1,
+    "IdSup": null,
+    "Location": 2,
+    "PriceWithoutVat": 0,
+    "Quantity": 0,
+    "TransactionType": 1,
+    "Unit": 1,
+    "UnitPriceWithoutVat": 0,
+    "Vat": 2,
+    "VatGroup": 2
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionFill",
+   "key": "transaction_fill:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+   "row": {
+    "Key": "transaction_fill:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+    "TransactionType": 1,
+    "VatGroup": 2,
+    "Element": 1,
+    "Unit": 1,
+    "Location": 2,
+    "UnitPriceWithoutVat": 0,
+    "Discount": 2,
+    "Quantity": 0,
+    "PriceWithoutVat": 0,
+    "Vat": 2,
+    "DefaultQuantity": 1,
+    "DefaultDiscount": 0
+   },
+   "match": {
+    "DefaultDiscount": 0,
+    "DefaultQuantity": 1,
+    "Discount": 2,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+    "Element": 1,
+    "IdSup": null,
+    "Location": 2,
+    "PriceWithoutVat": 0,
+    "Quantity": 0,
+    "TransactionType": 1,
+    "Unit": 1,
+    "UnitPriceWithoutVat": 0,
+    "Vat": 2,
+    "VatGroup": 2
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionFill",
+   "key": "transaction_fill:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+   "row": {
+    "Key": "transaction_fill:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+    "TransactionType": 1,
+    "VatGroup": 2,
+    "Element": 1,
+    "Unit": 1,
+    "Location": 2,
+    "UnitPriceWithoutVat": 0,
+    "Discount": 2,
+    "Quantity": 0,
+    "PriceWithoutVat": 0,
+    "Vat": 2,
+    "DefaultQuantity": 1,
+    "DefaultDiscount": 0
+   },
+   "match": {
+    "DefaultDiscount": 0,
+    "DefaultQuantity": 1,
+    "Discount": 2,
+    "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+    "Element": 1,
+    "IdSup": null,
+    "Location": 2,
+    "PriceWithoutVat": 0,
+    "Quantity": 0,
+    "TransactionType": 1,
+    "Unit": 1,
+    "UnitPriceWithoutVat": 0,
+    "Vat": 2,
+    "VatGroup": 2
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionType",
+   "key": "transaction_type:EARNING",
+   "row": {
+    "Key": "transaction_type:EARNING",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": false,
+    "Code": "EARNING",
+    "CodeStart": 0,
+    "CodeEnd": 9999,
+    "CodeCurrent": 0,
+    "Name": {
+     "en": "Earning",
+     "el": "Αποδοχή"
+    },
+    "Description": {
+     "en": "Earning",
+     "el": "Αποδοχή"
+    },
+    "SortOrder": 50.0
+   },
+   "match": {
+    "Code": "EARNING"
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionType",
+   "key": "transaction_type:DEDUCTION",
+   "row": {
+    "Key": "transaction_type:DEDUCTION",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": false,
+    "Code": "DEDUCTION",
+    "CodeStart": 0,
+    "CodeEnd": 9999,
+    "CodeCurrent": 0,
+    "Name": {
+     "en": "Deduction",
+     "el": "Κράτηση"
+    },
+    "Description": {
+     "en": "Deduction",
+     "el": "Κράτηση"
+    },
+    "SortOrder": 51.0
+   },
+   "match": {
+    "Code": "DEDUCTION"
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionType",
+   "key": "transaction_type:EMPLOYER_COST",
+   "row": {
+    "Key": "transaction_type:EMPLOYER_COST",
+    "IdSup": null,
+    "Active": true,
+    "IsElement": false,
+    "Code": "EMPLOYER_COST",
+    "CodeStart": 0,
+    "CodeEnd": 9999,
+    "CodeCurrent": 0,
+    "Name": {
+     "en": "Employer cost",
+     "el": "Εργοδοτικό κόστος"
+    },
+    "Description": {
+     "en": "Employer cost",
+     "el": "Εργοδοτικό κόστος"
+    },
+    "SortOrder": 52.0
+   },
+   "match": {
+    "Code": "EMPLOYER_COST"
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionTypeConf",
+   "key": "transaction_type_conf:payroll:EARNING",
+   "row": {
+    "Key": "transaction_type_conf:payroll:EARNING",
+    "IdSup": null,
+    "Active": true,
+    "TransactionTypeId": "transaction_type:EARNING",
+    "ElementsId": "elements:payroll:EARNINGS",
+    "StockDirection": 0
+   },
+   "match": {
+    "ElementsId": "elements:payroll:EARNINGS",
+    "IdSup": null,
+    "StockDirection": 0,
+    "TransactionTypeId": "transaction_type:EARNING"
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionTypeConf",
+   "key": "transaction_type_conf:payroll:DEDUCTION",
+   "row": {
+    "Key": "transaction_type_conf:payroll:DEDUCTION",
+    "IdSup": null,
+    "Active": true,
+    "TransactionTypeId": "transaction_type:DEDUCTION",
+    "ElementsId": "elements:payroll:DEDUCTIONS",
+    "StockDirection": 0
+   },
+   "match": {
+    "ElementsId": "elements:payroll:DEDUCTIONS",
+    "IdSup": null,
+    "StockDirection": 0,
+    "TransactionTypeId": "transaction_type:DEDUCTION"
+   }
+  },
+  {
+   "op": "add",
+   "model": "TransactionTypeConf",
+   "key": "transaction_type_conf:payroll:EMPLOYER_COST",
+   "row": {
+    "Key": "transaction_type_conf:payroll:EMPLOYER_COST",
+    "IdSup": null,
+    "Active": true,
+    "TransactionTypeId": "transaction_type:EMPLOYER_COST",
+    "ElementsId": "elements:payroll:EMPLOYER_COSTS",
+    "StockDirection": 0
+   },
+   "match": {
+    "ElementsId": "elements:payroll:EMPLOYER_COSTS",
+    "IdSup": null,
+    "StockDirection": 0,
+    "TransactionTypeId": "transaction_type:EMPLOYER_COST"
+   }
+  },
+  {
+   "op": "add",
+   "model": "Unit",
+   "key": "unit:SHIFT",
+   "row": {
+    "Key": "unit:SHIFT",
+    "IdSup": null,
+    "Active": true,
+    "TypeId": "unit_type:TIME",
+    "Code": "SHIFT",
+    "Name": {
+     "en": "Shift",
+     "el": "Βάρδια"
+    },
+    "Description": null
+   },
+   "match": {
+    "Code": "SHIFT"
+   }
+  }
+ ],
+ "anchors": {
+  "elements:180": {
+   "model": "Elements",
+   "match": {
+    "Code": 7
+   }
+  },
+  "elements_type:5": {
+   "model": "ElementsType",
+   "match": {
+    "Name": {
+     "en": "line configuration"
+    }
+   }
+  },
+  "elements_type:7": {
+   "model": "ElementsType",
+   "match": {
+    "Name": {
+     "en": "document configuration"
+    }
+   }
+  },
+  "employee_category:STAFF": {
+   "model": "EmployeeCategory",
+   "match": {
+    "Code": "STAFF"
+   }
+  },
+  "cost_center_category:COMPANIES": {
+   "organisation": "CompanyCategory"
+  },
+  "document_category:REVERSALS": {
+   "model": "DocumentCategory",
+   "match": {
+    "Code": "REVERSALS"
+   }
+  },
+  "transaction_category:LINES": {
+   "model": "TransactionCategory",
+   "match": {
+    "Code": "LINES"
+   }
+  },
+  "vat_group:CY_0": {
+   "model": "VatGroup",
+   "match": {
+    "Code": null,
+    "Depreciation": false,
+    "Description": null,
+    "IdSup": null,
+    "Rate": 0.0
+   }
+  },
+  "unit_category:TIME": {
+   "model": "UnitCategory",
+   "match": {
+    "Code": "TIME"
+   }
+  },
+  "chart:7001": {
+   "model": "Chart",
+   "match": {
+    "Code": "7001"
+   }
+  },
+  "elements:174": {
+   "model": "Elements",
+   "match": {
+    "Code": 1
+   }
+  },
+  "chart:4203": {
+   "model": "Chart",
+   "match": {
+    "Code": "4203"
+   }
+  },
+  "chart:4204": {
+   "model": "Chart",
+   "match": {
+    "Code": "4204"
+   }
+  },
+  "chart:4404": {
+   "model": "Chart",
+   "match": {
+    "Code": "4404"
+   }
+  },
+  "chart:7002": {
+   "model": "Chart",
+   "match": {
+    "Code": "7002"
+   }
+  },
+  "unit_type:TIME": {
+   "model": "UnitType",
+   "match": {
+    "Code": "TIME"
+   }
+  }
+ }
+}

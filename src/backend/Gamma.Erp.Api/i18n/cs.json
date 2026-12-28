@@ -513,5 +513,15 @@
 "The rows of one payment say the same here, or leave it empty after the first.": "Řádky jedné platby zde uvádějí totéž, nebo zůstanou po prvním prázdné.",
 "The old bill {0} is not in. Bring the bills in first.": "Stará faktura {0} není vložena. Nejprve vložte faktury.",
 "Several old bills have the key {0}.": "Klíč {0} má více starých faktur.",
-"this document was brought in from the system used before and is only read here.": "tento doklad byl převzat z předchozího systému a zde se jen čte."
+"this document was brought in from the system used before and is only read here.": "tento doklad byl převzat z předchozího systému a zde se jen čte.",
+"Choose the day the pay settings start.": "Vyberte den, od kterého nastavení mezd platí.",
+"There is no pay setting to save.": "Není žádné nastavení mzdy k uložení.",
+"A pay rate can't be below 0.": "Mzdová sazba nemůže být nižší než 0.",
+"The same pay setting is given twice.": "Stejné nastavení mzdy je uvedeno dvakrát.",
+"The employee does not exist.": "Zaměstnanec neexistuje.",
+"The pay item does not exist.": "Mzdová složka neexistuje.",
+"{0} is not offered in this unit.": "{0} se v této jednotce nenabízí.",
+"The pay setting does not exist.": "Nastavení mzdy neexistuje.",
+"Pay settings belong to a company: choose one of its nodes.": "Nastavení mezd patří firmě: vyberte jeden z jejích uzlů.",
+"the company has no product category {0}, which holds the pay items.": "firma nemá kategorii produktů {0}, která obsahuje mzdové složky."
 }

@@ -202,5 +202,21 @@
    "bg": "Ремонти"
   },
   "SortOrder": 9.5
+ },
+ {
+  "Key": "document_category:PAYSLIPS",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": true,
+  "Code": "PAYSLIPS",
+  "Name": {
+   "en": "Payslips",
+   "bg": "Фишове за заплати"
+  },
+  "Description": {
+   "en": "Payslips",
+   "bg": "Фишове за заплати"
+  },
+  "SortOrder": 9.7
  }
 ]

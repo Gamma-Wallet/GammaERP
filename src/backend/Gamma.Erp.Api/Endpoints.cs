@@ -84,6 +84,7 @@ public static partial class Endpoints
         MapPointOfSale(app, api, pos, producing, posSetup);
         MapStockAndProduction(app, api, pos, stock, production);
         MapCurrenciesAndPayments(app, api);
+        MapPayroll(api);
         MapFilesDepreciationPartners(app, api, files, depreciation);
     }
 

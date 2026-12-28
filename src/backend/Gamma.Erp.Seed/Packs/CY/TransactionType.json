@@ -492,5 +492,62 @@
    "el": "Διαγραμμένα είδη"
   },
   "SortOrder": 43.0
+ },
+ {
+  "Key": "transaction_type:EARNING",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "EARNING",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Earning",
+   "el": "Αποδοχή"
+  },
+  "Description": {
+   "en": "Earning",
+   "el": "Αποδοχή"
+  },
+  "SortOrder": 50.0
+ },
+ {
+  "Key": "transaction_type:DEDUCTION",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "DEDUCTION",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Deduction",
+   "el": "Κράτηση"
+  },
+  "Description": {
+   "en": "Deduction",
+   "el": "Κράτηση"
+  },
+  "SortOrder": 51.0
+ },
+ {
+  "Key": "transaction_type:EMPLOYER_COST",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "EMPLOYER_COST",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Employer cost",
+   "el": "Εργοδοτικό κόστος"
+  },
+  "Description": {
+   "en": "Employer cost",
+   "el": "Εργοδοτικό κόστος"
+  },
+  "SortOrder": 52.0
  }
 ]

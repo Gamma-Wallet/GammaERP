@@ -175,5 +175,17 @@
    "en": "ml",
    "sv": "ml"
   }
+ },
+ {
+  "Key": "unit:SHIFT",
+  "IdSup": null,
+  "Active": true,
+  "TypeId": "unit_type:TIME",
+  "Code": "SHIFT",
+  "Name": {
+   "en": "Shift",
+   "sv": "Arbetspass"
+  },
+  "Description": null
  }
 ]

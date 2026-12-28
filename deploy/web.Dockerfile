@@ -5,7 +5,7 @@
 # The Angular build is the same for every processor, so it runs on the builder's own.
 FROM --platform=$BUILDPLATFORM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS build
 WORKDIR /web
-COPY src/web/package.json src/web/package-lock.json ./
+COPY src/web/package.json src/web/package-lock.json src/web/.npmrc ./
 RUN npm ci --no-audit --no-fund
 COPY src/web/ ./
 RUN npx ng build --configuration production

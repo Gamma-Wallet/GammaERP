@@ -51,7 +51,9 @@
   "POS_ORDER",
   "PRODUCTION",
   "REVERSAL_WRITE_OFF",
-  "WRITE_OFF"
+  "WRITE_OFF",
+  "PAYSLIP",
+  "REVERSAL_PAYSLIP"
  ],
  "CostCenterType": [
   "BASE",

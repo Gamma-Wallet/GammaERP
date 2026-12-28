@@ -49,12 +49,15 @@ export function amountsOf(line: Line, rate: number): { value: number; vat: numbe
   return { value, vat, total: value + vat };
 }
 
-/** The document's totals over its lines: discount (per unit × quantity), net, VAT and total. */
-export function totalsOf(lines: readonly Line[], rateOf: (vatGroupId: string | null | undefined) => number) {
+/** The document's totals over its lines: discount (per unit × quantity), net, VAT and total; each line with its kind's sign (1 adds, -1 takes away, 0 stays out). */
+export function totalsOf(lines: readonly Line[], rateOf: (vatGroupId: string | null | undefined) => number, signOf: (typeId: string) => number = () => 1) {
   return lines.reduce(
     (sum, line) => {
       const a = amountsOf(line, rateOf(line.vatGroupId));
-      return { discount: sum.discount + (line.discount ?? 0) * (line.quantity ?? 0), value: sum.value + a.value, vat: sum.vat + a.vat, total: sum.total + a.total };
+      const sign = signOf(line.typeId);
+      return {
+        discount: sum.discount + sign * (line.discount ?? 0) * (line.quantity ?? 0), value: sum.value + sign * a.value, vat: sum.vat + sign * a.vat, total: sum.total + sign * a.total,
+      };
     },
     { discount: 0, value: 0, vat: 0, total: 0 },
   );

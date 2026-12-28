@@ -206,5 +206,29 @@
   "TransactionTypeId": "transaction_type:WRITTEN_OFF",
   "ElementsId": "elements:3",
   "StockDirection": 4
+ },
+ {
+  "Key": "transaction_type_conf:payroll:EARNING",
+  "IdSup": null,
+  "Active": true,
+  "TransactionTypeId": "transaction_type:EARNING",
+  "ElementsId": "elements:payroll:EARNINGS",
+  "StockDirection": 0
+ },
+ {
+  "Key": "transaction_type_conf:payroll:DEDUCTION",
+  "IdSup": null,
+  "Active": true,
+  "TransactionTypeId": "transaction_type:DEDUCTION",
+  "ElementsId": "elements:payroll:DEDUCTIONS",
+  "StockDirection": 0
+ },
+ {
+  "Key": "transaction_type_conf:payroll:EMPLOYER_COST",
+  "IdSup": null,
+  "Active": true,
+  "TransactionTypeId": "transaction_type:EMPLOYER_COST",
+  "ElementsId": "elements:payroll:EMPLOYER_COSTS",
+  "StockDirection": 0
  }
 ]

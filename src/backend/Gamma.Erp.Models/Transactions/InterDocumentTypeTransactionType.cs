@@ -22,4 +22,10 @@ public sealed class InterDocumentTypeTransactionType : Row
     /// currency: its lines name the open invoice they revalue, and posting works out each one's exchange difference at the posting day's rate.
     /// </summary>
     public bool? RevaluesReceivables { get; set; }
+
+    /// <summary>
+    /// What a line does to the document's total and to its sides' balances: 1 or empty adds (every line of a bill), -1 takes away (a payslip's
+    /// deduction), 0 neither (an employer's cost). The amounts stay positive and the scenario posts every line, whatever its sign.
+    /// </summary>
+    public int? TotalSign { get; set; }
 }

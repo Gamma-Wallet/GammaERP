@@ -16,7 +16,7 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261228073832_DocumentTypePlaces";
+    public override string LastMigrationId => "20261228100905_EmployeePayRates";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -6331,6 +6331,103 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
                     .HasDatabaseName("ix_tbl_employee_info_type_info_id");
 
                 b.ToTable("tbl_employee_info", "employees");
+            });
+
+        modelBuilder.Entity("Gamma.Erp.Models.Employees.EmployeePayRate", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<bool>("Active")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("boolean")
+                    .HasDefaultValue(true)
+                    .HasColumnName("active");
+
+                b.Property<Guid>("CompanyId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("company_id");
+
+                b.Property<Guid?>("CreatedBy")
+                    .HasColumnType("uuid")
+                    .HasColumnName("created_by");
+
+                b.Property<DateTimeOffset>("CreatedOn")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("created_on");
+
+                b.Property<Guid>("EmployeeId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("employee_id");
+
+                b.Property<Guid?>("IdChange")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uuid")
+                    .HasColumnName("id_change");
+
+                b.Property<Guid?>("IdSup")
+                    .HasColumnType("uuid")
+                    .HasColumnName("id_sup");
+
+                b.Property<Guid?>("OwnerId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("owner_id");
+
+                b.Property<Guid>("ProductId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("product_id");
+
+                b.Property<decimal?>("Rate")
+                    .HasPrecision(28, 10)
+                    .HasColumnType("numeric(28,10)")
+                    .HasColumnName("rate");
+
+                b.Property<Guid>("TenantId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("tenant_id");
+
+                b.Property<Guid>("UnitId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("unit_id");
+
+                b.Property<DateOnly>("ValidFrom")
+                    .HasColumnType("date")
+                    .HasColumnName("valid_from");
+
+                b.HasKey("Id")
+                    .HasName("pk_tbl_employee_pay_rate");
+
+                b.HasIndex("CreatedBy")
+                    .HasDatabaseName("ix_tbl_employee_pay_rate_created_by");
+
+                b.HasIndex("EmployeeId")
+                    .HasDatabaseName("ix_tbl_employee_pay_rate_employee_id");
+
+                b.HasIndex("IdChange")
+                    .HasDatabaseName("ix_tbl_employee_pay_rate_id_change");
+
+                b.HasIndex("IdSup")
+                    .HasDatabaseName("ix_tbl_employee_pay_rate_id_sup");
+
+                b.HasIndex("OwnerId")
+                    .HasDatabaseName("ix_tbl_employee_pay_rate_owner_id");
+
+                b.HasIndex("ProductId")
+                    .HasDatabaseName("ix_tbl_employee_pay_rate_product_id");
+
+                b.HasIndex("TenantId")
+                    .HasDatabaseName("ix_tbl_employee_pay_rate_tenant_id");
+
+                b.HasIndex("UnitId")
+                    .HasDatabaseName("ix_tbl_employee_pay_rate_unit_id");
+
+                b.HasIndex("CompanyId", "EmployeeId", "ProductId", "UnitId", "ValidFrom")
+                    .IsUnique()
+                    .HasDatabaseName("ux_employee_pay_rate_day")
+                    .HasFilter("active");
+
+                b.ToTable("tbl_employee_pay_rate", "employees");
             });
 
         modelBuilder.Entity("Gamma.Erp.Models.Employees.EmployeeType", b =>
@@ -15582,6 +15679,10 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("uuid")
                     .HasColumnName("tenant_id");
 
+                b.Property<int?>("TotalSign")
+                    .HasColumnType("integer")
+                    .HasColumnName("total_sign");
+
                 b.Property<Guid?>("TransactionTypeId")
                     .HasColumnType("uuid")
                     .HasColumnName("transaction_type_id");
@@ -22141,6 +22242,61 @@ partial class ErpDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired()
                     .HasConstraintName("fk_tbl_employee_info_type_info_id");
+            });
+
+        modelBuilder.Entity("Gamma.Erp.Models.Employees.EmployeePayRate", b =>
+            {
+                b.HasOne("Gamma.Erp.Models.CostCenters.CostCenter", null)
+                    .WithMany()
+                    .HasForeignKey("CompanyId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired()
+                    .HasConstraintName("fk_tbl_employee_pay_rate_company_id");
+
+                b.HasOne("Gamma.Erp.Models.Users.User", null)
+                    .WithMany()
+                    .HasForeignKey("CreatedBy")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_employee_pay_rate_created_by");
+
+                b.HasOne("Gamma.Erp.Models.Employees.Employee", null)
+                    .WithMany()
+                    .HasForeignKey("EmployeeId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired()
+                    .HasConstraintName("fk_tbl_employee_pay_rate_employee_id");
+
+                b.HasOne("Gamma.Erp.Models.Employees.EmployeePayRate", null)
+                    .WithMany()
+                    .HasForeignKey("IdChange")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_employee_pay_rate_id_change");
+
+                b.HasOne("Gamma.Erp.Models.Employees.EmployeePayRate", null)
+                    .WithMany()
+                    .HasForeignKey("IdSup")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_employee_pay_rate_id_sup");
+
+                b.HasOne("Gamma.Erp.Models.CostCenters.CostCenter", null)
+                    .WithMany()
+                    .HasForeignKey("OwnerId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("fk_tbl_employee_pay_rate_owner_id");
+
+                b.HasOne("Gamma.Erp.Models.Products.Product", null)
+                    .WithMany()
+                    .HasForeignKey("ProductId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired()
+                    .HasConstraintName("fk_tbl_employee_pay_rate_product_id");
+
+                b.HasOne("Gamma.Erp.Models.Units.Unit", null)
+                    .WithMany()
+                    .HasForeignKey("UnitId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired()
+                    .HasConstraintName("fk_tbl_employee_pay_rate_unit_id");
             });
 
         modelBuilder.Entity("Gamma.Erp.Models.Employees.EmployeeType", b =>

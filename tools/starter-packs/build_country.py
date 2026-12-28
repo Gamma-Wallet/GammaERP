@@ -43,6 +43,24 @@ def add_cost_of_sales(pack, code, lang):
                                              'SideValue': 'Credit' if credit else 'Debit', 'Value': made['Value'], 'ValueName': made['ValueName'], 'ValueElementsId': 'elements:195', 'Place': place, 'CostCenterPlace': place})
 
 
+# What a country names before it has payslips (base_payroll.py); without all of them its pack leaves payslips out.
+PAYROLL_ROLES = ('wage_expense', 'wages_payable', 'social_insurance_payable', 'employee_tax_payable', 'employer_insurance_expense')
+
+
+def leave_out_payroll(pack):
+    """Takes the payslips' rows out, with every row that points at one of them."""
+    gone = {'unit:SHIFT'} | {r['Key'] for rows in pack.values() for r in rows if ':payroll:' in r['Key']}
+    gone |= {'document_type:PAYSLIP', 'document_type:REVERSAL_PAYSLIP', 'document_category:PAYSLIPS', 'product_type:PAY_ITEM', 'product_category:PAY_ITEMS'}
+    gone |= {f'transaction_type:{k}' for k in ('EARNING', 'DEDUCTION', 'EMPLOYER_COST')}
+    while True:
+        more = {r['Key'] for rows in pack.values() for r in rows if r['Key'] not in gone and any(isinstance(v, str) and v in gone for v in r.values())}
+        if not more:
+            break
+        gone |= more
+    for model, rows in pack.items():
+        pack[model] = [r for r in rows if r['Key'] not in gone]
+
+
 # The opening-stock types' names and scenario name in the languages of the countries that have them (an opening account in their chart).
 OPENING_STOCK_NAMES = {
     'sq': ('Çelje e gjendjes së mallrave', 'Kthim i çeljes së gjendjes', 'Çelje e gjendjes'),
@@ -95,6 +113,8 @@ def build(country):
         pack['HomeTile'] += json.load(open(own_tiles, encoding='utf-8'))
 
     # ---------- Names ----------
+    if not all(role in conf['roles'] for role in PAYROLL_ROLES):
+        leave_out_payroll(pack)
     names = {}
     for line in open(os.path.join(BASE, 'names.tsv'), encoding='utf-8'):
         if line.strip() and not line.startswith('#'):
@@ -316,7 +336,7 @@ def build(country):
             json.dump(items, f, ensure_ascii=False, indent=1)
     for f in glob.glob(os.path.join(BASE, 'profiles', '*.json')):
         profile = json.load(open(f, encoding='utf-8'))
-        profile['DocumentType'] = sorted({code_of[k] for k in profile['DocumentType']})
+        profile['DocumentType'] = sorted({code_of[k] for k in profile['DocumentType'] if k in code_of or k not in ('PAYSLIP', 'REVERSAL_PAYSLIP')})
         with open(os.path.join(out, 'profiles', os.path.basename(f)), 'w', encoding='utf-8', newline='\n') as o:
             o.write(json.dumps(profile, ensure_ascii=False, indent=1) + '\n')
     print(country, {m: len(pack[m]) for m in ('Chart', 'Scenario', 'ScenarioConf', 'DocumentType', 'VatGroup', 'DepreciationScenario')})

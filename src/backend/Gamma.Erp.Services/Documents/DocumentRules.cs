@@ -308,12 +308,12 @@ public sealed partial class DocumentService
         Need("quantity", fill.Quantity, quantity is not null, quantity is not null);
     }
 
-    /// <summary>The totals per currency: Σ discount × quantity, Σ value, Σ VAT, Σ with VAT, × the rate.</summary>
-    private static IEnumerable<DocumentTotal> Totals(IEnumerable<Transaction> lines) =>
+    /// <summary>The totals per currency: Σ discount × quantity, Σ value, Σ VAT, Σ with VAT, × the rate; each line with its kind's sign (<see cref="LineSigns"/>).</summary>
+    private static IEnumerable<DocumentTotal> Totals(IEnumerable<Transaction> lines, LineSigns signs) =>
         lines.GroupBy(l => l.CurrencyId).Select(g =>
         {
             var rate = g.First().ExchangeRate ?? 1;
-            var (discount, value, vat) = (g.Sum(l => (l.Discount ?? 0) * (l.Quantity ?? 0)), g.Sum(l => l.Value ?? 0), g.Sum(l => l.Vat ?? 0));
+            var (discount, value, vat) = (g.Sum(l => signs.Of(l) * (l.Discount ?? 0) * (l.Quantity ?? 0)), g.Sum(l => signs.Of(l) * (l.Value ?? 0)), g.Sum(l => signs.Of(l) * (l.Vat ?? 0)));
             return new DocumentTotal
             {
                 CurrencyId = g.Key, Discount = discount, Value = value, Vat = vat, ValueVat = value + vat, ExchangeRate = rate,

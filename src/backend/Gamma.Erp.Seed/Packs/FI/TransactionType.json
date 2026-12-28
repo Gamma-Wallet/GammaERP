@@ -492,5 +492,62 @@
    "fi": "Poistetut tavarat"
   },
   "SortOrder": 43.0
+ },
+ {
+  "Key": "transaction_type:EARNING",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "EARNING",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Earning",
+   "fi": "Ansio"
+  },
+  "Description": {
+   "en": "Earning",
+   "fi": "Ansio"
+  },
+  "SortOrder": 50.0
+ },
+ {
+  "Key": "transaction_type:DEDUCTION",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "DEDUCTION",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Deduction",
+   "fi": "Vähennys"
+  },
+  "Description": {
+   "en": "Deduction",
+   "fi": "Vähennys"
+  },
+  "SortOrder": 51.0
+ },
+ {
+  "Key": "transaction_type:EMPLOYER_COST",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "EMPLOYER_COST",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Employer cost",
+   "fi": "Työnantajakulu"
+  },
+  "Description": {
+   "en": "Employer cost",
+   "fi": "Työnantajakulu"
+  },
+  "SortOrder": 52.0
  }
 ]

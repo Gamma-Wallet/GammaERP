@@ -492,5 +492,62 @@
    "sv": "Utrangerade varor"
   },
   "SortOrder": 43.0
+ },
+ {
+  "Key": "transaction_type:EARNING",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "EARNING",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Earning",
+   "sv": "Lönetillägg"
+  },
+  "Description": {
+   "en": "Earning",
+   "sv": "Lönetillägg"
+  },
+  "SortOrder": 50.0
+ },
+ {
+  "Key": "transaction_type:DEDUCTION",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "DEDUCTION",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Deduction",
+   "sv": "Löneavdrag"
+  },
+  "Description": {
+   "en": "Deduction",
+   "sv": "Löneavdrag"
+  },
+  "SortOrder": 51.0
+ },
+ {
+  "Key": "transaction_type:EMPLOYER_COST",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "EMPLOYER_COST",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Employer cost",
+   "sv": "Arbetsgivarkostnad"
+  },
+  "Description": {
+   "en": "Employer cost",
+   "sv": "Arbetsgivarkostnad"
+  },
+  "SortOrder": 52.0
  }
 ]

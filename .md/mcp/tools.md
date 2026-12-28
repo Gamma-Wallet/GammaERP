@@ -67,6 +67,9 @@ Not covered: serial numbers on a reversal (whole or by quantity only); on a shee
 | `list_currencies`, `exchange_rates` | The company's currencies; a currency's rates in a period | no |
 | `exchange_rate_on` | The rate a document of a day takes (the latest on or before it) | no |
 | `set_exchange_rates` | Saves one or many rates (currency, day, rate: one unit in the company's own currency) in one transaction: all or none | yes |
+| `pay_settings` | What each employee is paid per pay item on a day, or one employee's contract with its whole history. Needs the Pay settings screen | no |
+| `set_pay_settings` | Saves settings that start on one day, all or none; a setting without a rate stops the item from that day | yes |
+| `remove_pay_setting` | Takes out one setting entered by mistake; the one before it is in force again | yes |
 | `revalue_currency_preview` | The open invoices in another currency on a day: open in currency, rate, carried, value at the rate, difference; and the document type that posts it | no |
 | `revalue_currency_make_draft` | Makes the draft Revaluation sheet of a day (one row per invoice whose value changed); post it with `post_document` | yes |
 | `remap_preview` | Re-map a period: per account of a chart, what today's mapping of the period's statutory entries gives, what the chart holds from mapping and earlier re-maps, and the difference; accounts not mapped or mapped twice; the chart's group adjustment journals | no |

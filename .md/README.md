@@ -3,6 +3,7 @@
 Every action a person can do in Gamma ERP, by feature, in the same order as the menu. Each page says where the action is, who may do it, the steps, the result, what is refused, and the API call.
 
 - [Architecture](architecture.md): how the system is built.
+- [Changing the configuration](changing-the-configuration.md): for AI assistants. Do not touch the code; follow this guide and change the configuration.
 - [Import from Bilanc](system-settings/import-from-bilanc/README.md): bringing a company's data from the Bilanc accounting system.
 - [Open points](open-points.md): what is incomplete or still to decide, collected from every page.
 
@@ -13,6 +14,7 @@ Every action a person can do in Gamma ERP, by feature, in the same order as the 
 - [Contracts](contracts/README.md): Billing contracts every so many months, and renewing them. A person starts each step: nothing bills or renews by itself. The contracts themselves are 
 - [CRM](crm/README.md): Sales being worked on with clients and leads. A person moves each opportunity from stage to stage by hand. Nothing moves by itself.
 - [Clients and suppliers](partners/README.md): Partners are the clients, suppliers and leads a company deals with. One register holds them all; the categories say which is which.
+- [Payroll](payroll/README.md): What employees are paid, their payslips, and what is owed to them.
 - [Repairs](repairs/README.md): A client leaves an item, gets an intake document, gets an offer of parts and repair time, accepts or refuses it, and is billed when they come back. Ev
 - [Point of sale](point-of-sale/README.md): The touch screen for selling at a restaurant, shop, cinema or hotel, plus the repair board for a repair shop. The kind of a point of sale decides whic
 - [Products and services](products/README.md): What the company sells, buys and keeps, the prices it sells at, and the units it counts in.

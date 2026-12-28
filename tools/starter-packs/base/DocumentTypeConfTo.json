@@ -795,5 +795,22 @@
   "ElementsId": "elements:10",
   "CostLayers": 4,
   "ProductValueElementsId": "elements:195"
+ },
+ {
+  "Key": "document_type_conf_to:payroll:PAYSLIP",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:PAYSLIP",
+  "ElementsId": "elements:payroll:PLACE",
+  "CostLayers": 0
+ },
+ {
+  "Key": "document_type_conf_to:payroll:REVERSAL_PAYSLIP",
+  "IdSup": null,
+  "Active": true,
+  "DocumentTypeId": "document_type:REVERSAL_PAYSLIP",
+  "ElementsId": "elements:payroll:STAFF",
+  "BalanceValueElementsId": "elements:180",
+  "CostLayers": 0
  }
 ]

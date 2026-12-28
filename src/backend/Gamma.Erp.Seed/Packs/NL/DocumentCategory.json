@@ -202,5 +202,21 @@
    "nl": "Reparaties"
   },
   "SortOrder": 9.5
+ },
+ {
+  "Key": "document_category:PAYSLIPS",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": true,
+  "Code": "PAYSLIPS",
+  "Name": {
+   "en": "Payslips",
+   "nl": "Loonstroken"
+  },
+  "Description": {
+   "en": "Payslips",
+   "nl": "Loonstroken"
+  },
+  "SortOrder": 9.7
  }
 ]

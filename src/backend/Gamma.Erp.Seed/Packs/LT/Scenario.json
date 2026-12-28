@@ -5158,5 +5158,93 @@
   },
   "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:revaluation:SUPPLIER",
   "ElementsId": "elements:6"
+ },
+ {
+  "Key": "scenario:payroll:PAYSLIP:EARNINGS",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Earnings",
+   "lt": "Priskaitymai"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EARNING",
+  "ElementsId": "elements:payroll:EARNINGS"
+ },
+ {
+  "Key": "scenario:payroll:PAYSLIP:EMPLOYEE_INSURANCE",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Employee insurance",
+   "lt": "Darbuotojo draudimas"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+  "ElementsId": "elements:payroll:EMPLOYEE_INSURANCE"
+ },
+ {
+  "Key": "scenario:payroll:PAYSLIP:EMPLOYEE_TAX",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Employee income tax",
+   "lt": "Darbuotojo pajamų mokestis"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:DEDUCTION",
+  "ElementsId": "elements:payroll:EMPLOYEE_TAX"
+ },
+ {
+  "Key": "scenario:payroll:PAYSLIP:EMPLOYER_COSTS",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Employer costs",
+   "lt": "Darbdavio sąnaudos"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:PAYSLIP:EMPLOYER_COST",
+  "ElementsId": "elements:payroll:EMPLOYER_COSTS"
+ },
+ {
+  "Key": "scenario:payroll:REVERSAL_PAYSLIP:EARNINGS",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Earnings",
+   "lt": "Priskaitymai"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EARNING",
+  "ElementsId": "elements:payroll:EARNINGS"
+ },
+ {
+  "Key": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Employee insurance",
+   "lt": "Darbuotojo draudimas"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+  "ElementsId": "elements:payroll:EMPLOYEE_INSURANCE"
+ },
+ {
+  "Key": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Employee income tax",
+   "lt": "Darbuotojo pajamų mokestis"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:DEDUCTION",
+  "ElementsId": "elements:payroll:EMPLOYEE_TAX"
+ },
+ {
+  "Key": "scenario:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS",
+  "IdSup": null,
+  "Active": true,
+  "Name": {
+   "en": "Employer costs",
+   "lt": "Darbdavio sąnaudos"
+  },
+  "DocumentTypeTransactionTypeId": "inter_document_type_transaction_type:payroll:REVERSAL_PAYSLIP:EMPLOYER_COST",
+  "ElementsId": "elements:payroll:EMPLOYER_COSTS"
  }
 ]

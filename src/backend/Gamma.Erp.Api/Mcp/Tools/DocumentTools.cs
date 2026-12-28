@@ -227,7 +227,8 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
             var posting = postingDate ?? existing?.PostingDate ?? today;
             var dated = documentDate ?? existing?.DocumentDate ?? postingDate ?? posting;
             var partnerTable = Table<Partners.Partner>();
-            var partner = form.To?.Table == partnerTable ? toId : form.From?.Table == partnerTable ? fromId : null;
+            // Whose prices a line takes: the client's or supplier's, or the pay settings of the employee the document owes.
+            var partner = form.To?.Table == partnerTable ? toId : form.From?.Table == partnerTable || form.From?.Table == Table<Employees.Employee>() ? fromId : null;
 
             IReadOnlyList<TransactionDto> transactions = existing?.Transactions ?? [];
             if (lines is not null)
@@ -293,7 +294,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
 
     [ServiceChecks("DocumentService: only documents of the types given to the user or their roles, in the categories they may see; a change needs write rights")]
     [McpServerTool(Name = "reverse_document", Title = "Reverse a posted document", ReadOnly = false, Destructive = true)]
-    [Description("Reverses a posted document, wholly or (when its type allows) only some quantities of its lines: a reversal document is made and posted. get_document shows each line's id and the quantity still reversible. First show the user what will be reversed and say it is final; get an explicit yes; then confirm=true. Returns the reversal.")]
+    [Description("Reverses a posted document, wholly or (when its type allows) only some quantities of its lines: a reversal document is made and posted. get_document shows each line's id and the quantity still reversible. A bill sent to easyPos is only reversed in full: then make a new bill for what the customer keeps. First show the user what will be reversed and say it is final; get an explicit yes; then confirm=true. Returns the reversal.")]
     public Task<object> ReverseDocumentAsync(
         [Description("True only after the user said yes.")] bool confirm,
         [Description("The posted document's id.")] Guid id,
@@ -635,6 +636,7 @@ public sealed class DocumentTools(DocumentService documents, ErpDbContext db, Re
             {
                 k.TransactionTypeId, k.Code, k.Name, holds = k.Scopes.Select(s => s.Name),
                 needs = k.Fill is null ? null : Needs(k.Fill), defaultQuantity = k.Fill?.DefaultQuantity,
+                inTotal = k.TotalSign switch { < 0 => "takes away", 0 => "not in the total, only posted", _ => "adds" },
             }),
             paymentMethods = form.PaymentMethods.Select(o => new { o.Id, o.Code, o.Name }),
             vatGroups = form.VatGroups.Select(v => new { v.Id, v.Code, v.Name, v.Rate }),

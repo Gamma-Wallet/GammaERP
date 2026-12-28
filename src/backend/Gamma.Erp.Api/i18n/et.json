@@ -513,5 +513,15 @@
 "The rows of one payment say the same here, or leave it empty after the first.": "Ühe makse read ütlevad siin sama või jäävad pärast esimest tühjaks.",
 "The old bill {0} is not in. Bring the bills in first.": "Vana arvet {0} pole sisestatud. Sisestage enne arved.",
 "Several old bills have the key {0}.": "Mitmel vanal arvel on võti {0}.",
-"this document was brought in from the system used before and is only read here.": "see dokument toodi üle eelmisest süsteemist ja on siin ainult loetav."
+"this document was brought in from the system used before and is only read here.": "see dokument toodi üle eelmisest süsteemist ja on siin ainult loetav.",
+"Choose the day the pay settings start.": "Vali päev, millest palgaseaded algavad.",
+"There is no pay setting to save.": "Salvestatavaid palgaseadeid pole.",
+"A pay rate can't be below 0.": "Palgamäär ei saa olla alla 0.",
+"The same pay setting is given twice.": "Sama palgaseade on antud kaks korda.",
+"The employee does not exist.": "Töötajat ei ole olemas.",
+"The pay item does not exist.": "Palgaliiki ei ole olemas.",
+"{0} is not offered in this unit.": "{0} ei ole selles ühikus saadaval.",
+"The pay setting does not exist.": "Palgaseadet ei ole olemas.",
+"Pay settings belong to a company: choose one of its nodes.": "Palgaseaded kuuluvad ettevõttele: vali üks selle sõlmedest.",
+"the company has no product category {0}, which holds the pay items.": "ettevõttel pole tootekategooriat {0}, mis sisaldab palgaliike."
 }

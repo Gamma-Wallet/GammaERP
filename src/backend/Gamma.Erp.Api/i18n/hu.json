@@ -513,5 +513,15 @@
 "The rows of one payment say the same here, or leave it empty after the first.": "Egy fizetés sorai itt ugyanazt mondják, vagy az első után üresek.",
 "The old bill {0} is not in. Bring the bills in first.": "A(z) {0} régi számla nincs betöltve. Először a számlákat töltse be.",
 "Several old bills have the key {0}.": "Több régi számla kulcsa {0}.",
-"this document was brought in from the system used before and is only read here.": "ez a bizonylat a korábbi rendszerből származik, és itt csak olvasható."
+"this document was brought in from the system used before and is only read here.": "ez a bizonylat a korábbi rendszerből származik, és itt csak olvasható.",
+"Choose the day the pay settings start.": "Válassza ki a napot, amelytől a bérbeállítások érvényesek.",
+"There is no pay setting to save.": "Nincs menthető bérbeállítás.",
+"A pay rate can't be below 0.": "A bérdíj nem lehet 0 alatt.",
+"The same pay setting is given twice.": "Ugyanaz a bérbeállítás kétszer szerepel.",
+"The employee does not exist.": "A dolgozó nem létezik.",
+"The pay item does not exist.": "A bérelem nem létezik.",
+"{0} is not offered in this unit.": "{0} nem kapható ebben az egységben.",
+"The pay setting does not exist.": "A bérbeállítás nem létezik.",
+"Pay settings belong to a company: choose one of its nodes.": "A bérbeállítások egy céghez tartoznak: válassza ki egyik csomópontját.",
+"the company has no product category {0}, which holds the pay items.": "a cégnek nincs {0} termékkategóriája, amely a bérelemeket tartalmazza."
 }

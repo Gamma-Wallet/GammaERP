@@ -38,7 +38,7 @@ using DocumentEntities = EntityService<DocumentCategory, DocumentType, InterDocu
 /// </list>
 /// </summary>
 /// <summary>What is left to reverse of a line: its quantity and the serial numbers not yet back.</summary>
-public sealed record ReversibleLineDto(Guid Id, decimal Left, IReadOnlyList<string> Serials);
+public sealed record ReversibleLineDto(Guid Id, decimal Left, IReadOnlyList<string> Serials, bool Whole = false);
 
 /// <summary>A document linked to an opportunity, as its panel lists it.</summary>
 public sealed record OpportunityDocumentDto(Guid Id, string? Code, string? Type, DateOnly? Date, bool Posted, Guid? CategoryId);
@@ -298,7 +298,7 @@ public sealed partial class DocumentService(ErpDbContext db, RequestContext requ
             }));
         }
 
-        foreach (var total in Totals(lines))
+        foreach (var total in Totals(lines, await LineSigns.ReadAsync(db, document.TypeId, ct).ConfigureAwait(false)))
         {
             (total.DocumentId, total.CompanyId, total.OwnerId) = (document.Id, document.CompanyId, document.OwnerId);
             db.Add(total);

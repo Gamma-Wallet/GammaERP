@@ -1123,3 +1123,43 @@ home_tile:TO_DO_DUE_SUPPLIERS	Name	To pay suppliers	Për t'u paguar furnitorëve
 home_tile:TO_DO_BANK_LINES	Name	Bank lines to match	Rreshta banke për t'u lidhur	Righe bancarie da abbinare	Γραμμές τράπεζας προς αντιστοίχιση
 home_tile:TO_DO_RENEWALS	Name	Contracts to renew	Kontrata për t'u rinovuar	Contratti da rinnovare	Συμβόλαια προς ανανέωση
 menu:HOME_TILES	Name	Home page buttons	Butonat e faqes kryesore	Pulsanti della pagina iniziale	Κουμπιά αρχικής σελίδας
+product_type:PAY_ITEM	Name	Pay item	Zë page	Voce di paga	Στοιχείο μισθοδοσίας
+product_category:PAY_ITEMS	Name	Pay items	Zërat e pagës	Voci di paga	Στοιχεία μισθοδοσίας
+product_category:EARNINGS	Name	Earnings	Shtesat e pagës	Competenze	Αποδοχές
+product_category:DEDUCTIONS	Name	Deductions	Ndalesat	Trattenute	Κρατήσεις
+product_category:EMPLOYEE_INSURANCE	Name	Employee insurance	Sigurimet e punonjësit	Contributi del dipendente	Ασφάλιση εργαζομένου
+product_category:EMPLOYEE_TAX	Name	Employee income tax	Tatimi mbi të ardhurat e punonjësit	Imposta sul reddito del dipendente	Φόρος εισοδήματος εργαζομένου
+product_category:EMPLOYER_COSTS	Name	Employer costs	Kostot e punëdhënësit	Costi del datore di lavoro	Εργοδοτικά κόστη
+unit:SHIFT	Name	Shift	Turn	Turno	Βάρδια
+elements:payroll:EARNINGS	Name	Earnings	Shtesat e pagës	Competenze	Αποδοχές
+elements:payroll:DEDUCTIONS	Name	Deductions	Ndalesat	Trattenute	Κρατήσεις
+elements:payroll:EMPLOYEE_INSURANCE	Name	Employee insurance	Sigurimet e punonjësit	Contributi del dipendente	Ασφάλιση εργαζομένου
+elements:payroll:EMPLOYEE_TAX	Name	Employee income tax	Tatimi mbi të ardhurat e punonjësit	Imposta sul reddito del dipendente	Φόρος εισοδήματος εργαζομένου
+elements:payroll:EMPLOYER_COSTS	Name	Employer costs	Kostot e punëdhënësit	Costi del datore di lavoro	Εργοδοτικά κόστη
+elements:payroll:STAFF	Name	Staff	Personeli	Personale	Προσωπικό
+elements:payroll:PLACE	Name	cost centres	qendrat e kostos	centri di costo	κέντρα κόστους
+document_category:PAYSLIPS	Name	Payslips	Fletë pagash	Buste paga	Αποδείξεις μισθοδοσίας
+document_category:PAYSLIPS	Description	Payslips	Fletë pagash	Buste paga	Αποδείξεις μισθοδοσίας
+document_type:PAYSLIP	Name	Payslip	Fletë page	Busta paga	Απόδειξη μισθοδοσίας
+document_type:PAYSLIP	Description	Payslip	Fletë page	Busta paga	Απόδειξη μισθοδοσίας
+document_type:REVERSAL_PAYSLIP	Name	Reversal of payslip	Stornim: Fletë page	Storno: Busta paga	Αντιλογισμός: Απόδειξη μισθοδοσίας
+document_type:REVERSAL_PAYSLIP	Description	Reversal of payslip	Stornim: Fletë page	Storno: Busta paga	Αντιλογισμός: Απόδειξη μισθοδοσίας
+transaction_type:EARNING	Name	Earning	Shtesë page	Competenza	Αποδοχή
+transaction_type:EARNING	Description	Earning	Shtesë page	Competenza	Αποδοχή
+transaction_type:DEDUCTION	Name	Deduction	Ndalesë	Trattenuta	Κράτηση
+transaction_type:DEDUCTION	Description	Deduction	Ndalesë	Trattenuta	Κράτηση
+transaction_type:EMPLOYER_COST	Name	Employer cost	Kosto e punëdhënësit	Costo del datore di lavoro	Εργοδοτικό κόστος
+transaction_type:EMPLOYER_COST	Description	Employer cost	Kosto e punëdhënësit	Costo del datore di lavoro	Εργοδοτικό κόστος
+scenario:payroll:PAYSLIP:EARNINGS	Name	Earnings	Shtesat e pagës	Competenze	Αποδοχές
+scenario:payroll:PAYSLIP:EMPLOYEE_INSURANCE	Name	Employee insurance	Sigurimet e punonjësit	Contributi del dipendente	Ασφάλιση εργαζομένου
+scenario:payroll:PAYSLIP:EMPLOYEE_TAX	Name	Employee income tax	Tatimi mbi të ardhurat e punonjësit	Imposta sul reddito del dipendente	Φόρος εισοδήματος εργαζομένου
+scenario:payroll:PAYSLIP:EMPLOYER_COSTS	Name	Employer costs	Kostot e punëdhënësit	Costi del datore di lavoro	Εργοδοτικά κόστη
+scenario:payroll:REVERSAL_PAYSLIP:EARNINGS	Name	Earnings	Shtesat e pagës	Competenze	Αποδοχές
+scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_INSURANCE	Name	Employee insurance	Sigurimet e punonjësit	Contributi del dipendente	Ασφάλιση εργαζομένου
+scenario:payroll:REVERSAL_PAYSLIP:EMPLOYEE_TAX	Name	Employee income tax	Tatimi mbi të ardhurat e punonjësit	Imposta sul reddito del dipendente	Φόρος εισοδήματος εργαζομένου
+scenario:payroll:REVERSAL_PAYSLIP:EMPLOYER_COSTS	Name	Employer costs	Kostot e punëdhënësit	Costi del datore di lavoro	Εργοδοτικά κόστη
+menu:payroll:PAYROLL	Name	Payroll	Pagat	Paghe	Μισθοδοσία
+menu:payroll:PAYSLIPS	Name	Payslips	Fletë pagash	Buste paga	Αποδείξεις μισθοδοσίας
+menu:payroll:PAY_SETTINGS	Name	Pay settings	Cilësimet e pagave	Impostazioni paga	Ρυθμίσεις αμοιβών
+menu:payroll:PAYROLL_EMPLOYEES	Name	Employees	Punonjës	Dipendenti	Εργαζόμενοι
+menu:payroll:PAYROLL_STAFF_LEDGER	Name	Staff ledger	Kartela e personelit	Partitario del personale	Καρτέλα προσωπικού

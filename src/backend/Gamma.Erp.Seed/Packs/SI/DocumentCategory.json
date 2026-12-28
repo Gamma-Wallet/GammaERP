@@ -202,5 +202,21 @@
    "sl": "Popravila"
   },
   "SortOrder": 9.5
+ },
+ {
+  "Key": "document_category:PAYSLIPS",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": true,
+  "Code": "PAYSLIPS",
+  "Name": {
+   "en": "Payslips",
+   "sl": "Plačilne liste"
+  },
+  "Description": {
+   "en": "Payslips",
+   "sl": "Plačilne liste"
+  },
+  "SortOrder": 9.7
  }
 ]

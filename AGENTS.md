@@ -4,6 +4,12 @@ The map of this repository for AI assistants and new contributors. Read this pag
 
 Gamma ERP is an open-source ERP: a .NET API on PostgreSQL, Angular screens and an MCP server. Everything it does comes from configuration in the database.
 
+## Do not touch the code
+
+To make the ERP work differently for a company, **do not change the code**. Read the page of `.md/` that covers it, and change the company's configuration by its instructions, after the user's yes. Start with [.md/changing-the-configuration.md](.md/changing-the-configuration.md).
+
+Change the code only when the user asks for development of Gamma ERP itself. If the configuration cannot do what they want, say so and let them decide.
+
 ## Find what you need
 
 | Your task | Read |
@@ -12,7 +18,9 @@ Gamma ERP is an open-source ERP: a .NET API on PostgreSQL, Angular screens and a
 | Know how a screen or action works | [.md/README.md](.md/README.md), the index of the user guide |
 | Understand the code | [.md/architecture.md](.md/architecture.md) |
 | Understand the database | [ER-Diagram/README.md](ER-Diagram/README.md) |
-| Change the code | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Change how the ERP works for a company | [.md/changing-the-configuration.md](.md/changing-the-configuration.md) |
+| Set up payroll and make payslips | [.md/payroll/README.md](.md/payroll/README.md) |
+| Develop Gamma ERP itself, when asked to | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Work on the screens | [src/web/README.md](src/web/README.md) |
 | Run the browser tests | [tests/e2e/README.md](tests/e2e/README.md) |
 | Work in a running ERP through MCP | [.md/mcp/README.md](.md/mcp/README.md), [src/mcp-plugin/README.md](src/mcp-plugin/README.md), [the skill](src/mcp-plugin/skills/gamma-erp/SKILL.md) |

@@ -2937,5 +2937,63 @@
   "NeedsApproval": false,
   "SellsAssets": false,
   "AllowsPartialReversal": false
+ },
+ {
+  "Key": "document_type:PAYSLIP",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "ATL",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Payslip",
+   "lt": "Atlyginimo lapelis"
+  },
+  "Description": {
+   "en": "Payslip",
+   "lt": "Atlyginimo lapelis"
+  },
+  "SortOrder": 70.0,
+  "MenuId": null,
+  "IsReversal": false,
+  "ReversedDocumentTypeId": null,
+  "NeverPosted": false,
+  "HoldsOpenItem": false,
+  "PaysOpenItems": false,
+  "BillsByPlan": false,
+  "NeedsApproval": false,
+  "SellsAssets": false,
+  "AllowsPartialReversal": false
+ },
+ {
+  "Key": "document_type:REVERSAL_PAYSLIP",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "RATL",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Reversal of payslip",
+   "lt": "Atšaukimas: Atlyginimo lapelis"
+  },
+  "Description": {
+   "en": "Reversal of payslip",
+   "lt": "Atšaukimas: Atlyginimo lapelis"
+  },
+  "SortOrder": 70.5,
+  "MenuId": null,
+  "IsReversal": true,
+  "ReversedDocumentTypeId": "document_type:PAYSLIP",
+  "NeverPosted": false,
+  "HoldsOpenItem": false,
+  "PaysOpenItems": false,
+  "BillsByPlan": false,
+  "NeedsApproval": false,
+  "SellsAssets": false,
+  "AllowsPartialReversal": false
  }
 ]

@@ -20,6 +20,7 @@ The server is part of the API, at `https://<your ERP>/mcp`. Its code is in `src/
 
 ## Rules Claude follows
 
+- **Configuration, not code.** To make the ERP work differently, Claude reads this guide and changes the configuration it describes. It does not touch the code: see [changing the configuration](../changing-the-configuration.md).
 - **Changes need a yes.** Every tool that changes something takes `confirm`. Without `confirm=true` it changes nothing and asks Claude to show the change to the user first.
 - **Final steps are flagged.** Posting and reversing are final, and are marked as such to Claude.
 - **Rights are the screens' rights.** Each tool checks the same menu screen or report as its screen, and the services check the rest: administrators only, categories, document types, approval limits, places. A refusal reaches Claude in the ERP's own words.

@@ -1,0 +1,42 @@
+{
+ "name": "2026-12-28-pay-settings",
+ "title": "Pay settings: what each employee is paid per pay item, in the Payroll menu",
+ "country": "CY",
+ "since": "HEAD",
+ "made": "2026-12-28",
+ "entries": [
+  {
+   "op": "add",
+   "model": "Menu",
+   "key": "menu:payroll:PAY_SETTINGS",
+   "row": {
+    "Key": "menu:payroll:PAY_SETTINGS",
+    "IdSup": "menu:payroll:PAYROLL",
+    "Active": true,
+    "IsElement": true,
+    "Code": "PAY_SETTINGS",
+    "Name": {
+     "en": "Pay settings",
+     "el": "Ρυθμίσεις αμοιβών"
+    },
+    "SortOrder": 15,
+    "Screen": "pay-rates",
+    "Parameter": "PAY_ITEMS",
+    "DocumentCategoryId": null,
+    "Icon": "credit-card",
+    "AdminOnly": false
+   },
+   "match": {
+    "Code": "PAY_SETTINGS"
+   }
+  }
+ ],
+ "anchors": {
+  "menu:payroll:PAYROLL": {
+   "model": "Menu",
+   "match": {
+    "Code": "PAYROLL"
+   }
+  }
+ }
+}

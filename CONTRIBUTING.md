@@ -12,6 +12,10 @@ Signed-off-by: Your Name <you@example.com>
 
 `git commit -s` adds it for you. A pull request with unsigned commits can't be merged.
 
+## AI assistants
+
+Do not change the code to fit one company. Follow [changing the configuration](.md/changing-the-configuration.md). Change the code only when you were asked to develop Gamma ERP itself.
+
 ## Before you send a change
 
 - **Configuration, not code.** Business rules belong in the database configuration (document types, posting scenarios, accounts, numbering), not in C# or TypeScript. The engine only keeps the books whole: all or nothing, debit equals credit, nothing deleted, history kept.

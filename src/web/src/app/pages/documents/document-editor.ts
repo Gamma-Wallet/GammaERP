@@ -141,11 +141,12 @@ export class DocumentEditor {
   protected readonly partnerId = computed(() => {
     const form = this.form();
     const document = this.document();
-    return form?.to?.table === 'tbl_partner' ? (document?.toId ?? null) : form?.from?.table === 'tbl_partner' ? (document?.fromId ?? null) : null;
+    return form?.to?.table === 'tbl_partner' ? (document?.toId ?? null) : form?.from?.table === 'tbl_partner' || form?.from?.table === 'tbl_employee' ? (document?.fromId ?? null) : null;
   });
   protected readonly totals = computed(() => {
     const rates = new Map((this.form()?.vatGroups ?? []).map(v => [v.id, v.rate]));
-    return totalsOf(this.lines(), id => (id && rates.get(id)) || 0);
+    const signs = new Map((this.form()?.lineKinds ?? []).map(k => [k.transactionTypeId, k.totalSign ?? 1]));
+    return totalsOf(this.lines(), id => (id && rates.get(id)) || 0, type => signs.get(type) ?? 1);
   });
   protected readonly paymentOptions = computed<SelectOption<string | null>[]>(() =>
     [{ value: null, label: '—' }, ...(this.form()?.paymentMethods ?? []).filter(m => !this.allowedMethods() || this.allowedMethods()!.includes(m.id) || m.id === this.document()?.paymentMethodId)
@@ -249,8 +250,11 @@ export class DocumentEditor {
   });
   protected readonly stateLabel = computed(() => this.steps().find(s => s.current)?.label ?? this.steps().at(-1)?.label ?? '');
 
-  /** The side a person picks first (the partner), and the other one (usually the cost centre, the workplace). */
-  protected readonly firstSide = computed<'from' | 'to'>(() => (this.form()?.from?.table === 'tbl_partner' && this.form()?.to?.table !== 'tbl_partner' ? 'from' : 'to'));
+  /** The side a person picks first (the partner or the employee), and the other one (usually the cost centre, the workplace). */
+  protected readonly firstSide = computed<'from' | 'to'>(() => {
+    const [from, to] = [this.form()?.from?.table, this.form()?.to?.table];
+    return (from === 'tbl_partner' && to !== 'tbl_partner') || (from === 'tbl_employee' && to === 'tbl_cost_center') ? 'from' : 'to';
+  });
   protected readonly secondSide = computed<'from' | 'to'>(() => (this.firstSide() === 'to' ? 'from' : 'to'));
 
   /** The list this document belongs to, named as in the menu. */
@@ -844,14 +848,17 @@ export class DocumentEditor {
     }
     // A type reversed in part shows what earlier reversals left: the quantity and the serial numbers not yet back; lines with nothing left go.
     let lines: ReverseData['lines'] = document.transactions;
+    let whole = false;
     if (form.allowsPartialReversal && document.id) {
-      const left = new Map((await this.api.reversible(document.id).catch(orElse([]))).map(l => [l.id, l]));
+      const reversible = await this.api.reversible(document.id).catch(orElse([]));
+      whole = reversible.some(l => l.whole);
+      const left = new Map(reversible.map(l => [l.id, l]));
       lines = document.transactions.map(l => {
         const open = l.id ? left.get(l.id) : undefined;
         return open ? { ...l, original: l.quantity, quantity: open.left, serials: (l.serials ?? []).filter(s => open.serials.includes(s.serial)) } : l;
       }).filter(l => (l.quantity ?? 0) > 0);
     }
-    const data: ReverseData = { code: document.code ?? '', lines, partial: form.allowsPartialReversal };
+    const data: ReverseData = { code: document.code ?? '', lines, partial: form.allowsPartialReversal && !whole, whole };
     const result = await firstValueFrom(this.dialogs.open<ReverseResult, ReverseData, ReverseDialog>(ReverseDialog, data).closed);
     if (!result) {
       return;

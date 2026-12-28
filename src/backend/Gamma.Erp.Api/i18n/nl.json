@@ -513,5 +513,15 @@
 "The rows of one payment say the same here, or leave it empty after the first.": "De regels van één betaling zeggen hier hetzelfde of blijven na de eerste leeg.",
 "The old bill {0} is not in. Bring the bills in first.": "De oude factuur {0} is niet ingelezen. Lees eerst de facturen in.",
 "Several old bills have the key {0}.": "Meerdere oude facturen hebben de sleutel {0}.",
-"this document was brought in from the system used before and is only read here.": "dit document komt uit het vorige systeem en is hier alleen te lezen."
+"this document was brought in from the system used before and is only read here.": "dit document komt uit het vorige systeem en is hier alleen te lezen.",
+"Choose the day the pay settings start.": "Kies de dag waarop de looninstellingen ingaan.",
+"There is no pay setting to save.": "Er is geen looninstelling om op te slaan.",
+"A pay rate can't be below 0.": "Een loontarief kan niet lager zijn dan 0.",
+"The same pay setting is given twice.": "Dezelfde looninstelling is twee keer opgegeven.",
+"The employee does not exist.": "De medewerker bestaat niet.",
+"The pay item does not exist.": "De looncomponent bestaat niet.",
+"{0} is not offered in this unit.": "{0} wordt niet in deze eenheid aangeboden.",
+"The pay setting does not exist.": "De looninstelling bestaat niet.",
+"Pay settings belong to a company: choose one of its nodes.": "Looninstellingen horen bij een bedrijf: kies een van de knooppunten.",
+"the company has no product category {0}, which holds the pay items.": "het bedrijf heeft geen productcategorie {0}, die de looncomponenten bevat."
 }

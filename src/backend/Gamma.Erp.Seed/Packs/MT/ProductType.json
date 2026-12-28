@@ -38,5 +38,18 @@
   "TracksLot": false,
   "RefusesExpired": true,
   "FixedAsset": true
+ },
+ {
+  "Key": "product_type:PAY_ITEM",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": true,
+  "Code": "PAY_ITEM",
+  "Name": {
+   "en": "Pay item"
+  },
+  "SortOrder": 40,
+  "TracksLot": false,
+  "RefusesExpired": true
  }
 ]

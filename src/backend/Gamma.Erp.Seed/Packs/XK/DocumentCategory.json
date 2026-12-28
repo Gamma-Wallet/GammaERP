@@ -202,5 +202,21 @@
    "sq": "Riparimet"
   },
   "SortOrder": 9.5
+ },
+ {
+  "Key": "document_category:PAYSLIPS",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": true,
+  "Code": "PAYSLIPS",
+  "Name": {
+   "en": "Payslips",
+   "sq": "Fletë pagash"
+  },
+  "Description": {
+   "en": "Payslips",
+   "sq": "Fletë pagash"
+  },
+  "SortOrder": 9.7
  }
 ]

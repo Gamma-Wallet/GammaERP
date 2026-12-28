@@ -2618,5 +2618,103 @@
   "CategoryId": null,
   "TypeId": null,
   "RecordId": null
+ },
+ {
+  "Key": "elements:payroll:EARNINGS",
+  "IdSup": null,
+  "Active": true,
+  "ElementsTypeId": "elements_type:5",
+  "Name": {
+   "en": "Earnings",
+   "da": "Lønindtægter"
+  },
+  "Table": "tbl_product",
+  "CategoryId": "product_category:EARNINGS",
+  "TypeId": null,
+  "RecordId": null
+ },
+ {
+  "Key": "elements:payroll:DEDUCTIONS",
+  "IdSup": null,
+  "Active": true,
+  "ElementsTypeId": "elements_type:5",
+  "Name": {
+   "en": "Deductions",
+   "da": "Fradrag"
+  },
+  "Table": "tbl_product",
+  "CategoryId": "product_category:DEDUCTIONS",
+  "TypeId": null,
+  "RecordId": null
+ },
+ {
+  "Key": "elements:payroll:EMPLOYEE_INSURANCE",
+  "IdSup": null,
+  "Active": true,
+  "ElementsTypeId": "elements_type:5",
+  "Name": {
+   "en": "Employee insurance",
+   "da": "Medarbejderens sociale bidrag"
+  },
+  "Table": "tbl_product",
+  "CategoryId": "product_category:EMPLOYEE_INSURANCE",
+  "TypeId": null,
+  "RecordId": null
+ },
+ {
+  "Key": "elements:payroll:EMPLOYEE_TAX",
+  "IdSup": null,
+  "Active": true,
+  "ElementsTypeId": "elements_type:5",
+  "Name": {
+   "en": "Employee income tax",
+   "da": "Medarbejderens indkomstskat"
+  },
+  "Table": "tbl_product",
+  "CategoryId": "product_category:EMPLOYEE_TAX",
+  "TypeId": null,
+  "RecordId": null
+ },
+ {
+  "Key": "elements:payroll:EMPLOYER_COSTS",
+  "IdSup": null,
+  "Active": true,
+  "ElementsTypeId": "elements_type:5",
+  "Name": {
+   "en": "Employer costs",
+   "da": "Arbejdsgiveromkostninger"
+  },
+  "Table": "tbl_product",
+  "CategoryId": "product_category:EMPLOYER_COSTS",
+  "TypeId": null,
+  "RecordId": null
+ },
+ {
+  "Key": "elements:payroll:STAFF",
+  "IdSup": null,
+  "Active": true,
+  "ElementsTypeId": "elements_type:7",
+  "Name": {
+   "en": "Staff",
+   "da": "Personale"
+  },
+  "Table": "tbl_employee",
+  "CategoryId": "employee_category:STAFF",
+  "TypeId": null,
+  "RecordId": null
+ },
+ {
+  "Key": "elements:payroll:PLACE",
+  "IdSup": null,
+  "Active": true,
+  "ElementsTypeId": "elements_type:7",
+  "Name": {
+   "en": "cost centres",
+   "da": "omkostningssteder"
+  },
+  "Table": "tbl_cost_center",
+  "CategoryId": "cost_center_category:COMPANIES",
+  "TypeId": null,
+  "RecordId": null
  }
 ]

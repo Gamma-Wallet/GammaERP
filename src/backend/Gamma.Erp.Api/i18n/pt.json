@@ -513,5 +513,15 @@
 "The rows of one payment say the same here, or leave it empty after the first.": "As linhas de um mesmo pagamento dizem aqui o mesmo, ou ficam vazias depois da primeira.",
 "The old bill {0} is not in. Bring the bills in first.": "A fatura antiga {0} não foi importada. Importe primeiro as faturas.",
 "Several old bills have the key {0}.": "Várias faturas antigas têm a chave {0}.",
-"this document was brought in from the system used before and is only read here.": "este documento veio do sistema anterior e aqui só pode ser lido."
+"this document was brought in from the system used before and is only read here.": "este documento veio do sistema anterior e aqui só pode ser lido.",
+"Choose the day the pay settings start.": "Escolha o dia em que começam as definições salariais.",
+"There is no pay setting to save.": "Não há nenhuma definição salarial para guardar.",
+"A pay rate can't be below 0.": "Um valor salarial não pode ser inferior a 0.",
+"The same pay setting is given twice.": "A mesma definição salarial é dada duas vezes.",
+"The employee does not exist.": "O funcionário não existe.",
+"The pay item does not exist.": "A rubrica salarial não existe.",
+"{0} is not offered in this unit.": "{0} não está disponível nesta unidade.",
+"The pay setting does not exist.": "A definição salarial não existe.",
+"Pay settings belong to a company: choose one of its nodes.": "As definições salariais pertencem a uma empresa: escolha um dos seus nós.",
+"the company has no product category {0}, which holds the pay items.": "a empresa não tem a categoria de produtos {0}, que contém as rubricas salariais."
 }

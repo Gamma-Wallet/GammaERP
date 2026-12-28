@@ -202,5 +202,21 @@
    "pl": "Naprawy"
   },
   "SortOrder": 9.5
+ },
+ {
+  "Key": "document_category:PAYSLIPS",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": true,
+  "Code": "PAYSLIPS",
+  "Name": {
+   "en": "Payslips",
+   "pl": "Paski płacowe"
+  },
+  "Description": {
+   "en": "Payslips",
+   "pl": "Paski płacowe"
+  },
+  "SortOrder": 9.7
  }
 ]

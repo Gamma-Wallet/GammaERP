@@ -15,6 +15,7 @@ A company can change all of this under System settings › Document types. What 
 | [offers.md](offers.md) | Documents › Offers | Sales and purchase offers |
 | [orders.md](orders.md) | Documents › Orders | Requests and orders |
 | [repairs.md](repairs.md) | Documents › Repairs | Repair intake and offer |
+| [payslips.md](payslips.md) | Payroll › Payslips | Payslips of employees |
 | [contracts.md](contracts.md) | Documents › Contracts | Sales, purchase and point-of-sale contracts |
 | [journal.md](journal.md) | Documents › Journal | Journal, depreciation and revaluation sheets |
 | [recurring-journal.md](recurring-journal.md) | Documents › Recurring journal | The same sheets, for repeating |

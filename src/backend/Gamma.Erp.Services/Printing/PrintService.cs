@@ -52,8 +52,8 @@ public sealed partial class PrintService(ErpDbContext db, DocumentService docume
         section.AddParagraph($"{Word(language, "to")}: {document.ToName}").Format.SpaceAfter = MigraDoc.DocumentObjectModel.Unit.FromPoint(8);
         var lines = document.Transactions.Select((t, i) => ((IReadOnlyList<string>)[(i + 1).ToString(culture), t.ElementName ?? "", Number(t.Quantity, culture),
             t.UnitName ?? "", Amount(t.Price, culture), Amount(t.Value, culture), Amount(t.Vat, culture), Amount(t.ValueVat, culture)], false)).ToList();
-        lines.Add(([string.Empty, Word(language, "total"), "", "", "", Amount(document.Transactions.Sum(t => t.Value ?? 0), culture),
-            Amount(document.Transactions.Sum(t => t.Vat ?? 0), culture), Amount(document.Transactions.Sum(t => t.ValueVat ?? 0), culture)], true));
+        lines.Add(([string.Empty, Word(language, "total"), "", "", "", Amount(document.Totals.Sum(t => t.Value ?? 0), culture),
+            Amount(document.Totals.Sum(t => t.Vat ?? 0), culture), Amount(document.Totals.Sum(t => t.ValueVat ?? 0), culture)], true));
         Table(section, [("#", 0.8, true), (Word(language, "description"), 6.2, false), (Word(language, "quantity"), 1.6, true), (Word(language, "unit"), 1.4, false),
             (Word(language, "price"), 2, true), (Word(language, "value"), 2.2, true), (Word(language, "vat"), 1.8, true), (Word(language, "total"), 2.2, true)], lines);
         if (!string.IsNullOrWhiteSpace(template?.Body))

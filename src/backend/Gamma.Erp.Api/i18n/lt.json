@@ -513,5 +513,15 @@
 "The rows of one payment say the same here, or leave it empty after the first.": "Vieno mokėjimo eilutės čia sako tą patį arba po pirmosios lieka tuščios.",
 "The old bill {0} is not in. Bring the bills in first.": "Senoji sąskaita {0} neįkelta. Pirmiausia įkelkite sąskaitas.",
 "Several old bills have the key {0}.": "Kelios senosios sąskaitos turi raktą {0}.",
-"this document was brought in from the system used before and is only read here.": "šis dokumentas perkeltas iš ankstesnės sistemos ir čia tik skaitomas."
+"this document was brought in from the system used before and is only read here.": "šis dokumentas perkeltas iš ankstesnės sistemos ir čia tik skaitomas.",
+"Choose the day the pay settings start.": "Pasirinkite dieną, nuo kurios galioja atlyginimų nustatymai.",
+"There is no pay setting to save.": "Nėra atlyginimo nustatymo, kurį būtų galima įrašyti.",
+"A pay rate can't be below 0.": "Atlyginimo įkainis negali būti mažesnis nei 0.",
+"The same pay setting is given twice.": "Tas pats atlyginimo nustatymas nurodytas du kartus.",
+"The employee does not exist.": "Darbuotojas neegzistuoja.",
+"The pay item does not exist.": "Atlyginimo elementas neegzistuoja.",
+"{0} is not offered in this unit.": "{0} šiuo vienetu nesiūloma.",
+"The pay setting does not exist.": "Atlyginimo nustatymas neegzistuoja.",
+"Pay settings belong to a company: choose one of its nodes.": "Atlyginimų nustatymai priklauso įmonei: pasirinkite vieną iš jos mazgų.",
+"the company has no product category {0}, which holds the pay items.": "įmonė neturi prekių kategorijos {0}, kurioje yra atlyginimo elementai."
 }

@@ -236,5 +236,26 @@
   "Active": true,
   "TypeId": "transaction_type:WRITTEN_OFF",
   "CategoryId": "transaction_category:LINES"
+ },
+ {
+  "Key": "inter_transaction_type_category:payroll:EARNING",
+  "IdSup": null,
+  "Active": true,
+  "TypeId": "transaction_type:EARNING",
+  "CategoryId": "transaction_category:LINES"
+ },
+ {
+  "Key": "inter_transaction_type_category:payroll:DEDUCTION",
+  "IdSup": null,
+  "Active": true,
+  "TypeId": "transaction_type:DEDUCTION",
+  "CategoryId": "transaction_category:LINES"
+ },
+ {
+  "Key": "inter_transaction_type_category:payroll:EMPLOYER_COST",
+  "IdSup": null,
+  "Active": true,
+  "TypeId": "transaction_type:EMPLOYER_COST",
+  "CategoryId": "transaction_category:LINES"
  }
 ]

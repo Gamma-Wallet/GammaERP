@@ -202,5 +202,21 @@
    "hu": "Javítások"
   },
   "SortOrder": 9.5
+ },
+ {
+  "Key": "document_category:PAYSLIPS",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": true,
+  "Code": "PAYSLIPS",
+  "Name": {
+   "en": "Payslips",
+   "hu": "Bérjegyzékek"
+  },
+  "Description": {
+   "en": "Payslips",
+   "hu": "Bérjegyzékek"
+  },
+  "SortOrder": 9.7
  }
 ]

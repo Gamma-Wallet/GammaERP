@@ -492,5 +492,62 @@
    "lv": "Norakstītās preces"
   },
   "SortOrder": 43.0
+ },
+ {
+  "Key": "transaction_type:EARNING",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "EARNING",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Earning",
+   "lv": "Piemaksa"
+  },
+  "Description": {
+   "en": "Earning",
+   "lv": "Piemaksa"
+  },
+  "SortOrder": 50.0
+ },
+ {
+  "Key": "transaction_type:DEDUCTION",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "DEDUCTION",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Deduction",
+   "lv": "Ieturējums"
+  },
+  "Description": {
+   "en": "Deduction",
+   "lv": "Ieturējums"
+  },
+  "SortOrder": 51.0
+ },
+ {
+  "Key": "transaction_type:EMPLOYER_COST",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "EMPLOYER_COST",
+  "CodeStart": 0,
+  "CodeEnd": 9999,
+  "CodeCurrent": 0,
+  "Name": {
+   "en": "Employer cost",
+   "lv": "Darba devēja izmaksa"
+  },
+  "Description": {
+   "en": "Employer cost",
+   "lv": "Darba devēja izmaksa"
+  },
+  "SortOrder": 52.0
  }
 ]

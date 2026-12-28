@@ -118,5 +118,77 @@
    "el": "Άυλα πάγια"
   },
   "SortOrder": 70
+ },
+ {
+  "Key": "product_category:PAY_ITEMS",
+  "IdSup": null,
+  "Active": true,
+  "IsElement": false,
+  "Code": "PAY_ITEMS",
+  "Name": {
+   "en": "Pay items",
+   "el": "Στοιχεία μισθοδοσίας"
+  },
+  "SortOrder": 40
+ },
+ {
+  "Key": "product_category:EARNINGS",
+  "IdSup": "product_category:PAY_ITEMS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "EARNINGS",
+  "Name": {
+   "en": "Earnings",
+   "el": "Αποδοχές"
+  },
+  "SortOrder": 50
+ },
+ {
+  "Key": "product_category:DEDUCTIONS",
+  "IdSup": "product_category:PAY_ITEMS",
+  "Active": true,
+  "IsElement": false,
+  "Code": "DEDUCTIONS",
+  "Name": {
+   "en": "Deductions",
+   "el": "Κρατήσεις"
+  },
+  "SortOrder": 60
+ },
+ {
+  "Key": "product_category:EMPLOYEE_INSURANCE",
+  "IdSup": "product_category:DEDUCTIONS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "EMPLOYEE_INSURANCE",
+  "Name": {
+   "en": "Employee insurance",
+   "el": "Ασφάλιση εργαζομένου"
+  },
+  "SortOrder": 70
+ },
+ {
+  "Key": "product_category:EMPLOYEE_TAX",
+  "IdSup": "product_category:DEDUCTIONS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "EMPLOYEE_TAX",
+  "Name": {
+   "en": "Employee income tax",
+   "el": "Φόρος εισοδήματος εργαζομένου"
+  },
+  "SortOrder": 80
+ },
+ {
+  "Key": "product_category:EMPLOYER_COSTS",
+  "IdSup": "product_category:PAY_ITEMS",
+  "Active": true,
+  "IsElement": true,
+  "Code": "EMPLOYER_COSTS",
+  "Name": {
+   "en": "Employer costs",
+   "el": "Εργοδοτικά κόστη"
+  },
+  "SortOrder": 90
  }
 ]
