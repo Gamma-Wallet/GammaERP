@@ -20,6 +20,16 @@
   "VatGroupId": "vat_group:AL_20"
  },
  {
+  "Key": "vat_return_box_rule:13:21",
+  "IdSup": null,
+  "Active": true,
+  "BoxId": "vat_return_box:13",
+  "DocumentCategoryId": "document_category:SALES",
+  "DocumentTypeId": null,
+  "TransactionTypeId": null,
+  "VatGroupId": "vat_group:AL_21"
+ },
+ {
   "Key": "vat_return_box_rule:14:0",
   "IdSup": null,
   "Active": true,
@@ -28,6 +38,16 @@
   "DocumentTypeId": null,
   "TransactionTypeId": null,
   "VatGroupId": "vat_group:AL_20"
+ },
+ {
+  "Key": "vat_return_box_rule:14:21",
+  "IdSup": null,
+  "Active": true,
+  "BoxId": "vat_return_box:14",
+  "DocumentCategoryId": "document_category:SALES",
+  "DocumentTypeId": null,
+  "TransactionTypeId": null,
+  "VatGroupId": "vat_group:AL_21"
  },
  {
   "Key": "vat_return_box_rule:15:0",
@@ -120,6 +140,16 @@
   "VatGroupId": "vat_group:AL_20"
  },
  {
+  "Key": "vat_return_box_rule:30:21",
+  "IdSup": null,
+  "Active": true,
+  "BoxId": "vat_return_box:30",
+  "DocumentCategoryId": null,
+  "DocumentTypeId": "document_type:CUSTOMS_DECLARATION",
+  "TransactionTypeId": null,
+  "VatGroupId": "vat_group:AL_21"
+ },
+ {
   "Key": "vat_return_box_rule:31:0",
   "IdSup": null,
   "Active": true,
@@ -128,6 +158,16 @@
   "DocumentTypeId": "document_type:CUSTOMS_DECLARATION",
   "TransactionTypeId": null,
   "VatGroupId": "vat_group:AL_20"
+ },
+ {
+  "Key": "vat_return_box_rule:31:21",
+  "IdSup": null,
+  "Active": true,
+  "BoxId": "vat_return_box:31",
+  "DocumentCategoryId": null,
+  "DocumentTypeId": "document_type:CUSTOMS_DECLARATION",
+  "TransactionTypeId": null,
+  "VatGroupId": "vat_group:AL_21"
  },
  {
   "Key": "vat_return_box_rule:32:0",
@@ -180,6 +220,16 @@
   "VatGroupId": "vat_group:AL_20"
  },
  {
+  "Key": "vat_return_box_rule:36:21",
+  "IdSup": null,
+  "Active": true,
+  "BoxId": "vat_return_box:36",
+  "DocumentCategoryId": null,
+  "DocumentTypeId": "document_type:CUSTOMS_DECLARATION_ASSETS",
+  "TransactionTypeId": null,
+  "VatGroupId": "vat_group:AL_21"
+ },
+ {
   "Key": "vat_return_box_rule:37:0",
   "IdSup": null,
   "Active": true,
@@ -188,6 +238,16 @@
   "DocumentTypeId": "document_type:CUSTOMS_DECLARATION_ASSETS",
   "TransactionTypeId": null,
   "VatGroupId": "vat_group:AL_20"
+ },
+ {
+  "Key": "vat_return_box_rule:37:21",
+  "IdSup": null,
+  "Active": true,
+  "BoxId": "vat_return_box:37",
+  "DocumentCategoryId": null,
+  "DocumentTypeId": "document_type:CUSTOMS_DECLARATION_ASSETS",
+  "TransactionTypeId": null,
+  "VatGroupId": "vat_group:AL_21"
  },
  {
   "Key": "vat_return_box_rule:38:0",
@@ -200,6 +260,16 @@
   "VatGroupId": "vat_group:AL_20"
  },
  {
+  "Key": "vat_return_box_rule:38:21",
+  "IdSup": null,
+  "Active": true,
+  "BoxId": "vat_return_box:38",
+  "DocumentCategoryId": "document_category:PURCHASES",
+  "DocumentTypeId": null,
+  "TransactionTypeId": null,
+  "VatGroupId": "vat_group:AL_21"
+ },
+ {
   "Key": "vat_return_box_rule:39:0",
   "IdSup": null,
   "Active": true,
@@ -208,6 +278,16 @@
   "DocumentTypeId": null,
   "TransactionTypeId": null,
   "VatGroupId": "vat_group:AL_20"
+ },
+ {
+  "Key": "vat_return_box_rule:39:21",
+  "IdSup": null,
+  "Active": true,
+  "BoxId": "vat_return_box:39",
+  "DocumentCategoryId": "document_category:PURCHASES",
+  "DocumentTypeId": null,
+  "TransactionTypeId": null,
+  "VatGroupId": "vat_group:AL_21"
  },
  {
   "Key": "vat_return_box_rule:40:0",
@@ -260,6 +340,16 @@
   "VatGroupId": "vat_group:AL_20"
  },
  {
+  "Key": "vat_return_box_rule:44:21",
+  "IdSup": null,
+  "Active": true,
+  "BoxId": "vat_return_box:44",
+  "DocumentCategoryId": "document_category:PURCHASES",
+  "DocumentTypeId": null,
+  "TransactionTypeId": "transaction_type:FIXED_ASSET",
+  "VatGroupId": "vat_group:AL_21"
+ },
+ {
   "Key": "vat_return_box_rule:45:0",
   "IdSup": null,
   "Active": true,
@@ -268,5 +358,15 @@
   "DocumentTypeId": null,
   "TransactionTypeId": "transaction_type:FIXED_ASSET",
   "VatGroupId": "vat_group:AL_20"
+ },
+ {
+  "Key": "vat_return_box_rule:45:21",
+  "IdSup": null,
+  "Active": true,
+  "BoxId": "vat_return_box:45",
+  "DocumentCategoryId": "document_category:PURCHASES",
+  "DocumentTypeId": null,
+  "TransactionTypeId": "transaction_type:FIXED_ASSET",
+  "VatGroupId": "vat_group:AL_21"
  }
 ]

@@ -1,0 +1,406 @@
+{
+ "name": "2026-12-28-vat-21-albania",
+ "title": "Albania: VAT 21% from 1 January 2027",
+ "country": "AL",
+ "since": "HEAD",
+ "made": "2026-12-28",
+ "entries": [
+  {
+   "op": "add",
+   "model": "InterDocumentTypeVatGroup",
+   "key": "inter_document_type_vat_group:1:21",
+   "row": {
+    "Key": "inter_document_type_vat_group:1:21",
+    "IdSup": null,
+    "Active": true,
+    "DocumentTypeId": "document_type:SALES_INVOICE_GOODS",
+    "VatGroupId": "vat_group:AL_21"
+   },
+   "match": {
+    "DocumentTypeId": "document_type:SALES_INVOICE_GOODS",
+    "IdSup": null,
+    "VatGroupId": "vat_group:AL_21"
+   }
+  },
+  {
+   "op": "change",
+   "model": "Product",
+   "key": "product:DIAGNOSIS",
+   "before": {
+    "VatGroupId": "vat_group:AL_20"
+   },
+   "after": {
+    "VatGroupId": "vat_group:AL_21"
+   }
+  },
+  {
+   "op": "add",
+   "model": "VatGroup",
+   "key": "vat_group:AL_21",
+   "row": {
+    "Key": "vat_group:AL_21",
+    "IdSup": null,
+    "Active": true,
+    "Code": null,
+    "Name": {
+     "en": "VAT 21%",
+     "sq": "TVSH 21%"
+    },
+    "Description": null,
+    "Rate": 21.0,
+    "Depreciation": false
+   },
+   "match": {
+    "Code": null,
+    "Depreciation": false,
+    "Description": null,
+    "IdSup": null,
+    "Rate": 21.0
+   }
+  },
+  {
+   "op": "add",
+   "model": "VatReturnBoxRule",
+   "key": "vat_return_box_rule:13:21",
+   "row": {
+    "Key": "vat_return_box_rule:13:21",
+    "IdSup": null,
+    "Active": true,
+    "BoxId": "vat_return_box:13",
+    "DocumentCategoryId": "document_category:SALES",
+    "DocumentTypeId": null,
+    "TransactionTypeId": null,
+    "VatGroupId": "vat_group:AL_21"
+   },
+   "match": {
+    "BoxId": "vat_return_box:13",
+    "DocumentCategoryId": "document_category:SALES",
+    "DocumentTypeId": null,
+    "IdSup": null,
+    "TransactionTypeId": null,
+    "VatGroupId": "vat_group:AL_21"
+   }
+  },
+  {
+   "op": "add",
+   "model": "VatReturnBoxRule",
+   "key": "vat_return_box_rule:14:21",
+   "row": {
+    "Key": "vat_return_box_rule:14:21",
+    "IdSup": null,
+    "Active": true,
+    "BoxId": "vat_return_box:14",
+    "DocumentCategoryId": "document_category:SALES",
+    "DocumentTypeId": null,
+    "TransactionTypeId": null,
+    "VatGroupId": "vat_group:AL_21"
+   },
+   "match": {
+    "BoxId": "vat_return_box:14",
+    "DocumentCategoryId": "document_category:SALES",
+    "DocumentTypeId": null,
+    "IdSup": null,
+    "TransactionTypeId": null,
+    "VatGroupId": "vat_group:AL_21"
+   }
+  },
+  {
+   "op": "add",
+   "model": "VatReturnBoxRule",
+   "key": "vat_return_box_rule:30:21",
+   "row": {
+    "Key": "vat_return_box_rule:30:21",
+    "IdSup": null,
+    "Active": true,
+    "BoxId": "vat_return_box:30",
+    "DocumentCategoryId": null,
+    "DocumentTypeId": "document_type:CUSTOMS_DECLARATION",
+    "TransactionTypeId": null,
+    "VatGroupId": "vat_group:AL_21"
+   },
+   "match": {
+    "BoxId": "vat_return_box:30",
+    "DocumentCategoryId": null,
+    "DocumentTypeId": "document_type:CUSTOMS_DECLARATION",
+    "IdSup": null,
+    "TransactionTypeId": null,
+    "VatGroupId": "vat_group:AL_21"
+   }
+  },
+  {
+   "op": "add",
+   "model": "VatReturnBoxRule",
+   "key": "vat_return_box_rule:31:21",
+   "row": {
+    "Key": "vat_return_box_rule:31:21",
+    "IdSup": null,
+    "Active": true,
+    "BoxId": "vat_return_box:31",
+    "DocumentCategoryId": null,
+    "DocumentTypeId": "document_type:CUSTOMS_DECLARATION",
+    "TransactionTypeId": null,
+    "VatGroupId": "vat_group:AL_21"
+   },
+   "match": {
+    "BoxId": "vat_return_box:31",
+    "DocumentCategoryId": null,
+    "DocumentTypeId": "document_type:CUSTOMS_DECLARATION",
+    "IdSup": null,
+    "TransactionTypeId": null,
+    "VatGroupId": "vat_group:AL_21"
+   }
+  },
+  {
+   "op": "add",
+   "model": "VatReturnBoxRule",
+   "key": "vat_return_box_rule:36:21",
+   "row": {
+    "Key": "vat_return_box_rule:36:21",
+    "IdSup": null,
+    "Active": true,
+    "BoxId": "vat_return_box:36",
+    "DocumentCategoryId": null,
+    "DocumentTypeId": "document_type:CUSTOMS_DECLARATION_ASSETS",
+    "TransactionTypeId": null,
+    "VatGroupId": "vat_group:AL_21"
+   },
+   "match": {
+    "BoxId": "vat_return_box:36",
+    "DocumentCategoryId": null,
+    "DocumentTypeId": "document_type:CUSTOMS_DECLARATION_ASSETS",
+    "IdSup": null,
+    "TransactionTypeId": null,
+    "VatGroupId": "vat_group:AL_21"
+   }
+  },
+  {
+   "op": "add",
+   "model": "VatReturnBoxRule",
+   "key": "vat_return_box_rule:37:21",
+   "row": {
+    "Key": "vat_return_box_rule:37:21",
+    "IdSup": null,
+    "Active": true,
+    "BoxId": "vat_return_box:37",
+    "DocumentCategoryId": null,
+    "DocumentTypeId": "document_type:CUSTOMS_DECLARATION_ASSETS",
+    "TransactionTypeId": null,
+    "VatGroupId": "vat_group:AL_21"
+   },
+   "match": {
+    "BoxId": "vat_return_box:37",
+    "DocumentCategoryId": null,
+    "DocumentTypeId": "document_type:CUSTOMS_DECLARATION_ASSETS",
+    "IdSup": null,
+    "TransactionTypeId": null,
+    "VatGroupId": "vat_group:AL_21"
+   }
+  },
+  {
+   "op": "add",
+   "model": "VatReturnBoxRule",
+   "key": "vat_return_box_rule:38:21",
+   "row": {
+    "Key": "vat_return_box_rule:38:21",
+    "IdSup": null,
+    "Active": true,
+    "BoxId": "vat_return_box:38",
+    "DocumentCategoryId": "document_category:PURCHASES",
+    "DocumentTypeId": null,
+    "TransactionTypeId": null,
+    "VatGroupId": "vat_group:AL_21"
+   },
+   "match": {
+    "BoxId": "vat_return_box:38",
+    "DocumentCategoryId": "document_category:PURCHASES",
+    "DocumentTypeId": null,
+    "IdSup": null,
+    "TransactionTypeId": null,
+    "VatGroupId": "vat_group:AL_21"
+   }
+  },
+  {
+   "op": "add",
+   "model": "VatReturnBoxRule",
+   "key": "vat_return_box_rule:39:21",
+   "row": {
+    "Key": "vat_return_box_rule:39:21",
+    "IdSup": null,
+    "Active": true,
+    "BoxId": "vat_return_box:39",
+    "DocumentCategoryId": "document_category:PURCHASES",
+    "DocumentTypeId": null,
+    "TransactionTypeId": null,
+    "VatGroupId": "vat_group:AL_21"
+   },
+   "match": {
+    "BoxId": "vat_return_box:39",
+    "DocumentCategoryId": "document_category:PURCHASES",
+    "DocumentTypeId": null,
+    "IdSup": null,
+    "TransactionTypeId": null,
+    "VatGroupId": "vat_group:AL_21"
+   }
+  },
+  {
+   "op": "add",
+   "model": "VatReturnBoxRule",
+   "key": "vat_return_box_rule:44:21",
+   "row": {
+    "Key": "vat_return_box_rule:44:21",
+    "IdSup": null,
+    "Active": true,
+    "BoxId": "vat_return_box:44",
+    "DocumentCategoryId": "document_category:PURCHASES",
+    "DocumentTypeId": null,
+    "TransactionTypeId": "transaction_type:FIXED_ASSET",
+    "VatGroupId": "vat_group:AL_21"
+   },
+   "match": {
+    "BoxId": "vat_return_box:44",
+    "DocumentCategoryId": "document_category:PURCHASES",
+    "DocumentTypeId": null,
+    "IdSup": null,
+    "TransactionTypeId": "transaction_type:FIXED_ASSET",
+    "VatGroupId": "vat_group:AL_21"
+   }
+  },
+  {
+   "op": "add",
+   "model": "VatReturnBoxRule",
+   "key": "vat_return_box_rule:45:21",
+   "row": {
+    "Key": "vat_return_box_rule:45:21",
+    "IdSup": null,
+    "Active": true,
+    "BoxId": "vat_return_box:45",
+    "DocumentCategoryId": "document_category:PURCHASES",
+    "DocumentTypeId": null,
+    "TransactionTypeId": "transaction_type:FIXED_ASSET",
+    "VatGroupId": "vat_group:AL_21"
+   },
+   "match": {
+    "BoxId": "vat_return_box:45",
+    "DocumentCategoryId": "document_category:PURCHASES",
+    "DocumentTypeId": null,
+    "IdSup": null,
+    "TransactionTypeId": "transaction_type:FIXED_ASSET",
+    "VatGroupId": "vat_group:AL_21"
+   }
+  }
+ ],
+ "anchors": {
+  "document_type:SALES_INVOICE_GOODS": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "FSHM"
+   }
+  },
+  "product:DIAGNOSIS": {
+   "model": "Product",
+   "match": {
+    "Code": "DIAGNOSIS"
+   }
+  },
+  "vat_group:AL_20": {
+   "model": "VatGroup",
+   "match": {
+    "Code": null,
+    "Depreciation": false,
+    "Description": null,
+    "IdSup": null,
+    "Rate": 20.0
+   }
+  },
+  "vat_return_box:13": {
+   "model": "VatReturnBox",
+   "match": {
+    "Code": "13"
+   }
+  },
+  "document_category:SALES": {
+   "model": "DocumentCategory",
+   "match": {
+    "Code": "SALES"
+   }
+  },
+  "vat_return_box:14": {
+   "model": "VatReturnBox",
+   "match": {
+    "Code": "14"
+   }
+  },
+  "vat_return_box:30": {
+   "model": "VatReturnBox",
+   "match": {
+    "Code": "30"
+   }
+  },
+  "document_type:CUSTOMS_DECLARATION": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "DD"
+   }
+  },
+  "vat_return_box:31": {
+   "model": "VatReturnBox",
+   "match": {
+    "Code": "31"
+   }
+  },
+  "vat_return_box:36": {
+   "model": "VatReturnBox",
+   "match": {
+    "Code": "36"
+   }
+  },
+  "document_type:CUSTOMS_DECLARATION_ASSETS": {
+   "model": "DocumentType",
+   "match": {
+    "Code": "FDA"
+   }
+  },
+  "vat_return_box:37": {
+   "model": "VatReturnBox",
+   "match": {
+    "Code": "37"
+   }
+  },
+  "vat_return_box:38": {
+   "model": "VatReturnBox",
+   "match": {
+    "Code": "38"
+   }
+  },
+  "document_category:PURCHASES": {
+   "model": "DocumentCategory",
+   "match": {
+    "Code": "PURCHASES"
+   }
+  },
+  "vat_return_box:39": {
+   "model": "VatReturnBox",
+   "match": {
+    "Code": "39"
+   }
+  },
+  "vat_return_box:44": {
+   "model": "VatReturnBox",
+   "match": {
+    "Code": "44"
+   }
+  },
+  "transaction_type:FIXED_ASSET": {
+   "model": "TransactionType",
+   "match": {
+    "Code": "FIXED_ASSET"
+   }
+  },
+  "vat_return_box:45": {
+   "model": "VatReturnBox",
+   "match": {
+    "Code": "45"
+   }
+  }
+ }
+}

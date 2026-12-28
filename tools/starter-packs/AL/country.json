@@ -4,7 +4,7 @@
   "currency": "ALL",
   "sources": [
     "Chart: the classes 1-8 of the general accounting plan as used under the SKK (Law 25/2018), see chart-skk.tsv",
-    "VAT: 20 % standard, 6 % reduced, 0 % (Law 92/2014 on VAT)",
+    "VAT: 21 % standard from 1 January 2027 (20 % until 31 December 2026), 6 % reduced, 0 % (Law 92/2014 on VAT)",
     "Depreciation: Law 29/2023 on income tax, straight-line since 2024: buildings 5 %, intangibles 15 %, computers, software and information systems 25 %, other assets 20 %; land not depreciated"
   ],
   "uncertain": [
@@ -128,6 +128,12 @@
   "bank_account": "5121",
   "services_account": "704",
   "vat": [
+    {
+      "rate": 21,
+      "name": "TVSH 21%",
+      "en": "VAT 21%",
+      "standard": true
+    },
     {
       "rate": 20,
       "name": "TVSH 20%",

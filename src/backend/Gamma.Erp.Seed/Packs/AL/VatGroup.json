@@ -1,5 +1,18 @@
 [
  {
+  "Key": "vat_group:AL_21",
+  "IdSup": null,
+  "Active": true,
+  "Code": null,
+  "Name": {
+   "en": "VAT 21%",
+   "sq": "TVSH 21%"
+  },
+  "Description": null,
+  "Rate": 21.0,
+  "Depreciation": false
+ },
+ {
   "Key": "vat_group:AL_20",
   "IdSup": null,
   "Active": true,
